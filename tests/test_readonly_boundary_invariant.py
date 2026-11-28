@@ -2146,7 +2146,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # ce62e03eb1b5db07 until lane admit29's next admission (2026-11-29): one anchored line, P P11's first ads
     # setting page, /mypreferences/m/settings/ads-inferred-location/, paired with one
     # exemption below; the same attribution (112 entries).
-    "_ALLOWED_URL_PATTERNS": "39b86eaba0598dbe",
+    # 39b86eaba0598dbe until lane admit29's next admission (2026-11-29): one anchored line, P P12's first ads
+    # setting page, /mypreferences/m/settings/ads-beyond-linkedin/, paired with one
+    # exemption below; the same attribution (113 entries).
+    "_ALLOWED_URL_PATTERNS": "5b62d072f84e0a29",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.
@@ -2200,7 +2203,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # dc6e4dc6c0066fe8 until lane admit29's next admission (2026-11-29): one more (22 entries), excusing
     # exactly {"/settings/", "settings"} for exactly P P11's first ads setting
     # page, /mypreferences/m/settings/ads-inferred-location/.
-    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "f7d03152ffc33c71",
+    # f7d03152ffc33c71 until lane admit29's next admission (2026-11-29): one more (23 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P12's first ads setting
+    # page, /mypreferences/m/settings/ads-beyond-linkedin/.
+    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "7b84ee317535e6e2",
     "_FORBIDDEN_URL_SUBSTRINGS": "b0291a66ec9bd51e",
     # 23aece1483afdee9 until 2026-09-19. See the re-freeze note above: eleven
     # detector classes added, zero removed, and the direction is pinned by

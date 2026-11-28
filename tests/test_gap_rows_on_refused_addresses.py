@@ -198,8 +198,10 @@ SCRIPT = ROOT / "scripts" / "check_gap_rows_on_refused_addresses.py"
 #: one refused address was its first ads setting page,
 #: `/mypreferences/m/settings/ads-connections/`, admitted by name. 75 ON ITS
 #: THIRD, MEASURED, one removed: `P P11`, its one refused address its first ads
-#: setting page, `/mypreferences/m/settings/ads-inferred-location/`.
-EXPECTED_GAP_ROWS = 75
+#: setting page, `/mypreferences/m/settings/ads-inferred-location/`. 74 ON ITS
+#: FOURTH, MEASURED, one removed: `P P12`, its one refused address its first
+#: ads setting page, `/mypreferences/m/settings/ads-beyond-linkedin/`.
+EXPECTED_GAP_ROWS = 74
 
 
 def _run(*args: str) -> subprocess.CompletedProcess:

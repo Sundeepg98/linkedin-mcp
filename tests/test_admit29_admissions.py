@@ -198,6 +198,18 @@ ADMISSIONS = (
                     "the row's other page, LATER (after the first five's captures)"),
         ),
     ),
+    Admission(
+        key="ads-beyond-linkedin",
+        rows=("P P12",),
+        address=f"{ADS}ads-beyond-linkedin/",
+        excused=SETTINGS_PAIR,
+        drawn=(Drawn(ADS_WORDS, 1, None),),
+        siblings=_ads_siblings(
+            "ads-beyond-linkedin",
+            Sibling(f"{ADS}ads-interactions-with-business/", "/settings/",
+                    "the row's next page, LATER (after the first five's captures)"),
+        ),
+    ),
 )
 
 KEYS = [a.key for a in ADMISSIONS]
