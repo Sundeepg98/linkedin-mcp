@@ -2152,7 +2152,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # 5b62d072f84e0a29 until lane admit29's next admission (2026-11-29): one anchored line, P P13's first ads
     # setting page, /mypreferences/m/settings/ads-personalization/, paired with one
     # exemption below; the same attribution (114 entries).
-    "_ALLOWED_URL_PATTERNS": "69e70b3451bb62ff",
+    # 69e70b3451bb62ff until lane admit29's next admission (2026-11-29): one anchored line, P P14's first ads
+    # setting page, /mypreferences/m/settings/ads-by-age/, paired with one
+    # exemption below; the same attribution (115 entries).
+    "_ALLOWED_URL_PATTERNS": "b24262046d276687",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.
@@ -2212,7 +2215,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # 7b84ee317535e6e2 until lane admit29's next admission (2026-11-29): one more (24 entries), excusing
     # exactly {"/settings/", "settings"} for exactly P P13's first ads setting
     # page, /mypreferences/m/settings/ads-personalization/.
-    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "1c94a7c54f97ed01",
+    # 1c94a7c54f97ed01 until lane admit29's next admission (2026-11-29): one more (25 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P14's first ads setting
+    # page, /mypreferences/m/settings/ads-by-age/.
+    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "7ffd78873c583479",
     "_FORBIDDEN_URL_SUBSTRINGS": "b0291a66ec9bd51e",
     # 23aece1483afdee9 until 2026-09-19. See the re-freeze note above: eleven
     # detector classes added, zero removed, and the direction is pinned by

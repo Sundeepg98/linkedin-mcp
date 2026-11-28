@@ -481,7 +481,7 @@ P P10	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-connections	MEASURED	tes
 P P11	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-inferred-location	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 P P12	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-beyond-linkedin	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 P P13	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-personalization	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
-P P14	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-by-age/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
+P P14	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-by-age	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 P P16	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P17	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P18	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD

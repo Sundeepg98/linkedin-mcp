@@ -323,7 +323,10 @@ def test_this_widening_bought_no_forbidden_substring_exemption():
     # 23 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
     # and "settings" for P P13's first ads setting page alone. Not an alert
     # address.
-    assert len(readonly._FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS) == 24
+    # 24 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P14's first ads setting page alone. Not an alert
+    # address.
+    assert len(readonly._FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS) == 25
     for url in (CREATE_URL, DELETE_URL, FREQUENCY_URL):
         assert url not in readonly._FORBIDDEN_SUBSTRING_EXEMPTIONS
 

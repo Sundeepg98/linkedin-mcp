@@ -222,6 +222,18 @@ ADMISSIONS = (
                     "the row's one page is this one; a page of another row, LATER"),
         ),
     ),
+    Admission(
+        key="ads-by-age",
+        rows=("P P14",),
+        address=f"{ADS}ads-by-age/",
+        excused=SETTINGS_PAIR,
+        drawn=(Drawn(ADS_WORDS, 1, None),),
+        siblings=_ads_siblings(
+            "ads-by-age",
+            Sibling(f"{ADS}ads-by-gender/", "/settings/",
+                    "the row's other page, LATER (after the first five's captures)"),
+        ),
+    ),
 )
 
 KEYS = [a.key for a in ADMISSIONS]

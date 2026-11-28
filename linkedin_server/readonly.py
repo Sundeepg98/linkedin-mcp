@@ -3075,6 +3075,8 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-beyond-linkedin/?$"),
     # P P13, the Profile data section: `ads-personalization`.
     re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-personalization/?$"),
+    # P P14, the Activity and inferred data section: `ads-by-age`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-by-age/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before
@@ -3650,6 +3652,10 @@ _FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS: tuple[
     ),
     (
         re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-personalization/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-by-age/?$"),
         frozenset({"/settings/", "settings"}),
     ),
 )
