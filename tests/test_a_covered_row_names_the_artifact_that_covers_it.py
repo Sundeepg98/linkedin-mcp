@@ -122,9 +122,17 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
     # them straight back to PROVEN, and an empty table notices nothing. A pin
     # that tracks a row down and then up is worth more than one that lets go
     # the moment the news is bad.
+    #: `N 33` AND `N 175` MOVED AGAIN 2026-11-29 (lane rejudge29, on the
+    #: orchestrator's rulings of 2026-11-28): `N 33` UP to COVERED-UNFIRED on a
+    #: second built route, `J 108`'s People-tab reader, and `N 175` to GAP, its
+    #: positive branch buildable over the tracked group skeletons
+    #: (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER). The pins move with them, as
+    #: this table asks, and are not removed.
     ("network.md", "33"): (
-        "COVERED-CANNOT-DELIVER",
-        "connections at an organization: FIRED 2026-09-21 against six Pages, "
+        "COVERED-UNFIRED",
+        "connections at an organization, under D6 on "
+        "linkedin_company_people_insights' 1st row (J 108's reader), never "
+        "fired for this row; before that, the root reader FIRED 2026-09-21 against six Pages, "
         "count_read on 2 -- and both published 3 where the page says four, "
         "because the shipped phrase matches only the TAIL of LinkedIn's line "
         "and the digit run beside it counts the connections OTHER than the "
@@ -139,8 +147,9 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
         "Page that was opened",
     ),
     ("network.md", "175"): (
-        "COVERED-CANNOT-DELIVER",
-        "the direct link to a group: FIRED 2026-09-21 against three groups "
+        "GAP",
+        "returned to GAP 2026-11-29 on a buildable positive branch; before "
+        "that, the direct link to a group: FIRED 2026-09-21 against three groups "
         "this account belongs to, ambiguous on all three -- feed_drawn is "
         "gated on the /feed/update/ route and a census of the captures finds "
         "that route zero times, so the positive branch cannot fire at all",

@@ -256,6 +256,21 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # COVERED-UNFIRED; _audit/2026-10-10-lane-b2-network-build.md.
     # N 172 LEFT 2026-09-27 with N 79: the connections of a member named by
     # token, returned as people records (COVERED-UNFIRED).
+    # N 57, N 162, N 175 AND N 180 ENTERED 2026-11-29 (lane rejudge29), each
+    # from COVERED-CANNOT-DELIVER on the orchestrator's rulings of 2026-11-28
+    # (NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES for the three titles rows,
+    # BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER for N 175), with the evidence
+    # in each cell and _audit/2026-11-29-rejudge29.md section 2. Not RETURNED:
+    # that class is lane R's, and its marker says so.
+    "N 57": ("BUILDABLE", "", "a title-returning read of the admitted "
+                             "subscriptions list; its synthetic build moves no row "
+                             "until a real capture backs it"),
+    "N 162": ("BUILDABLE", "", "a title-returning read of the groups root's "
+                              "suggestion side, after a capture keeps that side"),
+    "N 175": ("BUILDABLE", "", "a positive branch on the member-view structure "
+                              "the tracked group skeletons draw"),
+    "N 180": ("BUILDABLE", "", "the recommendation sections read as Event "
+                              "records, on a skeleton of the 2026-09-20 raw"),
     "N 174": ("RULING", "", "the surface is unobservable until a pending "
                             "request exists, and creating one is a WRITE at a "
                             "real group"),
@@ -346,7 +361,9 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
 #:     N 53   COVERED-PROVEN           (was SERVED)
 #:     N 54   COVERED-CANNOT-DELIVER   (was BUILDABLE)
 #:     N 83   COVERED-PROVEN           (was BUILDABLE)
-#:     N 175  COVERED-CANNOT-DELIVER   (was BUILDABLE)
+#:     N 175  COVERED-CANNOT-DELIVER   (was BUILDABLE) -- RE-ENTERED 2026-11-29
+#:            (lane rejudge29) at BUILDABLE; see its TRIAGE line. N 33 moved on
+#:            the same day to COVERED-UNFIRED, still not a read-GAP row.
 #:
 #: and on 2026-09-24, lane D, under D6-CAPABILITY-OVER-AFFORDANCE:
 #:

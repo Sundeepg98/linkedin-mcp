@@ -1906,3 +1906,19 @@ first capture of that markup. So the composer's footer controls it recorded
 and say nothing of a thread's footer. `M M20`, `M M40` and `M M51` stay
 CAPTURE on the thread footer, behind the receipt guard at 0 unread, on a
 named thread that reads READ.
+
+## 13. Skeletons planned by lane rejudge29 (2026-11-29)
+
+Lane rejudge29 applied the orchestrator's rulings of 2026-11-28 to the census
+(`_audit/2026-11-29-rejudge29.md`, section 2). Two of the rows it moved from
+COVERED-CANNOT-DELIVER to GAP build on skeletons nobody has written yet. Each
+line below is a PLANNED tracked skeleton, written by its builder from the raw
+named, every title, name and author replaced by a placeholder:
+
+    PLANNED tests/fixtures/live1/feed_words.html <- live-lane _state/live1/badge.html (M C74; the home feed of 2026-09-24, item words kept as placeholders)
+    PLANNED tests/fixtures/rc/events_home.html <- _state/cap-rc-events.html (N 180; the events home of 2026-09-20, each recommendation section's cards kept)
+
+Both are skeletons of REAL captures. NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
+rules that synthetic markup moves no row, so a builder who invents the markup
+instead leaves the row GAP. Neither raw is tracked, and neither was opened by
+this lane.

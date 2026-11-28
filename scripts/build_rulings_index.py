@@ -1442,12 +1442,13 @@ REGISTER: tuple = (
     ),
     Ruling(
         id="ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC",
-        claim="An organisation's name may return at runtime as third-party text, and its link only when the link is numeric; N 104's bar is still unmet, so it stays GAP.",
+        status="AMENDED",
+        claim="AMENDED 2026-11-28 by ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK: a companies-search result returns the /company/<segment>/ link LinkedIn drew, so N 104 is a build; every other organisation record keeps the numeric-only link. Original: An organisation's name may return at runtime as third-party text, and its link only when the link is numeric; N 104's bar is still unmet, so it stays GAP.",
         binds="reads -- organisation identity returned at runtime",
         document="_audit/2026-11-25-rulings-end-of-wave.md",
         anchor="RULED: (orchestrator, 2026-11-25) ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC",
         aliases=("Q-ORG-IDENTITY",),
-        note="Orchestrator's answer of 2026-10-10 19:22, registered at integration 3. Applies THIRD-PARTY-TEXT-AT-RUNTIME. Reopener: N 104 meeting its own bar.",
+        note="Orchestrator's answer of 2026-10-10 19:22, registered at integration 3. Applies THIRD-PARTY-TEXT-AT-RUNTIME. Reopener: N 104 meeting its own bar. Amended for search results only on 2026-11-28; lane rejudge29 registered the amendment and moved N 104 to a build.",
     ),
     Ruling(
         id="B5-RAIL-JOIN-DOES-NOT-DISCHARGE",
@@ -1672,12 +1673,13 @@ REGISTER: tuple = (
     ),
     Ruling(
         id="RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE",
-        claim="ARTICLE-COMPOSER-CAPTURE extends to LinkedIn's resume builder, since it serves the job search: one load, nothing typed, once a capture finds where LinkedIn draws it.",
+        status="AMENDED",
+        claim="AMENDED 2026-11-28 by RESUME-BUILDER-LANDING-FIRST: no capture draws the builder, so the capture that finds it is one load of the inferred /resume-builder/ address, admitted by one exact pattern; a landing that is not a builder makes P M11 MEASURED-ABSENT. Original: ARTICLE-COMPOSER-CAPTURE extends to LinkedIn's resume builder, since it serves the job search: one load, nothing typed, once a capture finds where LinkedIn draws it.",
         binds="captures -- the resume builder (P M11)",
         document="_audit/2026-11-25-rulings-end-of-wave.md",
         anchor="RULED: (orchestrator, 2026-11-25) RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE",
         aliases=("Q-RESUME-BUILDER",),
-        note="Orchestrator's call on lane admit26, applying ARTICLE-COMPOSER-CAPTURE. Reopener: a capture that finds where LinkedIn draws it.",
+        note="Orchestrator's call on lane admit26, applying ARTICLE-COMPOSER-CAPTURE. Reopener: a capture that finds where LinkedIn draws it. Its trigger was amended on 2026-11-28; lane rejudge29 registered the amendment.",
     ),
     Ruling(
         id="N-102-MOVES-WITH-J-108",
@@ -1943,6 +1945,7 @@ REGISTER: tuple = (
         binds="census row N 200 -- where a hidden ad's urn comes from",
         document="_audit/2026-11-26-rulings-integration-5.md",
         anchor="RULED: (orchestrator, 2026-11-26) AD-HIDE-AIM-HELD",
+        aliases=("Q-AD-HIDE-AIM",),
         note="Orchestrator's call for lane build-net2 (17:10), registered at integration 5; option (b) declined. N 200 held at GAP by that lane, merged in integration 6. AD-HIDE-AT-HIS-NAMED-AD still stands: a hide fires only at an ad he names. The row's cells are build-net2's. Reopener: a measured disclosure shape for the ad control-menu trigger.",
     ),
     Ruling(
@@ -2405,6 +2408,177 @@ REGISTER: tuple = (
         anchor="RULED: (orchestrator, 2026-11-27) INBOX-SEARCH-IS-NOT-A-D1-SEARCH",
         note="Orchestrator's ruling for the live lane (13:35). SEARCH-BOX-TYPING is the shape MESSAGE-SEARCH-CAPTURE-FIRST contemplates. Moves no row. Reopener: none stated.",
     ),
+    # REGISTERED 2026-11-29 BY LANE REJUDGE29, on the orchestrator's order of
+    # 2026-11-28 (its rulings sheet on lane rulings-prep28's brief: the
+    # applying lane "registers each ruling in its record, in the shape
+    # build_rulings_index reads"). Five rulings of 20:5x, one of 20:4x on lane
+    # cannot-deliver28's call (a), and three of the 21:0x addendum, each
+    # anchored on its own declaration in one dated record; plus the call of
+    # 2026-09-24 09:15, which the addendum orders registered with its
+    # extension because it never was.
+    Ruling(
+        id="ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING",
+        claim="A GAP row whose ledger question a registered ruling has answered "
+              "cites that ruling in its source and takes the step its reopener "
+              "names; RULING:<question> is kept only for a question no "
+              "registered ruling answers, or a hold whose reopener no step can "
+              "schedule.",
+        binds="census convention -- the RULING kind in next-step.tsv, the "
+              "queue's waits-on-a-question verdicts, the read-address gate",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING",
+        note="Orchestrator's ruling of 20:5x on lane rulings-prep28's brief "
+             "(R1), applied by lane rejudge29: M C3 and M C4 to SIBLING:M C2, "
+             "the citations on N 200 and P K7, and N 174's read-address gate. "
+             "The brief's red-first check for it is not built. Reopener: held "
+             "rows with no schedulable reopener becoming common.",
+    ),
+    Ruling(
+        id="AI-GENERATION-BUILT-AS-A-WRITE",
+        claim="Each AI generation is built as a write in the standing shape "
+              "(WriteSpec, gate, preview, a single-use target-bound grant, "
+              "default-deny), its address composed from tool arguments and "
+              "LinkedIn's own query strings, never a page-minted id; its first "
+              "fire is its capture, and generated text returns at runtime only, "
+              "never saved or published without a further, separately gated act.",
+        binds="writes -- AI generation (J 78, J 116 to J 120, J 126, P S2)",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) AI-GENERATION-BUILT-AS-A-WRITE",
+        note="Orchestrator's ruling of 20:5x (R2): the route "
+             "AI-GENERATION-IS-A-NON-OUTWARD-WRITE did not name; no read "
+             "admission of either overlay. Reopener: the first fire shows the "
+             "composed address does not start the generation.",
+    ),
+    Ruling(
+        id="ARTICLE-FOLLOW-ROUTES-UNDER-D6",
+        claim="Following or unfollowing a member from one of their articles is "
+              "the member follow: under D6 the follow takes N 34's route and the "
+              "unfollow his following list (N 37's route); no article page is "
+              "admitted for these rows, and D6 holds only if the payload is the "
+              "SAME follow, of the article's author.",
+        binds="census rows N 41, N 42, M C79 -- a member's article follow",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) ARTICLE-FOLLOW-ROUTES-UNDER-D6",
+        note="Orchestrator's ruling of 20:5x (R3), applying "
+             "D6-CAPABILITY-OVER-AFFORDANCE. Reopener: an article page drawing "
+             "a follow control that is not the author's member follow; the row "
+             "then stays GAP with that reason.",
+    ),
+    Ruling(
+        id="ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK",
+        status="AMENDS ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC",
+        claim="A companies-search result returns at runtime each organisation's "
+              "name and the /company/<segment>/ link LinkedIn drew, in a "
+              "declared organisation record, as untrusted third-party text: "
+              "sanitised, canonicalised to the Page root, never assembled, "
+              "stored, logged or navigated, a member address refused; every "
+              "other organisation record keeps the numeric-only link.",
+        binds="reads -- N 104's companies-search reader",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK",
+        note="Orchestrator's ruling of 20:5x (R4); amends "
+             "ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for search results only. "
+             "Reopener: a drawn organisation slug in a tracked file, test, CI "
+             "log or console line, or a result link that is a member address.",
+    ),
+    Ruling(
+        id="RESUME-BUILDER-LANDING-FIRST",
+        status="AMENDS RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE",
+        claim="The capture that finds LinkedIn's resume builder is one load of "
+              "the inferred /resume-builder/ address, admitted by one exact "
+              "pattern, nothing typed or pressed, the landing and any draft "
+              "recorded; a landing that is not a builder makes P M11 "
+              "MEASURED-ABSENT.",
+        binds="captures -- the resume builder (P M11)",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) RESUME-BUILDER-LANDING-FIRST",
+        note="Orchestrator's ruling of 20:5x (R5); amends the trigger of "
+             "RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE, and the admission "
+             "goes through admit-prep28's admission path. Reopener: a capture "
+             "that draws a builder entry on another surface.",
+    ),
+    Ruling(
+        id="BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER",
+        claim="A COVERED-CANNOT-DELIVER row that rests only on a buildable route "
+              "goes to GAP with that route as its next step, its fired "
+              "measurement kept quoted in the cell; it does not stay "
+              "COVERED-CANNOT-DELIVER with the step recorded.",
+        binds="census state -- P A2, P A4, P A6, N 175",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER",
+        note="Orchestrator's answer of 20:4x to lane cannot-deliver28's call "
+             "(a). The answer named no id; this one is lane rejudge29's. "
+             "Reopener: none stated.",
+    ),
+    Ruling(
+        id="BLOCK-TITLE-AIMS-THE-BADGE-PRESS",
+        claim="The block title 'Profile Premium Badge' in his own intro editor "
+              "is a LinkedIn UI string, not his data, and may aim P B9's switch "
+              "press when all five conditions hold: compared inside the page, "
+              "never read out or returned; exactly one row carries it, else "
+              "refuse; a non-English UI refuses by construction; a before and "
+              "after reading proves only that switch changed; the restore is "
+              "tested the same way.",
+        binds="presses -- P B9's badge switch, aimed by its block title",
+        document="_audit/2026-09-24-lane-l7-profile-writes.md",
+        anchor="and may aim the press when all five of these hold",
+        note="The orchestrator's call of 2026-09-24 09:15, relayed to lane L7 "
+             "and cited in its record as relayed (section F.5). Registered "
+             "2026-11-29 by lane rejudge29, on the order that registers it "
+             "with BLOCK-TITLE-AIMS-A-TYPED-FILL, which extends it. Reopener: "
+             "none stated.",
+    ),
+    Ruling(
+        id="BLOCK-TITLE-AIMS-A-TYPED-FILL",
+        claim="BLOCK-TITLE-AIMS-THE-BADGE-PRESS extends to a typed fill in "
+              "exactly three blocks of his own intro editor (Headline, First "
+              "name, Last name) under its five conditions; the first live proof "
+              "is a dry fill (the names typed back unchanged, the headline plus "
+              "one trailing space, never Save or Enter, then Cancel or Escape "
+              "and a re-read), which is not outward; a saved first or last name "
+              "is his identity and his to order.",
+        binds="writes -- update_profile_field for P A2, P A4, P A6",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) BLOCK-TITLE-AIMS-A-TYPED-FILL",
+        note="Orchestrator's addendum ruling of 21:0x (R6). A saved headline "
+             "falls under SELF-PROFILE-EDITS-NOT-OUTWARD; P A9 stays "
+             "COVERED-CANNOT-DELIVER on its own measurement. Reopener: any "
+             "autosave sign, a second block or element carrying a title, or a "
+             "localised UI.",
+    ),
+    Ruling(
+        id="NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES",
+        claim="NAMES-AT-RUNTIME reaches the newsletters he subscribes to and "
+              "meets N 162's and N 180's reopener: newsletter, recommended-group "
+              "and recommended-event titles, with their drawn links, return at "
+              "runtime under PEOPLE-DATA-MITIGATIONS and are never stored; "
+              "synthetic markup moves no row.",
+        binds="census rows N 57, N 162, N 180 -- titles returned at runtime",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES",
+        note="Orchestrator's addendum ruling of 21:0x (R7), accepted with a "
+             "condition: N 57 stays GAP after its synthetic build until a real "
+             "capture backs it, and its link stays coupled to "
+             "ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK. Reopener: the operator "
+             "narrowing NAMES-AT-RUNTIME by name, or a returned title in a "
+             "tracked file, test, CI log or console line.",
+    ),
+    Ruling(
+        id="SKILLS-PAGE-FOLLOW-IS-HIS-CURATION",
+        claim="Following a skills Page is his own curation, not an act toward "
+              "other people: built behind the grant and proven by a round trip "
+              "in one session at a skills Page the session plan fixes by rule, "
+              "never one a page supplies; organisation Pages stay at his named "
+              "target.",
+        binds="census row N 49 -- following a skills Page",
+        document="_audit/2026-11-28-rulings-rejudge29.md",
+        anchor="RULED: (orchestrator, 2026-11-28) SKILLS-PAGE-FOLLOW-IS-HIS-CURATION",
+        note="Orchestrator's addendum ruling of 21:0x (R8), applying "
+             "HIS-OWN-CURATION-NOT-OUTWARD and bounding "
+             "EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS; J 32 stays his. "
+             "Reopener: a skills Page with an organisation or admins behind "
+             "it, or any notification of the follow.",
+    ),
     Ruling(
         id="FIXED-UI-LABEL-MATCH",
         claim="The people search's Actively-hiring filter is matched by its "
@@ -2429,14 +2603,18 @@ REGISTER: tuple = (
     Ruling(
         id="P-A9-CANNOT-DELIVER",
         claim="The additional name's visibility is COVERED-CANNOT-DELIVER on "
-              "the P A2 / P A4 precedent: its two switches carry the same "
-              "label, so no route can aim one; reopened when LinkedIn draws a "
-              "distinguishing name.",
+              "its own measurement: session 7's editor draws no visibility "
+              "control beside the Additional name input, and its only two "
+              "switches are the ones titled for P B10 and P B9, so no route "
+              "can aim one; reopened when LinkedIn draws a distinguishing "
+              "name. Re-grounded 2026-11-28 by BLOCK-TITLE-AIMS-A-TYPED-FILL: "
+              "the P A2 / P A4 precedent it first cited moved to GAP.",
         binds="census state -- P A9",
         document="_audit/2026-10-10-rulings-ledger-questions.md",
         anchor="RULED: (orchestrator, 2026-10-10) P-A9-CANNOT-DELIVER",
         note="Orchestrator's call; overridable. Measured on session 7's "
-             "editor skeleton.",
+             "editor skeleton (tests/fixtures/live7/editor.html), and read "
+             "again there by lane cannot-deliver28 on 2026-11-28.",
     ),
     Ruling(
         id="P-D29-BUILT-BEHIND-THE-GRANT",

@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       217
-    documents scanned        322
-    RULED: declarations      203 claimed, 7 triaged, 0 unclaimed
+    rulings registered       227
+    documents scanned        324
+    RULED: declarations      212 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -75,7 +75,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `LINKS-ARE-NOT-DISCLOSURES` | A link on his own profile is not a disclosure: the in-me-profile link presses for P D25 and P A25 are vetoed, and both rows go to a ruling on whether the self-profile query variant is admissible. | link presses on his own profile (P D25, P A25) | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*5. Lane build-p26's four (22:50)* |
 | `OPEN-TO-WORK-EDITOR-ATTENDED-ONLY` | A capture may press his Open-to-Work Edit only in a session he attends: read the modal, close it, choose nothing, and round-trip read the card before and after; any change to the card stops everything. | his Open-to-Work editor | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
 | `OWN-PROFILE-SCROLL-SANCTIONED` | One scroll pass of his own profile per load is permitted, reading what renders and pressing nothing. | a scroll of his own profile (P D26) | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*5. Lane build-p26's four (22:50)* |
-| `RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE` | ARTICLE-COMPOSER-CAPTURE extends to LinkedIn's resume builder, since it serves the job search: one load, nothing typed, once a capture finds where LinkedIn draws it. | the resume builder (P M11) | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
+| `RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE` | AMENDED 2026-11-28 by RESUME-BUILDER-LANDING-FIRST: no capture draws the builder, so the capture that finds it is one load of the inferred /resume-builder/ address, admitted by one exact pattern; a landing that is not a builder makes P M11 MEASURED-ABSENT. Original: ARTICLE-COMPOSER-CAPTURE extends to LinkedIn's resume builder, since it serves the job search: one load, nothing typed, once a capture finds where LinkedIn draws it. | the resume builder (P M11) | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
 | `ARTICLE-COMPOSER-ONE-CAPTURE` | The article composer's closed controls are read in ONE capture with nothing typed: onboarding dismissed, then the author toggle, Manage, the embed control and Next, each read and closed; never Publish or Schedule; a draft's appearance recorded (its next step is deleting it), and a stop on any publishing control. | the article composer's disclosures (M C44, M C46, M C50, M C78, M C81, P L3) | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*7. Lane readers-msg26's four questions (14:10)* |
 | `EDITOR-TYPEAHEAD-ONLY-ATTENDED` | C-B1a, the editor's typeahead, is captured only in a session he attends, so it stays out of an unattended session. | the editor typeahead line, C-B1a | 2026-11-26 | [2026-11-26-rulings-integration-5.md](2026-11-26-rulings-integration-5.md)<br>*3. The session-12 plan (17:45 and 18:18, lane s12-prep's calls)* |
 | `FIFTH-SEARCH-TO-PEOPLE-LABELS` | Session 12's fifth search goes to the search-people-labels capture, whose All-filters button is drawn outside main. | session 12's fifth search | 2026-11-26 | [2026-11-26-rulings-integration-5.md](2026-11-26-rulings-integration-5.md)<br>*3. The session-12 plan (17:45 and 18:18, lane s12-prep's calls)* |
@@ -87,6 +87,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `NO-RESULTS-STATE-CAPTURES` | Each job-search route's no-results state is captured (C-SRCH-0a classic, C-SRCH-0b AI; one load and one search each, a keyword chosen to draw nothing); until then every zero refuses on both routes. | the job search's two no-results states | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*2. The job search's AI fallback (11:05, lane search-fix26's three questions)* |
 | `ARTICLE-EDITOR-PRESSES` | Three article-editor presses are session-14 capture specs: (a) Drafts in Manage, a read of his own lists; (b) Create newsletter, its form read with nothing typed and closed unsubmitted; (c) ATTENDED ONLY, a fixed placeholder title, Next, the publish settings read and closed without Publish, the draft deleted and verified absent; no Publish press is ever in the runner's closed list, and an unverifiable deletion is STOP-ALL. | the article editor (M C44, M C46, M C47, M C50) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
 | `JOB-ALERT-ROW-CONTROL-ATTENDED` | J 170's alert-row control is captured in session 14, attended: one row's control pressed once and read only, nothing typed or chosen, closed and verified gone, the alert manager read before and after with no change. | one job alert's own control (J 170) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*5. Lane jobs7's nine (13:45, 14:05, 14:30 and 15:51)* |
+| `RESUME-BUILDER-LANDING-FIRST` | The capture that finds LinkedIn's resume builder is one load of the inferred /resume-builder/ address, admitted by one exact pattern, nothing typed or pressed, the landing and any draft recorded; a landing that is not a builder makes P M11 MEASURED-ABSENT. | the resume builder (P M11) | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
 
 ### census convention
 
@@ -96,6 +97,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `D3-UNREGISTERED-REFUSAL-IS-NOT-A-RULING` | A refusal written only into an allowlist comment is not a ruling: it makes no row EXCLUDED-RULED or CANNOT-DELIVER, and a row resting on one is GAP, blocked on the decision the refusal asks for, until that decision is registered. | refusals recorded only beside an allowlist entry | 2026-09-24 | [2026-09-24-rulings-search-verticals-rosters-passive-costs.md](2026-09-24-rulings-search-verticals-rosters-passive-costs.md)<br>*D3: is a reasoned allowlist refusal a ruling?* |
 | `D5-PASSIVE-COST-IS-NOT-A-ROW` | A consequence of an act with no control of its own is recorded on the act's row, and its own row is EXCLUDED-RULED as NOT-AN-ACT (N 171). A preference he sets is an act, a setting, and stays a GAP write row (N 183). | passive costs | 2026-09-24 | [2026-09-24-rulings-search-verticals-rosters-passive-costs.md](2026-09-24-rulings-search-verticals-rosters-passive-costs.md)<br>*D5: is a passive cost a capability row?* |
 | `WHO-WHICH-COUNTS-ARE-NOT-DELIVERY` | A row whose payload is WHO (people) or WHICH (items of other people's content) is not delivered by a count-only reader: GAP. Filters and aggregates are delivered by counts. The operator answered the names-and-titles question 2026-09-24 (NAMES-AT-RUNTIME): such rows now wait on a name-returning reader, not on the doctrine. | count-only readers | 2026-09-24 | [2026-09-24-rulings-notify-veto-and-who-which.md](2026-09-24-rulings-notify-veto-and-who-which.md)<br>*A count-only reader does not deliver WHO or WHICH* |
+| `ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING` | A GAP row whose ledger question a registered ruling has answered cites that ruling in its source and takes the step its reopener names; RULING:<question> is kept only for a question no registered ruling answers, or a hold whose reopener no step can schedule. | the RULING kind in next-step.tsv, the queue's waits-on-a-question verdicts, the read-address gate | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
 
 ### census row J 110 and its Posts half
 
@@ -206,6 +208,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `FEED-UNFOLLOW-ROUTES-UNDER-D6` | N 37's unfollow is held on the feed (no press on the menu of an item he did not name, AD-HIDE-AIM-HELD's ground) and routed under D6: SIBLING to a shipped route for unfollowing a member he names if one exists, else a CAPTURE on his following list, network's surface, wave 8. | unfollowing from the feed | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
 
+### census row N 49
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `SKILLS-PAGE-FOLLOW-IS-HIS-CURATION` | Following a skills Page is his own curation, not an act toward other people: built behind the grant and proven by a round trip in one session at a skills Page the session plan fixes by rule, never one a page supplies; organisation Pages stay at his named target. | following a skills Page | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
+
 ### census row N 6
 
 | id | what was ruled | binds | when | where (document / section) |
@@ -309,6 +317,18 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `REFOLLOW-FROM-HIS-NAMED-PROFILE` | A re-follow is built from the member's own profile he names by link (N 34's route); the unfollowed list is a read and a veto only, never a target source. | following a member again | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*5. Lane readers-net26's section 9 (13:31)* |
 
+### census rows N 41, N 42, M C79
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `ARTICLE-FOLLOW-ROUTES-UNDER-D6` | Following or unfollowing a member from one of their articles is the member follow: under D6 the follow takes N 34's route and the unfollow his following list (N 37's route); no article page is admitted for these rows, and D6 holds only if the payload is the SAME follow, of the article's author. | a member's article follow | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
+
+### census rows N 57, N 162, N 180
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES` | NAMES-AT-RUNTIME reaches the newsletters he subscribes to and meets N 162's and N 180's reopener: newsletter, recommended-group and recommended-event titles, with their drawn links, return at runtime under PEOPLE-DATA-MITIGATIONS and are never stored; synthetic markup moves no row. | titles returned at runtime | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
+
 ### census rows N 63, M C61
 
 | id | what was ruled | binds | when | where (document / section) |
@@ -357,10 +377,11 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `CALLER-COMPOSITION-UNDER-D6` | A row is discharged under D6-CAPABILITY-OVER-AFFORDANCE when the caller can compose SHIPPED tools to deliver its payload, with no server-side derived navigation; the row's cell names the tools and their arguments, and its state is the weakest of its parts. | rows a composition of shipped tools delivers | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*4. Caller composition counts under D6* |
 | `GEOLOCATION-BY-D6` | No browser geolocation permission is granted; searching jobs near him moves under D6 on the shipped location-parameter search, by the row's own bar. | searching from his current location | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*12. Location by D6, not by geolocation* |
 | `OUTSIDE-THE-PRODUCT-PURPOSE` | A row whose capability serves neither his job search nor his professional presence is EXCLUDED-RULED, reopened when he asks for it -- unless its own cell shows it tunes his job recommendations or his search. | rows outside the product's purpose | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*17. Rows outside the product's purpose* |
-| `P-A9-CANNOT-DELIVER` | The additional name's visibility is COVERED-CANNOT-DELIVER on the P A2 / P A4 precedent: its two switches carry the same label, so no route can aim one; reopened when LinkedIn draws a distinguishing name. | P A9 | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*14. A control no route can aim* |
+| `P-A9-CANNOT-DELIVER` | The additional name's visibility is COVERED-CANNOT-DELIVER on its own measurement: session 7's editor draws no visibility control beside the Additional name input, and its only two switches are the ones titled for P B10 and P B9, so no route can aim one; reopened when LinkedIn draws a distinguishing name. Re-grounded 2026-11-28 by BLOCK-TITLE-AIMS-A-TYPED-FILL: the P A2 / P A4 precedent it first cited moved to GAP. | P A9 | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*14. A control no route can aim* |
 | `MEASURED-ABSENT-OR-PRECONDITION` | MEASURED-ABSENT means LinkedIn does not offer the capability to this account at all; PRECONDITION means it is offered but needs an account state he lacks, with a named reopener. | MEASURED-ABSENT against a GAP row waiting on a PRECONDITION | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*2. The absence convention, and P O23* |
 | `FAILED-REPROOF-DEMOTES` | A COVERED-PROVEN row whose scheduled live re-proof fails moves to COVERED-UNFIRED, citing the failed load, until a fire re-proves it. | rows whose re-proof fails | 2026-11-26 | [2026-11-26-rulings-integration-6.md](2026-11-26-rulings-integration-6.md)<br>*6. A failed re-proof (23:05)* |
 | `CAPTURE-SHOWS-READER-BLIND-DEMOTES` | A COVERED-PROVEN row whose shipped reader reads nothing on a live capture of its own surface moves to COVERED-UNFIRED, citing the capture, until a fire re-proves it (FAILED-REPROOF-DEMOTES' shape); its new read is built red first with the old page kept as a control. | rows whose reader is blind on a new capture (M C75, N 20, N 45) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
+| `BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER` | A COVERED-CANNOT-DELIVER row that rests only on a buildable route goes to GAP with that route as its next step, its fired measurement kept quoted in the cell; it does not stay COVERED-CANNOT-DELIVER with the step recorded. | P A2, P A4, P A6, N 175 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*2. On lane cannot-deliver28's call (a), 20:4x IST* |
 | `EXCLUDED-RULED-ADMISSION` | A row is EXCLUDED-RULED only on one of FOUR written grounds: a forbidden-substring entry, a writes.PERMANENTLY_FORBIDDEN key, a WriteSpec refusing in its own words, or an audit passage measuring the capability unreachable. Anything a general mechanism merely happens to block is GAP with a NAMED BLOCKER. | the bar for EXCLUDED-RULED on every slice | ~2026-09-03 | [_census/network.md](_census/network.md)<br>*2. HOW A CAPABILITY WAS ASSIGNED A STATE* |
 
 ### code
@@ -466,6 +487,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
+| `BLOCK-TITLE-AIMS-THE-BADGE-PRESS` | The block title 'Profile Premium Badge' in his own intro editor is a LinkedIn UI string, not his data, and may aim P B9's switch press when all five conditions hold: compared inside the page, never read out or returned; exactly one row carries it, else refuse; a non-English UI refuses by construction; a before and after reading proves only that switch changed; the restore is tested the same way. | P B9's badge switch, aimed by its block title | 2026-09-24 | [2026-09-24-lane-l7-profile-writes.md](2026-09-24-lane-l7-profile-writes.md)<br>*F.5 `P B9` BUILT -- the press aimed by the block's title, compared in the page (COVERED-UNFIRED)* |
 | `ONE-ENTRY-IS-ONE-SHAPE` | SEARCH-BOX-TYPEAHEAD-DISCLOSURE's one sanctioned-mutation entry is one sanctioned SHAPE, not one line: one drain function with exactly two call sites, the click that opens and the Escape that closes, so readonly.SANCTIONED_MUTATIONS holds two lines for it; every other key and every fill refused. | the search box's typeahead (N 95) | 2026-11-26 | [2026-11-26-rulings-integration-6.md](2026-11-26-rulings-integration-6.md)<br>*3. Lane build-net2's one (about 20:00; recorded 20:36, 21:46 and 21:55)* |
 | `SEARCH-BOX-TYPEAHEAD-DISCLOSURE` | The search box's typeahead is a sanctioned disclosure shape over [role=search] input[aria-autocomplete] on an admitted page, refused at runtime unless exactly one is drawn; nothing is typed, only the recent-searches group is read (HIS-OWN-TEXT-AT-RUNTIME), people options are never read, and Escape closes it with the listbox verified gone. | the search box's recent searches (N 95) | 2026-11-26 | [2026-11-26-rulings-integration-5.md](2026-11-26-rulings-integration-5.md)<br>*2. Two answers for lane build-net2 (17:10)* |
 | `SELF-ROOT-LINK-PRESS-BY-EXACT-MATCH` | A link drawn on his own profile root is pressed, attended only, only when its target is EXACTLY the address the read boundary admits, including any constant query the admission carries, with the proven landed member read as me; any other query, parameter or fragment vetoes; a navigating press is a load; nothing typed or saved; closed and verified gone; the root read before and after. | links on his own profile root (session 14) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*3. Lane prof7's six (22:21 the day before; 13:00, 13:10 and 17:20)* |
@@ -505,7 +527,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `THIRD-PARTY-TEXT-AT-RUNTIME` | A post's own text and an organisation Page's prose are returned at runtime as untrusted third-party text -- sanitised, bounded in length, never stored -- under PEOPLE-DATA-MITIGATIONS; the feed-content ruling still governs what is stored. | other people's text, returned at runtime | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*10. A post's text, and an organisation's prose, at runtime* |
 | `DOM-WAIVER-25-J110` | dom.py may hold a 25th waived page evaluate, solely J 110's page-root reader read (COMPANY_HOME_JS, moved verbatim from its branch), read-only and argued under THIRD-PARTY-TEXT-AT-RUNTIME; a 26th still needs its own ruling. | the dom.py waived-evaluate budget in tests/test_readonly.py, and its copy in tests/test_the_search_shape_reading.py | 2026-10-26 | [2026-10-26-integration-2.md](2026-10-26-integration-2.md)<br>*6. Orchestrator rulings, 2026-11-25* |
 | `NAME-BEARING-ADDRESS-REDACTION-SCOPE` | The redaction of a name-bearing address reaches every tracked or CI- or console-printed record, while gitignored raw state may hold the address; the newsletter page is admitted now on its drawn slug shape, and the article page after a capture spells it. | newsletter and article pages, and what records may hold their addresses | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
-| `ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC` | An organisation's name may return at runtime as third-party text, and its link only when the link is numeric; N 104's bar is still unmet, so it stays GAP. | organisation identity returned at runtime | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*3. The owed registrations* |
+| `ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC` | AMENDED 2026-11-28 by ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK: a companies-search result returns the /company/<segment>/ link LinkedIn drew, so N 104 is a build; every other organisation record keeps the numeric-only link. Original: An organisation's name may return at runtime as third-party text, and its link only when the link is numeric; N 104's bar is still unmet, so it stays GAP. | organisation identity returned at runtime | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*3. The owed registrations* |
 | `RECOMMENDATIONS-DETAIL-PAGE-ADMITTED` | The named /in/me/details/recommendations/ address is admitted (the interests-page precedent); its capture records where it lands. | his recommendations detail page | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
 | `SCREENING-QUESTION-RECORD` | An application's screening question is returned as a new people_data record type, ScreeningQuestion, under THIRD-PARTY-TEXT-AT-RUNTIME. | screening questions as third-party text | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*4. Lane apply-26's seven (22:40, the final head at 23:08)* |
 | `VERIFICATIONS-PAGE-ADMITTED` | The exact /mypreferences/d/verifications address is admitted read-only, with zero presses and a per-address exemption for 'verification'; two-step verification stays refused. | his verifications page | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*6. Lane admit26's ten (23:35)* |
@@ -514,6 +536,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `RECEIVED-BADGE-IS-THE-READS-COST` | Reading his received invitations clears the pending-invitation badge; that is recorded as the read's passive cost and stated in the tool's docstring, while the sent tab and the following list keep withholding on a badge drop. | his received invitations, and the badge | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*5. Lane readers-net26's section 9 (13:31)* |
 | `SEARCH-ROUTE-CLASSIC-PRIMARY` | The classic job search is the primary route while it serves; the AI search page is the fallback, and it refuses every filter not measured on it. | the job search's route, classic or AI | 2026-11-26 | [2026-11-26-rulings-search-route.md](2026-11-26-rulings-search-route.md)<br>*1. The route* |
 | `SELF-PROFILE-QUERY-VARIANT-ADMITTED` | His own profile address carrying exactly one query parameter, isSelfProfile=true, is a read address in its own right: his own profile path only, that one parameter, composed by the server and never from a page, and refused unless the landing proves his own profile. | his own profile's self-profile spelling (P D25, P A25) | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*1. His own profile's self-profile spelling (10:10)* |
+| `ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK` | A companies-search result returns at runtime each organisation's name and the /company/<segment>/ link LinkedIn drew, in a declared organisation record, as untrusted third-party text: sanitised, canonicalised to the Page root, never assembled, stored, logged or navigated, a member address refused; every other organisation record keeps the numeric-only link. | N 104's companies-search reader | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
 
 ### reads and writes
 
@@ -599,6 +622,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `GROUP-POST-AUDIENCE-FROM-ITS-TRIGGER` | M C64's audience is read off the group page's own trigger, "Start a public post", on two conditions: the preview shows that label verbatim before the grant, and the act fires only on his explicit order for a group he names. | a post in one group (M C64) | 2026-11-26 | [2026-11-26-rulings-integration-6.md](2026-11-26-rulings-integration-6.md)<br>*5. Lane build-msg2's five (22:33)* |
 | `RECEIVED-LEAF-SERVES-THE-INVITATION-WRITES` | The shared invitation_manager._RECEIVED_PATHS is accepted as built: the accept and ignore writes (N 15, N 16) proceed on /mynetwork/invitation-manager/received/, where LinkedIn now lands; the target stays the one the operator names, the grant and press gates are unchanged, and the widening is confined to the invitation manager. | the invitation acts' landing veto (N 15, N 16) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*4. Lane net7's seven (13:25, 17:20 and 17:50)* |
 | `SAVE-POST-UNDER-OWN-CURATION` | linkedin_save_post saves one feed item he names, behind the grant, in mark_not_interested's shape under HIS-OWN-CURATION-NOT-OUTWARD; the item is the caller's named target, never the page's; M C37 rides M C36's first live fire in session 14 (save, read the drawn Unsave, unsave), attended. | saving a feed item he names (M C36, M C37) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
+| `AI-GENERATION-BUILT-AS-A-WRITE` | Each AI generation is built as a write in the standing shape (WriteSpec, gate, preview, a single-use target-bound grant, default-deny), its address composed from tool arguments and LinkedIn's own query strings, never a page-minted id; its first fire is its capture, and generated text returns at runtime only, never saved or published without a further, separately gated act. | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
+| `BLOCK-TITLE-AIMS-A-TYPED-FILL` | BLOCK-TITLE-AIMS-THE-BADGE-PRESS extends to a typed fill in exactly three blocks of his own intro editor (Headline, First name, Last name) under its five conditions; the first live proof is a dry fill (the names typed back unchanged, the headline plus one trailing space, never Save or Enter, then Cancel or Escape and a re-read), which is not outward; a saved first or last name is his identity and his to order. | update_profile_field for P A2, P A4, P A6 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
 
 ---
 
@@ -660,6 +685,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | P L2 -> L2 + L2b | `COMPOUND-ROW-SPLITS-ONLY-ON-STATE` |
 | press.disclose | `DISCLOSING-PRESS-PERMITTED` |
 | Q-ABSENT-ON-HIS-ACCOUNT | `ABSENT-ON-HIS-ACCOUNT-PER-ROW` |
+| Q-AD-HIDE-AIM | `AD-HIDE-AIM-HELD` |
 | Q-AD-HIDE-TARGET | `AD-HIDE-AT-HIS-NAMED-AD` |
 | Q-AD-LIBRARY-PURPOSE | `AD-LIBRARY-OUTSIDE-PURPOSE` |
 | Q-AI-COACH-QUESTION | `AI-COACH-OUTSIDE-PURPOSE` |
@@ -770,7 +796,11 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`AI-EASY-APPLY-POST-FILTER`** -- Orchestrator's call on lane search-fix26's Q1; built in its second round. Moves no row. Reopener: for the page's own toggle, a capture that measures its effect.
 
+**`AI-GENERATION-BUILT-AS-A-WRITE`** -- Orchestrator's ruling of 20:5x (R2): the route AI-GENERATION-IS-A-NON-OUTWARD-WRITE did not name; no read admission of either overlay. Reopener: the first fire shows the composed address does not start the generation.
+
 **`AI-GENERATION-IS-A-NON-OUTWARD-WRITE`** -- Orchestrator's call on lane admit26. Its 8 rows are left at their ruling step at integration 3: the read boundary still refuses their addresses, and the ledger has no capture class for a write behind the grant. Reopener: none stated.
+
+**`ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING`** -- Orchestrator's ruling of 20:5x on lane rulings-prep28's brief (R1), applied by lane rejudge29: M C3 and M C4 to SIBLING:M C2, the citations on N 200 and P K7, and N 174's read-address gate. The brief's red-first check for it is not built. Reopener: held rows with no schedulable reopener becoming common.
 
 **`APPLICATION-SETTINGS-WRITE`** -- Orchestrator's call on lane readers-jobs26's Q3. Built by lane build-jobs2 (J 74, J 76, P M7, P M8 COVERED-UNFIRED; the write door's excusal on the spec, WRITE-DOOR-EXCUSAL-ON-THE-SPEC) and merged in integration 6. Reopener: none stated.
 
@@ -784,15 +814,23 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`ARTICLE-EDITOR-PRESSES`** -- Orchestrator's answer to lane msg7's question 5 (12:35). M C46 rides M C44. Reopener: none stated.
 
+**`ARTICLE-FOLLOW-ROUTES-UNDER-D6`** -- Orchestrator's ruling of 20:5x (R3), applying D6-CAPABILITY-OVER-AFFORDANCE. Reopener: an article page drawing a follow control that is not the author's member follow; the row then stays GAP with that reason.
+
 **`B5-GROUP-COMPOSER-OPENS-EMPTY`** -- Lane B5's second answer, registered at integration 3. Applies ARTICLE-COMPOSER-CAPTURE. Reopener: none stated.
 
 **`B5-INVITE-DIALOG-IS-A-LIST`** -- Lane B5's third answer, registered at integration 3. Reopener: none stated.
 
 **`B5-RAIL-JOIN-DOES-NOT-DISCHARGE`** -- Lane B5's first answer, recorded 2026-10-10 19:18, registered at integration 3. Applies PAGE-MAY-VETO-NEVER-SUPPLY. Reopener: none stated.
 
+**`BLOCK-TITLE-AIMS-A-TYPED-FILL`** -- Orchestrator's addendum ruling of 21:0x (R6). A saved headline falls under SELF-PROFILE-EDITS-NOT-OUTWARD; P A9 stays COVERED-CANNOT-DELIVER on its own measurement. Reopener: any autosave sign, a second block or element carrying a title, or a localised UI.
+
+**`BLOCK-TITLE-AIMS-THE-BADGE-PRESS`** -- The orchestrator's call of 2026-09-24 09:15, relayed to lane L7 and cited in its record as relayed (section F.5). Registered 2026-11-29 by lane rejudge29, on the order that registers it with BLOCK-TITLE-AIMS-A-TYPED-FILL, which extends it. Reopener: none stated.
+
 **`BOUNDARY-IS-NOT-A-REASON`** -- The application of EXCLUDED-RULED-ADMISSION that section 5.4a found. It quotes the census rule rather than restating it.
 
 **`BUDGET-ONE-ACCOUNT-40`** -- Orchestrator's call (17:52), overridable by him; it closes the 15:36 open question and is the stricter reading of LIVE-BUDGET-40-LOADS. Two separate budgets only on his word. Folded into the session-12 plan by lane s12-prep; at 18:40 the orchestrator confirmed that the harness's own session file holds session rules, not an account count, so it is not a second ledger. Moves no row. Reopener: his word.
+
+**`BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER`** -- Orchestrator's answer of 20:4x to lane cannot-deliver28's call (a). The answer named no id; this one is lane rejudge29's. Reopener: none stated.
 
 **`C-J68-IDS-KEPT`** -- Orchestrator's call on lane apply-26. Applied at integration 3: the ids kept, the ranks renumbered on merge. Reopener: none stated.
 
@@ -986,6 +1024,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`NAMES-AT-RUNTIME`** -- The operator's ruling, verbatim in its document. Amends the 2026-09-05 name-free doctrine for runtime returns; answers WHO-WHICH-COUNTS-ARE-NOT-DELIVERY's question.
 
+**`NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES`** -- Orchestrator's addendum ruling of 21:0x (R7), accepted with a condition: N 57 stays GAP after its synthetic build until a real capture backs it, and its link stays coupled to ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK. Reopener: the operator narrowing NAMES-AT-RUNTIME by name, or a returned title in a tracked file, test, CI log or console line.
+
 **`NAVIGATION-CEILING-MADE-TRUE`** -- Orchestrator's call on lane pace20's question 1. Built as amended by lane infra26 and merged in integration 5: three loads per tool call, enforced in LinkedInBrowser.goto, and the README's two statements put right. Moves no row. Reopener: none stated.
 
 **`NAVIGATION-CEILING-PER-TOOL-CALL`** -- Orchestrator's call on lane infra26's item 2: named NAVIGATION-CEILING-PER-CALL-WITH-ONE-DECLARED-FAN-OUT at 16:45 (the alias), final form at 17:12. Lane infra26's record calls it option (C). Built by that lane in two heads, both merged in integration 5, and held there in full: the middleware, the refused 4th load, the capped fan-out with its one-caller pin and a planted-second-caller control, a test that every registered tool passes through the middleware, and the people bound. The lead's four asks under it are orders, not rulings. It amends NAVIGATION-CEILING-MADE-TRUE, whose 'raise it to 3' rested on a measured maximum of 3 where infra26 measured 5. Moves no row. Reopener: none stated.
@@ -1008,7 +1048,9 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`OPERATOR-NAMES-THE-TARGET`** -- Amended 2026-11-26 for JOB APPLICATIONS only by RATIFIED-POLICY-NAMES-APPLICATION-TARGETS: a policy he ratified names those targets by rule. Every other outward act is unchanged.
 
-**`ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC`** -- Orchestrator's answer of 2026-10-10 19:22, registered at integration 3. Applies THIRD-PARTY-TEXT-AT-RUNTIME. Reopener: N 104 meeting its own bar.
+**`ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC`** -- Orchestrator's answer of 2026-10-10 19:22, registered at integration 3. Applies THIRD-PARTY-TEXT-AT-RUNTIME. Reopener: N 104 meeting its own bar. Amended for search results only on 2026-11-28; lane rejudge29 registered the amendment and moved N 104 to a build.
+
+**`ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK`** -- Orchestrator's ruling of 20:5x (R4); amends ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for search results only. Reopener: a drawn organisation slug in a tracked file, test, CI log or console line, or a result link that is a member address.
 
 **`OTHER-MEMBER-IDS-AS-READS`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Answers the other-members question N 172 was held on.
 
@@ -1018,7 +1060,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`OWN-PROFILE-SCROLL-SANCTIONED`** -- Orchestrator's call on lane build-p26. Reopener: none stated.
 
-**`P-A9-CANNOT-DELIVER`** -- Orchestrator's call; overridable. Measured on session 7's editor skeleton.
+**`P-A9-CANNOT-DELIVER`** -- Orchestrator's call; overridable. Measured on session 7's editor skeleton (tests/fixtures/live7/editor.html), and read again there by lane cannot-deliver28 on 2026-11-28.
 
 **`P-D29-BUILT-BEHIND-THE-GRANT`** -- Orchestrator's call; overridable.
 
@@ -1074,7 +1116,9 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`RELATION-REMOVALS-BUILT-BEHIND-GRANTS`** -- Orchestrator's call applying the operator's 08:11 principle and OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Decides N 29, N 141 and N A14, which lane L8 left outside the three classes.
 
-**`RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE`** -- Orchestrator's call on lane admit26, applying ARTICLE-COMPOSER-CAPTURE. Reopener: a capture that finds where LinkedIn draws it.
+**`RESUME-BUILDER-LANDING-FIRST`** -- Orchestrator's ruling of 20:5x (R5); amends the trigger of RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE, and the admission goes through admit-prep28's admission path. Reopener: a capture that draws a builder entry on another surface.
+
+**`RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE`** -- Orchestrator's call on lane admit26, applying ARTICLE-COMPOSER-CAPTURE. Reopener: a capture that finds where LinkedIn draws it. Its trigger was amended on 2026-11-28; lane rejudge29 registered the amendment.
 
 **`RESUME-MENU-DOWNLOAD-SANCTIONED`** -- Orchestrator's answer to lane build28's question 1 (19:35). Cited by both readonly.SANCTIONED_MUTATIONS entries for resume_files._press; the download stops on any sign of more than a download. Reopener: a sign recorded on a live fire.
 
@@ -1114,6 +1158,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`SIGN-IN-CHALLENGES-ARE-HIS`** -- Orchestrator's call; overridable. Decides P N13 and P N14.
 
+**`SKILLS-PAGE-FOLLOW-IS-HIS-CURATION`** -- Orchestrator's addendum ruling of 21:0x (R8), applying HIS-OWN-CURATION-NOT-OUTWARD and bounding EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS; J 32 stays his. Reopener: a skills Page with an organisation or admins behind it, or any notification of the follow.
+
 **`THIRD-PARTY-PROFILE-FOR-A-NAMED-TARGET`** -- The orchestrator applying WRITE-CLASS-B and OPERATOR-NAMES-THE-TARGET; overridable. Unblocks N 1, N 4, N 5, M M1 and M M6 as builds.
 
 **`THIRD-PARTY-TEXT-AT-RUNTIME`** -- Orchestrator's call applying NAMES-AT-RUNTIME; overridable. Decides M C43 and J 110.
@@ -1144,10 +1190,10 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 159 | 339 |
+| a heading naming a ruling | 161 | 341 |
 | a bold line opening on RULING/RULED | 67 | 159 |
-| the phrase THE RULING | 44 | 74 |
-| a named -RULING id | 45 | 115 |
+| the phrase THE RULING | 44 | 75 |
+| a named -RULING id | 47 | 119 |
 | the phrase standing ruling | 18 | 41 |
 | a lead or operator ruling in prose | 44 | 111 |
 
@@ -1278,6 +1324,9 @@ Every `RULED:` line in the corpus, and what became of it. An UNCLAIMED row fails
 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md) | RULED: (orchestrator, 2026-11-27) REFUSE-BEFORE-LOAD-ON-A-RETIRED-ROUTE -- at | `REFUSE-BEFORE-LOAD-ON-A-RETIRED-ROUTE` |
 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md) | RULED: (orchestrator, 2026-11-27) INBOX-SEARCH-IS-NOT-A-D1-SEARCH -- at 13:35: | `INBOX-SEARCH-IS-NOT-A-D1-SEARCH` |
 | [2026-11-28-build28.md](2026-11-28-build28.md) | RULED: (orchestrator, 2026-11-28) RESUME-MENU-DOWNLOAD-SANCTIONED -- at 19:35 IST, answeri | `RESUME-MENU-DOWNLOAD-SANCTIONED` |
+| [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING -- a census conv | `ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING` |
+| [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER -- the COVERED | `BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER` |
+| [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) BLOCK-TITLE-AIMS-A-TYPED-FILL -- extends BLOCK-TITLE-AIM | `BLOCK-TITLE-AIMS-A-TYPED-FILL` |
 
 ### 5.1 Triaged -- a declaration hit that is not a ruling made here
 
