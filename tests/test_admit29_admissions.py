@@ -210,6 +210,18 @@ ADMISSIONS = (
                     "the row's next page, LATER (after the first five's captures)"),
         ),
     ),
+    Admission(
+        key="ads-personalization",
+        rows=("P P13",),
+        address=f"{ADS}ads-personalization/",
+        excused=SETTINGS_PAIR,
+        drawn=(Drawn(ADS_WORDS, 1, None),),
+        siblings=_ads_siblings(
+            "ads-personalization",
+            Sibling(f"{ADS}ads-location/", "/settings/",
+                    "the row's one page is this one; a page of another row, LATER"),
+        ),
+    ),
 )
 
 KEYS = [a.key for a in ADMISSIONS]
