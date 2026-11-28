@@ -186,6 +186,18 @@ ADMISSIONS = (
                     "the row's next page, LATER (after the first five's captures)"),
         ),
     ),
+    Admission(
+        key="ads-inferred-location",
+        rows=("P P11",),
+        address=f"{ADS}ads-inferred-location/",
+        excused=SETTINGS_PAIR,
+        drawn=(Drawn(ADS_WORDS, 1, None),),
+        siblings=_ads_siblings(
+            "ads-inferred-location",
+            Sibling(f"{B}/mypreferences/m/interest-categories/", None,
+                    "the row's other page, LATER (after the first five's captures)"),
+        ),
+    ),
 )
 
 KEYS = [a.key for a in ADMISSIONS]

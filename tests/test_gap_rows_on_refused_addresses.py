@@ -196,8 +196,10 @@ SCRIPT = ROOT / "scripts" / "check_gap_rows_on_refused_addresses.py"
 #: still backtick the category root, refused on its substring). 76 ON ITS
 #: SECOND, MEASURED by the shipped walk, one removed: `P P10`, whose cell's
 #: one refused address was its first ads setting page,
-#: `/mypreferences/m/settings/ads-connections/`, admitted by name.
-EXPECTED_GAP_ROWS = 76
+#: `/mypreferences/m/settings/ads-connections/`, admitted by name. 75 ON ITS
+#: THIRD, MEASURED, one removed: `P P11`, its one refused address its first ads
+#: setting page, `/mypreferences/m/settings/ads-inferred-location/`.
+EXPECTED_GAP_ROWS = 75
 
 
 def _run(*args: str) -> subprocess.CompletedProcess:
