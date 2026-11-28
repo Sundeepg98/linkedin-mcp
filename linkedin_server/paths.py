@@ -3,7 +3,7 @@
 #
 # Canonical source:
 #     D:\workspace\projects\job-hunting\mcp-servers\jobcore\src\jobcore\paths.py
-# Vendored from jobcore commit: b2f5d16
+# Vendored from jobcore commit: bc7302a
 #
 # WHY A COPY AND NOT A DEPENDENCY. This server does not depend on jobcore and
 # must not start. Adding the dependency for a path-rendering helper would turn

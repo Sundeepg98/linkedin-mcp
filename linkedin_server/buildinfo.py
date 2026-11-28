@@ -3,7 +3,7 @@
 #
 # Canonical source:
 #     D:\workspace\projects\job-hunting\mcp-servers\jobcore\src\jobcore\buildinfo.py
-# Vendored from jobcore commit: 50da018
+# Vendored from jobcore commit: 196e99b
 #
 # WHY A COPY AND NOT A DEPENDENCY. This server does not depend on jobcore and
 # must not start. Adding the dependency for a debug field would turn
