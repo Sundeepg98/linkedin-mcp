@@ -2160,7 +2160,13 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # /mypreferences/m/manage-data-and-activity/, allowlist silence alone and
     # no exemption, so ONLY this key moved (17 of 18 byte-identical; HEAD
     # hashing to the prior pins on every key; 116 entries).
-    "_ALLOWED_URL_PATTERNS": "d9e83ac57d68f8ba",
+    # d9e83ac57d68f8ba until lane admit29's eighth admission (2026-11-29): one
+    # anchored line, his purchase history,
+    # /manage/purchases-payments/purchases/, on P-N22-SPLITS, allowlist
+    # silence alone and no exemption, so ONLY this key moved (17 of 18
+    # byte-identical; HEAD hashing to the prior pins on every key; 117
+    # entries).
+    "_ALLOWED_URL_PATTERNS": "c91b0d8c81fd1885",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.

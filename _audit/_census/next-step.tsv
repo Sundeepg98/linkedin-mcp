@@ -463,7 +463,7 @@ P N23	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N24	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N25	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N26	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-P N32	P	R	-	ADMIT:https://www.linkedin.com/manage/purchases-payments/purchases/	NAMED	_audit/_census/profile.md::'View purchase history' at `/manage/purchases-payments/purchases/` ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P N32	P	R	-	CAPTURE:admit-manage-purchases-payments-purchases	NAMED	_audit/_census/profile.md::'View purchase history' at `/manage/purchases-payments/purchases/` ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:P-N22-SPLITS
 P O4	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P O5	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P O21	P	W	R3	TARGET:a member he names to block	NAMED	_audit/2026-09-24-lane-l8-outward-classes.md::`N 141`: the block control on the named member's profile ; RULING:RELATION-REMOVALS-BUILT-BEHIND-GRANTS

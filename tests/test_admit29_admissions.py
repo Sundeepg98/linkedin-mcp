@@ -90,6 +90,14 @@ class Drawn(NamedTuple):
     label: Optional[str]
 
 
+class Recorded(NamedTuple):
+    """A committed table line that records the address, for one no tracked
+    skeleton carries: every needle must sit on ONE line of the file."""
+
+    table: Path
+    needles: tuple
+
+
 class Admission(NamedTuple):
     key: str
     rows: tuple
@@ -100,6 +108,8 @@ class Admission(NamedTuple):
     #: The forbidden substrings the address trips and its paired exemption
     #: excuses; empty for an allowlist-silence admission.
     excused: frozenset = frozenset()
+    #: Where the spelling is recorded, when no tracked skeleton draws it.
+    recorded: tuple = ()
 
 
 def _slash_twin(url: str) -> str:
@@ -117,6 +127,7 @@ ADS = f"{B}/mypreferences/m/settings/"
 SETTINGS_PAIR = frozenset({"/settings/", "settings"})
 
 DATA_AND_ACTIVITY = f"{B}/mypreferences/m/manage-data-and-activity/"
+PURCHASES = f"{B}/manage/purchases-payments/purchases/"
 
 
 def _ads_siblings(word: str, later: Sibling) -> tuple:
@@ -261,6 +272,40 @@ ADMISSIONS = (
             Sibling(f"{B}/psettings/data-and-activity", "/psettings/", "the legacy namespace"),
         ),
     ),
+    # HIS PURCHASE HISTORY (census P N32, the payments half P-N22-SPLITS split
+    # from P N22): the static named purchases address. NO TRACKED SKELETON
+    # CARRIES IT -- session 12's Manage Premium account skeleton draws only the
+    # per-purchase form, masked -- so its spelling is the one the census
+    # tables record: LinkedIn's app route table (completeness-annotations.tsv,
+    # RECORDED) and P N22's cell, which names 'View purchase history' at it
+    # (captured 2026-09-23, raw, gitignored). The landing load settles it.
+    Admission(
+        key="purchase-history",
+        rows=("P N32",),
+        address=PURCHASES,
+        drawn=(),
+        recorded=(
+            Recorded(ROOT / "_audit" / "_census" / "completeness-annotations.tsv",
+                     ("/manage/purchases-payments/purchases\t", "purchase history", "RECORDED")),
+            Recorded(ROOT / "_audit" / "_census" / "profile.md",
+                     ("| N22 |", "'View purchase history' at `/manage/purchases-payments/purchases/`")),
+        ),
+        siblings=(
+            Sibling(PURCHASES + "?x=1", None, "a query"),
+            Sibling(PURCHASES + "1234567890/", None,
+                    "one purchase's own page, the id form: never the page-drawn id (P-N22-SPLITS)"),
+            Sibling(PURCHASES + "1234567890", None, "the same, without the slash"),
+            Sibling(PURCHASES + "1234567890/cancel/", None,
+                    "a purchase act's spelling (PURCHASES-STAY-MANUAL)"),
+            Sibling(PURCHASES.rstrip("/") + "x/", None, "a longer leaf"),
+            Sibling(f"{B}/manage/Purchases-Payments/Purchases/", None, "another case"),
+            Sibling(f"{B}/manage/purchases-payments/", None, "the parent"),
+            Sibling(f"{B}/manage/purchases-payments/payment-methods/", None,
+                    "a payments page nothing admits"),
+            Sibling(PURCHASES + "../cancel/", None, "a traversal"),
+            Sibling(f"{B}/premium/products/", None, "a purchase page"),
+        ),
+    ),
 )
 
 KEYS = [a.key for a in ADMISSIONS]
@@ -291,8 +336,13 @@ def _trips(url: str) -> frozenset:
 @pytest.mark.parametrize("adm", ADMISSIONS, ids=KEYS)
 def test_the_spelling_is_the_one_a_capture_draws(adm):
     """MEASURED: the address is a link the tracked skeleton draws, counted, and
-    its label is LinkedIn's own where the skeleton keeps it."""
-    assert adm.drawn, adm.key
+    its label is LinkedIn's own where the skeleton keeps it -- or, where no
+    skeleton carries it, a committed table line records it."""
+    assert adm.drawn or adm.recorded, adm.key
+    for recorded in adm.recorded:
+        lines = recorded.table.read_text(encoding="utf-8").splitlines()
+        hits = [line for line in lines if all(n in line for n in recorded.needles)]
+        assert len(hits) == 1, (adm.key, recorded.table.name, len(hits))
     for drawn in adm.drawn:
         text = drawn.fixture.read_text(encoding="ascii")
         anchor = 'href="%s"' % adm.address

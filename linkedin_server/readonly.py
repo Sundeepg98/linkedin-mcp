@@ -3092,6 +3092,30 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     # spelling, the settings tree's, a query, a sub-path and its sensitive
     # neighbour `/mypreferences/m/demographic-info/` stay refused.
     re.compile(r"^https://www\.linkedin\.com/mypreferences/m/manage-data-and-activity/?$"),
+    # ----------------------------------------------------------------------
+    # His purchase history (census P N32, the payments half of P N22: renewal
+    # and billing dates, price, payment method). Ruling P-N22-SPLITS (the
+    # orchestrator, 2026-11-27): the payments half's step is "ADMIT of a
+    # static named purchases address, never the page-drawn id", with
+    # NAMED-SETTINGS-PAGES-RATIFIED. The spelling is RECORDED, not drawn on
+    # a tracked skeleton: LinkedIn's app route table
+    # (`completeness-annotations.tsv`) and P N22's cell, 'View purchase
+    # history' at this static address (captured 2026-09-23, raw,
+    # gitignored); session 12's Manage Premium account page draws only the
+    # per-purchase form. It trips no forbidden substring: allowlist silence
+    # alone (READ-PAST-AN-ACT-SUBSTRING's second clause), so no exemption.
+    # ONE exact line, both slash forms: each purchase's own page
+    # (`/purchases/<id>`), a query, a sub-path and every other payments page
+    # stay refused. THE LANDING IS UNMEASURED: LinkedIn may redirect an
+    # account with one purchase to that purchase's own page, and
+    # `BROWSER.goto` never re-checks a landing, so the capture's landing check
+    # refuses any landing but this address; a password prompt on the load is
+    # a sign-in challenge that stops the read (SIGN-IN-CHALLENGES-ARE-HIS).
+    # No purchase act is ever built (PURCHASES-STAY-MANUAL), and the press
+    # gate refuses every control here. Whether a reader may return a payment
+    # method's closed kind word is the orchestrator's call before any reader;
+    # a card's brand, digits and expiry never may.
+    re.compile(r"^https://www\.linkedin\.com/manage/purchases-payments/purchases/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before
