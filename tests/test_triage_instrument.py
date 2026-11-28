@@ -498,7 +498,14 @@ AFTER_LANE_MSG7_C70 = (111, {"R": 7, "W": 102, "R+W": 2})
 #: (`_audit/2026-11-27-msg7.md` section 3.4). 111 - 1 = 110, writes 102 - 1.
 AFTER_LANE_MSG7_C36 = (110, {"R": 7, "W": 101, "R+W": 2})
 
-EXPECTED_NOW = AFTER_LANE_MSG7_C36
+#: ON LANE REJUDGE29 (2026-11-29), MEASURED with this tree's guard: `C74` --
+#: a READ -- ENTERED GAP from COVERED-CANNOT-DELIVER on lane cannot-deliver28's
+#: re-judge: NAMES-AT-RUNTIME and THIRD-PARTY-TEXT-AT-RUNTIME permit the
+#: feed-items reader nobody has built (`_audit/2026-11-29-rejudge29.md`
+#: section 2). 110 + 1 = 111, reads 7 + 1.
+AFTER_LANE_REJUDGE29_C74 = (111, {"R": 8, "W": 101, "R+W": 2})
+
+EXPECTED_NOW = AFTER_LANE_REJUDGE29_C74
 
 
 def test_the_headline_split_is_the_one_the_report_quotes():
