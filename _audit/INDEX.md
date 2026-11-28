@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 325 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 285 |
+| audit documents git tracks under `_audit` | 326 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 286 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 135 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 118 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 205 |
+| documents no correction marker touches at all | 206 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2031,6 +2031,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-28 | [2026-11-28-census-calls.md](2026-11-28-census-calls.md) | Lane census-calls28 (lane A): the census calls, no code |  |
 | 2026-11-28 | [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md) | Lane hygiene28: the reachable row's pattern count, a resolver that edits only the tree it runs in, and the facet-key cites | **CORRECTED x1** |
 | 2026-11-28 | [2026-11-28-live-runner-checks-on-ci.md](2026-11-28-live-runner-checks-on-ci.md) | Live-runner checks on CI (lane ci-checks28, 2026-11-28) |  |
+| 2026-11-29 | [2026-11-29-admit29.md](2026-11-29-admit29.md) | Lane admit29, 2026-11-29: lane admit-prep28's admissions as ruled -- the Visibility category, five ads pages, his data-and-activity page and his purchase history; the hashtag page held by a test |  |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
 | 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
 

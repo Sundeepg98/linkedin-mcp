@@ -308,7 +308,25 @@ def test_this_widening_bought_no_forbidden_substring_exemption():
     # for N 13). Not an alert address.
     # 19 AT INTEGRATION 7, MERGE 5 (2026-11-27): both lanes' ones, measured by importing the merged
     # readonly; each branch read 18, so the assert merged clean as one line.
-    assert len(readonly._FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS) == 19
+    # 19 UNTIL 2026-11-29, when lane admit29 added ONE more, excusing
+    # "/mypreferences/d/categories/" and "visibility" for his Visibility
+    # category page alone, a named settings page. Not an alert address.
+    # 20 UNTIL its second commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P10's first ads setting page alone. Not an alert
+    # address.
+    # 21 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P11's first ads setting page alone. Not an alert
+    # address.
+    # 22 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P12's first ads setting page alone. Not an alert
+    # address.
+    # 23 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P13's first ads setting page alone. Not an alert
+    # address.
+    # 24 UNTIL lane admit29's next commit (2026-11-29), ONE more, excusing "/settings/"
+    # and "settings" for P P14's first ads setting page alone. Not an alert
+    # address.
+    assert len(readonly._FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS) == 25
     for url in (CREATE_URL, DELETE_URL, FREQUENCY_URL):
         assert url not in readonly._FORBIDDEN_SUBSTRING_EXEMPTIONS
 
