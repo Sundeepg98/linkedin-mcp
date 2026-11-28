@@ -553,6 +553,14 @@ jobs:
         # `--with-deps` still installs the SYSTEM libraries, which are not in
         # the cache and would otherwise be missing on exactly the runs that
         # restored one.
+        #
+        # ITS OWN BOUND (lane hygiene30, 2026-11-29). Its worst healthy time over
+        # every green shard of 49 runs read by id is 4.23 minutes (run
+        # 46030101439, Windows shard 4; ubuntu at most 0.80). The hung shard of run
+        # 46159946074 (attempt 1) spent 14.98 minutes here, so 9, about twice the
+        # worst healthy time, fails a stuck download at this step and well inside
+        # the shard's own 20. tests/test_every_ci_job_has_a_timeout.py holds it.
+        timeout-minutes: 9
         run: python -m playwright install --with-deps chromium
 
       - name: The server imports and registers its tools
