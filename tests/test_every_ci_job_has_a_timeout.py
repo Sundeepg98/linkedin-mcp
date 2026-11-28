@@ -35,6 +35,13 @@ SLOWEST_MEASURED_SHARD = 9.73
 #: No job may be bounded above this, in minutes: the default is 360.
 CEILING = 60
 
+#: THE CHROMIUM INSTALL STEP'S OWN BOUND (lane hygiene30, 2026-11-29). Its worst
+#: healthy time over every green shard of 49 runs read by id is 4.23 minutes
+#: (run 46030101439, Windows shard 4; ubuntu at most 0.80). The hung shard of run
+#: 46159946074, attempt 1, spent 14.98 minutes in it.
+CHROMIUM_STEP = "Install the Chromium binary"
+WORST_HEALTHY_CHROMIUM_INSTALL = 4.23
+
 
 def _jobs() -> dict:
     return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))["jobs"]
@@ -61,3 +68,18 @@ def test_the_shard_job_has_room_for_its_slowest_measured_shard():
         f"the shard job's timeout-minutes is {bound!r}; the slowest measured shard "
         f"took {SLOWEST_MEASURED_SHARD} minutes, so the bound must be at least twice "
         f"that. Re-measure (lane hygiene29's record, section 2) before lowering it.")
+
+
+def test_the_chromium_install_step_names_its_own_timeout():
+    """A stuck download fails at its own step, inside the shard's bound, rather
+    than taking the whole shard's 20 minutes with it."""
+    steps = [step for step in _jobs()["test"]["steps"] if step.get("name") == CHROMIUM_STEP]
+    assert len(steps) == 1, [step.get("name") for step in _jobs()["test"]["steps"]]
+    bound = steps[0].get("timeout-minutes")
+    job_bound = _jobs()["test"].get("timeout-minutes")
+    assert isinstance(bound, int) and not isinstance(bound, bool), (
+        f"the {CHROMIUM_STEP!r} step has timeout-minutes {bound!r}")
+    assert 2 * WORST_HEALTHY_CHROMIUM_INSTALL <= bound < job_bound, (
+        f"the step's bound is {bound}; it must be at least twice its worst healthy "
+        f"time, {WORST_HEALTHY_CHROMIUM_INSTALL} minutes, and below the shard's own "
+        f"bound, {job_bound}")

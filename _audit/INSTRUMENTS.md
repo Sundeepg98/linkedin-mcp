@@ -14079,3 +14079,28 @@ The lane's scratch tools (`_state/lane-scratch/hygiene29/`): `job_durations.py` 
 runner, by run id, every run's jobs saved once and read from disk) and `mutants_guard.py` (the eleven
 mutants, the guard restored by sha256 after every run). The attempt-1 read of run 46159946074 was one
 `gh api` call, and its output is kept in the same folder.
+
+## 127. AN EXEMPTION NAMES THE RUNNER, NOT A VARIABLE ANYONE CAN SET; A SKIP MESSAGE NEVER TEACHES THE WAY AROUND A GUARD; A STEP HAS ITS OWN BOUND (hygiene30, 2026-11-29)
+
+Lane hygiene30 narrowed the local run guard's exemption to a real GitHub runner, gave the navigation
+complement its own opt-in, made the two local gates serial, and bounded the Chromium install step. The
+record is `_audit/2026-11-29-hygiene30.md`.
+
+    AN EXEMPTION THAT A HABIT CAN SET IS NOT AN EXEMPTION, IT IS A BYPASS;
+    AND A MESSAGE THAT TELLS LANES TO SET IT TEACHES THE BYPASS. A BRANCH
+    THAT A GUARD MAKES UNREACHABLE IS REMOVED, NOT LEFT TO RETRY.
+
+### 127.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/local_run_guard.py`'s exemption, `on_a_github_runner` (`GITHUB_ACTIONS=true` with `RUNNER_OS` set), with the new cases in `tests/test_local_run_guard.py` (23) | against the old exemption, 4 failed (`CI=true`, `CI=1`, `GITHUB_ACTIONS` alone, `CI=1` through a live session); six mutants on the changed code, each killed by FAILED |
+| `tests/test_the_nav_complement_has_its_own_opt_in.py` (3, end to end on the real node with `--setup-only`), holding `complement_runs` and the skip message in `tests/test_navigation_is_never_derived.py` | against master's gate, 3 failed; three mutants (the opt-in ignored, the runner ignored, the `CI=1` message back), each killed by FAILED |
+| `tests/test_the_local_gates_run_serially.py` (4), holding `scripts/impact_gate.py` and `scripts/pre_commit_boundary_gate.py` to one serial pytest call | on master's gates, 3 failed: each made two calls, the `-n` attempt and the retry |
+| `tests/test_every_ci_job_has_a_timeout.py::test_the_chromium_install_step_names_its_own_timeout` | on master's `ci.yml`, failed: the step had no bound |
+
+### 127.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene30/`): `mutants_guard.py` (hygiene29's runner, with the
+exemption mutants N1 to N4 added) and `mutants_nav_gate.py` (the gate's three mutants), each restoring its
+target by sha256 after every run.
