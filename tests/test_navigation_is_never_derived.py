@@ -85,6 +85,8 @@ import re
 
 import pytest
 
+from tests.local_run_guard import on_a_github_runner
+
 REPO = pathlib.Path(__file__).resolve().parent.parent
 SCANNED = ("scripts", "linkedin_server")
 
@@ -2021,9 +2023,11 @@ def test_the_reader_walker_binds_the_shared_forms_and_two_more():
 #
 # WHERE IT RUNS, AND WHY THERE. It is O(tree): parsing and scoping every
 # scanned file is most of its cost, so it runs where walking the tree is free
-# -- in CI, where GitHub Actions sets ``CI=true`` on every runner and
-# ``scripts/ci_full_run_check.py`` refuses an undeclared environment skip, so
-# it cannot quietly skip THERE. Locally it skips and says so; ``CI=1`` runs it.
+# -- on a GitHub Actions runner, where ``scripts/ci_full_run_check.py`` refuses
+# an undeclared environment skip, so it cannot quietly skip THERE. Locally it
+# skips and says so, and ``LINKEDIN_RUN_NAV_COMPLEMENT=1`` runs it. Until lane
+# hygiene30 (2026-11-29) it keyed on ``CI`` and said "``CI=1`` runs it"; that
+# taught lanes the one variable that also lifted ``tests/local_run_guard.py``.
 # Its plants are a few lines each and run everywhere.
 #
 # WHAT IT SAW ON THIS TREE, 2026-09-24: 275 files, 2306 module-level
@@ -2419,12 +2423,24 @@ def test_the_per_file_walk_is_blind_to_every_red_plant(key):
 #: complement found was a name collision, which import resolution cannot make.
 KNOWN_DERIVED_ACROSS_MODULES: dict[str, list[str]] = {}
 
+#: THE COMPLEMENT'S OWN OPT-IN (lane hygiene30, 2026-11-29), held end to end by
+#: ``tests/test_the_nav_complement_has_its_own_opt_in.py``.
+NAV_COMPLEMENT_OPT_IN = "LINKEDIN_RUN_NAV_COMPLEMENT"
+
+
+def complement_runs(environ=None) -> bool:
+    """On a GitHub Actions runner (the local run guard's own test of one), or
+    locally when ``LINKEDIN_RUN_NAV_COMPLEMENT`` is ``1``. Bare ``CI`` never."""
+    environ = os.environ if environ is None else environ
+    return on_a_github_runner(environ) or (environ.get(NAV_COMPLEMENT_OPT_IN) or "").strip() == "1"
+
+
 _WHOLE_TREE = pytest.mark.skipif(
-    not os.environ.get("CI"),
+    not complement_runs(),
     reason=(
         "whole-tree complement: parses and scopes every scanned file at once, so "
-        "it runs where CI is set (GitHub Actions sets CI=true on every runner); "
-        "CI=1 runs it here"
+        "it runs on a GitHub Actions runner; "
+        f"{NAV_COMPLEMENT_OPT_IN}=1 runs it here"
     ),
 )
 

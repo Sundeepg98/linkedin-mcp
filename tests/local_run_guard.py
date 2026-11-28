@@ -11,14 +11,17 @@ rule lived in its own command line, so it held only where that lane
 remembered it. Here pytest itself refuses:
 
 * (a) a DISTRIBUTED run (``-n``/``--numprocesses`` above 0, or ``--dist``),
-  unless CI is set;
+  unless it runs on a GitHub Actions runner;
 * (b) ANY run while the MAIN checkout's ``_state/LIVE_SESSION_ON`` exists,
-  unless CI is set. A run that started before the flag went up stops before
-  its next test.
+  unless it runs on a GitHub Actions runner. A run that started before the flag
+  went up stops before its next test.
 
-CI is ``CI`` or ``GITHUB_ACTIONS`` set to anything but empty, ``0``,
-``false``, ``no`` or ``off``. GitHub Actions sets both on every runner, and the
-suite's own shards run ``-n auto`` there.
+ONLY A REAL GITHUB RUNNER IS EXEMPT (lane hygiene30, 2026-11-29):
+``GITHUB_ACTIONS`` is ``true`` AND ``RUNNER_OS`` is set. GitHub Actions sets
+both on every runner (``RUNNER_OS`` is Linux, Windows or macOS), and the suite's
+own shards run ``-n auto`` there. Bare ``CI`` is NOT an exemption, whatever its
+value. It was until hygiene30, and a lane can set ``CI=1`` by habit: the
+navigation complement's skip message told lanes "CI=1 runs it here".
 
 Both refusals come in ``pytest_configure``, before collection imports a single
 test module. They raise ``pytest.UsageError``, so pytest prints the reason and
@@ -39,6 +42,19 @@ WHEN GIT CANNOT ANSWER. Outside any git work tree there is no main checkout and
 no flag to honour, so only rule (a) applies. If git cannot run at all, or fails
 for another reason, the flag cannot be checked, and the run is refused: a
 guard that cannot see the flag must not report that it is down.
+
+RESIDUALS, named and accepted (lane hygiene30, 2026-11-29):
+
+* GIT MISSING FROM PATH REFUSES EVERY LOCAL RUN. That is the fail-closed branch
+  above, by design: on such a machine the suite runs on CI, not locally.
+* A BARE REPOSITORY WITH WORKTREES, or one made with ``--separate-git-dir``,
+  MISPLACES THE FLAG. There the parent of git's common dir is not the main
+  checkout, so the flag is looked for in the wrong place, found absent, and the
+  run is let through. This box's layout is a standard clone with its worktrees
+  nested inside it, which the tests build.
+* A lane that sets ``GITHUB_ACTIONS=true`` and ``RUNNER_OS`` itself gets past the
+  guard. That is a deliberate act, not a habit, and the guard does not try to
+  stop it.
 """
 
 from __future__ import annotations
@@ -59,22 +75,22 @@ _REDIRECTING = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE",
                 "GIT_OBJECT_DIRECTORY", "GIT_CEILING_DIRECTORIES",
                 "GIT_DISCOVERY_ACROSS_FILESYSTEM")
 
-_NOT_CI = ("", "0", "false", "no", "off")
-
 _RULE = ("The lane standing rules (THE BOX): locally, only the test files you "
          "touched, SERIALLY, never -n, and nothing while a live session is on. "
          "Everything else runs on your lane CI (scripts/lane_ci.py push, then "
-         "wait <sha>). CI (CI or GITHUB_ACTIONS) is exempt. "
+         "wait <sha>). Only a GitHub Actions runner (GITHUB_ACTIONS=true with "
+         "RUNNER_OS set) is exempt; CI=1 is not. "
          "Refused by tests/local_run_guard.py.")
 
 _FLAG_KEY = pytest.StashKey[Optional[pathlib.Path]]()
 
 
-def on_ci(environ: Any = None) -> bool:
-    """True when ``CI`` or ``GITHUB_ACTIONS`` is set to a true-ish value."""
+def on_a_github_runner(environ: Any = None) -> bool:
+    """True on a GitHub Actions runner: ``GITHUB_ACTIONS`` is ``true`` and
+    ``RUNNER_OS`` is set. Bare ``CI`` never counts."""
     environ = os.environ if environ is None else environ
-    return any((environ.get(name) or "").strip().lower() not in _NOT_CI
-               for name in ("CI", "GITHUB_ACTIONS"))
+    return ((environ.get("GITHUB_ACTIONS") or "").strip().lower() == "true"
+            and bool((environ.get("RUNNER_OS") or "").strip()))
 
 
 def distribution(option: Any) -> Optional[str]:
@@ -136,7 +152,7 @@ def _live_refusal(flag: pathlib.Path) -> str:
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config: Any) -> None:
     config.stash[_FLAG_KEY] = None
-    if on_ci() or getattr(config.option, "help", False):
+    if on_a_github_runner() or getattr(config.option, "help", False):
         return
     asked = distribution(config.option)
     if asked:

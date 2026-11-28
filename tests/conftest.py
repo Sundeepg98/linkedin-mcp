@@ -37,7 +37,8 @@ import pytest
 #: THE NETWORK GUARD AND THE CDP PORT GUARD, for every test in every run: CI
 #: and local, no flag. THE LOCAL RUN GUARD beside them (2026-11-29) refuses a
 #: local run that is distributed (-n) or that would compete with a live
-#: session; CI is exempt.
+#: session; only a GitHub Actions runner is exempt (GITHUB_ACTIONS=true with
+#: RUNNER_OS set), never bare CI=1.
 pytest_plugins = ("tests.network_guard", "tests.cdp_port_guard", "tests.local_run_guard")
 
 
