@@ -3046,6 +3046,29 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     # index; its first capture counts member links, and if it draws any it is
     # people-gated, skeleton only.
     re.compile(r"^https://www\.linkedin\.com/mypreferences/d/categories/profile-visibility/?$"),
+    # ----------------------------------------------------------------------
+    # His advertising-data setting pages, THE FIRST OF EACH ROW (census P P10
+    # to P P14), each BY NAME in its own commit; the orchestrator ruled the
+    # other eleven LATER, after these five's captures show which control the
+    # template draws (2026-11-28). Each is drawn once on session 11's capture
+    # of his Advertising data page (load 10;
+    # `tests/fixtures/synthetic/live11_ads_words.html`, the path word by keyed
+    # shape, the label reduced) as a setting link, one of the sixteen words
+    # `advertising_data.SECTION_OF` holds. EACH LINE IS HALF OF A TWO-GATE
+    # ADMISSION: the address trips "/settings/" and "settings", the
+    # 2026-09-03 second gate over the toggle-bearing settings family -- an
+    # act's ground, so READ-PAST-AN-ACT-SUBSTRING reads past it (the "Sharing
+    # profile edits" and contact-syncing precedents) -- and its paired LANE
+    # ADMIT29 entry in `_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS` excuses
+    # exactly those two for exactly that anchored address; NEITHER HALF ALONE
+    # ADMITS ANYTHING. Every other page under /mypreferences/m/settings/, the
+    # /d/ tree's spelling, the /settings/-less spelling, a query, a sub-path
+    # and the settings root stay refused. Each setting's switch is a write
+    # (HIS-OWN-SETTINGS-NOT-OUTWARD), built only from its own capture into
+    # `settings_writer.ADMITTED_PAGES`; the press gate refuses it here.
+    #
+    # P P10, the Profile data section: `ads-connections`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-connections/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before
@@ -3604,6 +3627,12 @@ _FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS: tuple[
             r"profile-visibility/?$"
         ),
         frozenset({"/mypreferences/d/categories/", "visibility"}),
+    ),
+    # His advertising-data setting pages, the first of each row, each tripping
+    # "/settings/" and "settings" and nothing else.
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-connections/?$"),
+        frozenset({"/settings/", "settings"}),
     ),
 )
 

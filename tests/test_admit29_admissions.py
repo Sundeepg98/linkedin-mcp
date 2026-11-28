@@ -112,6 +112,31 @@ def _own(adm) -> set:
 
 VISIBILITY = f"{B}{CATEGORIES}profile-visibility/"
 
+#: The ads setting pages' tree, and the two substrings each address trips.
+ADS = f"{B}/mypreferences/m/settings/"
+SETTINGS_PAIR = frozenset({"/settings/", "settings"})
+
+
+def _ads_siblings(word: str, later: Sibling) -> tuple:
+    """Every ads page's siblings, each gate MEASURED on the shipped tuple
+    (scratch `sibs29.py`), plus one later page of its row, not admitted here."""
+    page = f"{ADS}{word}/"
+    return (
+        Sibling(page + "?x=1", "/settings/", "a query"),
+        Sibling(page + "edit/", "/settings/", "a sub-path"),
+        Sibling(page.rstrip("/") + "x/", "/settings/", "a longer leaf"),
+        Sibling(f"{ADS}{word.title()}/", "/settings/", "another case"),
+        Sibling(f"{B}/mypreferences/d/settings/{word}/", "/settings/",
+                "the /d/ tree's spelling, which nothing draws"),
+        Sibling(f"{B}/mypreferences/m/{word}/", None,
+                "the /settings/-less spelling, which nothing draws"),
+        Sibling(page + "../who-can-message-me/", "/settings/", "a traversal onto a messaging setting"),
+        Sibling(ADS, "/settings/", "the settings root"),
+        Sibling(f"{ADS}who-can-message-me/", "/settings/", "a setting page outside the ads category"),
+        later,
+    )
+
+
 ADMISSIONS = (
     Admission(
         key="visibility-category",
@@ -143,6 +168,22 @@ ADMISSIONS = (
                     "another member of the word's class"),
             Sibling(f"{B}/mypreferences/m/categories/profile-visibility/", "visibility",
                     "the /m/ tree's spelling, which nothing draws"),
+        ),
+    ),
+    # THE FIRST ADS SETTING PAGE OF EACH OF HIS FIVE ADVERTISING-DATA ROWS, each
+    # drawn once on session 11's Advertising data capture (its label reduced in
+    # the tracked copy, the path word kept by keyed shape). The other eleven
+    # pages are LATER, after these five's captures (the orchestrator, 2026-11-28).
+    Admission(
+        key="ads-connections",
+        rows=("P P10",),
+        address=f"{ADS}ads-connections/",
+        excused=SETTINGS_PAIR,
+        drawn=(Drawn(ADS_WORDS, 1, None),),
+        siblings=_ads_siblings(
+            "ads-connections",
+            Sibling(f"{ADS}ads-companies-followed/", "/settings/",
+                    "the row's next page, LATER (after the first five's captures)"),
         ),
     ),
 )

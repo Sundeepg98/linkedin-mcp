@@ -191,7 +191,13 @@ SCRIPT = ROOT / "scripts" / "check_gap_rows_on_refused_addresses.py"
 #: slash forms, and settings7's own moves add `N 143` and `P O22` and remove
 #: `P K1` and `P N20` (net 0), so the merged walk reads 77, the cross-lane
 #: critic's measurement, not net7's predicted 76.
-EXPECTED_GAP_ROWS = 77
+#: 77 ON LANE ADMIT29 (2026-11-29) through its first admission, MEASURED: the
+#: Visibility category's admission moved no row (`N 143` and `P O22` each
+#: still backtick the category root, refused on its substring). 76 ON ITS
+#: SECOND, MEASURED by the shipped walk, one removed: `P P10`, whose cell's
+#: one refused address was its first ads setting page,
+#: `/mypreferences/m/settings/ads-connections/`, admitted by name.
+EXPECTED_GAP_ROWS = 76
 
 
 def _run(*args: str) -> subprocess.CompletedProcess:

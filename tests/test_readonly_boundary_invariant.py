@@ -2140,7 +2140,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # this file's ast_digest: readonly.py at the lane's previous commit hashes
     # to the prior pins on every key, and only this key and the
     # pattern-exemption key moved (16 of 18 byte-identical; 110 entries).
-    "_ALLOWED_URL_PATTERNS": "a8e1289970b6a175",
+    # a8e1289970b6a175 until its second (2026-11-29): one anchored line, the
+    # first ads setting page of P P10, /mypreferences/m/settings/ads-connections/,
+    # paired with one exemption below; the same attribution (111 entries).
+    "_ALLOWED_URL_PATTERNS": "ce62e03eb1b5db07",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.
@@ -2188,7 +2191,10 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # "visibility"} -- the two substrings the address trips, measured -- for
     # exactly his Visibility category page; the forbidden tuple is unchanged
     # at 33.
-    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "fe3c2a76bca58c69",
+    # fe3c2a76bca58c69 until its second (2026-11-29): one more (21 entries),
+    # excusing exactly {"/settings/", "settings"} for exactly P P10's first ads
+    # setting page, /mypreferences/m/settings/ads-connections/.
+    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "dc6e4dc6c0066fe8",
     "_FORBIDDEN_URL_SUBSTRINGS": "b0291a66ec9bd51e",
     # 23aece1483afdee9 until 2026-09-19. See the re-freeze note above: eleven
     # detector classes added, zero removed, and the direction is pinned by
