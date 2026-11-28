@@ -527,7 +527,17 @@ DECIDED_SINCE_TRIAGE: dict[str, str] = {
     "N 104": "D2-SEARCH-VERTICALS-WIDENED: the companies vertical is "
              "admitted in principle, and on the boundary since lane S's "
              "follow-up (2026-09-24, bucket-3 gate MEASURE); it needs a "
-             "capture and a reader",
+             "capture and a reader; since 2026-11-29 (lane rejudge29) "
+             "ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK returns each "
+             "result's drawn link at runtime, the capture is tracked "
+             "(live2/n104.html) and the bucket-3 gate is READER",
+    # N 174 ADDED 2026-11-29 (lane rejudge29): ANSWERED-QUESTION-IS-NOT-AN-
+    # OPEN-RULING applied to its bucket-3 gate, on the orchestrator's note of
+    # 2026-11-28 that it showed the same answered-but-RULING pattern.
+    "N 174": "EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS: the join request is "
+             "built behind the grant and fired only at a group he names, so "
+             "the pending list is observable once he names one; bucket-3 "
+             "gate MEASURE since 2026-11-29 (lane rejudge29)",
     # N 132 WAS HERE ON MASTER AND IS NOT: lane D applied D6 on 2026-09-24
     # and moved the row GAP -> COVERED-UNFIRED, so it left TRIAGE (see the
     # LEFT GAP list above) and CONTROL 8 would refuse a decided entry for it.

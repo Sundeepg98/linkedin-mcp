@@ -2360,7 +2360,8 @@ PINNED = {
     #: the facet was built and `N 31` is COVERED-UNFIRED, never fired, so
     #: bucket 3 again holds no read row blocked on nothing.
     #: 1 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 0).
-    "b3_blocked_on_nothing": 1,
+    #: 2 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: `N 104`'s bucket-3 gate RULING -> READER on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK, which amends ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for search results: a reader over its tracked search capture is the whole cost (`_audit/2026-11-29-rejudge29.md` section 3) (was 1).
+    "b3_blocked_on_nothing": 2,
     #: BUCKET 1 BY WHAT HOLDS EACH ROW, DERIVED from the census and the
     #: holds in `scripts/ruling_holds.py`, BY THE STATUS OF THE HOLD: standing,
     #: relayed, pending, or none. They sum to `unfired`, and `PINNED_B1_ROWS`

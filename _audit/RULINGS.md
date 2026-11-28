@@ -1191,9 +1191,9 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | signal NOT scanned | files | lines |
 |---|---|---|
 | a heading naming a ruling | 161 | 341 |
-| a bold line opening on RULING/RULED | 67 | 159 |
+| a bold line opening on RULING/RULED | 68 | 162 |
 | the phrase THE RULING | 44 | 75 |
-| a named -RULING id | 47 | 119 |
+| a named -RULING id | 47 | 126 |
 | the phrase standing ruling | 18 | 41 |
 | a lead or operator ruling in prose | 44 | 111 |
 
