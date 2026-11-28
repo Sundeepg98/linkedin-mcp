@@ -5,8 +5,10 @@ address and a pattern exemption excusing ``/mypreferences/d/categories/`` for
 it alone (lane A, ONE-NAMED-SETTINGS-PAGE-AT-A-TIME, ratified by
 NAMED-SETTINGS-PAGES-RATIFIED). This module never navigates and presses
 nothing: the page is an index of LinkedIn's own setting links, and each
-setting's control lives on a page of its own (below), which the boundary does
-not admit and this module never opens.
+setting's control lives on a page of its own (below), which this module never
+opens. [AMENDED 2026-11-29, lane admit29: the boundary admits, by name, the
+first of those pages for each of the five advertising-data rows, each for its
+own capture; the other eleven stay refused.]
 
 MEASURED on the live lane's session-11 capture (load 10; the raw page kept,
 his own settings page drawing no other member; tracked copy

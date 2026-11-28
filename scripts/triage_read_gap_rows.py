@@ -494,6 +494,12 @@ MEASURED_PAST_BY_BUCKET3: dict[str, str] = {
     "P L4": "waits on a LIVE READ of which address serves newsletter "
             "analytics (bucket-3 NEEDS-SESSION), not on a refused address "
             "anybody has seen served",
+    # FOUR SINCE 2026-11-29: `P N32`'s ADDRESS verdict (2026-11-27) is measured
+    # past the same way. Lane admit29 admitted its static purchases address
+    # by name, on P-N22-SPLITS, and bucket 3 now reads it ADMITTED.
+    "P N32": "its static /manage/purchases-payments/purchases/ is ADMITTED by "
+             "name since 2026-11-29 (lane admit29); bucket-3 gate MEASURE "
+             "(never loaded), not ADDRESS/ABSENT",
 }
 
 #: RULING verdicts whose decision a REGISTERED ruling has since made -- the

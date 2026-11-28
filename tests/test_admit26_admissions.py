@@ -282,8 +282,9 @@ ADMISSIONS = (
             Sibling(f"{B}/mypreferences/d/categories/sign-in-and-security",
                     "/mypreferences/d/categories/",
                     "the security category -- a surface the ruling excludes"),
-            Sibling(f"{B}/mypreferences/d/categories/profile-visibility",
-                    "/mypreferences/d/categories/", "the visibility category"),
+            # The visibility category stood here until 2026-11-29, when lane
+            # admit29 admitted that one page by name; the account and
+            # notifications categories beside it stay refused.
             Sibling(f"{B}/mypreferences/d/categories/notifications",
                     "/mypreferences/d/categories/", "the notifications category"),
             Sibling(f"{B}/mypreferences/d/categories/privacy?x=1",
@@ -310,8 +311,11 @@ ADMISSIONS = (
                     "a SUB-PATH naming a purchase act (PURCHASES-STAY-MANUAL)"),
             Sibling(f"{B}/mypreferences/d/premium-manage-accountx", None,
                     "a longer word"),
-            Sibling(f"{B}/manage/purchases-payments/purchases/", None,
-                    "his purchase history: drawn, not admitted here"),
+            # His purchase history stood here until 2026-11-29, when lane
+            # admit29 admitted that static address by name (P-N22-SPLITS);
+            # one purchase's own page, never admitted, stands in.
+            Sibling(f"{B}/manage/purchases-payments/purchases/1234567890/", None,
+                    "one purchase's own page: never the page-drawn id (P-N22-SPLITS)"),
             Sibling(f"{B}/premium/products/", None, "a purchase page"),
             Sibling(f"{B}/mypreferences/d/language-for-translation", None,
                     "another settings page nothing here names"),
