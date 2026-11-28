@@ -2132,7 +2132,15 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # on the merged readonly.py. ATTRIBUTION: the merged list minus net7's
     # two entries hashes to 18413e5f8838d54c (merge 4's value above), and
     # minus the other lanes' six to net7's edacedfed37feca9.
-    "_ALLOWED_URL_PATTERNS": "311b43fe823f84e5",
+    #
+    # 311b43fe823f84e5 until lane admit29's first admission (2026-11-29): one
+    # anchored line, his Visibility category page,
+    # /mypreferences/d/categories/profile-visibility/, a named settings page
+    # in its own commit, paired with one exemption below. ATTRIBUTION, with
+    # this file's ast_digest: readonly.py at the lane's previous commit hashes
+    # to the prior pins on every key, and only this key and the
+    # pattern-exemption key moved (16 of 18 byte-identical; 110 entries).
+    "_ALLOWED_URL_PATTERNS": "a8e1289970b6a175",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.
@@ -2175,7 +2183,12 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # {"invitation"} beside the base's 17. ATTRIBUTION: minus net7's entry it
     # hashes to settings7's 59a59624d142d203, minus settings7's to net7's
     # 5cd3168ae01326f1; the forbidden tuple is unchanged at 33.
-    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "3fdfb5719f05d4b5",
+    # 3fdfb5719f05d4b5 until lane admit29's first admission (2026-11-29): one
+    # more (20 entries), excusing exactly {"/mypreferences/d/categories/",
+    # "visibility"} -- the two substrings the address trips, measured -- for
+    # exactly his Visibility category page; the forbidden tuple is unchanged
+    # at 33.
+    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "fe3c2a76bca58c69",
     "_FORBIDDEN_URL_SUBSTRINGS": "b0291a66ec9bd51e",
     # 23aece1483afdee9 until 2026-09-19. See the re-freeze note above: eleven
     # detector classes added, zero removed, and the direction is pinned by

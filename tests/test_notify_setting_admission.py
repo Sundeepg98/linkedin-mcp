@@ -66,8 +66,11 @@ NEIGHBOURS = (
      "the same path in another CASE -- the exemption is case-sensitive"),
     (f"{B}/mypreferences/d/notify-network-for-updates", None,
      "THE OTHER CANDIDATE -- not admitted until this one is seen to redirect"),
-    (f"{B}/mypreferences/d/categories/profile-visibility",
-     "/mypreferences/d/categories/", "the CATEGORY page that lists the setting"),
+    # The category page that lists the setting, the visibility category,
+    # stood here until 2026-11-29, when lane admit29 admitted that one page by
+    # name; another category page, still refused, stands in.
+    (f"{B}/mypreferences/d/categories/account",
+     "/mypreferences/d/categories/", "a CATEGORY page, still refused"),
     (f"{B}/psettings/activity-broadcast", "/psettings/",
      "the OLD address, a family refused outright"),
     (f"{B}/mypreferences/d/settings/", "/settings/", "the settings family root"),

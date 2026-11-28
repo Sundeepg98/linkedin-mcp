@@ -1144,7 +1144,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 160 | 340 |
+| a heading naming a ruling | 160 | 341 |
 | a bold line opening on RULING/RULED | 67 | 159 |
 | the phrase THE RULING | 45 | 75 |
 | a named -RULING id | 45 | 115 |

@@ -2993,6 +2993,59 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     # imported-contacts manager (`/mynetwork/import-contacts/...`, never
     # drawn) stay refused. Its switches are writes the press gate refuses.
     re.compile(r"^https://www\.linkedin\.com/mynetwork/settings/manage-syncing/?$"),
+    # ======================================================================
+    # LANE ADMIT29 (2026-11-29) -- LANE ADMIT-PREP28'S ADMISSIONS, AS THE
+    # ORCHESTRATOR RULED ON ITS PLAN (2026-11-28 20:5x): named settings pages
+    # of his own, each BY NAME, in its own commit, under ONE-NAMED-SETTINGS-
+    # PAGE-AT-A-TIME as NAMED-SETTINGS-PAGES-RATIFIED reads it, with
+    # HIS-OWN-SETTINGS-NOT-OUTWARD. Record: `_audit/2026-11-29-admit29.md`;
+    # each line pinned, every sibling shown refused, in
+    # `tests/test_admit29_admissions.py` (lane admit26's harness, as lane
+    # settings7 applied it). THE SPELLINGS ARE MEASURED: each is a link a
+    # tracked words skeleton draws, counted. Each page is READ-ONLY here: its
+    # controls are writes with their own rows and specs, and the press gate
+    # refuses every one (no `press.SENSITIVITY_BASES` entry reaches it).
+    #
+    # His Visibility category page (census N 143, P O22; its capture locates
+    # 22 more rows, lane S's C-VISIBILITY), drawn in the settings category
+    # nav as 'Visibility', twice on each of three tracked words skeletons
+    # (`tests/fixtures/live12/privacy_words.html`, session 12 load 10;
+    # `tests/fixtures/live11/sessions_surface_words.html`, session 11 load 8;
+    # `tests/fixtures/synthetic/live11_ads_words.html`, session 11 load 10).
+    # THIS LINE IS HALF OF A TWO-GATE ADMISSION: the address trips
+    # "/mypreferences/d/categories/" and "visibility", measured with the
+    # shipped tuple, and the paired LANE ADMIT29 entry in
+    # `_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS` excuses exactly those two for
+    # exactly this anchored address; NEITHER HALF ALONE ADMITS ANYTHING.
+    #
+    # THE RULING BASIS, EACH SUBSTRING STATED:
+    #   * "/mypreferences/d/categories/": READ-PAST-AN-ACT-SUBSTRING. Its
+    #     recorded ground (42e90e3, 2026-08-30) is that "the category pages
+    #     carry the toggles" -- a write; reading the page presses none of
+    #     them, the reading lane A gave the advertising-data category and
+    #     lane admit26 the Data privacy category.
+    #   * "visibility": A DERIVED READING OF THE SAME RULING, STATED HERE AS
+    #     THE ORCHESTRATOR ORDERED ("state it explicitly, in the admission's
+    #     ruling basis and in the lane's record; never leave it implied").
+    #     READ-PAST-AN-ACT-SUBSTRING gives its act substrings as examples, not
+    #     a closed list. "visibility" entered the 2026-09-03 block as "a
+    #     second gate on the account's own cookie and visibility settings":
+    #     what it fences is CHANGING a visibility setting, an act, and loading
+    #     the index of those settings changes none of them. It is not a
+    #     credential, recovery, session or security surface -- the one class
+    #     the ruling never reaches -- and no operator ruling rests on it. So
+    #     the ruling reaches it, for this one page only. Every visibility
+    #     setting page, the blocked list among them, stays refused by its own
+    #     address and by the word, which keeps its full reach everywhere else
+    #     (`/mypreferences/d/profile-visibility`, its class siblings, the /m/
+    #     spelling, a query, a sub-path). Changing any of them is a write
+    #     HIS-OWN-SETTINGS-NOT-OUTWARD governs.
+    # The Sign in & security category beside it STAYS REFUSED: the ruling
+    # excludes a security surface by name, and the orchestrator declined its
+    # admission as a locator (2026-11-28). No other person is expected on the
+    # index; its first capture counts member links, and if it draws any it is
+    # people-gated, skeleton only.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/d/categories/profile-visibility/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before
@@ -3536,6 +3589,21 @@ _FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS: tuple[
     (
         re.compile(r"^https://www\.linkedin\.com/mynetwork/settings/manage-syncing/?$"),
         frozenset({"/settings/", "settings"}),
+    ),
+    # LANE ADMIT29 (2026-11-29) -- the second gate of each pair whose first
+    # gate is the matching LANE ADMIT29 line in `_ALLOWED_URL_PATTERNS`; the
+    # argument and the ruling basis are written there. Each entry excuses
+    # exactly the substrings its address trips, measured with the shipped
+    # tuple; the tuple itself is unchanged.
+    #
+    # His Visibility category page, tripping "/mypreferences/d/categories/"
+    # and "visibility" and nothing else.
+    (
+        re.compile(
+            r"^https://www\.linkedin\.com/mypreferences/d/categories/"
+            r"profile-visibility/?$"
+        ),
+        frozenset({"/mypreferences/d/categories/", "visibility"}),
     ),
 )
 
