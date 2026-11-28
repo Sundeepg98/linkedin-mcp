@@ -13974,3 +13974,28 @@ The lane's scratch tools (`_state/lane-scratch/hygiene28/`), each run for one ch
 cites, refusing a double cite), `correction_pairs.py` (every line behind a correction-guard pair, through
 the guard's own functions) and `mutants_resolver.py` (the fourteen mutants, the tool restored by sha256
 after every run).
+
+## 126. A LOCAL RUN IS SERIAL AND YIELDS TO A LIVE SESSION BY CONSTRUCTION, AND EVERY CI JOB IS BOUNDED BY ITS MEASURED TIME ON A RUNNER (hygiene29, 2026-11-29)
+
+Lane hygiene29 was a hygiene lane. It made pytest itself refuse a distributed local run and any local
+run while the main checkout's live-session flag is up, and it gave every `ci.yml` job a
+`timeout-minutes` set from durations read by run id. The record is `_audit/2026-11-29-hygiene29.md`.
+
+    A RULE THAT LIVES IN EACH LANE'S COMMAND HOLDS ONLY WHERE THAT LANE
+    REMEMBERS IT; ONE THAT LIVES IN THE TEST RUNNER HOLDS FOR EVERY RUN. A
+    BOUND IS READ FROM THE TIME A JOB HELD ITS RUNNER, BY RUN ID AND BY
+    ATTEMPT, NEVER FROM THE LATEST ATTEMPT ALONE.
+
+### 126.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/local_run_guard.py`, registered in `tests/conftest.py`, with `tests/test_local_run_guard.py` (20 tests on a real temp repository: a main checkout with a worktree nested inside it, the guard copied in, and a probe module that marks its own import) | the two violations of 2026-11-28 (a local `-n 4`, one of them during live session 14c-bis); against an empty guard, 12 failed; eleven mutants, one per rule, each killed by FAILED |
+| `.github/workflows/ci.yml`, `timeout-minutes` on all four jobs, with `tests/test_every_ci_job_has_a_timeout.py` (6 tests) | run 46159946074's attempt 1, where a Windows shard held its runner for 31.33 minutes until it was cancelled by hand; on master's `ci.yml`, 5 failed |
+
+### 126.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene29/`): `job_durations.py` (each job's time on its
+runner, by run id, every run's jobs saved once and read from disk) and `mutants_guard.py` (the eleven
+mutants, the guard restored by sha256 after every run). The attempt-1 read of run 46159946074 was one
+`gh api` call, and its output is kept in the same folder.
