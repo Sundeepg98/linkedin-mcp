@@ -1514,6 +1514,20 @@ group facet; session 11's member-group page, no group-scoped search control.
 Reopener: a capture that draws a group facet or a group-scoped search control.
 Row `M C70`: MEASURED-ABSENT, so it leaves the next-step table.
 
+### Q-SECURITY-CATEGORY-HIS-WORD -- the Sign in & security category, admitted only on his word
+
+Added 2026-11-29 by lane rejudge29, on the orchestrator's note of 02:2x IST. Row: `P N9`
+(the active-sessions list), whose page would be located through his Sign in & security
+category. The orchestrator's decision on lane admit-prep28's plan (2026-11-28 20:5x, quoted in
+`_audit/2026-11-29-admit29.md`) keeps that category EXCLUDED: READ-PAST-AN-ACT-SUBSTRING excludes
+security surfaces by name, and those pages carry his email addresses, phone, active sessions and
+two-step verification. Its reopener is his explicit word only, never asked proactively. The
+question is his alone: may the server admit the Sign in & security category, by name, for a read?
+It is not put to him. Until he gives that word the row holds here, and no wave proposes the
+admission again. Row `P N9`: next step this question, held. The five write rows the same category
+would locate (`P N4`, `P N6`, `P N7`, `P N8`, `P N11`) read `SIBLING:lane-S` on disk, not an
+admission, so they are not re-pointed here.
+
 ## 8. Preconditions and purposes
 
 PRECONDITION rows stay GAP; each waits on something he does not hold.
