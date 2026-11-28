@@ -10,9 +10,11 @@ module: a main checkout holding ``pytest.ini``, a ``tests/conftest.py`` that
 registers the guard the way this repository does, a COPY of the guard under test,
 and a probe test module, with a linked worktree NESTED INSIDE it at
 ``.claude/worktrees/lane`` (this box's layout). Each case runs ``python -m pytest``
-in a subprocess, in the main checkout or the worktree, with ``CI`` and
-``GITHUB_ACTIONS`` removed from its environment unless the case sets them, so the
-LOCAL behaviour is what is tested even when this file itself runs on CI.
+in a subprocess, in the main checkout or the worktree, with ``CI``,
+``GITHUB_ACTIONS`` and ``RUNNER_OS`` removed from its environment unless the case
+sets them, so the LOCAL behaviour is what is tested even when this file itself
+runs on CI. Only a real GitHub runner is exempt (lane hygiene30, 2026-11-29):
+``GITHUB_ACTIONS=true`` with ``RUNNER_OS`` set; bare ``CI`` is not.
 
 The probe module writes a marker file when it is IMPORTED. A refused run must
 leave no marker: the refusal comes before collection imports any test module.
@@ -37,11 +39,12 @@ import pytest
 
 GUARD = Path(__file__).resolve().parent / "local_run_guard.py"
 
-#: Variables the subprocess must not inherit: the CI markers (each case sets its
-#: own), pytest's and xdist's environment knobs, a PYTHONPATH that could import
-#: this repository's ``tests`` package instead of the temp one, and git's
-#: discovery redirects.
-_SCRUBBED = ("CI", "GITHUB_ACTIONS", "PYTEST_ADDOPTS", "PYTHONPATH",
+#: Variables the subprocess must not inherit: the runner markers (each case sets
+#: its own, and on CI an inherited RUNNER_OS would turn "GITHUB_ACTIONS alone"
+#: into a real runner), pytest's and xdist's environment knobs, a PYTHONPATH that
+#: could import this repository's ``tests`` package instead of the temp one, and
+#: git's discovery redirects.
+_SCRUBBED = ("CI", "GITHUB_ACTIONS", "RUNNER_OS", "PYTEST_ADDOPTS", "PYTHONPATH",
              "PYTEST_XDIST_WORKER", "PYTEST_XDIST_WORKER_COUNT", "PYTEST_XDIST_TESTRUNUID",
              "PYTEST_CURRENT_TEST", "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR",
              "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_CEILING_DIRECTORIES",
@@ -181,14 +184,27 @@ def test_n_0_is_serial_and_runs(tree):
     _ran(_run(tree, tree.main, "-n", "0"))
 
 
-@pytest.mark.parametrize("marker", ["CI", "GITHUB_ACTIONS"])
-def test_ci_lets_a_distributed_run_through(tree, marker):
-    _ran(_run(tree, tree.main, "-n", "2", **{marker: "true"}))
+#: What GitHub Actions sets on every runner (RUNNER_OS is Linux, Windows or macOS).
+_A_GITHUB_RUNNER = {"GITHUB_ACTIONS": "true", "RUNNER_OS": "Linux"}
+
+#: Markers short of a real runner (lane hygiene30, 2026-11-29). Bare CI is first:
+#: a lane can set CI=1 by habit, and a skip message once told lanes to.
+_SHORT_OF_A_RUNNER = {
+    "CI=true": {"CI": "true"},
+    "CI=1": {"CI": "1"},
+    "GITHUB_ACTIONS alone": {"GITHUB_ACTIONS": "true"},
+    "RUNNER_OS alone": {"RUNNER_OS": "Linux"},
+    "GITHUB_ACTIONS=false with RUNNER_OS": {"GITHUB_ACTIONS": "false", "RUNNER_OS": "Linux"},
+}
 
 
-@pytest.mark.parametrize("value", ["false", "0"])
-def test_a_ci_value_that_says_no_is_not_ci(tree, value):
-    _refused(_run(tree, tree.main, "-n", "2", CI=value), "LOCAL PYTEST IS SERIAL", tree)
+def test_a_github_runner_lets_a_distributed_run_through(tree):
+    _ran(_run(tree, tree.main, "-n", "2", **_A_GITHUB_RUNNER))
+
+
+@pytest.mark.parametrize("markers", list(_SHORT_OF_A_RUNNER.values()), ids=list(_SHORT_OF_A_RUNNER))
+def test_a_marker_short_of_a_github_runner_is_no_exemption(tree, markers):
+    _refused(_run(tree, tree.main, "-n", "2", **markers), "LOCAL PYTEST IS SERIAL", tree)
 
 
 # ---------------------------------------------------------------------------
@@ -213,9 +229,14 @@ def test_a_flag_that_is_not_the_main_checkouts_is_not_read(tree, decoy):
     _ran(_run(tree, tree.wt))
 
 
-def test_ci_lets_a_run_through_a_live_session(tree):
+def test_a_github_runner_lets_a_run_through_a_live_session(tree):
     _raise(tree.main / "_state" / "LIVE_SESSION_ON")
-    _ran(_run(tree, tree.wt, CI="true"))
+    _ran(_run(tree, tree.wt, **_A_GITHUB_RUNNER))
+
+
+def test_ci_1_does_not_lift_the_live_session_rule(tree):
+    _raise(tree.main / "_state" / "LIVE_SESSION_ON")
+    _refused(_run(tree, tree.wt, CI="1"), "A LIVE SESSION IS ON", tree)
 
 
 def test_a_run_stops_before_its_next_test_when_the_flag_goes_up(tree):

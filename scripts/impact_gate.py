@@ -238,12 +238,6 @@ _GLOBAL_TRIGGERS = (
 #: avoid.
 _FULL_SUITE_AT_FRACTION = 0.45
 
-#: Plans at or above this many files run under xdist. Taken from the boundary
-#: gate's MEASURED threshold rather than re-guessed: xdist pays a fixed
-#: per-worker startup that loses on small plans (31.74s at ``-n 8`` against
-#: 26.10s serial on one 29-test file, 2026-09-19).
-_PARALLEL_FILE_THRESHOLD = 5
-
 #: Where the suite-size denominator is cached, with the commit it was taken at
 #: so a reader can tell whether it still means anything.
 _SUITE_SIZE_CACHE = Path(__file__).resolve().parent / "impact_gate_suite_size.json"
@@ -1843,30 +1837,19 @@ def run_plan(
     skips: list[str] = []
     for node in (deselect or ()):
         skips += ["--deselect", node]
-    parallel: list[str] = []
-    if full or len(plan) >= _PARALLEL_FILE_THRESHOLD:
-        # ``--dist loadfile`` KEEPS EACH FILE ON ONE WORKER. These files carry
-        # module-level state and frozen captures; splitting one across workers
-        # is an isolation change, and an isolation change that alters a verdict
-        # is reporting on the isolation rather than on the code.
-        parallel = ["-n", "auto", "--dist", "loadfile"]
+    # SERIAL, ONCE (lane hygiene30, 2026-11-29). This asked for ``-n auto --dist
+    # loadfile`` from five files, and retried serially on a failed start. Local
+    # runs are serial by the standing rules, and tests/local_run_guard.py refuses
+    # every local -n with exit 4, so the parallel attempt could only be refused
+    # and then retried, after a message blaming a missing plugin. The full suite
+    # and every parallel run belong on lane CI. Held by
+    # tests/test_the_local_gates_run_serially.py.
     started = time.monotonic()
     proc = subprocess.run(
         [str(PYTHON), "-m", "pytest", *targets, "-q", "-p", "no:randomly",
-         "--tb=line", *skips, *parallel],
+         "--tb=line", *skips],
         cwd=REPO, capture_output=True, text=True, encoding="utf-8",
     )
-    if parallel and proc.returncode not in (0, 1):
-        # A MISSING PLUGIN MUST NOT BECOME A REFUSAL, and it must not become a
-        # silent one either.
-        print("impact-gate: parallel run failed to start "
-              f"(exit {proc.returncode}); RETRYING SERIALLY.", file=sys.stderr)
-        started = time.monotonic()
-        proc = subprocess.run(
-            [str(PYTHON), "-m", "pytest", *targets, "-q", "-p", "no:randomly",
-             "--tb=line", *skips],
-            cwd=REPO, capture_output=True, text=True, encoding="utf-8",
-        )
     return proc.returncode, proc.stdout, time.monotonic() - started
 
 
