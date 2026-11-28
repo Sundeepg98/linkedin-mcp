@@ -27,9 +27,9 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 323 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 283 |
-| distinct dates | 24 |
+| audit documents git tracks under `_audit` | 324 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 284 |
+| distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 134 |
 | `CORRECTED BY:` marker lines | 134 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 116 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 205 |
+| documents no correction marker touches at all | 206 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2015,6 +2015,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-28 | [2026-11-28-census-calls.md](2026-11-28-census-calls.md) | Lane census-calls28 (lane A): the census calls, no code |  |
 | 2026-11-28 | [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md) | Lane hygiene28: the reachable row's pattern count, a resolver that edits only the tree it runs in, and the facet-key cites |  |
 | 2026-11-28 | [2026-11-28-live-runner-checks-on-ci.md](2026-11-28-live-runner-checks-on-ci.md) | Live-runner checks on CI (lane ci-checks28, 2026-11-28) |  |
+| 2026-11-29 | [2026-11-29-admit29.md](2026-11-29-admit29.md) | Lane admit29, 2026-11-29: lane admit-prep28's admissions as ruled -- the Visibility category, five ads pages, his data-and-activity page and his purchase history; the hashtag page held by a test |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
 
