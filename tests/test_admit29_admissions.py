@@ -116,6 +116,8 @@ VISIBILITY = f"{B}{CATEGORIES}profile-visibility/"
 ADS = f"{B}/mypreferences/m/settings/"
 SETTINGS_PAIR = frozenset({"/settings/", "settings"})
 
+DATA_AND_ACTIVITY = f"{B}/mypreferences/m/manage-data-and-activity/"
+
 
 def _ads_siblings(word: str, later: Sibling) -> tuple:
     """Every ads page's siblings, each gate MEASURED on the shipped tuple
@@ -232,6 +234,31 @@ ADMISSIONS = (
             "ads-by-age",
             Sibling(f"{ADS}ads-by-gender/", "/settings/",
                     "the row's other page, LATER (after the first five's captures)"),
+        ),
+    ),
+    # HIS DATA-AND-ACTIVITY PAGE (census J 87), drawn on his Data privacy
+    # category page beside the two settings7 admitted (its label not measured
+    # in the tracked copy). It trips no forbidden substring: allowlist silence
+    # alone, so no exemption.
+    Admission(
+        key="manage-data-and-activity",
+        rows=("J 87",),
+        address=DATA_AND_ACTIVITY,
+        drawn=(Drawn(PRIVACY_WORDS, 1, None),),
+        siblings=(
+            Sibling(DATA_AND_ACTIVITY + "?x=1", None, "a query"),
+            Sibling(DATA_AND_ACTIVITY + "expressed-interest/", None,
+                    "a sub-path: a record the page may draw is the capture's to spell"),
+            Sibling(DATA_AND_ACTIVITY.rstrip("/") + "x/", None, "a longer leaf"),
+            Sibling(f"{B}/mypreferences/m/Manage-Data-And-Activity/", None, "another case"),
+            Sibling(f"{B}/mypreferences/d/manage-data-and-activity/", None,
+                    "the /d/ tree's spelling, which nothing draws"),
+            Sibling(f"{ADS}manage-data-and-activity/", "/settings/", "the settings tree's spelling"),
+            Sibling(f"{B}/mypreferences/m/demographic-info/", None,
+                    "its neighbour on the same category page, sensitive self-identification"),
+            Sibling(DATA_AND_ACTIVITY + "../close-accounts", "/close-accounts",
+                    "a traversal onto the account-ending address"),
+            Sibling(f"{B}/psettings/data-and-activity", "/psettings/", "the legacy namespace"),
         ),
     ),
 )

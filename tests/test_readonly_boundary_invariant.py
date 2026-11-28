@@ -2155,7 +2155,12 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # 69e70b3451bb62ff until lane admit29's next admission (2026-11-29): one anchored line, P P14's first ads
     # setting page, /mypreferences/m/settings/ads-by-age/, paired with one
     # exemption below; the same attribution (115 entries).
-    "_ALLOWED_URL_PATTERNS": "b24262046d276687",
+    # b24262046d276687 until lane admit29's seventh admission (2026-11-29): one
+    # anchored line, his data-and-activity page,
+    # /mypreferences/m/manage-data-and-activity/, allowlist silence alone and
+    # no exemption, so ONLY this key moved (17 of 18 byte-identical; HEAD
+    # hashing to the prior pins on every key; 116 entries).
+    "_ALLOWED_URL_PATTERNS": "d9e83ac57d68f8ba",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.

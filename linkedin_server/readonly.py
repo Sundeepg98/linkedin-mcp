@@ -3077,6 +3077,21 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-personalization/?$"),
     # P P14, the Activity and inferred data section: `ads-by-age`.
     re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-by-age/?$"),
+    # ----------------------------------------------------------------------
+    # His data-and-activity page (census J 87, "Delete the expressed-interest
+    # activity record"), drawn on session 12's capture of his Data privacy
+    # category page (load 10; `tests/fixtures/live12/privacy_words.html`, its
+    # path words by keyed shape, its label not measured), beside the search
+    # history and data-download pages lane settings7 admitted the same way.
+    # It trips no forbidden substring: refused by allowlist silence alone
+    # until now (READ-PAST-AN-ACT-SUBSTRING's second clause), so no
+    # exemption. Whether the page draws the expressed-interest record is the
+    # capture's to say; deleting it is a write of the destruction class
+    # (OUTWARD-CLASSES-BUILT-BEHIND-GRANTS), a WriteSpec of its own behind
+    # the grant, and the press gate refuses every control here. The `/d/`
+    # spelling, the settings tree's, a query, a sub-path and its sensitive
+    # neighbour `/mypreferences/m/demographic-info/` stay refused.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/manage-data-and-activity/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before

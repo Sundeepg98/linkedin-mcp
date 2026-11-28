@@ -127,8 +127,12 @@ ADMISSIONS = (
             Sibling(f"{B}/jobs/search-history/", None,
                     "the jobs search history, J 18's priced address, still refused"),
             Sibling(f"{B}/psettings/search-history", "/psettings/", "the legacy namespace"),
-            Sibling(f"{B}/mypreferences/m/manage-data-and-activity/", None,
-                    "its neighbour on the same heading, not admitted here"),
+            # Its neighbour manage-data-and-activity stood here until
+            # 2026-11-29, when lane admit29 admitted that one page by name;
+            # another neighbour on the same category page, still refused,
+            # stands in.
+            Sibling(f"{B}/mypreferences/m/demographic-info/", None,
+                    "a neighbour on the same category page, still refused"),
         ),
     ),
     Admission(
