@@ -14104,3 +14104,36 @@ record is `_audit/2026-11-29-hygiene30.md`.
 The lane's scratch tools (`_state/lane-scratch/hygiene30/`): `mutants_guard.py` (hygiene29's runner, with the
 exemption mutants N1 to N4 added) and `mutants_nav_gate.py` (the gate's three mutants), each restoring its
 target by sha256 after every run.
+
+## 128. A GATE THAT CANNOT BE TOLD FROM A HUNG ONE GETS ROUTED AROUND; A SPEED-UP IS AN EQUIVALENCE, HELD ON EVERY FILE; A COLD CACHE IS MADE, NOT FOUND (hygiene31, 2026-11-29)
+
+Lane hygiene31 made `scripts/impact_gate.py --plan-only` name its phase at least every 8 s and plan 27-46%
+faster, with the same plan, after it printed nothing in 115 s, twice, on a busy box. The record is
+`_audit/2026-11-29-hygiene31.md`.
+
+    A SILENT GATE IS ROUTED AROUND, AND THE HAND-PICKED SET IT LEAVES IS THE
+    NAME-COUPLING TRAP. A SPEED-UP THAT MAY NOT CHANGE A VERDICT SHIPS WITH
+    THE OLD READING BESIDE THE NEW ONE, COMPARED ON EVERY FILE AND ON A
+    PLANTED CASE OF EVERY SHAPE THE CORPUS LACKS.
+
+### 128.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_impact_gate_plans_fast_and_aloud.py` (11), holding `_statements` and `_STATEMENT_LISTS` against a full `ast.walk` reading (every python file, and a planted module nesting imports and docstrings in every kind of statement body), every `data_tokens` pattern's literal inside every match it makes, with `_found` answering as `search` does, and `Progress`: it names the phase while the gate is quiet, waits for a quiet interval, and a whole plan opens with a line | against master's gate, 11 failed (0 errors); ten mutants (each statement list dropped, a wrong literal, the literal test inverted, the heartbeat never beating, beating while the gate talks, naming no phase, no opening line), each killed by FAILED. Three of the four walk mutants are caught only by the planted module |
+
+### 128.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene31/`):
+
+- `measure_plan.py`: a plan in process, with wall and CPU seconds, the box's busy share, every open and
+  every subprocess, and an optional profile or open-dump.
+- `ab.sh`: master's gate and this one, back to back, with the plans compared.
+- `make_cold.py` and `cold_ab.sh`: cold runs without admin. Reading a file past the cache
+  (`FILE_FLAG_NO_BUFFERING`) drops its cached pages. Control: 932 files read in 0.10 s before, 10.19 s after,
+  0.09 s once more.
+- `cold_reads.py` and `buffered_read.py`: the cold-read floor, serial and on 8 threads.
+- `mutants_gate.py` (ten mutants) and `red_on_master.py`: each restores the gate by sha256.
+- `ident31.py`: the scoped identity test.
+- `chunks31.py`: a long test file in capped slices.
+- `apply_round2.py`: this lane's edits, each asserted on its anchor.
