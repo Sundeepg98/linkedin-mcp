@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 332 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 292 |
+| audit documents git tracks under `_audit` | 333 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 293 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 135 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 118 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 212 |
+| documents no correction marker touches at all | 213 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2033,6 +2033,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-28 | [2026-11-28-live-runner-checks-on-ci.md](2026-11-28-live-runner-checks-on-ci.md) | Live-runner checks on CI (lane ci-checks28, 2026-11-28) |  |
 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | Rulings of 2026-11-28 on the census re-judge, registered by lane rejudge29 |  |
 | 2026-11-29 | [2026-11-29-admit29.md](2026-11-29-admit29.md) | Lane admit29, 2026-11-29: lane admit-prep28's admissions as ruled -- the Visibility category, five ads pages, his data-and-activity page and his purchase history; the hashtag page held by a test |  |
+| 2026-11-29 | [2026-11-29-bank15.md](2026-11-29-bank15.md) | Lane bank15: the live fires of 14c-ter, 14c-quater and session 15, judged against the census |  |
 | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md) | Lane build30, 2026-11-29: the companies search reader (N 104), the AI-generation module's address half, and the rewrite wait in his own profile read |  |
 | 2026-11-29 | [2026-11-29-build31.md](2026-11-29-build31.md) | Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire |  |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
