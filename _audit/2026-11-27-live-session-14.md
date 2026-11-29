@@ -4888,6 +4888,135 @@ pin. The runner and its kit are gitignored. After it:
 
 The ids are in the READY message. **HOLD** for the cold review and the GO.
 
+### 20.8 r7: Person A's read (built, red first, PARKED by the GO; not run in session 16)
+
+**THE ORDER:** `_TEAM_LEAD_PERSON_A_CONNECTIONS.md` (16:47), read whole,
+copied to the notes folder, and deleted as the ack (16:57, by the folder's
+time). It replaces the search of 20.4 with the shipped
+`linkedin_connections`. No search and no keyword go to LinkedIn, so the
+keyword veto is not involved. Nothing about item 1 fires: this is a read
+and a local match only.
+
+**r7** is r6 plus ONE read line, kept as `runner_s14c_r7.py`, sha256
+`a070011f499ef7a8`. **It is PARKED and was NOT run:** review16 ended at 17:10,
+before this delta's note existed, so the session-16 GO put r6 back as
+`runner_s14c.py` before the sitting (21, FIRST; C8). It was installed from
+17:16:36 to 17:25 only, for the re-certification below. It is built from r6 by
+`patch_s14c_r7.py` (`a59d160d651d3e44`), 4 anchored edits, each occurring
+once.
+- **Its reach, by AST** (`ast_delta_s14c.py`, r6 to r7): 3 definitions
+  changed, the module docstring, `PHASES` and `RUNNERS` (one entry each);
+  12 added; 0 removed. Every r6 function is byte for byte the same.
+- **S1 holds:** one typing site, no file-setting site, one `BROWSER.goto`
+  site.
+
+**`connections_read`**, step by step:
+1. It reads the identity key's `operator_named_live_targets` entries whose
+   sha256 begins with one of the two prefixes pinned in r7. These are the
+   two entries added at 20:42 on 11-28, measured against the key's own
+   backups. A key without both is refused before any load.
+2. It fires the shipped `linkedin_connections`, at the tool's own maximum
+   row count (100) and with no other argument.
+3. It matches the rows LOCALLY:
+   - **exact**: the name equals the full form, after case, diacritics and
+     spacing are folded;
+   - **fuzzy** (a speech-transcribed spelling, a middle word, a suffix):
+     the name's ratio against the full form is at least 0.85, or every
+     word of the full form has a word of the name at 0.8 or more;
+   - the one-word entry, alone, matches only a one-word name, and only
+     fuzzily. Alone it is one word of a name, which strangers share.
+4. It writes every row (name, headline, link, and each row's mark) to
+   live17's gitignored `person_a_rows.json`, and nowhere else.
+5. The record keeps counts, closed words, the verdict and the link's
+   sha256 prefix: 12 hex over the canonical form
+   `https://www.linkedin.com/in/<slug>/`.
+
+**The verdict, by the lead's `_TEAM_LEAD_PERSON_A_CONFIRM.md`:**
+- **CONFIRMED** only when EXACTLY ONE row matches, and either:
+  - it is exact, and her link, where one is on record, equals the row's;
+  - or it is fuzzy, and her link IS on record and equals the row's.
+- **NOT CONFIRMED** otherwise, with its reason: absent from page 1, more
+  than one candidate, a fuzzy-only match with no (b), or the link on record
+  differs.
+- A refusal by the tool, or rows not read on the admitted address, read
+  NOT CONFIRMED, and no row is written.
+
+**Two named differences from the order:**
+- **2 loads, not 1.** The tool reads the invitation badge off his feed
+  first, then loads the connections page and reads the badge again off its
+  own nav (its code: `FEED_URL`, then `CONNECTIONS_URL`; `pages_loaded` 2).
+  That is still within the first note's "at most 2 loads".
+- **The row count is the tool's maximum**, so "absent from page 1" means
+  the whole first render of the one page. On 2026-10-10 the same page drew
+  9 rows, his newest connections (the live lane's session 7).
+
+**(b), measured (DERIVED):** no record of HER link exists.
+- The 2026-10-10 approved connection is the endorse-and-withdraw target the
+  operator approved at 16:03 that day (session 10, its item 4). The ask
+  offered that connection for item 1, and Person A is another person: her
+  entries are new in the key at 20:42 on 11-28, while that target's
+  spelling sits among the older entries (session 7 searched it at key
+  position 6).
+- The key's backups show that no class changed between 2026-09-28 and
+  11-28 20:42 except her two entries, so the key holds no link of hers. No
+  ledger records one.
+- So (b) reads `not_on_record`. Only an exact single match can CONFIRM, and
+  a fuzzy-only match reads NOT CONFIRMED.
+- If the orchestrator holds her link, it goes into live17's gitignored
+  `person_a_known_link.json` (`{"link": ...}`), and (b) is then checked.
+
+**Red first** (VERIFIED, check mode, slice r7, kept as `gate_checks_s14c_r7.py`,
+`deedcbf53bcafb81`; the installed gate is r6's again). Every name, headline, link and id is synthetic, and
+the gate points the runner's key path at its own file.
+
+| check | what it asks | r6 | r7 |
+|---|---|---|---|
+| R7l | control: the shipped tool's rows come back under `results`, each with a name and a `profile` link, from the shipped `shape` code itself | pass | pass |
+| R7a | the line: 2 loads, 0 searches, no items, the tool's maximum row count | **red** | pass |
+| R7b | the key reader picks exactly the pinned entries, in the key's order | **red** | pass |
+| R7c | names folded for case, diacritics and spacing | **red** | pass |
+| R7d | the match rules, 10 names: exact, fuzzy, and a shared word alone none | **red** | pass |
+| R7e | the CONFIRM rule over 9 cases | **red** | pass |
+| R7f | end to end: only `limit=100` passed, 2 page loads, 0 searches, 3 rows to the gitignored file, CONFIRMED, and no name, headline or link in the record or the printed lines | **red** | pass |
+| R7g | a refusal (the badge moved): NOT CONFIRMED, `badge_moved`, no row written | **red** | pass |
+| R7h | rows not read on the admitted address: NOT CONFIRMED, no row written | **red** | pass |
+| R7i | a key without both entries: refused before any load, the tool never called | **red** | pass |
+| R7j | a fuzzy-only match with her link on record: CONFIRMED; another link: NOT | **red** | pass |
+
+- r6 passes 1 of 11, the control. r7 passes 11 of 11.
+- **Five mutants, each caught** (`s16/mutants_r7.py`, disposable):
+
+  | mutant | turned red |
+  |---|---|
+  | the one-word entry matches as a whole word | R7d, R7e, R7f |
+  | the rows read from `rows`, the refusal's key, not `results` | R7f, R7j |
+  | the record carries the first row's name | R7f |
+  | a fuzzy match confirms without (b) | R7e |
+  | a keyword goes to the tool | R7f |
+
+**Every check set, re-certified on the INSTALLED r7** (check mode, 17:17 to
+17:24, in waves of at most four):
+
+| set | r7 |
+|---|---|
+| the gate, slices r7, r6, r5 | 11 of 11; 14 of 14; 34 of 34 |
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29 | 30 of 30; 13 of 13 |
+| the close set | 31 of 31 (red class 24 of 24, controls 7 of 7) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1, and K9's code 6 of 6 |
+| the tabs checks | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the same 3 as 20.3 read the E5 veto by `s16/entry_e5_s16.py` |
+
+live17's ledger, proof, tallies and last press are identical by sha256 to
+their preserved copy, so no refusal made or changed any of them.
+
+**Not run in session 16 (C8).** The GO keeps r7 for session 17's ONE r7
+delta and its own cold review, after route (a), with the no-skeleton P N32
+and P P14 lines and review16's findings B, C, F and G. The delta note is
+the runner's `s16/notes/delta-r7-2026-11-29.md`. As a step it would cost at
+most 2 loads and 0 searches.
+
 ## 21. Live session 16, the run (2026-11-29, unattended, on a quiet box)
 
 **Run by `live14b`**, on r6 and the live17 pins of 16:31:51 (head
@@ -5108,12 +5237,15 @@ from this record:
 - **Master:** `beacd979`, already this branch's base, so there is nothing to
   merge. It is read again before the push.
 - **The first commit** is this record.
-- **THE HEAD** is the commit after it. It holds the six queue cells (21.6)
-  and INSTRUMENTS 133.
+- **The second** holds the six queue cells (21.6) and INSTRUMENTS 133.
+- **THE HEAD** is the third. Lane CI on the second read one NEW unresolvable
+  citation: 21's FIRST cited the READY head in an at-slot, and master holds
+  that commit only after the merge. THE HEAD rewords that one sentence.
 
 The derived views reach a fixed point, and `census_completion --check`
-holds every pin. Lane CI runs on THE HEAD and is read by sha, the full
-matrix too.
+holds every pin. Lane CI on THE HEAD is green by sha: the push run, and the
+full matrix of 3 cells by 6 shards, 21 jobs. This paragraph was corrected
+after the FINAL, in the next prep's commit.
 
 ## Lessons (for the orchestrator to harvest)
 
@@ -5301,4 +5433,13 @@ matrix too.
     both files byte for byte before the verifier could read True (21). Build
     a delta in its own files, and install it only once the review that
     covers it has read it.
+38. **A tool's refusal and its success can name their rows differently.**
+    `linkedin_connections` refuses with `rows: []` but answers through
+    `shape.envelope`, which puts the rows under `results`. r7's first
+    draft read `rows`, so on every success it would have read 0 rows and
+    answered "absent from page 1": a NOT CONFIRMED with no error (20.8).
+    Reading the code that builds the success caught it before any check
+    ran. R7l now pins that shape from the shipped code, and a mutant shows
+    R7f catches the old read. Read a tool's answer shape from the code that
+    builds the success, never from the shape of its refusal.
 
