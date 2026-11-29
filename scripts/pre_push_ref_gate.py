@@ -53,12 +53,17 @@ A DELETE of a ``ci/`` ref, alone in its push, is allowed: it publishes nothing,
 and it is how ``lane_ci.py clean`` tidies up. Every other delete is still
 refused and named.
 
-WHAT IT IS NOT. Still not a purity check on master's own pushes: the master
-path runs no sweep and loads no wordlist, so it works on a machine with no key
-(and a CI runner has none). The sweeps for that are
+WHAT IT IS NOT. Still not an exact-value check on master's own pushes: the
+master path runs no exact sweep and never NEEDS the wordlist, so it works on a
+machine with no key (and a CI runner has none). The sweeps for that are
 ``sweep_tracked_for_identity.py`` (the working tree) and
 ``sweep_blobs_for_identity.py`` (a commit range). For ``ci/`` the sweep is part
 of the decision because no human reads a lane's range before it goes out.
+
+THE DIGEST CLAUSE (lane identity-i8, 2026-11-30) runs on master AND ci/: what a
+push would newly publish, against what the remote already has, read for a hex
+run that begins a digest of a key value. With no key it says so and allows.
+See the block above ``digest_clause``.
 
 MEASURED 2026-09-21, so the threat model is stated rather than assumed:
 ``origin`` already serves 13 refs besides master, of which ``ci-offload`` is an
@@ -232,12 +237,91 @@ def _sweep(rev_range: str) -> tuple[int, str]:
         return 2, f"cannot name the pushing repository's git dir ({err})"
     with _pinned_git_dir(git_dir), contextlib.redirect_stdout(sys.stderr):
         try:
-            rc = sweep.main(["sweep_blobs_for_identity.py", rev_range])
+            # digests=False: the DIGEST CLAUSE below judges digests over the
+            # objects NEW to the remote, once, for every ref that goes out;
+            # this sweep's exact half keeps its own range, unchanged.
+            rc = sweep.main(["sweep_blobs_for_identity.py", rev_range], digests=False)
         except SystemExit as exc:  # load_wordlist() exits when the key is absent
             code = exc.code if isinstance(exc.code, int) else 2
             return (code or 2), ("the identity wordlist did not load, so the "
                                  "sweep never ran")
     return rc, ""
+
+
+# ---------------------------------------------------------------------------
+# THE DIGEST CLAUSE (lane identity-i8, 2026-11-30)
+# ---------------------------------------------------------------------------
+#: WHY. M2, 2026-11-29: an unkeyed sha256 prefix of a real person's name rode
+#: a lane's record to a public ci/ ref. Clause 2's sweep matched spellings, and
+#: a digest has none. This clause reads what a push would NEWLY publish --
+#: ``git rev-list --objects <sha> --not --remotes=<remote> [<remote sha>]``,
+#: judged against what the remote already has -- for a hex run that begins a
+#: digest of a key value: blob content, new path names, and commit and tag
+#: text. It runs for MASTER as well as ci/, so a commit made with
+#: ``--no-verify`` or in another clone still cannot leave carrying one.
+#:
+#: IT NEVER DEPENDS ON THE KEY. With no key (a fresh clone, a CI runner) it
+#: says so and allows, so the master path keeps working where it always did;
+#: clause 2 still refuses a ci/ push there, as before. A hit, or a reading that
+#: could not finish, refuses -- and the ref override does NOT lift it: that
+#: override is named for refs, and this is content. The bypass for a human who
+#: has checked by hand is the one every hook has: ``git push --no-verify``.
+
+
+def _digest_sweep(rev_args: list[str]) -> tuple[int, list[str]]:
+    """The SHIPPED digest clause over ``rev_args``, never a copy."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import sweep_blobs_for_identity as sweep  # noqa: PLC0415
+    except SystemExit as exc:
+        return 2, [f"digest clause: the sweep could not be imported ({exc})"]
+    except Exception as exc:  # noqa: BLE001 -- any import failure refuses
+        return 2, [f"digest clause: the sweep could not be imported ({type(exc).__name__})"]
+    rc_dir, git_dir, err = _git("rev-parse", "--absolute-git-dir")
+    if rc_dir != 0 or not git_dir:
+        return 2, [f"digest clause: cannot name the pushing repository's git dir ({err})"]
+    with _pinned_git_dir(git_dir):
+        try:
+            return sweep.digest_sweep_new_objects(rev_args)
+        except SystemExit as exc:
+            return 2, [f"digest clause: the sweep exited mid-run ({exc.code})"]
+        except Exception as exc:  # noqa: BLE001 -- a reading that did not finish
+            return 2, [f"digest clause: the sweep raised {type(exc).__name__}"]
+
+
+def digest_clause(rows: list[str], remote: str) -> tuple[list[tuple[str, str]], list[str]]:
+    """(refusals as (remote ref, why), report lines) over the given ref lines.
+
+    The caller passes only the lines that would actually go out, so a refused
+    ``--all`` costs no digest reading. A delete publishes nothing and is not
+    read; an unparsed line is refused by ``verdicts()`` already.
+    """
+    refusals: list[tuple[str, str]] = []
+    report: list[str] = []
+    for line in rows:
+        parts = line.split()
+        if len(parts) != 4 or parts[1] == ZERO:
+            continue
+        _local_ref, local_sha, remote_ref, remote_sha = parts
+        rev_args = [local_sha, "--not", f"--remotes={remote}"]
+        if remote_sha != ZERO:
+            rc, kind, _err = _git("cat-file", "-t", remote_sha)
+            if rc == 0 and kind == "commit":
+                rev_args.append(remote_sha)
+        code, said = _digest_sweep(rev_args)
+        report.append(f"    {remote_ref}:")
+        report.extend(f"      {text.strip()}" if not text.startswith("  ") else f"    {text}"
+                      for text in said)
+        if code == 1:
+            refusals.append((remote_ref, "it would newly publish a DIGEST PREFIX of a "
+                                         "known-real identity value (listed above, spans "
+                                         "masked)"))
+        elif code not in (0, 3):
+            refusals.append((remote_ref, "the digest clause could not finish its reading "
+                                         "-- 2 never means clean"))
+    return refusals, report
 
 
 def git_ci_check(sha: str, *, sweep: bool = True) -> list[str]:
@@ -291,6 +375,37 @@ def main(argv: list[str]) -> int:
 
     results = verdicts(lines, remote=remote, ci_check=git_ci_check)
     refused = [r for r in results if r[0] == "REFUSE"]
+
+    # THE DIGEST CLAUSE, over every line that would actually go out: those the
+    # ref policy allows, and under the override all of them. verdicts() makes
+    # exactly one verdict per non-blank line, in order, so the two zip.
+    rows = [raw.strip() for raw in lines if raw.strip()]
+    override = os.environ.get(OVERRIDE_ENV) == "1"
+    going = [row for row, (verdict, _r, _w) in zip(rows, results)
+             if verdict == "ALLOW" or override]
+    digest_refused, digest_report = digest_clause(going, remote)
+    if digest_report:
+        print("pre-push: the digest clause read what each ref would newly publish:",
+              file=sys.stderr)
+        for text in digest_report:
+            print(text, file=sys.stderr)
+    if digest_refused:
+        print("", file=sys.stderr)
+        print(f"PUSH REFUSED: {len(digest_refused)} ref(s) would publish a digest "
+              "of a known-real identity value, or could not be read for one.",
+              file=sys.stderr)
+        print("", file=sys.stderr)
+        for ref, why in digest_refused:
+            print(f"    {ref}", file=sys.stderr)
+            print(f"        {why}", file=sys.stderr)
+        print("", file=sys.stderr)
+        print("A digest of a name names the person (review17c, M2): rewrite the "
+              "commit that", file=sys.stderr)
+        print("added it before it leaves this machine. " + OVERRIDE_ENV + " does not "
+              "lift this", file=sys.stderr)
+        print("refusal: it is a ref override, and this is content.", file=sys.stderr)
+        print("", file=sys.stderr)
+        return 1
 
     # SAY WHAT WAS SEEN, ALWAYS -- on the allow path too. A gate that prints
     # only when it fires cannot be distinguished from one that never ran.

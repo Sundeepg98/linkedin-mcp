@@ -406,3 +406,115 @@ def test_the_blob_sweep_leaves_digests_to_a_caller_that_asks(
     sweep = _blob_sweep(repo.root, monkeypatch)
     assert sweep.main(["prog", f"{repo.base}..{tip}"], digests=False) == 0
     assert "digests: not run here" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------
+# E. The pre-push gate: what a push would NEWLY publish
+# ---------------------------------------------------------------------------
+
+
+def _push(repo: Repo, lines: list[str], monkeypatch, capsys, remote: str = "origin"):
+    gate = _load("pre_push_ref_gate", "_pre_push_digest")
+    monkeypatch.chdir(repo.root)
+    monkeypatch.setattr(sys, "stdin", io.StringIO("".join(f"{x}\n" for x in lines)))
+    rc = gate.main(["pre-push", remote, "fixture-remote-url"])
+    captured = capsys.readouterr()
+    return rc, captured.out + captured.err
+
+
+def _line(local_ref: str, sha: str, remote_ref: str, remote_sha: str = ZERO) -> str:
+    return f"{local_ref} {sha} {remote_ref} {remote_sha}"
+
+
+def test_a_master_push_carrying_a_digest_is_refused(key, tmp_path, monkeypatch, capsys):
+    """Made with --no-verify, as a commit made elsewhere would be."""
+    repo = Repo(tmp_path / "work")
+    token = _token(12)
+    sha = repo.commit({"notes.md": f"as its record says (`{token}`)\n"})
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 1, said
+    assert "DIGEST PREFIX" in said and f"notes.md:1  [{CLASS}]" in said, said
+    assert token not in said, "the gate printed the digest"
+
+
+def test_a_ci_push_carrying_a_digest_is_refused(key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    repo.git("checkout", "-q", "-B", "lane", repo.base)
+    token = _token(form="part", algorithm="sha1")
+    sha = repo.commit({"notes.md": f"x {token} y\n"})
+    rc, said = _push(repo, [_line("refs/heads/lane", sha, "refs/heads/ci/lane")],
+                     monkeypatch, capsys)
+    assert rc == 1, said
+    assert "DIGEST PREFIX" in said, said
+    assert token not in said, said
+
+
+def test_a_digest_only_in_a_commit_message_is_refused(key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    token = _token(12, "line", "sha256")
+    sha = repo.commit({"notes.md": "a clean line\n"}, message=f"record: pinned {token}")
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 1, said
+    assert "(commit)" in said, said
+    assert token not in said, said
+
+
+def test_a_digest_only_in_a_new_path_name_is_refused(key, tmp_path, monkeypatch, capsys):
+    """An IDENTICAL blob under a new name makes no new blob, only a new tree."""
+    repo = Repo(tmp_path / "work")
+    token = _token(12, "joined", "md5")
+    repo.git("mv", "base.txt", f"base-{token}.txt")
+    repo.git("commit", "-q", "--no-verify", "-m", "rename")
+    sha = repo.git("rev-parse", "HEAD")
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 1, said
+    assert "(a name in this tree)" in said, said
+    assert token not in said, said
+
+
+def test_a_digest_the_remote_already_has_is_not_refused_again(
+        key, tmp_path, monkeypatch, capsys):
+    """Judged against what the remote already has: an unchanged old blob is
+    not newly published by a push that carries it forward."""
+    token = _token(12)
+    repo = Repo(tmp_path / "work", {"old.md": f"already public: {token}\n"})
+    sha = repo.commit({"new.md": "a clean new line\n"})
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 0, said
+    assert "0 hits" in said, said
+
+
+def test_the_ref_override_does_not_lift_a_digest_refusal(key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    sha = repo.commit({"notes.md": f"x {_token(12)}\n"})
+    monkeypatch.setenv("LINKEDIN_MCP_ALLOW_ANY_REF", "1")
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 1, said
+    assert "does not lift" in said, said
+
+
+def test_a_clean_master_push_is_allowed_and_says_what_it_read(
+        key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    sha = repo.commit({"notes.md": f"cites {repo.base}\n"})
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 0, said
+    assert "new object(s) read" in said and "0 hits" in said, said
+
+
+def test_with_no_key_a_master_push_is_allowed_and_says_so(key, tmp_path, monkeypatch, capsys):
+    """The master path must never DEPEND on the key: a fresh clone or a CI
+    runner has none, and the orchestrator pushes master."""
+    monkeypatch.setattr(_tracked_by_name(), "KEY_PATH", tmp_path / "no_such_key.json")
+    repo = Repo(tmp_path / "work")
+    sha = repo.commit({"notes.md": "clean\n"})
+    rc, said = _push(repo, [_line("refs/heads/master", sha, "refs/heads/master", repo.base)],
+                     monkeypatch, capsys)
+    assert rc == 0, said
+    assert "key is absent" in said, said

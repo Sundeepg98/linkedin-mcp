@@ -176,6 +176,11 @@ class _BlobReader:
         self._err = None
 
     def read(self, sha: str) -> str:
+        return _as_text(self.read_raw(sha, b"blob"))
+
+    def read_raw(self, sha: str, kind: bytes) -> bytes:
+        """The object's bytes, refused unless git types it ``kind``. The
+        pre-push digest clause reads commits, tags and trees this way too."""
         if self._proc is None:
             # stderr to a FILE, not a pipe: nobody reads stderr until git has
             # failed, and a full stderr pipe would block git mid-answer.
@@ -192,14 +197,14 @@ class _BlobReader:
         except OSError:  # the pipe broke: git is gone
             header = b""
         fields = header.split()
-        if (len(fields) != 3 or fields[1] != b"blob"
+        if (len(fields) != 3 or fields[1] != kind
                 or fields[0].decode("ascii", "replace") != sha):
             self._fail(sha, header)
         size = int(fields[2])
         data = proc.stdout.read(size)
         if len(data) != size or proc.stdout.read(1) != b"\n":
             self._fail(sha, b"short read")
-        return _as_text(data)
+        return data
 
     def _fail(self, sha: str, header: bytes) -> None:
         said = ""
@@ -226,6 +231,113 @@ class _BlobReader:
         if self._err is not None:
             self._err.close()
             self._err = None
+
+
+def _tree_names(data: bytes, id_len: int) -> list[bytes]:
+    """The entry NAMES of a raw tree object (``<mode> <name>\\0<id>`` each)."""
+    names: list[bytes] = []
+    i = 0
+    while i < len(data):
+        space = data.index(b" ", i)
+        nul = data.index(b"\0", space)
+        names.append(data[space + 1:nul])
+        i = nul + 1 + id_len
+    return names
+
+
+def digest_sweep_new_objects(rev_args: list[str]) -> tuple[int, list[str]]:
+    """THE PRE-PUSH DIGEST CLAUSE's engine (lane identity-i8, 2026-11-30).
+
+    Reads every object ``git rev-list --objects <rev_args>`` names. The
+    pre-push gate passes ``<pushed sha> --not --remotes=<remote>``, so this is
+    what the push would NEWLY publish, judged against what the remote already
+    has. A commit made with ``--no-verify``, or made in another clone, is
+    caught here before it leaves.
+
+    Each new object is read for a hex run that begins a digest of a key value:
+    a blob's CONTENT; a new tree's entry NAMES (renaming an identical blob
+    makes no new blob, only a new tree); and the raw text of a new commit or
+    tag (its message and identities: the pre-commit gate cannot see a message,
+    which does not exist yet when it runs).
+
+    Returns (code, lines): 0 clean, 1 hits, 2 could not speak, 3 the key is
+    absent (the caller decides what that means for its ref). No line carries a
+    value or a digest: hits are shapes, every span shown as ``#``.
+    """
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return 3, ["digest clause: the identity key is absent, so no digest was checked"]
+    if not index.digests:
+        return 2, ["digest clause: the builder made 0 digests from the key; "
+                   "its zero would say nothing"]
+    try:
+        listing = _git("rev-list", "--objects", *rev_args)
+    except GitError as exc:
+        return 2, [f"digest clause: git rev-list --objects FAILED (exit "
+                   f"{exc.returncode}): {exc.stderr.strip()}"]
+    entries = [(oid, path) for oid, _sep, path in
+               (row.partition(" ") for row in listing.splitlines()) if oid]
+    if not entries:
+        return 0, ["digest clause: 0 objects are new to the remote, so this "
+                   "push publishes nothing to scan"]
+    typed = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"], cwd=REPO,
+        input="".join(f"{oid}\n" for oid, _p in entries).encode("ascii"),
+        capture_output=True)
+    if typed.returncode != 0:
+        return 2, ["digest clause: git cat-file --batch-check FAILED (exit "
+                   f"{typed.returncode}): {typed.stderr.decode('utf-8', 'replace').strip()}"]
+    kinds: dict[str, str] = {}
+    for row in typed.stdout.decode("ascii", "replace").splitlines():
+        parts = row.split()
+        if len(parts) == 2:
+            kinds[parts[0]] = parts[1]
+    if len(kinds) != len({oid for oid, _p in entries}):
+        return 2, ["digest clause: git typed fewer objects than rev-list named"]
+
+    found: list[str] = []
+    counts = {"blob": 0, "tree": 0, "commit": 0, "tag": 0}
+    reader = _BlobReader()
+    try:
+        for oid, path in entries:
+            kind = kinds[oid]
+            if kind not in counts:
+                return 2, [f"digest clause: {oid[:9]} is a {kind}, which this cannot read"]
+            counts[kind] += 1
+            data = reader.read_raw(oid, kind.encode("ascii"))
+            if kind == "tree":
+                for raw_name in _tree_names(data, len(oid) // 2):
+                    name = decode_text(raw_name)
+                    spans = index.spans(name)
+                    if spans:
+                        shape = digest_shape(name, [(s, e) for s, e, _k in spans])
+                        found.append(f"  {oid[:9]}  (a name in this tree):0  "
+                                     f"[{spans[0][2]}]  digest-prefix  {shape}")
+                continue
+            text = decode_text(data)
+            where = path or f"({kind})"
+            if path:
+                name_spans = [(s, e) for s, e, _k in index.spans(path)]
+                if name_spans:
+                    where = digest_shape(path, name_spans)
+            for _sha, _where, number, klass, shape in _digest_hits(index, oid, where, text):
+                found.append(f"  {oid[:9]}  {where}:{number}  [{klass}]  {shape}")
+    except GitError as exc:
+        return 2, [f"digest clause: git {' '.join(exc.git_args)} FAILED (exit "
+                   f"{exc.returncode}): {exc.stderr.strip()}"]
+    except ValueError as exc:  # a tree object this parser could not read
+        return 2, [f"digest clause: a tree could not be parsed ({exc})"]
+    finally:
+        reader.close()
+
+    read = ", ".join(f"{n} {k}(s)" for k, n in counts.items())
+    if not found:
+        return 0, [f"digest clause: {len(entries)} new object(s) read ({read}) "
+                   f"against {index.digests} digests, hex runs of {index.min_run}+; 0 hits"]
+    return 1, ([f"digest clause: {len(found)} digest prefix(es) of a KNOWN-REAL "
+                f"identity value in what this push would newly publish ({read}):"]
+               + found)
 
 
 def _default_range() -> str:
