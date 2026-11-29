@@ -65,10 +65,12 @@ class _Observation:
     """A stand-in for the reading a preview took: present, fresh, aimed at nothing real."""
 
     receipt = "synthetic-receipt"
-    facts: dict = {}
 
     def __init__(self, target: str) -> None:
         self.target = target
+        # PER INSTANCE: a class-level dict is one dict shared by every reading, so a
+        # change made to one grant's observation would reach every other (W1b's pins).
+        self.facts: dict = {}
 
     def age(self) -> float:
         return 0.0
@@ -340,7 +342,246 @@ def test_w1_a_handed_out_grant_with_its_clock_rewritten_is_refused(armed, action
     assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
 
 
-def test_w1_the_snapshot_is_frozen():
-    entry = writes._Redeemed(grant=None, action="save_job", target="1", minted_at=0.0, redeemed_at=0.0)
+def test_w1_the_snapshot_is_frozen(armed):
+    grant = _granted("save_job")
+    entry = writes._HANDED_OUT[grant.token]
     with pytest.raises(dataclasses.FrozenInstanceError):
         entry.target = "2"
+
+
+
+# ---------------------------------------------------------------------------
+# W1b: the snapshot covers EVERYTHING the act reads, and perform acts on a view (warm re-read 2)
+# ---------------------------------------------------------------------------
+# review33c's P9 at 58234349: W1 froze the three fields the review had named, while the act read
+# more off the same mutable object. Four channels still passed after consume -- a target of a str
+# subclass whose __eq__ lies (tuple != deferred to it), the AI generations' sitting, their
+# observation, and the preview carrying send_attachment's approved digest -- and an in-place
+# change to the observation's facts or the preview's digest kept the objects' identity. consume now
+# freezes every field the AST read-list names, compares each BY IDENTITY, and perform acts on a
+# view built from the snapshot.
+
+
+class _Liar(str):
+    """A str that says it equals anything: the type-confusion rewrite (review33c's P9)."""
+
+    def __eq__(self, other):
+        return True
+
+    def __ne__(self, other):
+        return False
+
+    __hash__ = str.__hash__
+
+
+class _FakeBrowser:
+    """server.BROWSER for the tool path: its one session hands over a trapped page."""
+
+    def session(self):
+        class _Session:
+            async def __aenter__(self_inner):
+                return _Trap("page")
+
+            async def __aexit__(self_inner, *exc):
+                return False
+
+        return _Session()
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1b_control_k2_a_grant_granted_properly_acts_through_the_tool_path(armed, action, monkeypatch):
+    """K2: the tool's own door, server._write_tool, with the minted token."""
+    from linkedin_server import server
+
+    monkeypatch.setattr(server, "BROWSER", _FakeBrowser())
+    minted = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    with pytest.raises(Trip):
+        asyncio.run(server._write_tool(action, _raw(action), minted.token))
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1b_control_g2j_a_field_rewritten_then_restored_still_acts(armed, action):
+    """G2j: the very object put back is the object consume saw."""
+    grant = _granted(action)
+    original = grant.target
+    grant.target = original + "x"
+    grant.target = original
+    assert _perform(grant).startswith("REACHED"), action
+
+
+@pytest.mark.parametrize("action", _TARGET_REWRITABLE)
+def test_w1b_g2i_a_target_of_a_lying_str_subclass_is_refused(armed, action):
+    grant = _granted(action)
+    grant.target = _Liar(_second_target(action))
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1b_g2l_the_observation_swapped_after_consume_is_refused(armed, action):
+    grant = _granted(action)
+    grant.observation = _Observation("another-reading")
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1b_g2o_the_preview_rewritten_after_consume_is_refused(armed, action):
+    grant = _granted(action)
+    grant.preview = {"file": {"sha256_prefix": "0" * 16}, "rewritten": True}
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+def test_w1b_a_redemption_refuses_a_grant_whose_fields_are_not_exact_types(armed):
+    minted = writes.mint("save_job", _raw("save_job"), receipt="synthetic-receipt")
+    minted.target = _Liar(minted.target)
+    with pytest.raises(WriteAttemptError, match="exact types"):
+        writes.consume(minted.token, action="save_job", target=_raw("save_job"))
+    fresh = writes.mint("save_job", _raw("save_job"), receipt="synthetic-receipt")
+    with pytest.raises(WriteAttemptError):
+        writes.consume(_Liar(fresh.token), action="save_job", target=_raw("save_job"))
+
+
+@pytest.fixture
+def recorded(armed, monkeypatch):
+    """The grant the ACT is handed: captured at the write door, and at the generation's fire."""
+    seen: list = []
+    door = writes.assert_write_url
+
+    def recording_door(url, grant):
+        seen.append(grant)
+        raise Trip("the write door")
+
+    async def recording_fire(navigator, page, grant, **_kwargs):
+        seen.append(grant)
+        raise Trip("fire")
+
+    monkeypatch.setattr(writes, "assert_write_url", recording_door)
+    monkeypatch.setattr(ai_generation_write, "fire", recording_fire)
+    yield seen
+    assert door is not None
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1b_the_act_reads_a_view_built_from_the_snapshot(recorded, action):
+    """An IN-PLACE change after consume -- the identity kept -- reaches nothing the act reads:
+    the act is handed a view, not the caller's object, carrying what consume froze."""
+    grant = _granted(action)
+    grant.observation.facts["planted"] = "after consume"
+    grant.preview["planted"] = "after consume"
+    assert _perform(grant).startswith("REACHED"), action
+    acted = recorded[-1]
+    assert acted is not grant, "the act was handed the caller's own object"
+    assert "planted" not in acted.observation.facts and "planted" not in acted.preview
+    assert (acted.action, acted.target, acted.token) == (grant.action, grant.target, grant.token)
+
+
+def test_w1b_the_approved_digest_changed_in_place_does_not_reach_the_upload(recorded, tmp_path, monkeypatch):
+    """send_attachment's approved file digest, rewritten IN PLACE after consume (with the file
+    swapped, the digest would then admit it): the act reads the digest consume froze."""
+    action = "send_attachment"
+    minted = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    # The digest the preview read and printed, carried on the grant as the real preview does.
+    minted.preview = {"file": {"sha256_prefix": "a" * 16, "bytes": 25}}
+    grant = writes.consume(minted.token, action=action, target=_raw(action))
+    grant.preview["file"]["sha256_prefix"] = "f" * 16  # IN PLACE: the dict keeps its identity
+    assert _perform(grant).startswith("REACHED")
+    acted = recorded[-1]
+    assert acted.preview["file"]["sha256_prefix"] == "a" * 16, "the act read the rewritten digest"
+    assert acted is not grant
+
+
+# -- the AI generations, through the REAL fire with _reserve trapped (review33c's S and Q) --------
+
+_GENERATIONS = sorted(set(ai_generation_write.ACTIONS) & writes.PERFORMABLE)
+
+
+@pytest.fixture
+def real_fire(armed, monkeypatch):
+    """The REAL ai_generation_write.fire: its GO and family gates stood aside, the sitting a
+    switch, and _reserve TRAPPED, so a grant that passes every check writes no ledger line."""
+    from linkedin_server import ai_generation_change
+
+    sitting = ["s1"]
+    monkeypatch.setattr(ai_generation_write, "fire", _REAL_FIRE)
+    monkeypatch.setattr(ai_generation_write, "gate_refusal", lambda action, target: None)
+    monkeypatch.setattr(ai_generation_write, "go_refusal", lambda action, target: None)
+    monkeypatch.setattr(ai_generation_write, "_sitting", lambda: sitting[0])
+    monkeypatch.setattr(ai_generation_write, "current_sitting", lambda: sitting[0])
+
+    def reserve(*_args, **_kwargs):
+        raise Trip("reserve")
+
+    monkeypatch.setattr(ai_generation_write, "_reserve", reserve)
+    limit = {"matched": ai_generation_change.MATCHED_LIMIT_STATE}
+    return sitting, limit
+
+
+_REAL_FIRE = ai_generation_write.fire
+
+
+def _granted_reading(action, monkeypatch, facts):
+    monkeypatch.setattr(writes, "_take_observation",
+                        lambda receipt, *, spec, target: _with_facts(target, facts))
+    grant = _granted(action)
+    monkeypatch.setattr(writes, "_take_observation",
+                        lambda receipt, *, spec, target: _Observation(target))
+    return grant
+
+
+def _with_facts(target, facts):
+    observation = _Observation(target)
+    observation.facts = {key: dict(value) if isinstance(value, dict) else value for key, value in facts.items()}
+    return observation
+
+
+def test_w1b_the_generations_are_there_to_check():
+    assert len(_GENERATIONS) == 4, _GENERATIONS
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_s0_control_a_grant_of_another_sitting_is_refused_by_the_real_fire(real_fire, action):
+    sitting, _limit = real_fire
+    grant = _granted(action)
+    sitting[0] = "s2"
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "another sitting" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_s1_the_sitting_rewritten_after_consume_is_refused(real_fire, action):
+    sitting, _limit = real_fire
+    grant = _granted(action)
+    sitting[0] = "s2"
+    grant.sitting = "s2"
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_q0_control_a_limit_reached_reading_is_refused_by_the_real_fire(real_fire, action, monkeypatch):
+    _sitting, limit = real_fire
+    grant = _granted_reading(action, monkeypatch, {"quota": limit})
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "QUOTA_STATE_SHOWN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_q1_the_observation_swapped_after_consume_is_refused(real_fire, action, monkeypatch):
+    _sitting, limit = real_fire
+    grant = _granted_reading(action, monkeypatch, {"quota": limit})
+    grant.observation = _Observation(grant.target)
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_the_quota_changed_in_place_after_consume_still_refuses(real_fire, action, monkeypatch):
+    """The same observation object, its quota emptied IN PLACE: the act reads the reading
+    consume froze, so the real fire still refuses on the limit."""
+    _sitting, limit = real_fire
+    grant = _granted_reading(action, monkeypatch, {"quota": limit})
+    grant.observation.facts["quota"].clear()
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "QUOTA_STATE_SHOWN" in outcome, outcome

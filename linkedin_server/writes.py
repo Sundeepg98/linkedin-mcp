@@ -201,11 +201,14 @@ after. The capability and the route to it are both real now.
 
 from __future__ import annotations
 
+import copy
+import dataclasses
 import os
 import re
 import secrets
 import time
 from dataclasses import dataclass, field
+from types import MappingProxyType
 from typing import Any, Optional, Union
 from urllib.parse import urlsplit
 
@@ -4943,19 +4946,96 @@ def _clock() -> float:
 #: Live grants by token. Process-local by construction.
 _GRANTS: dict[str, WriteGrant] = {}
 
+class _FrozenList(tuple):
+    """A list, frozen as a tuple, so it thaws back into a list (W1b)."""
+
+    __slots__ = ()
+
+
+def _freeze(value: Any) -> Any:
+    """An IMMUTABLE deep copy of ``value`` (W1b): a mapping becomes a read-only proxy
+    over a private copy, a list a tuple, a set a frozenset, and a scalar of a
+    subclass an exact copy of its base type -- so a ``str`` subclass's ``__eq__``
+    can never reach a frozen value. Anything else is deep-copied and kept private."""
+    if isinstance(value, dict):
+        return MappingProxyType({_freeze(k): _freeze(v) for k, v in value.items()})
+    if isinstance(value, list):
+        return _FrozenList(_freeze(v) for v in value)
+    if isinstance(value, tuple):
+        return tuple(_freeze(v) for v in value)
+    if isinstance(value, (set, frozenset)):
+        return frozenset(_freeze(v) for v in value)
+    if value is None or isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return str.__str__(value)
+    if isinstance(value, int):
+        return int.__int__(value)
+    if isinstance(value, float):
+        return float.__float__(value)
+    if isinstance(value, bytes):
+        return value if type(value) is bytes else bytes(memoryview(value))
+    return copy.deepcopy(value)
+
+
+def _thaw(value: Any) -> Any:
+    """A fresh mutable copy of a frozen value, for the act alone (W1b)."""
+    if isinstance(value, MappingProxyType):
+        return {_thaw(k): _thaw(v) for k, v in value.items()}
+    if isinstance(value, _FrozenList):
+        return [_thaw(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(_thaw(v) for v in value)
+    if isinstance(value, (str, int, float, bool, bytes, frozenset)) or value is None:
+        return value
+    return copy.deepcopy(value)
+
+
+def _freeze_observation(observation: Any) -> Any:
+    """The observation the act will read, frozen (W1b). An :class:`Observation` is a
+    frozen dataclass whose ``facts`` dict is not, so its facts are frozen too; a
+    stand-in of any other kind is deep-copied and kept private."""
+    if isinstance(observation, Observation):
+        return dataclasses.replace(observation, facts=_freeze(observation.facts))
+    return copy.deepcopy(observation)
+
+
+def _thaw_observation(frozen: Any) -> Any:
+    if isinstance(frozen, Observation):
+        return dataclasses.replace(frozen, facts=_thaw(frozen.facts))
+    return copy.deepcopy(frozen)
+
+
 @dataclass(frozen=True)
 class _Redeemed:
     """What :func:`consume` handed out, FROZEN at the moment it did (lane deletes33,
-    the warm review's W1). ``WriteGrant`` is a mutable dataclass, so the RIGHT
-    object could carry a target consume never checked, a sibling action, or a
-    refreshed clock, and pass the identity check F5 added. ``perform`` compares
-    the object's fields against this snapshot, and reads the life from it."""
+    the warm review's W1, widened by W1b to EVERYTHING the act reads).
+
+    ``WriteGrant`` is a mutable dataclass, so the RIGHT object could carry a target
+    consume never checked, a sibling action, a refreshed clock -- and, W1b found,
+    a target of a ``str`` subclass whose ``__eq__`` lies, another sitting, another
+    observation, another preview, or the same observation and preview changed in
+    place. So the snapshot holds the very objects consume saw, compared BY
+    IDENTITY, and IMMUTABLE COPIES of the two containers the act reads. ``perform``
+    then acts on a VIEW built from this snapshot, so nothing done to the caller's
+    object after consume reaches the act.
+
+    The fields are the AST read-list from ``perform`` down (READY_W_BIS.md): action,
+    target, token, the minted time, sitting, the observation (its facts and their
+    keys, its address, its age) and the preview (its approved file digest).
+    """
 
     grant: WriteGrant
+    token: str
     action: str
     target: str
     minted_at: float
     redeemed_at: float
+    sitting: Optional[str]
+    observation_held: Any
+    preview_held: Any
+    observation: Any
+    preview: Any
 
 
 #: Grants :func:`consume` HAS HANDED OUT and :func:`perform` has not yet spent,
@@ -5013,12 +5093,41 @@ def _sweep_expired_grants() -> int:
 
 
 def _hand_out(grant: WriteGrant) -> None:
-    """Record ``grant`` as handed out, its redeemed fields FROZEN beside it (W1).
-    Called by :func:`consume`; the suite's seams that stand in for a redemption
-    call it too, rather than write the registry's shape themselves."""
+    """Record ``grant`` as handed out, every field the act reads FROZEN beside it
+    (W1, W1b). Called by :func:`consume`; the suite's seams that stand in for a
+    redemption call it too, rather than write the registry's shape themselves."""
     _HANDED_OUT[grant.token] = _Redeemed(
-        grant=grant, action=grant.action, target=grant.target,
-        minted_at=grant.minted_at, redeemed_at=_clock(),
+        grant=grant, token=grant.token, action=grant.action, target=grant.target,
+        minted_at=grant.minted_at, redeemed_at=_clock(), sitting=grant.sitting,
+        observation_held=grant.observation, preview_held=grant.preview,
+        observation=_freeze_observation(grant.observation), preview=_freeze(grant.preview),
+    )
+
+
+#: The grant's fields the act reads, each compared BY IDENTITY with the object
+#: consume saw (W1b): no equality over a value the caller holds, since a subclass's
+#: ``__eq__`` can lie.
+_HELD_FIELDS: tuple[tuple[str, str], ...] = (
+    ("token", "token"), ("action", "action"), ("target", "target"), ("minted_at", "minted_at"),
+    ("sitting", "sitting"), ("observation", "observation_held"), ("preview", "preview_held"),
+)
+
+
+def _rewritten_fields(grant: WriteGrant, redeemed: _Redeemed) -> list[str]:
+    """The fields of ``grant`` that are not, BY IDENTITY, what consume handed out."""
+    return [name for name, held in _HELD_FIELDS
+            if getattr(grant, name) is not getattr(redeemed, held)]
+
+
+def _view_of(redeemed: _Redeemed) -> WriteGrant:
+    """The grant the ACT reads: built from the snapshot alone, its containers thawed
+    from the frozen copies -- so the caller's object, whatever is done to it after
+    consume, never reaches the act (W1b)."""
+    return WriteGrant(
+        action=redeemed.action, target=redeemed.target, token=redeemed.token,
+        minted_at=redeemed.minted_at, consumed=True, performed=True,
+        preview=_thaw(redeemed.preview), observation=_thaw_observation(redeemed.observation),
+        sitting=redeemed.sitting,
     )
 
 
@@ -5201,7 +5310,7 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     """
     if not writes_enabled():
         raise WriteAttemptError("writes are disabled")
-    if not isinstance(token, str) or not token:
+    if type(token) is not str or not token:
         raise WriteAttemptError(
             "no confirm token. A write performs nothing until it is handed the "
             "token from its own preview -- a boolean cannot stand in, because "
@@ -5250,6 +5359,16 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     # than the bug worth fixing: a second spelling of "what this target is"
     # is a second thing that can disagree with the first, and the whole job
     # of a canonical target is to be the ONE string a token is bound to.
+    # EXACT TYPES, BEFORE ANY COMPARISON (W1b): a ``str`` subclass's ``__eq__`` can
+    # say it equals anything, so the action asked for, and the grant's own action,
+    # target and token, are the exact types the door minted, or nothing is redeemed.
+    if type(action) is not str or not all(
+        type(getattr(grant, name)) is str for name in ("action", "target", "token")
+    ):
+        raise WriteAttemptError(
+            "this grant is not of the exact types the door mints, so nothing is "
+            "redeemed. Run the preview again."
+        )
     spec = spec_for_action(action)
     # THE CAPTURE-PENDING DOOR HERE TOO (F5, P1): no grant for such an action
     # can exist -- mint refuses it -- and if one ever did, it is not redeemed.
@@ -15249,7 +15368,7 @@ async def perform(
     # registry holds the OBJECT consume returned, compared by identity: a copy
     # with the same token is not it, and a grant a newer preview superseded is
     # gone from it.
-    redeemed = _HANDED_OUT.get(grant.token)
+    redeemed = _HANDED_OUT.get(grant.token) if type(grant.token) is str else None
     if redeemed is None or redeemed.grant is not grant:
         raise WriteAttemptError(
             "this grant was not handed out by consume(), or a newer preview of the "
@@ -15262,9 +15381,11 @@ async def perform(
     # guards the object against FORGERY, not against REWRITING: the right object
     # could carry another target, a sibling action or a refreshed clock, and it
     # reached the load 26, 26 and 40 times of 40. A rewritten grant is spent.
-    if (grant.action, grant.target, grant.minted_at) != (
-        redeemed.action, redeemed.target, redeemed.minted_at
-    ):
+    # W1b: EVERY field the act reads, BY IDENTITY -- the token, action, target and
+    # clock, the sitting, and the observation and preview objects themselves. A
+    # tuple ``!=`` deferred to a lying subclass's own ``__eq__``, and the sitting,
+    # observation and preview were not compared at all.
+    if _rewritten_fields(grant, redeemed):
         _HANDED_OUT.pop(grant.token, None)
         raise WriteAttemptError(
             "this grant was REWRITTEN after consume() handed it out: its action, "
@@ -15286,6 +15407,10 @@ async def perform(
         )
     grant.performed = True
     _HANDED_OUT.pop(grant.token, None)
+    # FROM HERE ON THE ACT READS A VIEW BUILT FROM THE SNAPSHOT (W1b), never the
+    # caller's object: an in-place change to its observation's facts or its
+    # preview's approved digest, made after consume, reaches nothing below.
+    grant = _view_of(redeemed)
 
     observation = grant.observation
     if observation is None:
