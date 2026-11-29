@@ -52,7 +52,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import _probe_live_lane_session_2 as harness  # noqa: E402
+from linkedin_server import ai_generation_write as generation  # noqa: E402
+from linkedin_server import browser as browser_module  # noqa: E402
 from linkedin_server import profile_editor, readonly  # noqa: E402
+from linkedin_server import writes as writes_module  # noqa: E402
 from tests.test_writes import browser_page  # noqa: E402,F401 -- fixture
 
 SOURCE_PATH = ROOT / "scripts" / "_probe_live_lane_session_2.py"
@@ -396,6 +399,144 @@ def test_a_detail_page_load_through_the_third_door_is_counted_and_spaced(tmp_pat
     ledger = json.loads(harness.LEDGER.read_text(encoding="utf-8"))
     assert [row["surface"] for row in ledger["loads"]] == ["feed", "in"]
     assert calls == [(details, SYNTHETIC_SLUG)]
+
+
+# --------------------------------------------------------------------------
+# THE FOURTH DOOR, the AI generation's (lane build31b, 2026-11-29).
+#
+# review31's F4, VERIFIED on this file: an AI generation's one load enters
+# ``BROWSER.goto`` through ``generation_of=<its redeemed grant>``, an address
+# the read door refuses -- and ``counted_goto`` forwarded it UNCOUNTED, as it
+# once did the second door and the third. The drive below is the REAL
+# browser's ``goto`` wrapped by this harness's counter, over a page that loads
+# nothing: the generation door decides, and nothing reaches LinkedIn.
+# --------------------------------------------------------------------------
+
+GENERATION_JOB = _digits(10, "4")
+
+#: The two shapes of generation address: a posting feature's guide overlay, and
+#: his own profile's enhance overlay. Each is ONE load and ONE ledger line.
+GENERATION_LOADS = [
+    ("set_match_details_generated", GENERATION_JOB, "preload"),
+    ("set_profile_enhancement_generated", generation.SELF_TARGET, "in"),
+]
+
+
+class _PageThatLoadsNothing:
+    """Records the address it was sent to; reaches nothing."""
+
+    def __init__(self) -> None:
+        self.visited: list[str] = []
+        self.url = ""
+
+    async def goto(self, url, **_kwargs):  # noqa: ANN001 - fake
+        self.visited.append(url)
+        self.url = url
+
+    async def wait_for_load_state(self, *_args, **_kwargs):  # noqa: ANN001 - fake
+        return None
+
+    async def wait_for_timeout(self, *_args, **_kwargs):  # noqa: ANN001 - fake
+        return None
+
+
+def _generation_address(action: str, target: str) -> str:
+    return generation.address_template(action).format(target=target)
+
+
+def _redeemed_grant(action: str, target: str):
+    return writes_module.WriteGrant(action=action, target=target, token="not-a-real-token",
+                                    minted_at=time.monotonic(), consumed=True, performed=True)
+
+
+@pytest.fixture()
+def generation_drive(tmp_path, monkeypatch):
+    """The real ``LinkedInBrowser.goto`` behind this harness's counter, every
+    gate the generation door asks for set: the writes flag, the family's flag,
+    a GO naming both features at their targets, and the GO's sitting."""
+    monkeypatch.setenv(writes_module.WRITES_FLAG, "1")
+    monkeypatch.setenv(generation.FEATURE_FLAG, "1")
+    monkeypatch.setenv(generation.GO_VARIABLE, f"match_details:{GENERATION_JOB},enhance_profile:self")
+    monkeypatch.setenv("LINKEDIN_AI_GENERATION_SITTING", "harness-drive")
+    monkeypatch.setattr(harness, "BROWSER", browser_module.LinkedInBrowser())
+    monkeypatch.setattr(harness, "STATE", tmp_path)
+    monkeypatch.setattr(harness, "LEDGER", tmp_path / "ledger.json")
+    monkeypatch.setattr(harness, "MIN_GAP_S", 0.0)
+    harness._install_counter()
+    return harness.BROWSER
+
+
+def _ledger_surfaces() -> list[str]:
+    if not harness.LEDGER.exists():
+        return []
+    return [row["surface"] for row in json.loads(harness.LEDGER.read_text(encoding="utf-8"))["loads"]]
+
+
+@pytest.mark.parametrize("action, target, surface", GENERATION_LOADS)
+def test_one_generation_load_is_exactly_one_ledger_line(generation_drive, action, target, surface) -> None:
+    """THE FAKE-PAGE DRIVE review31 asked for: one generation load through the
+    generation door appears in the session's ledger as exactly ONE line."""
+    url = _generation_address(action, target)
+    assert not readonly.is_read_url(url), "a generation address the read door admits is not this case"
+    page = _PageThatLoadsNothing()
+    asyncio.run(harness.BROWSER.goto(page, url, settle_ms=1, generation_of=_redeemed_grant(action, target)))
+    assert page.visited == [url], "the generation door did not admit its own address"
+    assert _ledger_surfaces() == [surface]
+
+
+@pytest.mark.parametrize("action, target, surface", GENERATION_LOADS)
+def test_the_ceiling_refuses_a_generation_load_before_the_page(generation_drive, action, target, surface) -> None:
+    harness.LEDGER.write_text(json.dumps({"loads": _loads(harness.CEILING)}), encoding="utf-8")
+    page = _PageThatLoadsNothing()
+    with pytest.raises(harness._LedgerRefusal):
+        asyncio.run(harness.BROWSER.goto(page, _generation_address(action, target), settle_ms=1,
+                                         generation_of=_redeemed_grant(action, target)))
+    assert page.visited == [], "a generation load passed the session's ceiling"
+
+
+def test_a_generation_load_waits_out_the_gap(generation_drive, monkeypatch) -> None:
+    action, target, surface = GENERATION_LOADS[0]
+    monkeypatch.setattr(harness, "MIN_GAP_S", 0.4)
+    harness.LEDGER.write_text(json.dumps({"loads": _loads(1, at=time.time())}), encoding="utf-8")
+    started = time.monotonic()
+    asyncio.run(harness.BROWSER.goto(_PageThatLoadsNothing(), _generation_address(action, target),
+                                     settle_ms=1, generation_of=_redeemed_grant(action, target)))
+    assert time.monotonic() - started >= 0.3, "the generation door was not spaced"
+    assert _ledger_surfaces() == ["feed", surface]
+
+
+def _counted_goto_node() -> ast.AsyncFunctionDef:
+    tree = ast.parse(SOURCE_PATH.read_text(encoding="utf-8"))
+    found = [node for node in ast.walk(tree)
+             if isinstance(node, ast.AsyncFunctionDef) and node.name == "counted_goto"]
+    assert len(found) == 1, "the harness must define counted_goto once"
+    return found[0]
+
+
+def _browser_doors() -> set[str]:
+    tree = ast.parse((ROOT / "linkedin_server" / "browser.py").read_text(encoding="utf-8"))
+    gotos = [fn for cls in tree.body if isinstance(cls, ast.ClassDef) and cls.name == "LinkedInBrowser"
+             for fn in cls.body if isinstance(fn, ast.AsyncFunctionDef) and fn.name == "goto"]
+    assert len(gotos) == 1, "LinkedInBrowser must define goto once"
+    return {arg.arg for arg in gotos[0].args.kwonlyargs} - {"settle_ms"}
+
+
+def test_every_door_the_browser_has_is_counted_here() -> None:
+    """EVERY keyword door of ``LinkedInBrowser.goto`` is in ``counted_goto``'s
+    door predicate. A door added to the browser and not counted here fails
+    this, as the second, the third and the fourth were each found only live
+    or by a review. ``settle_ms`` is the one keyword that is not a door; any
+    other new keyword is a door until somebody shows it is not."""
+    doors = _browser_doors()
+    assert doors >= {"named_profile", "named_profile_details_of", "generation_of"}, doors
+    counted = {
+        node.args[0].value
+        for node in ast.walk(_counted_goto_node())
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "get" and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "kwargs" and node.args and isinstance(node.args[0], ast.Constant)
+    }
+    assert doors <= counted, "uncounted door(s): " + str(sorted(doors - counted))
 
 
 def test_a_refused_address_is_not_a_load(fake) -> None:

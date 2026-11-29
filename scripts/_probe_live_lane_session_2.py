@@ -516,10 +516,18 @@ def _install_counter() -> None:
         # AND THE THIRD (found live, 2026-10-10, session 9): lane NP's detail
         # page enters through ``named_profile_details_of=``, which this
         # wrapper also waved through, uncounted and unspaced -- the load was
-        # counted by hand. Every door ``BROWSER.goto`` has is counted now.
+        # counted by hand.
+        # AND THE FOURTH (found by review31, 2026-11-29, its F4; counted since
+        # lane build31b): an AI generation's one load enters through
+        # ``generation_of=<its redeemed grant>``, the generation door, which
+        # this wrapper forwarded and never counted -- the load was MADE,
+        # unledgered, unspaced, outside the ceiling. Every door ``BROWSER.goto``
+        # has is counted now, and ``tests/test_live_lane_session_2_harness.py``
+        # fails on a door the browser gains and this predicate does not name.
         second_door = (
             kwargs.get("named_profile") is True
             or kwargs.get("named_profile_details_of") is not None
+            or kwargs.get("generation_of") is not None
         )
         if not second_door and not readonly.is_read_url(url):
             return await original(page, url, **kwargs)
