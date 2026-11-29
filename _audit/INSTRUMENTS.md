@@ -14377,3 +14377,68 @@ aborted and every `linkedin.com` address fulfilled from a synthetic page. The re
   - `entry_e5_s16.py`, `gate_r6.py` and `gate_r6_raise.py`: the prep's proofs (20.3).
 - **Not entered here:** r7's slice and its five mutants (`gate_checks_s14c_r7.py`, `s16/mutants_r7.py`).
   They wait for r7's own review.
+
+## 134. A WRAPPER COUNTS EVERY DOOR THE BROWSER HAS; A DOOR ASKS ITS OWN GATES, BUT NEVER A CAP ITS CALLER HAS SPENT; A CAP OUTLIVES A RESTART ONLY ON DISK; A READING BESIDE GENERATED TEXT LEAVES IT OUT (build31b, 2026-11-29)
+
+Lane build31b closed the code-side findings of review31's LANDABLE review of lane build31 (F4, F1, F2,
+F3), each red first in its own commit: the tracked live harness counts an AI generation's load as a door;
+the generation door asks the writes flag, the family's flag and the GO itself, its digest deliberately
+re-pinned; the cap counts one persistent ledger per sitting; the quota reading after the wait leaves the
+generated text out. review31's warm re-check then found the preview broken (B1) and two limits of the cap
+(G1, G2), fixed in a second round: every generation preview renders again, the GO names its sitting and the
+grant carries it, and the ledger's root is the user's. The record is `_audit/2026-11-29-build31b.md`.
+Section number 134, as the team lead allocated it: written as 132, the next free one then; master's session
+15 close-out took 132 and session 16's took 133, and the tracked resolver refused each repeat at a merge.
+
+    A DOOR IS ONLY AS NARROW AS WHAT IT ASKS ITSELF. A COUNT THAT MUST
+    SURVIVE A RESTART IS A FILE. A READING TAKEN BESIDE TEXT A MODEL
+    WROTE SAYS WHICH TEXT IT LEFT OUT.
+
+### 134.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_live_lane_session_2_harness.py`, its section THE FOURTH DOOR (6): the real `LinkedInBrowser.goto` behind `counted_goto` over a page that loads nothing -- one generation load is one ledger line, the ceiling refuses it before the page, it waits out the gap -- and the structural check that every keyword door of `goto` is in `counted_goto`'s predicate | all 6 failed on the parent (the load made with the ledger empty); then 3 of 3 mutants caught by a FAILED test, 0 by ERROR (scratch `mutants_f4.json`): the clause dropped, tested `is True`, read under another keyword |
+| `tests/test_ai_generation_boundary.py`, its section 4b (the door asks the flags and the GO): a hand-built grant refused without each gate and with none, the browser loading nothing on one, a GO for another target or feature refused, no refusal quoting the GO, the door NOT asking the cap, a fire through the real browser still making its one load; and every older door case given the door's gates | 25 new cases failed on the parent door, and the door's digest pin failed on the old digest before the deliberate re-pin; then 6 of 6 mutants caught (scratch `mutants_f1.json`): the writes flag dropped, `go_refusal` dropped, its flag dropped, its GO's naming dropped, the cap asked, the test inverted |
+| `tests/test_ai_generation_cap_outlives_a_restart.py` (31): the cap across a REAL restart (a fresh process, the same environment and state directory), another sitting's own cap, the sitting's closed shape, a fire's one line on disk with its outcome, an unreadable ledger and a held lock refusing, no test writing the real ledger | 24 of 31 failed on the parent (the fresh process admitted the second fire); then 10 of 10 mutants caught (scratch `mutants_f2.json`): no persist, nothing counted, the per-feature cap dropped, the per-sitting cap off by one, an unreadable line read past, a held lock ignored, the shape unchecked, the sitting unasked, the outcome unwritten, the real directory discarded |
+| `tests/test_ai_generation_first_fire_is_measured.py`, its section 1b (6, constructed trees, no page): a draft saying a limit was reached reads nothing, a draft's numbers read no figures, the reading says what it left out, a counter and a limit phrase drawn before the generation still read after it, a repeated counter left out once | 5 of 6 failed on the parent (the counter control passed, as it must); then 5 of 5 mutants caught (scratch `mutants_f3.json`): the whole tree read, only the draft read, nothing left out, a set for the multiset, the wording reverted |
+
+| `tests/test_ai_generation_write.py`, its section 6 (B1): the preview's success path for EVERY action end to end through `writes.preview` -- one load, one grant, its token handed back, the generation block with the sitting's cap -- the spent places counted, and the two ordering cases: a block that cannot resolve loads nothing and mints nothing, a block that fails after the load mints nothing | all 7 failed on the parent, five of them on B1's own `NameError`; then 5 of 5 mutants caught (scratch `mutants_b1.json`): a deleted name read again, nothing resolved before the load, the block built after mint, the spent places uncounted, the sitting dropped |
+| `tests/test_no_package_function_reads_an_unbound_global.py` (3), review31's `undefined_names.py` made standing: by the interpreter's symbol tables, no function or class scope in `linkedin_server/` reads a global its module never binds | 1 hit on the head that had B1 (`preview_block`'s `_LEDGER`, measured on that head's file), 0 after; its control finds a planted B1 and passes a bound name, a builtin and a declared global; and B1's mutant FAILED it |
+| `tests/test_ai_generation_boundary.py`, its section 7 (D1, review31's third pass): the server instructions and the generation tools' docstring name the GO's `sitting:<id>` entry and "per sitting", and none says "per process" | failed on the parent's text, "two per process" in the instructions |
+| `tests/test_ai_generation_cap_outlives_a_restart.py`, its sections 4 (G1) and 5 (G2): the GO naming its sitting, a variable beside it binding nothing, two sittings refused, a grant refused under another sitting and fired in its own; two state directories holding one cap, the root the user's, a device-named sitting a plain file name | sections 4 and 5 failed 7 of 7 and 3 of 3 on their parents; then 5 of 5 and 4 of 4 mutants caught (scratch `mutants_g1.json`, `mutants_g2.json`) |
+
+### 134.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build31b/`): `mutate.py` (build31's mutant runner, pointed
+at this worktree: one exact snippet per mutant, newline-aware, the target restored byte for byte, a mutant
+caught only by a FAILED test), `scan_corrections.py` (the back-pointer guard's own functions over the
+worktree -- candidate pairs, marker pairs, malformed markers -- without running its file), `unbound_probe.py`
+(the symbol-table probe the standing check grew from) and the one-off edit scripts.
+
+## 135. A SUGGESTION IS WHAT A PAGE DRAWS BEYOND ITS MEASURED FIXED WORDS; A REACH IS THE GROUP'S OWN MEMBER VIEW, BY WHOLE SEGMENTS; A RECOMMENDATION IS READ OFF A TRACKED COPY OF A REAL CAPTURE, ITS IDS PLANTED (build32, 2026-11-29)
+
+Lane build32 built four READ rows: the AI job search's suggested filters (`J 16`), the group page's
+positive branch (`N 175`), and the groups and events LinkedIn recommends (`N 162`, `N 180`). The
+record is `_audit/2026-11-29-build32.md`.
+
+    A CLOSED LIST IS MEASURED ON EVERY LOAD ON RECORD; A PATH IS MATCHED
+    BY WHOLE SEGMENTS AGAINST THE CALLER'S OWN DIGITS; A TRACKED COPY IS
+    THE LIVE HARNESS'S OWN REDUCTION, CHECKED AS A POSITIVE ALPHABET.
+
+### 135.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_ai_search_suggested_filters.py` (12), holding `job_search_route._suggested_filters` and the search's `suggested_filters` on `tests/fixtures/ai_search/jobs_search_ai.html` | 12 failed on the base; then 7 of 7 mutants caught by a FAILED test (scratch `mutants_j16.py`): the dropdown exclusion, the label cross-check, `Under 10 applicants` off the fixed list, the bar scoping, `applied`, the two copies read as two, the trim |
+| `tests/test_group_page_member_view.py` (42), holding `group_page.member_view_links` and the `member_view` branch over the three tracked group captures, the id planted | 40 failed on the base; then 7 of 7 mutants caught by a FAILED test (scratch `mutants_n175.py`): containment for whole segments, the digit check, the leading-slash rule, the query kept, the branch off, the link withheld, the tool passing 0. The full matrix's py3.10 cell found a stdlib function imported by name in the module (record section 4.6); the reader now uses no URL parser |
+| `tests/test_suggested_groups.py` (26) and `tests/test_recommended_events.py` (18), holding `recommendation_cards` and its two tools on `tests/fixtures/rc/` | each reader removed fails its file; 13 of 13 mutants caught by a FAILED test (scratch `mutants_recs.py`), after two tests were added for the two that first SURVIVED (a section's scoping, the events one-title rule) |
+| `tests/test_newsletter_titles.py` (23), holding `newsletters.subscription_titles`, `people_data.NewsletterResult` and `linkedin_newsletter_titles` on `tests/fixtures/rc/newsletter_subscriptions.html` | the reader removed fails its file; 9 of 9 mutants caught by a FAILED test (scratch `mutants_n57.py`): the admitted shape, the no-paragraph skip, the cap, the heading control, the record's root, the record's text fields, the tool's two badge refusals |
+| `scripts/_build_rc_skeletons.py`, writing the tracked copies through `skeleton_of` and `tracked_copy`, a copy's own path words kept for that reduction alone | its `verify` refuses four planted values (a name in a text, a slug in a link, a keyed shape, an unlisted attribute) and passes all three committed copies (`test_suggested_groups.py`) |
+
+### 135.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build32/`, gitignored): `probe_shapes.py`,
+`probe_filters.py` and `probe_tree.py` (structure and keyed-shape readings; no word printed), the four
+mutant runners above (each restoring its target byte for byte), and the banking helpers `bank32_lib.py`,
+`bank32_j16.py`, `bank32_n175.py`, `bank32_recs.py`, `bank32_n57.py` and `pins32.py`.

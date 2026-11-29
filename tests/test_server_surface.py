@@ -1,4 +1,13 @@
-"""The tool surface: one hundred and twenty-two tools, seventy-six of which do not write.
+"""The tool surface: one hundred and twenty-five tools, seventy-nine of which do not write.
+
+**IT READ "one hundred and twenty-four tools, seventy-eight of which do not write"
+LATER ON LANE BUILD32 (2026-11-29)**: one READ, ``linkedin_newsletter_titles``
+(census ``N 57``). Measured off this branch's registry, not summed.
+
+**IT READ "one hundred and twenty-two tools, seventy-six of which do not write"
+UNTIL LANE BUILD32 (2026-11-29)**: two READS, ``linkedin_suggested_groups`` and
+``linkedin_recommended_events`` (census ``N 162``, ``N 180``). Measured off this
+branch's registry, not summed.
 
 **IT READ "one hundred and eighteen tools, seventy-six of which do not write"
 UNTIL LANE BUILD31 (2026-11-29)**: four WRITES, LinkedIn's AI generations
@@ -499,6 +508,18 @@ EXPECTED_TOOLS = {
     # organisation records. It neither writes nor presses: the Follow
     # control each result draws is never read.
     "linkedin_search_companies",
+    # THE HUNDRED-AND-TWENTY-THIRD AND HUNDRED-AND-TWENTY-FOURTH, 2026-11-29
+    # (lane build32, census N 162 and N 180,
+    # NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): READS of his own Groups page
+    # and events home, one load each, the groups and events LinkedIn
+    # recommends returned as Group and Event records. Neither presses: each
+    # Join and View control is drawn and never touched.
+    "linkedin_suggested_groups",
+    "linkedin_recommended_events",
+    # THE HUNDRED-AND-TWENTY-FIFTH, 2026-11-29 (lane build32, census N 57): a
+    # READ of his own newsletter subscriptions list behind the count tool's
+    # badge gate, each newsletter a NewsletterResult record. It presses nothing.
+    "linkedin_newsletter_titles",
     # THE EIGHTY-FOURTH, 2026-11-26 (lane readers-msg26, ruling
     # CONTENT-VERTICAL-NOT-ALL-RESULTS): a READ of one content search results
     # page composed from a keyword alone, its cards read as people_data.Post
@@ -1026,8 +1047,18 @@ async def tools():
     return {t.name: t for t in await mcp.list_tools()}
 
 
-async def test_the_surface_is_exactly_the_one_hundred_and_twenty_two_tools(tools):
-    """RENAMED AGAIN ON LANE BUILD31 (2026-11-29), to
+async def test_the_surface_is_exactly_the_one_hundred_and_twenty_five_tools(tools):
+    """RENAMED AGAIN LATER ON LANE BUILD32 (2026-11-29), to
+    ``..._one_hundred_and_twenty_five_tools``: one READ, which newsletters he
+    subscribes to (census N 57), beside the one hundred and twenty-four.
+    MEASURED off this branch's registry.
+
+    RENAMED AGAIN ON LANE BUILD32 (2026-11-29), to
+    ``..._one_hundred_and_twenty_four_tools``: two READS, the groups LinkedIn
+    suggests and the events it recommends (census N 162, N 180), beside the
+    one hundred and twenty-two. MEASURED off this branch's registry.
+
+    RENAMED AGAIN ON LANE BUILD31 (2026-11-29), to
     ``..._one_hundred_and_twenty_two_tools``: four WRITES, LinkedIn's AI
     generations (census J 116 to J 120, J 78, J 126, P S2), beside the one
     hundred and eighteen. MEASURED off this branch's registry.
@@ -1723,7 +1754,12 @@ async def test_the_surface_is_exactly_the_one_hundred_and_twenty_two_tools(tools
     # ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29): four WRITES, the
     # AI generations (census J 116 to J 120, J 78, J 126, P S2), so the split
     # moves on its write side. MEASURED off mcp.list_tools().
-    assert len(tools) == 122
+    # ONE HUNDRED AND TWENTY-FOUR ON LANE BUILD32 (2026-11-29): two READS, the
+    # suggested groups and the recommended events (census N 162, N 180), so the
+    # split moves on its read side. MEASURED off mcp.list_tools().
+    # ONE HUNDRED AND TWENTY-FIVE LATER ON LANE BUILD32: one READ, the
+    # newsletter titles (census N 57). MEASURED off mcp.list_tools().
+    assert len(tools) == 125
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -2056,8 +2092,12 @@ async def test_the_surface_is_exactly_the_one_hundred_and_twenty_two_tools(tools
     # its one READ, the companies search. MEASURED.
     # SEVENTY-SIX AND ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29):
     # its four WRITES hold the non-write count. MEASURED.
-    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 76
-    assert len(tools) == 122
+    # SEVENTY-EIGHT AND ONE HUNDRED AND TWENTY-FOUR ON LANE BUILD32
+    # (2026-11-29): its two READS. MEASURED.
+    # SEVENTY-NINE AND ONE HUNDRED AND TWENTY-FIVE LATER ON THE SAME LANE: its
+    # third READ. MEASURED.
+    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 79
+    assert len(tools) == 125
 
 
 def test_the_read_that_was_nearly_named_a_write():

@@ -592,7 +592,10 @@ class LinkedInBrowser:
         the redeemed ``WriteGrant`` of one AI generation, the url must be that
         grant's own composed address (``writes.assert_generation_url``) --
         which the read door refuses, because AI-GENERATION-BUILT-AS-A-WRITE
-        admits no read of either overlay. One call site passes it,
+        admits no read of either overlay -- and, since lane build31b, the
+        writes flag, the family's flag and a GO naming the grant's feature at
+        its target must all be on: the door asks them, not the grant. One call
+        site passes it,
         ``ai_generation_write.fire``, from inside ``writes.perform``. Passing it
         with either named-profile door is refused: one door per navigation.
 

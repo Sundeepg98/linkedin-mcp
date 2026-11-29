@@ -134,4 +134,8 @@ def test_the_record_types_are_the_people_data_ones():
         # people_data.GeneratedText joined 2026-11-29 (lane build31, R2): what
         # one AI generation drew, its one declared text field, runtime only.
         people_data.GeneratedText,
+        # people_data.NewsletterResult joined 2026-11-29 (lane build32, N 57):
+        # one newsletter on his subscriptions list, its title and the root of
+        # the link it drew, both declared text, runtime only.
+        people_data.NewsletterResult,
     }

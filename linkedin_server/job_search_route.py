@@ -738,13 +738,130 @@ def _easy_apply_toggle(root: _Node) -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# 5b. The suggested filters (lane build32, census J 16)
+# ---------------------------------------------------------------------------
+
+#: THE AI SEARCH'S FILTER BAR, LinkedIn's own component key (session 11: drawn
+#: twice, 14 controls in each copy).
+FILTER_BAR_KEY = "JobsSearchFilters"
+
+#: Every filter control's accessible name opens with these words, LinkedIn's
+#: own (session 11: 28 of 28 controls, each bar's 14).
+FILTER_NAME_PREFIX = "Filter by "
+
+#: THE FIXED FILTERS, LinkedIn's own words, closed. MEASURED by keyed shape on
+#: all six AI loads on record (session 11's one, session 12's two, session
+#: 13's three): the bar draws the same five dropdowns (Date posted to
+#: Employment type), the toggles Jobs, Easy Apply, In my network and Verified,
+#: and Under 10 applicants on four of the five later loads. Every other toggle
+#: it draws -- FIVE on each of the six loads, changing with the query -- is a
+#: SUGGESTED filter. A fixed toggle LinkedIn adds later reads as a suggestion
+#: until it is added here.
+AI_SEARCH_FIXED_FILTERS: tuple[str, ...] = (
+    "Jobs",
+    "Date posted",
+    "Company",
+    "Easy Apply",
+    "Workplace type",
+    "Experience level",
+    "Employment type",
+    "In my network",
+    "Under 10 applicants",
+    "Verified",
+)
+
+#: The longest suggestion label returned, as ``trim`` cuts it.
+SUGGESTION_LABEL_MAX = 80
+
+
+def _own_text(node: Optional[_Node]) -> str:
+    """The text written directly in ``node``, not inside its child elements."""
+    if node is None:
+        return ""
+    return " ".join(" ".join(child for child in node.children if isinstance(child, str)).split())
+
+
+def _is_dropdown(control: _Node, bar: _Node) -> bool:
+    """A filter that opens a disclosure: wrapped, inside the bar, by a
+    ``role="button"`` element carrying ``aria-expanded`` (session 11: the five
+    dropdowns, and no toggle)."""
+    up = control.parent
+    while up is not None and up is not bar:
+        if (up.attrs.get("role") or "") == "button" and "aria-expanded" in up.attrs:
+            return True
+        up = up.parent
+    return False
+
+
+def _suggested_filters(root: _Node) -> dict[str, Any]:
+    """The filters the AI search SUGGESTED for its query, off its own bar.
+
+    A control is an element named ``Filter by <name>`` inside the bar, holding
+    one checkbox, whose ``label`` for that checkbox writes the same name. A
+    control whose label disagrees with its name is counted ``unparsed`` and
+    never read. A suggestion is a TOGGLE (not a dropdown) whose name is not in
+    :data:`AI_SEARCH_FIXED_FILTERS`; ``applied`` is its checkbox's own
+    ``checked``. The bar is drawn twice, so each name is read once, in drawn
+    order, and applied when either copy draws it checked.
+
+    ``fixed`` is the fixed filters drawn, as this module's own literals, in the
+    list's order. ``other_dropdowns`` counts the distinct dropdowns the list
+    does not name; their names are not returned. Nothing is pressed.
+    """
+    bars = [n for n in _walk(root) if (n.attrs.get("componentkey") or "") == FILTER_BAR_KEY]
+    fixed_seen: set[str] = set()
+    other_dropdowns: set[str] = set()
+    suggested: dict[str, bool] = {}
+    unparsed = 0
+    for bar in bars:
+        for node in _walk(bar):
+            name_attr = node.attrs.get("aria-label") or ""
+            if node is bar or not name_attr.startswith(FILTER_NAME_PREFIX):
+                continue
+            if node.tag != "div":
+                continue
+            box = _one([
+                k for k in _elements(node)
+                if k.tag == "input" and (k.attrs.get("type") or "") == "checkbox"
+            ])
+            name = " ".join(name_attr[len(FILTER_NAME_PREFIX):].split())
+            box_id = box.attrs.get("id") if box is not None else None
+            label = _one([
+                k for k in _elements(node)
+                if k.tag == "label" and box_id and k.attrs.get("for") == box_id
+            ])
+            if box is None or not name or _own_text(label) != name:
+                unparsed += 1
+                continue
+            if name in AI_SEARCH_FIXED_FILTERS:
+                fixed_seen.add(name)
+                continue
+            if _is_dropdown(node, bar):
+                other_dropdowns.add(name)
+                continue
+            key = trim(name, SUGGESTION_LABEL_MAX) or ""
+            if key:
+                suggested[key] = suggested.get(key, False) or "checked" in box.attrs
+    return {
+        "drawn": bool(bars),
+        "bars": len(bars),
+        "fixed": [name for name in AI_SEARCH_FIXED_FILTERS if name in fixed_seen],
+        "suggested": [{"label": label, "applied": applied} for label, applied in suggested.items()],
+        "other_dropdowns": len(other_dropdowns),
+        "unparsed": unparsed,
+    }
+
+
 def read_ai_search(html: str) -> dict[str, Any]:
     """Read the AI job search off its serialised HTML.
 
     Returns ``rows`` (one per card that offered an id and a title),
     ``unparsed`` (cards that did not), and the page's telemetry: ``total``
-    (``{"shown", "capped"}`` or ``None``), ``pager``, ``easy_apply_toggle`` and
-    the render evidence's ``sdui_screen``. Pure: no browser, no network.
+    (``{"shown", "capped"}`` or ``None``), ``pager``, ``easy_apply_toggle``,
+    ``suggested_filters`` (the filters LinkedIn suggested for the query, census
+    ``J 16``) and the render evidence's ``sdui_screen``. Pure: no browser, no
+    network.
     """
     root = _parse(html)
     cards = _outer_cards(root)
@@ -768,6 +885,7 @@ def read_ai_search(html: str) -> dict[str, Any]:
         "total": _total(root),
         "pager": _pager(root),
         "easy_apply_toggle": _easy_apply_toggle(root),
+        "suggested_filters": _suggested_filters(root),
         "sdui_screen": _screen_of(root),
     }
 

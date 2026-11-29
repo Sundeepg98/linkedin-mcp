@@ -40,7 +40,7 @@ EVERY = sorted(w.ACTIONS)
 
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG):
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, "LINKEDIN_AI_GENERATION_SITTING"):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
     writes.discard_all()
@@ -50,9 +50,19 @@ def _isolated(monkeypatch):
 
 
 def _on(monkeypatch, go: str) -> None:
+    """Every gate the family asks, set: both flags, and the GO naming its sitting."""
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
-    monkeypatch.setenv(w.GO_VARIABLE, go)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},{go}")
+
+
+#: The sitting every GO here names (lane build31b: the cap's session, the GO's own).
+SITTING = "s-test"
+
+
+def _no_sitting(monkeypatch, action: str) -> None:
+    """The GO's entries alone, naming no sitting."""
+    monkeypatch.setenv(w.GO_VARIABLE, _go(action))
 
 
 def _target(action: str) -> str:
@@ -72,7 +82,7 @@ def _grant(action: str, *, consumed: bool = True, performed: bool = True, target
              "the_words_are": "x"}
     return writes.WriteGrant(action=action, target=target or _target(action), token="not-a-real-token",
                              minted_at=time.monotonic(), consumed=consumed, performed=performed,
-                             observation=SimpleNamespace(facts={"quota": quota}))
+                             observation=SimpleNamespace(facts={"quota": quota}), sitting=SITTING)
 
 
 # ---------------------------------------------------------------------------
@@ -150,18 +160,26 @@ def test_the_read_door_still_refuses_every_generation_address(action):
 # ---------------------------------------------------------------------------
 
 
+#: EVERY REFUSAL BELOW RUNS WITH THE DOOR'S OWN GATES SET (lane build31b): the
+#: door now asks the flags and the GO itself, so a case with them unset would
+#: refuse for that reason and prove nothing about the reason it names.
+
+
 @pytest.mark.parametrize("action", EVERY)
-def test_the_door_admits_the_composed_address_for_a_redeemed_and_entered_grant(action):
+def test_the_door_admits_the_composed_address_for_a_redeemed_and_entered_grant(monkeypatch, action):
+    _on(monkeypatch, _go(action))
     assert writes.assert_generation_url(_url(action), _grant(action)) == _url(action)
 
 
 @pytest.mark.parametrize("unredeemed", [{"consumed": False}, {"performed": False}])
-def test_the_door_refuses_a_grant_perform_has_not_entered(unredeemed):
+def test_the_door_refuses_a_grant_perform_has_not_entered(monkeypatch, unredeemed):
+    _on(monkeypatch, _go(POSTING[0]))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(POSTING[0]), _grant(POSTING[0], **unredeemed))
 
 
-def test_the_door_refuses_every_other_writes_grant():
+def test_the_door_refuses_every_other_writes_grant(monkeypatch):
+    _on(monkeypatch, _go(POSTING[0]))
     save = writes.WriteGrant(action="save_job", target=JOB, token="t", minted_at=time.monotonic(),
                              consumed=True, performed=True)
     with pytest.raises(WriteAttemptError):
@@ -171,7 +189,8 @@ def test_the_door_refuses_every_other_writes_grant():
 
 
 @pytest.mark.parametrize("action", POSTING)
-def test_the_door_refuses_another_postings_or_another_features_address(action):
+def test_the_door_refuses_another_postings_or_another_features_address(monkeypatch, action):
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(action, OTHER_JOB), _grant(action))
     other = next(a for a in POSTING if a != action)
@@ -179,10 +198,75 @@ def test_the_door_refuses_another_postings_or_another_features_address(action):
         writes.assert_generation_url(_url(other), _grant(action))
 
 
-def test_the_door_refuses_a_page_minted_key_riding_on_the_address():
+def test_the_door_refuses_a_page_minted_key_riding_on_the_address(monkeypatch):
     action = POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(action) + "&trackingId=x", _grant(action))
+
+
+# ---------------------------------------------------------------------------
+# 4b. The door asks the flags and the GO itself, not the grant alone
+#     (lane build31b, 2026-11-29: review31's F1, RULED REQUIRED)
+# ---------------------------------------------------------------------------
+#
+# review31's ``Q1.goto-swap-forged``: a ``WriteGrant`` built by hand, consumed
+# and entered, opened the browser's generation door with the writes flag, the
+# family's flag and the GO all unset, and the page loaded. The door now asks
+# each of the three itself. NOT THE CAP: the fire reserves its ledger line
+# before the browser asks this door, so a door that asked the cap would refuse
+# every fire (``test_the_door_does_not_ask_the_cap``).
+
+#: And the GO's sitting entry: ``go_refusal`` asks it, so the door does (lane build31b).
+_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE)
+_NO_SITTING = "the GO's sitting entry"
+
+
+@pytest.mark.parametrize("action", EVERY)
+@pytest.mark.parametrize("missing", ("every one",) + _DOOR_VARIABLES + (_NO_SITTING,))
+def test_the_door_refuses_a_hand_built_grant_without_the_flags_or_the_go(monkeypatch, action, missing):
+    _on(monkeypatch, _go(action))
+    if missing == _NO_SITTING:
+        _no_sitting(monkeypatch, action)
+    for name in (_DOOR_VARIABLES if missing == "every one" else ()):
+        monkeypatch.delenv(name)
+    if missing in _DOOR_VARIABLES:
+        monkeypatch.delenv(missing)
+    with pytest.raises(WriteAttemptError):
+        writes.assert_generation_url(_url(action), _grant(action))
+
+
+@pytest.mark.parametrize("action", POSTING)
+def test_the_door_refuses_a_go_that_names_another_target_or_another_feature(monkeypatch, action):
+    other = next(a for a in POSTING if a != action)
+    for go in (f"{w.ACTION_FEATURES[action]}:{OTHER_JOB}", f"{w.ACTION_FEATURES[other]}:{JOB}",
+               f"{w.ENHANCE_FEATURE}:{w.SELF_TARGET}"):
+        _on(monkeypatch, go)
+        with pytest.raises(WriteAttemptError):
+            writes.assert_generation_url(_url(action), _grant(action))
+
+
+def test_the_profile_door_refuses_a_go_that_names_only_a_posting(monkeypatch):
+    action = sorted(w.PROFILE_ACTIONS)[0]
+    _on(monkeypatch, f"match_details:{JOB}")
+    with pytest.raises(WriteAttemptError):
+        writes.assert_generation_url(_url(action), _grant(action))
+
+
+def test_a_door_refusal_quotes_no_go_and_no_target(monkeypatch):
+    action = POSTING[0]
+    _on(monkeypatch, f"{w.ACTION_FEATURES[action]}:{OTHER_JOB}")
+    with pytest.raises(WriteAttemptError) as refused:
+        writes.assert_generation_url(_url(action), _grant(action))
+    assert OTHER_JOB not in str(refused.value) and JOB not in str(refused.value)
+
+
+@pytest.mark.parametrize("action", EVERY)
+def test_the_door_does_not_ask_the_cap(monkeypatch, action):
+    _on(monkeypatch, _go(action))
+    w._reserve(w.ACTION_FEATURES[action], _target(action))
+    assert w.gate_refusal(action, _target(action))["error"] == "cap_spent"
+    assert writes.assert_generation_url(_url(action), _grant(action)) == _url(action)
 
 
 # ---------------------------------------------------------------------------
@@ -220,6 +304,7 @@ def _navigator(monkeypatch):
 
 async def test_the_read_door_refuses_and_the_generation_door_admits(monkeypatch):
     nav, page, action = _navigator(monkeypatch), _Page(), POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         await nav.goto(page, _url(action))
     assert page.visited == [], "the read door let a generation address through"
@@ -227,8 +312,32 @@ async def test_the_read_door_refuses_and_the_generation_door_admits(monkeypatch)
     assert page.visited == [_url(action)]
 
 
+@pytest.mark.parametrize("action", EVERY)
+async def test_the_browser_loads_nothing_on_a_hand_built_grant_with_every_gate_unset(monkeypatch, action):
+    """review31's ``Q1.goto-swap-forged``, through the browser itself: the
+    flags and the GO unset (the autouse isolation), a grant built by hand."""
+    nav, page = _navigator(monkeypatch), _Page()
+    with pytest.raises(WriteAttemptError):
+        await nav.goto(page, _url(action), settle_ms=1, generation_of=_grant(action))
+    assert page.visited == [], "the browser loaded a generation on a hand-built grant"
+
+
+async def test_a_fire_through_the_real_browser_still_makes_its_one_load(monkeypatch):
+    """THE DOOR'S NEW CHECKS PASS INSIDE A FIRE: by the time the browser asks
+    the door the fire has reserved its ledger line, and the door, which does
+    not ask the cap, admits the load. The stand-in page draws no document, so
+    the fire reports its measurement failed -- after the one load, counted."""
+    action = POSTING[0]
+    _on(monkeypatch, _go(action))
+    nav, page = _navigator(monkeypatch), _Page()
+    receipt = await w.fire(nav, page, _grant(action), spec=writes.spec_for_action(action), url=_url(action))
+    assert page.visited == [_url(action)]
+    assert receipt["pages_loaded"] == 1 and len(w.ledger_lines()) == 1
+
+
 async def test_the_generation_door_lets_no_read_address_through(monkeypatch):
     nav, page, action = _navigator(monkeypatch), _Page(), POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         await nav.goto(page, "https://www.linkedin.com/feed/", settle_ms=1, generation_of=_grant(action))
     with pytest.raises(WriteAttemptError):
@@ -272,12 +381,15 @@ def test_the_generation_door_is_called_by_the_browser_and_the_fire_alone():
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, "the GO's sitting entry"])
 async def test_the_tool_refuses_before_any_browser_session_opens(monkeypatch, missing):
     from linkedin_server import server
 
     _on(monkeypatch, _go(POSTING[0]))
-    monkeypatch.delenv(missing)
+    if missing.startswith("LINKEDIN_"):
+        monkeypatch.delenv(missing)
+    else:
+        _no_sitting(monkeypatch, POSTING[0])
 
     class _NoSession:
         def session(self):
@@ -293,11 +405,14 @@ class _NoNavigator:
         raise AssertionError("a refused generation loaded a page")
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, "the GO's sitting entry"])
 async def test_the_preview_refuses_before_it_reads_anything(monkeypatch, missing):
     action = POSTING[0]
     _on(monkeypatch, _go(action))
-    monkeypatch.delenv(missing)
+    if missing.startswith("LINKEDIN_"):
+        monkeypatch.delenv(missing)
+    else:
+        _no_sitting(monkeypatch, action)
     refused = await writes.preview(writes.spec_for_action(action), target=JOB,
                                    navigator=_NoNavigator(), page=None)
     assert refused["performed"] is False and refused["pages_loaded"] == 0
@@ -379,3 +494,34 @@ async def test_perform_refuses_a_generation_with_no_go_before_any_load(monkeypat
     with pytest.raises(WriteAttemptError):
         await writes.perform(navigator, object(), _grant(action, performed=False))
     assert navigator.calls == [] and w.ledger_lines() == []
+
+
+# ---------------------------------------------------------------------------
+# 7. The surface says what the code does about the GO and the cap (lane
+#    build31b, review31's third pass, D1)
+# ---------------------------------------------------------------------------
+
+
+def test_the_surface_says_what_the_code_does_about_the_go_and_the_cap():
+    """review31's D1: the four tools' docstring and the server's instructions
+    still described build31's GO and cap -- "TWO per process", no
+    ``sitting:<id>`` entry -- after the cap became two per SITTING on a
+    persistent ledger and the GO came to name its sitting. A GO built from
+    those words is refused (``no_sitting``): it fails closed, but the surface
+    printed a claim it cannot derive. Both now say what the code does."""
+    from linkedin_server.server import mcp
+
+    tree = ast.parse((REPO / "linkedin_server" / "server.py").read_text(encoding="utf-8"))
+    docstrings = {node.name: ast.get_docstring(node) or "" for node in ast.walk(tree)
+                  if isinstance(node, ast.AsyncFunctionDef) and node.name.startswith("linkedin_set_")
+                  and node.name.endswith("_generated")}
+    assert sorted(docstrings) == sorted(f"linkedin_{action}" for action in EVERY)
+    for where, text in (("the server's instructions", mcp.instructions or ""),
+                        ("the match-details docstring, which speaks for all four",
+                         docstrings["linkedin_set_match_details_generated"])):
+        flat = " ".join(text.split())
+        assert "per process" not in flat, where
+        assert "sitting:<id>" in flat, where
+        assert "per sitting" in flat, where
+    for name, text in docstrings.items():
+        assert "per process" not in " ".join(text.split()), name
