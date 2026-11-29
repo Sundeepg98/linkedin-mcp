@@ -5326,6 +5326,23 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
         )
     if grant is None:
         raise WriteAttemptError("unknown or already-discarded confirm token")
+    # EXACT TYPES, BEFORE ANY COMPARISON (W1b): a subclass says what it likes in its
+    # ``__eq__``, ``__ne__`` or ``__rsub__``, and Python tries a subclass's REFLECTED
+    # operator first. So the action asked for, and the grant's own action, target,
+    # token, minted time and sitting, are the exact types the door mints, or nothing is
+    # redeemed -- before the life is measured or a single field is compared. Each is
+    # caller-held from mint to here: mint returns the grant, and it waits in _GRANTS.
+    exact = (
+        type(action) is str
+        and all(type(getattr(grant, name)) is str for name in ("action", "target", "token"))
+        and type(grant.minted_at) is float
+        and (grant.sitting is None or type(grant.sitting) is str)
+    )
+    if not exact:
+        raise WriteAttemptError(
+            "this grant is not of the exact types the door mints, so nothing is "
+            "redeemed. Run the preview again."
+        )
     if grant.consumed:
         raise WriteAttemptError(
             "this confirm token has already been used. Grants are single-use, "
@@ -5359,16 +5376,6 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     # than the bug worth fixing: a second spelling of "what this target is"
     # is a second thing that can disagree with the first, and the whole job
     # of a canonical target is to be the ONE string a token is bound to.
-    # EXACT TYPES, BEFORE ANY COMPARISON (W1b): a ``str`` subclass's ``__eq__`` can
-    # say it equals anything, so the action asked for, and the grant's own action,
-    # target and token, are the exact types the door minted, or nothing is redeemed.
-    if type(action) is not str or not all(
-        type(getattr(grant, name)) is str for name in ("action", "target", "token")
-    ):
-        raise WriteAttemptError(
-            "this grant is not of the exact types the door mints, so nothing is "
-            "redeemed. Run the preview again."
-        )
     spec = spec_for_action(action)
     # THE CAPTURE-PENDING DOOR HERE TOO (F5, P1): no grant for such an action
     # can exist -- mint refuses it -- and if one ever did, it is not redeemed.
@@ -5378,7 +5385,9 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
             + CAPTURE_PENDING[spec.action] + ")."
         )
     wanted = _target_for(spec, target)
-    if grant.target != wanted:
+    # The caller's target is compared only as the door's normaliser spells it, an
+    # exact str (W1b): the reflected ``__ne__`` of a subclass never answers here.
+    if type(wanted) is not str or grant.target != wanted:
         raise WriteAttemptError(
             f"token was minted for target {grant.target!r}, not {wanted!r}"
         )

@@ -443,6 +443,34 @@ def test_w1b_a_redemption_refuses_a_grant_whose_fields_are_not_exact_types(armed
         writes.consume(_Liar(fresh.token), action="save_job", target=_raw("save_job"))
 
 
+class _FreshFloat(float):
+    """A float whose REFLECTED subtraction says no time has passed: ``now - it`` is 0.0.
+    ``float.__sub__`` defers to it, as a subclass that defines ``__rsub__``."""
+
+    def __rsub__(self, other):
+        return 0.0
+
+
+def _redeem_or_act(action, minted) -> str:
+    """consume, and when consume redeems, perform: what the two doors did."""
+    try:
+        grant = writes.consume(minted.token, action=action, target=_raw(action))
+    except WriteAttemptError as exc:
+        return "refused at consume: " + str(exc)
+    return "redeemed, then " + _perform(grant)
+
+
+def test_w1b_a_minted_time_of_a_lying_float_set_before_consume_is_not_redeemed(armed, monkeypatch):
+    """Rewritten BEFORE consume (mint returns the grant, and it waits in _GRANTS), then held
+    past its life: the life reads ``_clock() - minted_at``, which the subclass answers."""
+    minted = writes.mint("save_job", _raw("save_job"), receipt="synthetic-receipt")
+    minted.minted_at = _FreshFloat(minted.minted_at)
+    now = writes._clock()
+    monkeypatch.setattr(writes, "_clock", lambda: now + writes.GRANT_TTL_SECONDS + 60.0)
+    outcome = _redeem_or_act("save_job", minted)
+    assert outcome.startswith("refused at consume") and "exact types" in outcome, outcome
+
+
 @pytest.fixture
 def recorded(armed, monkeypatch):
     """The grant the ACT is handed: captured at the write door, and at the generation's fire."""
@@ -585,3 +613,15 @@ def test_w1b_the_quota_changed_in_place_after_consume_still_refuses(real_fire, a
     grant.observation.facts["quota"].clear()
     outcome = _perform(grant)
     assert outcome.startswith("refused") and "QUOTA_STATE_SHOWN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", _GENERATIONS)
+def test_w1b_s2_a_sitting_of_a_lying_str_set_before_consume_is_not_redeemed(real_fire, action):
+    """The real fire asks ``grant.sitting != sitting``, which a str subclass's ``__ne__``
+    answers: a liar set before consume would fire under any sitting's GO."""
+    sitting, _limit = real_fire
+    minted = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    minted.sitting = _Liar(minted.sitting)
+    sitting[0] = "s2"
+    outcome = _redeem_or_act(action, minted)
+    assert outcome.startswith("refused at consume") and "exact types" in outcome, outcome
