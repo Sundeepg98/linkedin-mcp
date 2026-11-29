@@ -3374,8 +3374,16 @@ def test_every_pinned_structure_hashes_its_real_content():
 # values below, and add a ledger line saying what moved and why.
 #
 # THE LEDGER. 2026-11-29, lane build31: pinned from birth, on the team lead's ruling.
+#             2026-11-29, lane build31b: writes.assert_generation_url RE-PINNED,
+#             f1dfb9ce53d3de5b -> 856c27d7eb67e85f, DELIBERATELY. The door now asks
+#             the writes flag (writes_enabled) and the family's flag and the GO
+#             (ai_generation_write.go_refusal) itself, not the grant alone --
+#             review31's F1, ruled required: a grant built by hand opened it with
+#             all three unset. Not the cap (the fire reserves its ledger line
+#             before the browser asks the door). The goto chain did not move.
+#             Red first: the old digest refused by this pin before the re-pin.
 GENERATION_DOOR_PINNED: dict[str, str] = {
-    "writes.assert_generation_url": "f1dfb9ce53d3de5b",
+    "writes.assert_generation_url": "856c27d7eb67e85f",
     "browser.LinkedInBrowser.goto: the door-selection statement": "c978a942a6c80e6c",
 }
 

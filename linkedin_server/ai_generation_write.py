@@ -43,7 +43,11 @@ DOOR with no press.
 
 Gates 2 to 4 are asked before any browser session opens (``server._write_tool``
 through ``writes.generation_gate``), again by ``writes.mint`` before a grant
-exists, and again by :func:`fire` before the act.
+exists, and again by :func:`fire` before the act. Gates 1 to 3 -- NOT the cap,
+which the fire's own reserve has already spent by then -- are asked once more
+by the generation door itself (``writes.assert_generation_url``, through
+:func:`go_refusal`; lane build31b, review31's F1), so a grant built by hand
+opens nothing while the family is off or no GO names it.
 
 ## THE FIRE, IN ORDER
 
@@ -295,6 +299,30 @@ def gate_refusal(action: str, target: Any) -> Optional[dict[str, Any]]:
     """``None`` when gates 2 to 4 pass for this action and target; else the
     refusal block, which loads nothing. ``None`` for an action off the closed
     table: it is not this family's to refuse."""
+    refused = go_refusal(action, target)
+    if refused is not None:
+        return refused
+    feature = ACTION_FEATURES.get(action) if isinstance(action, str) else None
+    if feature is None:
+        return None
+    spent = cap_refusal(feature)
+    if spent is not None:
+        return _refusal(action, "cap_spent", spent)
+    return None
+
+
+def go_refusal(action: str, target: Any) -> Optional[dict[str, Any]]:
+    """Gates 2 and 3 alone -- this family's flag, and a GO naming this feature
+    at this target -- as the refusal block, or ``None``. ``None`` for an action
+    off the closed table.
+
+    THE BROWSER'S GENERATION DOOR ASKS THIS (``writes.assert_generation_url``,
+    lane build31b, 2026-11-29: review31's F1, ruled required), so a grant built
+    by hand cannot open the door with the family off or no GO naming it. NOT
+    THE CAP: the fire reserves its ledger line before the browser asks the
+    door, so a cap asked there would refuse every fire. The cap stays in
+    :func:`gate_refusal`, asked before any session opens, by ``writes.mint``
+    and by :func:`fire` before its reserve."""
     feature = ACTION_FEATURES.get(action) if isinstance(action, str) else None
     if feature is None:
         return None
@@ -314,9 +342,6 @@ def gate_refusal(action: str, target: Any) -> Optional[dict[str, Any]]:
             "nothing was loaded. A generation fires only at the feature and the target "
             "the live session's GO names."
         ))
-    spent = cap_refusal(feature)
-    if spent is not None:
-        return _refusal(action, "cap_spent", spent)
     return None
 
 

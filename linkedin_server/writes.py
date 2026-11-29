@@ -4930,6 +4930,11 @@ def assert_generation_url(url: str, grant: WriteGrant) -> str:
       (``ai_generation_write.ACTIONS``) -- no other write's grant opens it;
     * ``consume`` redeemed it and ``perform`` entered it -- a minted, unredeemed
       or re-presented grant opens nothing;
+    * the writes flag is on, the family's own flag is on, and the GO names this
+      grant's feature at this grant's target -- asked HERE, not trusted to the
+      grant (lane build31b: review31's F1, ruled required; a grant built by
+      hand opened this door with all three unset). Not the cap: the fire has
+      reserved its ledger line by the time the browser asks this door;
     * and then :func:`assert_write_url` in full: the address REBUILT from the
       grant and compared whole, its own anchored pattern, and the forbidden
       list unshortened (no generation spec excuses any entry).
@@ -4943,6 +4948,17 @@ def assert_generation_url(url: str, grant: WriteGrant) -> str:
         raise WriteAttemptError(
             "navigation blocked: the generation door opens only for a grant that "
             "consume() redeemed and perform() entered."
+        )
+    if not writes_enabled():
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only while writes are on."
+        )
+    refused = ai_generation_write.go_refusal(grant.action, grant.target)
+    if refused is not None:
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only while AI generations "
+            "are on and the GO names this feature at this target ("
+            + str(refused["error"]) + ")."
         )
     return assert_write_url(url, grant)
 

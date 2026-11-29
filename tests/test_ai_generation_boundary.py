@@ -150,18 +150,26 @@ def test_the_read_door_still_refuses_every_generation_address(action):
 # ---------------------------------------------------------------------------
 
 
+#: EVERY REFUSAL BELOW RUNS WITH THE DOOR'S OWN GATES SET (lane build31b): the
+#: door now asks the flags and the GO itself, so a case with them unset would
+#: refuse for that reason and prove nothing about the reason it names.
+
+
 @pytest.mark.parametrize("action", EVERY)
-def test_the_door_admits_the_composed_address_for_a_redeemed_and_entered_grant(action):
+def test_the_door_admits_the_composed_address_for_a_redeemed_and_entered_grant(monkeypatch, action):
+    _on(monkeypatch, _go(action))
     assert writes.assert_generation_url(_url(action), _grant(action)) == _url(action)
 
 
 @pytest.mark.parametrize("unredeemed", [{"consumed": False}, {"performed": False}])
-def test_the_door_refuses_a_grant_perform_has_not_entered(unredeemed):
+def test_the_door_refuses_a_grant_perform_has_not_entered(monkeypatch, unredeemed):
+    _on(monkeypatch, _go(POSTING[0]))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(POSTING[0]), _grant(POSTING[0], **unredeemed))
 
 
-def test_the_door_refuses_every_other_writes_grant():
+def test_the_door_refuses_every_other_writes_grant(monkeypatch):
+    _on(monkeypatch, _go(POSTING[0]))
     save = writes.WriteGrant(action="save_job", target=JOB, token="t", minted_at=time.monotonic(),
                              consumed=True, performed=True)
     with pytest.raises(WriteAttemptError):
@@ -171,7 +179,8 @@ def test_the_door_refuses_every_other_writes_grant():
 
 
 @pytest.mark.parametrize("action", POSTING)
-def test_the_door_refuses_another_postings_or_another_features_address(action):
+def test_the_door_refuses_another_postings_or_another_features_address(monkeypatch, action):
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(action, OTHER_JOB), _grant(action))
     other = next(a for a in POSTING if a != action)
@@ -179,10 +188,69 @@ def test_the_door_refuses_another_postings_or_another_features_address(action):
         writes.assert_generation_url(_url(other), _grant(action))
 
 
-def test_the_door_refuses_a_page_minted_key_riding_on_the_address():
+def test_the_door_refuses_a_page_minted_key_riding_on_the_address(monkeypatch):
     action = POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(action) + "&trackingId=x", _grant(action))
+
+
+# ---------------------------------------------------------------------------
+# 4b. The door asks the flags and the GO itself, not the grant alone
+#     (lane build31b, 2026-11-29: review31's F1, RULED REQUIRED)
+# ---------------------------------------------------------------------------
+#
+# review31's ``Q1.goto-swap-forged``: a ``WriteGrant`` built by hand, consumed
+# and entered, opened the browser's generation door with the writes flag, the
+# family's flag and the GO all unset, and the page loaded. The door now asks
+# each of the three itself. NOT THE CAP: the fire reserves its ledger line
+# before the browser asks this door, so a door that asked the cap would refuse
+# every fire (``test_the_door_does_not_ask_the_cap``).
+
+_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE)
+
+
+@pytest.mark.parametrize("action", EVERY)
+@pytest.mark.parametrize("missing", ("every one",) + _DOOR_VARIABLES)
+def test_the_door_refuses_a_hand_built_grant_without_the_flags_or_the_go(monkeypatch, action, missing):
+    _on(monkeypatch, _go(action))
+    for name in (_DOOR_VARIABLES if missing == "every one" else (missing,)):
+        monkeypatch.delenv(name)
+    with pytest.raises(WriteAttemptError):
+        writes.assert_generation_url(_url(action), _grant(action))
+
+
+@pytest.mark.parametrize("action", POSTING)
+def test_the_door_refuses_a_go_that_names_another_target_or_another_feature(monkeypatch, action):
+    other = next(a for a in POSTING if a != action)
+    for go in (f"{w.ACTION_FEATURES[action]}:{OTHER_JOB}", f"{w.ACTION_FEATURES[other]}:{JOB}",
+               f"{w.ENHANCE_FEATURE}:{w.SELF_TARGET}"):
+        _on(monkeypatch, go)
+        with pytest.raises(WriteAttemptError):
+            writes.assert_generation_url(_url(action), _grant(action))
+
+
+def test_the_profile_door_refuses_a_go_that_names_only_a_posting(monkeypatch):
+    action = sorted(w.PROFILE_ACTIONS)[0]
+    _on(monkeypatch, f"match_details:{JOB}")
+    with pytest.raises(WriteAttemptError):
+        writes.assert_generation_url(_url(action), _grant(action))
+
+
+def test_a_door_refusal_quotes_no_go_and_no_target(monkeypatch):
+    action = POSTING[0]
+    _on(monkeypatch, f"{w.ACTION_FEATURES[action]}:{OTHER_JOB}")
+    with pytest.raises(WriteAttemptError) as refused:
+        writes.assert_generation_url(_url(action), _grant(action))
+    assert OTHER_JOB not in str(refused.value) and JOB not in str(refused.value)
+
+
+@pytest.mark.parametrize("action", EVERY)
+def test_the_door_does_not_ask_the_cap(monkeypatch, action):
+    _on(monkeypatch, _go(action))
+    w._reserve(w.ACTION_FEATURES[action], _target(action))
+    assert w.gate_refusal(action, _target(action))["error"] == "cap_spent"
+    assert writes.assert_generation_url(_url(action), _grant(action)) == _url(action)
 
 
 # ---------------------------------------------------------------------------
@@ -220,6 +288,7 @@ def _navigator(monkeypatch):
 
 async def test_the_read_door_refuses_and_the_generation_door_admits(monkeypatch):
     nav, page, action = _navigator(monkeypatch), _Page(), POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         await nav.goto(page, _url(action))
     assert page.visited == [], "the read door let a generation address through"
@@ -227,8 +296,32 @@ async def test_the_read_door_refuses_and_the_generation_door_admits(monkeypatch)
     assert page.visited == [_url(action)]
 
 
+@pytest.mark.parametrize("action", EVERY)
+async def test_the_browser_loads_nothing_on_a_hand_built_grant_with_every_gate_unset(monkeypatch, action):
+    """review31's ``Q1.goto-swap-forged``, through the browser itself: the
+    flags and the GO unset (the autouse isolation), a grant built by hand."""
+    nav, page = _navigator(monkeypatch), _Page()
+    with pytest.raises(WriteAttemptError):
+        await nav.goto(page, _url(action), settle_ms=1, generation_of=_grant(action))
+    assert page.visited == [], "the browser loaded a generation on a hand-built grant"
+
+
+async def test_a_fire_through_the_real_browser_still_makes_its_one_load(monkeypatch):
+    """THE DOOR'S NEW CHECKS PASS INSIDE A FIRE: by the time the browser asks
+    the door the fire has reserved its ledger line, and the door, which does
+    not ask the cap, admits the load. The stand-in page draws no document, so
+    the fire reports its measurement failed -- after the one load, counted."""
+    action = POSTING[0]
+    _on(monkeypatch, _go(action))
+    nav, page = _navigator(monkeypatch), _Page()
+    receipt = await w.fire(nav, page, _grant(action), spec=writes.spec_for_action(action), url=_url(action))
+    assert page.visited == [_url(action)]
+    assert receipt["pages_loaded"] == 1 and len(w.ledger_lines()) == 1
+
+
 async def test_the_generation_door_lets_no_read_address_through(monkeypatch):
     nav, page, action = _navigator(monkeypatch), _Page(), POSTING[0]
+    _on(monkeypatch, _go(action))
     with pytest.raises(WriteAttemptError):
         await nav.goto(page, "https://www.linkedin.com/feed/", settle_ms=1, generation_of=_grant(action))
     with pytest.raises(WriteAttemptError):
