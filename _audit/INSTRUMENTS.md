@@ -14463,14 +14463,22 @@ No row moved. The record is `_audit/2026-11-29-deletes33.md`.
 
 | path | shown failing by |
 |---|---|
-| `tests/test_delete_writes.py` (43), holding `writes.capture_pending_gate`, `writes.CAPTURE_PENDING`, the six specs and the tool door `server._write_tool` | 19 of 43 failed with the gate answering `None` (the mutant `mutant_no_gate.py`): every preview, tool-door and token case, and the thread-id shape; and, in the file, `test_without_the_gate_the_preview_reaches_observe` empties the table and shows the preview falling through to `observe` |
+| `tests/test_delete_writes.py` (44), holding `writes.capture_pending_gate`, `writes.CAPTURE_PENDING`, the six specs and the tool door `server._write_tool` | 20 of 44 fail with the gate answering `None` (the mutant `mutant_no_gate.py`, re-measured at the lane CI fix pass; 19 of 43 at the first build): every preview, tool-door and token case, and the thread-id shape; and, in the file, `test_without_the_gate_the_preview_reaches_observe` empties the table and shows the preview falling through to `observe` |
 | `tests/test_delete_receipts.py` (30), holding `delete_receipts.verdict`, `before_refusal` and the six `RECEIPT_PLANS` | the collection failed on the base (no module); four weaker receipts planted in the file (absence alone, freshness ignored, a blind reader read as absent, a doubled target accepted) each disagree with the shipped verdict; the mutant `stale_ok` fails the same-page case |
 | `scripts/check_scheduled_test_posts.py` and `linkedin_server/schedule_window.py`, held by `tests/test_schedule_window.py` (31) | the collection failed on the base; with both refusals answering `None` (the mutant `no_window`) 7 of 31 fail: four schedules under 30 days, two delete-by dates under 7 days, and the 6-day line; the script exits 1 on a planted bad line and 2 on a planted overdue post |
 | `tests/test_outward_classes.py` (20), its `write_action` rule and the four new records | 14 of 20 failed on the base (no field, no records); then the rule fired on all six records until their writes existed; the plant `write_action='set_nothing_deleted'` fires it |
-| `tests/test_delete_confirm.py` (37), holding `delete_confirm.read_dialogs`, `classify` and `narrow_record` on synthetic dialogs (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM) | the collection failed on the base; a loose classifier answering any dialog holding a "Delete" button (the mutant `loose_confirm`) fails 14 of 37; each unclassified kind in the file must refuse with no press |
+| `tests/test_delete_confirm.py` (38), holding `delete_confirm.read_dialogs`, `classify` and `narrow_record` on synthetic dialogs (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM) | the collection failed on the base; a loose classifier answering any dialog holding a "Delete" button (the mutant `loose_confirm`) fails 14 of 38 (14 of 37 before the reading was narrowed); each unclassified kind in the file must refuse with no press; a planted unknown button word must be counted and never kept |
 
 ### 136.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/deletes33/`, gitignored): the two mutant plugins
 `mutant_no_gate.py` and `mutant_rules.py` (each a pytest plugin patching one function for one run,
 nothing written), and the commit message files.
+
+Also disposable, each a one-off over this branch:
+- `l5_plan.py` and `script_plan.py` print the impact gate's own `impact_set` for one path. They
+  traced the lane-l5 plan's 223 (section 16.8 of the record, cause 4); the shipped instrument is
+  the gate's test, which caught it.
+- `i8_over_diff.py` runs review17c's I8 tool over this lane's diff. That tool, imported read-only,
+  runs its own selftest first.
+- `shorten_urns.py` and `resolve_register.py` are literal edits, each made once.

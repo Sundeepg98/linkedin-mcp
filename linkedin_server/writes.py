@@ -4608,7 +4608,8 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
             "A scheduled post that is NOT deleted publishes on its date. So "
             "the test post this act exists for is scheduled 30 or more days "
             "out and carries a dated delete-by line at least 7 days before it "
-            "fires (schedule_window; scripts/check_scheduled_test_posts.py)."
+            "fires (schedule_window's two rules, and the deadline check over "
+            "the tracked records, INSTRUMENTS section 136)."
         ),
         irreversible=True,
         reversibility_procedure=(

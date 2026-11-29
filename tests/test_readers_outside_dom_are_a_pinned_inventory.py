@@ -213,6 +213,20 @@ KNOWN_UNWIRED: dict[str, str] = {
         "if and only if some other module calls `analytics_hub.read_card` "
         "directly."
     ),
+    # ADDED 2026-11-29 (lane deletes33). A real unwired reader, and stated so.
+    "delete_confirm.read_dialogs": (
+        "UNWIRED BY RULING, NOT BY OVERSIGHT: DELETE-ANSWERS-ONE-CLASSIFIED-"
+        "CONFIRM lets set_post_deleted and set_comment_deleted answer one "
+        "classified confirm, and both are sanctioned and NOT performable -- "
+        "writes.capture_pending_gate refuses them before any page is loaded, "
+        "so no press exists for this reader to read around. It is a PURE "
+        "parse of markup a caller hands it (closed words and counts only, no "
+        "page string), proven on synthetic dialogs in "
+        "tests/test_delete_confirm.py. Its caller is writes.perform's click "
+        "site, before and after the delete press, once the cold boundary "
+        "review reads the classifier and a GO names the sitting. Delete this "
+        "line in the commit that wires it."
+    ),
 }
 
 

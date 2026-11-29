@@ -180,6 +180,17 @@ SYNTHETIC_RAW_TARGETS: dict[str, Any] = {
     # above record.
     "resume_file": "example-harness-resume.pdf",
     "resume_upload": "example-harness-resume.pdf",
+    # THE SIX REFUSING DELETES (lane deletes33, 2026-11-29). Two new kinds:
+    # the comment delete's -- an item and the comment's OWN urn, which must
+    # read as a urn:li:comment: urn -- and the scheduled-post delete's -- one
+    # strict YYYY-MM-DDTHH:MM slot and the post's words. Missing, either row
+    # stopped every writes reader being driven for ANY spec (lane CI run
+    # 46281415622: KeyError 'item_and_comment', 93 failures behind it).
+    "item_and_comment": {
+        "item": "example-harness-item",
+        "comment": "urn:li:comment:(ugcPost:12345,67891)",
+    },
+    "time_and_text": {"time": "2027-01-05T10:00", "text": "example-harness-post-text"},
 }
 
 #: The harness's own upload root, made once per process on first use and

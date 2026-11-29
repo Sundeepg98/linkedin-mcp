@@ -73,17 +73,27 @@ _TEXT_INPUT_TYPES = frozenset({"", "text", "search", "email", "tel", "url", "num
 _CHOICE_ROLES = frozenset({"checkbox", "switch", "radio"})
 
 
+#: Every button word this module can know: both acts' destructive words and the safe ones. A drawn
+#: button whose whole name is not one of these is COUNTED, never kept -- so a reading carries no
+#: page string out (review16's finding A), whatever a dialog says.
+CLOSED_WORDS: frozenset[str] = (
+    DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"] | SAFE_WORDS
+)
+
+
 @dataclass(frozen=True)
 class DialogReading:
     """What one page draws in the way of dialogs, counted.
 
-    ``buttons`` are the whole accessible names of the drawn buttons inside dialogs -- an
-    ``aria-label`` when it has one, else the text, whitespace collapsed; a button that is
-    ``hidden`` or ``aria-hidden`` is not drawn. Everything else is a count.
+    ``buttons`` are the drawn buttons inside dialogs whose whole accessible name -- an
+    ``aria-label`` when it has one, else the text, whitespace collapsed -- is one of
+    :data:`CLOSED_WORDS`; every other drawn button is only counted, in ``unmatched_buttons``.
+    A button that is ``hidden`` or ``aria-hidden`` is not drawn. Everything else is a count.
     """
 
     dialogs: int
     buttons: tuple[str, ...]
+    unmatched_buttons: int
     checkboxes: int
     text_fields: int
     links: int
@@ -96,6 +106,7 @@ class _Reader(HTMLParser):
         self.stack: list[dict[str, Any]] = []
         self.dialogs = 0
         self.buttons: list[str] = []
+        self.unmatched = 0
         self.checkboxes = 0
         self.text_fields = 0
         self.links = 0
@@ -150,7 +161,10 @@ class _Reader(HTMLParser):
                 for entry in reversed(self.stack[index:]):
                     if entry["button"]:
                         name = entry["label"] or " ".join("".join(entry["text"]).split())
-                        self.buttons.append(name)
+                        if name in CLOSED_WORDS:
+                            self.buttons.append(name)
+                        else:
+                            self.unmatched += 1
                 del self.stack[index:]
                 return
 
@@ -172,6 +186,7 @@ def read_dialogs(html: str) -> DialogReading:
     return DialogReading(
         dialogs=reader.dialogs,
         buttons=tuple(reader.buttons),
+        unmatched_buttons=reader.unmatched,
         checkboxes=reader.checkboxes,
         text_fields=reader.text_fields,
         links=reader.links,
@@ -184,7 +199,7 @@ def narrow_record(reading: DialogReading) -> dict[str, Any]:
     destructive = DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"]
     kept_destructive: dict[str, int] = {}
     kept_safe: dict[str, int] = {}
-    unmatched = 0
+    unmatched = reading.unmatched_buttons
     for name in reading.buttons:
         if name in destructive:
             kept_destructive[name] = kept_destructive.get(name, 0) + 1
@@ -241,9 +256,11 @@ def classify(action: str, before: DialogReading, after: DialogReading) -> dict[s
     if after.also_phrases:
         return _refused("the dialog offers to delete more than the item (an 'also' option)", after)
     destructive_words = DESTRUCTIVE_WORDS[action]
-    unknown = [name for name in after.buttons if name not in destructive_words | SAFE_WORDS]
+    unknown = after.unmatched_buttons + sum(
+        1 for name in after.buttons if name not in destructive_words | SAFE_WORDS
+    )
     if unknown:
-        return _refused("%d button(s) carry an unknown word" % len(unknown), after)
+        return _refused("%d button(s) carry an unknown word" % unknown, after)
     destructive = [name for name in after.buttons if name in destructive_words]
     if len(destructive) != 1:
         return _refused(

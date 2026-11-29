@@ -3968,6 +3968,20 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
         "leaving the record unmarked."
     ),
 
+    # 2026-11-29, lane deletes33. READ, not inferred from the filenames: the
+    # one matched word is an attribute value in a selector.
+    ("2026-11-29-deletes33.md", "2026-11-26-readers-msg26.md"): (
+        "AN EVIDENCE POINTER THAT AGREES, AND THE WORD IS A SELECTOR'S VALUE. "
+        "The flagged line lists the captures on disk for his own post's "
+        "control menu and cites session 11's write-up, section 8.4, for the "
+        "one fact it adds: that session found the trigger and could not click "
+        "it. The matched word sits two lines up inside the selector "
+        "`button[aria-expanded=\"false\"]`, the trigger's closed state in "
+        "`tests/fixtures/live11/own_post.html`. **WHAT WOULD MAKE THIS ENTRY "
+        "WRONG:** a line of the deletes33 record saying something in that "
+        "write-up does not hold while leaving it unmarked."
+    ),
+
 }
 
 

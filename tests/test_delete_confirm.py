@@ -64,7 +64,17 @@ def test_the_reader_counts_one_dialog_and_its_buttons_by_whole_name():
     reading = dc.read_dialogs(_page(_confirm()))
     assert reading.dialogs == 1
     assert sorted(reading.buttons) == ["Cancel", "Delete", "Dismiss"]
+    assert reading.unmatched_buttons == 0
     assert (reading.checkboxes, reading.text_fields, reading.links, reading.also_phrases) == (0, 0, 0, 0)
+
+
+def test_an_unknown_button_word_is_counted_and_never_kept():
+    """No page string leaves the reader: a word outside the closed vocabularies
+    is a count, so a dialog's own words never travel (review16's finding A)."""
+    reading = dc.read_dialogs(_page(_dialog(CANCEL, "<button>Archive instead</button>")))
+    assert reading.buttons == ("Cancel",)
+    assert reading.unmatched_buttons == 1
+    assert "Archive instead" not in repr(reading)
 
 
 def test_the_reader_sees_no_dialog_on_a_page_without_one():
