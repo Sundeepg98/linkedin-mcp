@@ -23,6 +23,14 @@ real job title past a check reporting ``69/69 forbidden strings absent``,
 because the list held the spaced spelling and the file used the hyphenated
 one. A LIST OF LITERALS ONLY CATCHES THE SPELLING SOMEBODY TYPED.
 
+THE DIGEST HALF (lane identity-i8, 2026-11-30). Every tracked file, and every
+tracked path name, is also read for a hex run that begins a sha256, sha1 or
+md5 of a key value (``scripts/identity_digests.py``, armed from the same key
+through ``load_values``). M2 was such a run: an unkeyed ``sha256(name)[:12]``
+in a tracked record, invisible to every spelling. Its hits print as
+``HIT path:line [class]  digest-prefix  <shape>``, the span as ``#``, under
+``--show`` too.
+
 WHAT IT DOES NOT DO: print the values it is hunting. A sweep that echoes its
 own wordlist into a terminal, a log or a CI transcript has published the key
 in a new place. Findings are reported as ``file:line [class]`` with the
@@ -228,41 +236,95 @@ def redact(line: str) -> str:
     return shape.encode("ascii", "replace").decode("ascii")[:70]
 
 
+def _armed_digests():
+    """(index, None) or (None, why): the digest half, armed from the same key.
+
+    The key cannot be readable by ``load_wordlist`` and absent here except in
+    a test that supplies the wordlist itself, so ``None`` is SAID, never
+    silent. A builder that loads but makes no digests is refused like an empty
+    needle set: its zero would be a statement about the instrument.
+    """
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return None, "the key is absent"
+    if not index.digests:
+        raise SystemExit("REFUSING: the digest half built 0 digests from a key "
+                         "the exact half read; its zero would say nothing.")
+    return index, None
+
+
+def _digest_lines(index, rel: str, lines: list[str], text: str) -> list[str]:
+    """One report line per digest-bearing line of a file, and one for its
+    PATH NAME. Always masked, ``--show`` or not: the token IS the leak."""
+    out: list[str] = []
+    name_spans = [(s, e) for s, e, _k in index.spans(rel)]
+    shown = digest_shape(rel, name_spans) if name_spans else rel
+    if name_spans:
+        out.append(f"  HIT {shown}:0 [{index.spans(rel)[0][2]}]  digest-prefix in the path name")
+    reported: set[int] = set()
+    for hit in index.scan(text):
+        if hit.line in reported:
+            continue
+        reported.add(hit.line)
+        line = lines[hit.line - 1]
+        spans = [(s, e) for s, e, _k in index.spans(line)]
+        out.append(f"  HIT {shown}:{hit.line} [{hit.klass}]  digest-prefix  "
+                   f"{digest_shape(line, spans)}")
+    return out
+
+
 def main() -> int:
     show = "--show" in sys.argv
     wordlist = load_wordlist()
     total = sum(len(v) for v in wordlist.values())
+    digest_index, unarmed = _armed_digests()
     files = tracked()
     print(f"sweeping {len(files)} tracked files for {total} spellings "
           f"across {len(wordlist)} classes")
+    if digest_index is not None:
+        print(f"digests: {digest_index.digests} of {digest_index.values} values "
+              f"({', '.join(digest_index.algorithms)}), hex runs of "
+              f"{digest_index.min_run}+, in every tracked file and path")
+    else:
+        print(f"digests: NOT ARMED ({unarmed}); the digest half did not run")
 
     hits = 0
     for rel in files:
-        if rel in ALLOWED:
-            continue
         path = REPO / rel
         try:
-            lines = decode_text(path.read_bytes()).splitlines()
+            text = decode_text(path.read_bytes())
         except OSError:
             continue
-        lowered = [line.lower() for line in lines]
-        for name, spellings in wordlist.items():
-            for spelling in spellings:
-                needle = spelling.lower()
-                for number, line in enumerate(lowered, 1):
-                    if needle in line:
-                        hits += 1
-                        rendered = lines[number - 1].strip() if show else redact(
-                            lines[number - 1]
-                        )
-                        print(f"  HIT {rel}:{number} [{name}]  {rendered}")
-                        break
+        lines = text.splitlines()
+        # ALLOWED EXEMPTS THE EXACT HALF ONLY. A denylist has to name what it
+        # denies, in clear; nothing has to name a digest of it, so the digest
+        # half reads those files too.
+        if rel not in ALLOWED:
+            lowered = [line.lower() for line in lines]
+            for name, spellings in wordlist.items():
+                for spelling in spellings:
+                    needle = spelling.lower()
+                    for number, line in enumerate(lowered, 1):
+                        if needle in line:
+                            hits += 1
+                            rendered = lines[number - 1].strip() if show else redact(
+                                lines[number - 1]
+                            )
+                            print(f"  HIT {rel}:{number} [{name}]  {rendered}")
+                            break
+        if digest_index is not None:
+            for report in _digest_lines(digest_index, rel, lines, text):
+                hits += 1
+                print(report)
 
     if hits:
-        print(f"\nFAIL: {hits} hit(s). Every one is a real string in a tracked file.")
+        print(f"\nFAIL: {hits} hit(s). Every one is a real string, or a digest of "
+              "one, in a tracked file.")
         return 1
     print(f"\nPASS: 0 hits across {len(files) - len(ALLOWED)} swept files.")
-    print(f"      {len(ALLOWED)} allowed by exact path (denylists, and this file).")
+    print(f"      {len(ALLOWED)} allowed by exact path (denylists, and this file); "
+          "the digest half read them too.")
     return 0
 
 

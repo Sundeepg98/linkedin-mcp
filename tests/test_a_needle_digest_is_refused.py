@@ -306,3 +306,103 @@ def test_the_pre_commit_gate_passes_shas_and_pins(key, tmp_path, monkeypatch, ca
     assert gate.main() == 0
     err = capsys.readouterr().err
     assert "0 hits" in err and "digests" in err, err
+
+
+# ---------------------------------------------------------------------------
+# C. The tracked-file sweep
+# ---------------------------------------------------------------------------
+
+
+def _tracked_sweep(root: Path, files: list[str], monkeypatch, key_path: Path):
+    tracked = _load("sweep_tracked_for_identity", "_tracked_digest")
+    monkeypatch.setattr(tracked, "REPO", root)
+    monkeypatch.setattr(tracked, "KEY_PATH", key_path)
+    monkeypatch.setattr(tracked, "tracked", lambda: files)
+    return tracked
+
+
+def test_the_tracked_sweep_finds_a_digest_even_under_show(key, tmp_path, monkeypatch, capsys):
+    (tmp_path / "notes.md").write_text(
+        f"line one\ncited as {_token(10, 'spelling', 'sha1')} here\n", encoding="utf-8")
+    (tmp_path / "clean.md").write_text("nothing\n", encoding="utf-8")
+    tracked = _tracked_sweep(tmp_path, ["notes.md", "clean.md"], monkeypatch, key)
+    monkeypatch.setattr(sys, "argv", ["prog", "--show"])
+    assert tracked.main() == 1
+    out = capsys.readouterr().out
+    assert f"HIT notes.md:2 [{CLASS}]  digest-prefix" in out, out
+    assert _token(10, "spelling", "sha1") not in out, "--show printed the digest"
+    assert "clean.md" not in out, out
+
+
+def test_the_tracked_sweep_passes_a_clean_tree(key, tmp_path, monkeypatch, capsys):
+    pin = hashlib.sha256(b"x").hexdigest()
+    (tmp_path / "clean.md").write_text(f"pin {pin[:12]} and {pin}\n", encoding="utf-8")
+    tracked = _tracked_sweep(tmp_path, ["clean.md"], monkeypatch, key)
+    monkeypatch.setattr(sys, "argv", ["prog"])
+    assert tracked.main() == 0
+    out = capsys.readouterr().out
+    assert "PASS: 0 hits" in out and "digests:" in out, out
+
+
+# ---------------------------------------------------------------------------
+# D. The blob sweep, read as its three consumers read it
+# ---------------------------------------------------------------------------
+
+#: The hit-line patterns of the sweep's readers, copied as CONTRACTS: the
+#: orchestrator's ``sweep_new_only.py`` and the visibility tool's
+#: ``_HIT_LINE``, ``_FAIL_LINE``, ``_PASS_LINE`` and ``_NEEDLES_LINE``. A
+#: digest hit that either could not read would be a hit nobody counted.
+NEW_ONLY_HIT = re.compile(r"^\s+([0-9a-f]{7,40})\s+(\S+?):(\d+)\s+\[(\w+)\]")
+VISIBILITY_HIT = re.compile(r"^  ([0-9a-f]{7,64})  (.+):(\d+)  \[([^\]]*)\]  (.*)$")
+FAIL_LINE = re.compile(r"^FAIL: (\d+) hit\(s\) in (\d+) distinct path\(s\)\.$", re.M)
+PASS_LINE = re.compile(r"^PASS: 0 hits across (\d+) blobs, (\d+) needles\.$", re.M)
+NEEDLES_LINE = re.compile(r"^needles: (\d+) spellings across (\d+) classes$", re.M)
+
+
+def _blob_sweep(root: Path, monkeypatch):
+    sweep = _load("sweep_blobs_for_identity", "_blob_digest")
+    monkeypatch.setattr(sweep, "REPO", root)
+    return sweep
+
+
+def test_the_blob_sweep_reports_a_digest_its_readers_can_count(
+        key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    token = _token(16, "nfkc_casefold", "sha256")
+    tip = repo.commit({"notes.md": f"one\ntwo cites {token}\n"})
+    sweep = _blob_sweep(repo.root, monkeypatch)
+    assert sweep.main(["prog", f"{repo.base}..{tip}"]) == 1
+    out = capsys.readouterr().out
+    assert token not in out, "the blob sweep printed the digest"
+    lines = out.splitlines()
+    visible = [m for m in map(VISIBILITY_HIT.match, lines) if m]
+    counted = [m for m in map(NEW_ONLY_HIT.match, lines) if m]
+    failed = FAIL_LINE.search(out)
+    assert failed and int(failed.group(1)) == len(visible) == len(counted) == 1, out
+    assert (visible[0].group(2), visible[0].group(3), visible[0].group(4)) == (
+        "notes.md", "2", CLASS), out
+    assert counted[0].group(4) == CLASS, out
+
+
+def test_the_blob_sweep_pass_line_is_unchanged_on_a_clean_range(
+        key, tmp_path, monkeypatch, capsys):
+    """Its readers match these lines EXACTLY; a reworded PASS line would void
+    every visibility-tool open the day this lands."""
+    repo = Repo(tmp_path / "work")
+    tip = repo.commit({"notes.md": f"cites {repo.base} only\n"})
+    sweep = _blob_sweep(repo.root, monkeypatch)
+    assert sweep.main(["prog", f"{repo.base}..{tip}"]) == 0
+    out = capsys.readouterr().out
+    assert PASS_LINE.search(out) and NEEDLES_LINE.search(out), out
+    assert "digests:" in out, out
+
+
+def test_the_blob_sweep_leaves_digests_to_a_caller_that_asks(
+        key, tmp_path, monkeypatch, capsys):
+    """``digests=False`` is the pre-push gate's clause 2, whose digest clause
+    judges the same content once, against what the remote already has."""
+    repo = Repo(tmp_path / "work")
+    tip = repo.commit({"notes.md": f"cites {_token(12)}\n"})
+    sweep = _blob_sweep(repo.root, monkeypatch)
+    assert sweep.main(["prog", f"{repo.base}..{tip}"], digests=False) == 0
+    assert "digests: not run here" in capsys.readouterr().out

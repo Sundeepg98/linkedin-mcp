@@ -93,7 +93,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from sweep_tracked_for_identity import decode_text, load_wordlist, redact  # noqa: E402
+from sweep_tracked_for_identity import (  # noqa: E402
+    decode_text,
+    digest_shape,
+    load_digest_index,
+    load_wordlist,
+    redact,
+)
 
 #: Blob paths worth sweeping. The key itself and the denylists legitimately
 #: hold real values; the shipped sweep exempts them by exact path and so does
@@ -232,7 +238,49 @@ def _default_range() -> str:
     return "HEAD"
 
 
-def main(argv: list[str]) -> int:
+def _digest_hits(index, sha: str, path: str, text: str) -> list[tuple[str, str, int, str, str]]:
+    """The digest half's hits in one blob, as the exact half's hit tuples:
+    one per line, every span on it masked, and the path masked too when the
+    path name itself carries a digest prefix."""
+    name_spans = [(s, e) for s, e, _k in index.spans(path)]
+    shown = digest_shape(path, name_spans) if name_spans else path
+    lines = text.splitlines()
+    out: list[tuple[str, str, int, str, str]] = []
+    reported: set[int] = set()
+    for hit in index.scan(text):
+        if hit.line in reported:
+            continue
+        reported.add(hit.line)
+        line = lines[hit.line - 1]
+        spans = [(s, e) for s, e, _k in index.spans(line)]
+        out.append((sha[:9], shown, hit.line, hit.klass,
+                    "digest-prefix  " + digest_shape(line, spans)))
+    return out
+
+
+def _armed_digests(wanted: bool):
+    """(index, line to print) for the DIGEST half; index None when not run.
+
+    ``wanted=False`` is the pre-push gate's clause 2, which runs its own
+    digest clause over the objects NEW to the remote and asks this sweep for
+    the exact half alone. A key the exact half read and this half cannot is
+    only reachable in a test that supplies the wordlist itself: SAID. A
+    builder that loads and makes no digests refuses, as an empty needle set
+    does (exit 2 from the caller).
+    """
+    if not wanted:
+        return None, "digests: not run here (this caller scans digests itself)"
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return None, "digests: NOT ARMED (the key is absent); the digest half did not run"
+    if not index.digests:
+        return None, None
+    return index, (f"digests: {index.digests} of {index.values} values "
+                   f"({', '.join(index.algorithms)}), hex runs of {index.min_run}+")
+
+
+def main(argv: list[str], *, digests: bool = True) -> int:
     # HELP IS NOT A REV RANGE. Checked before anything else touches argv[1]
     # so "--help" (or a typo shaped like a flag) can never fall through to
     # git rev-list as if it were a range -- which is exactly how this file's
@@ -316,6 +364,22 @@ def main(argv: list[str]) -> int:
         )
         return 2
 
+    # THE DIGEST HALF (lane identity-i8, 2026-11-30): the same blobs, read
+    # once, also searched for a hex run that begins a digest of a key value.
+    # Its hits print in the exact half's line format and count in the same
+    # FAIL total, so every reader of this output (the pre-push gate, the
+    # orchestrator's sweep_new_only.py, the visibility tool) sees them
+    # without learning a new format. The PASS line is unchanged.
+    digest_index, digest_line = _armed_digests(digests)
+    if digests and digest_line is None:
+        print(
+            "REFUSING TO SWEEP: the digest half built 0 digests from the same\n"
+            "  key the exact half armed its needles from. Its clean result\n"
+            "  would be a statement about the builder, not about the blobs."
+        )
+        return 2
+    print(digest_line)
+
     seen: set[str] = set()
     hits: list[tuple[str, str, int, str, str]] = []
     blobs = 0
@@ -337,14 +401,15 @@ def main(argv: list[str]) -> int:
                     continue
                 folded = text.casefold()
                 found = {cls for cls, s in spellings if s.casefold() in folded}
-                if not found:
-                    continue
-                for number, line in enumerate(text.splitlines(), 1):
-                    low = line.casefold()
-                    for cls, s in spellings:
-                        if s.casefold() in low:
-                            hits.append((sha[:9], path, number, cls, redact(line)))
-                            break
+                if found:
+                    for number, line in enumerate(text.splitlines(), 1):
+                        low = line.casefold()
+                        for cls, s in spellings:
+                            if s.casefold() in low:
+                                hits.append((sha[:9], path, number, cls, redact(line)))
+                                break
+                if digest_index is not None:
+                    hits.extend(_digest_hits(digest_index, sha, path, text))
     except GitError as exc:
         print(
             f"REFUSING TO SWEEP: git {' '.join(exc.git_args)} FAILED "
