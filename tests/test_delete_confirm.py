@@ -740,3 +740,88 @@ def test_w6_a_twin_on_a_safe_button_refuses():
     after = _page(_ARTDECO % (_POST_WORDS + ("<span class='artdeco-button__text'>Delete</span>",))).replace(
         "<span class='artdeco-button__text'>Cancel</span>", _twin("Cancel", "Cancel"))
     assert _verdict(EMPTY, after)["kind"] == "refused"
+
+
+
+# ---------------------------------------------------------------------------
+# 9. W-BIS: W6a (the twin path needs a visually-hidden span) and W6b (a hidden-only label is a NAME)
+# ---------------------------------------------------------------------------
+# review33c's warm re-read 2 (P10): W6's trigger sent ANY button holding an aria-hidden span to
+# the twin path, so it refused shapes the normal path read right -- a face equal to its name (T10),
+# an empty icon span beside visible text (T21, and T22 on Cancel). And a trash icon named by a
+# visually-hidden "Delete" (T11) answered, where the same icon named by aria-label (T12) refuses
+# under destructive_icon: one control, one accessible name, two verdicts.
+
+_ICON = "<span aria-hidden='true'><svg></svg></span>"
+_P10_FACE = "<span aria-hidden='true'>%s</span>"
+_P10_TWIN = "<span class='visually-hidden'>%s</span>"
+
+
+def _p10_confirm(destructive="<button>Delete</button>", cancel=CANCEL, dismiss=_W_DISMISS,
+                 heading="Delete post?"):
+    noun = "post" if "post" in heading else "comment"
+    return ("<div role='dialog'>%s<h2>%s</h2><p>Are you sure you want to permanently remove this %s?</p>%s%s</div>"
+            % (dismiss, heading, noun, cancel, destructive))
+
+
+@pytest.mark.parametrize(
+    "after",
+    [
+        pytest.param(_page(_p10_confirm("<button aria-label='Delete'>" + _P10_FACE % "Delete" + "</button>")),
+                     id="T10_a_face_equal_to_its_aria_label"),
+        pytest.param(_page(_p10_confirm("<button>" + _ICON + "Delete</button>")),
+                     id="T21_an_empty_icon_span_beside_a_visible_Delete"),
+        pytest.param(_page(_p10_confirm(cancel="<button>" + _ICON + "Cancel</button>")),
+                     id="T22_the_same_icon_span_on_Cancel"),
+    ],
+)
+def test_w6a_a_button_with_no_visually_hidden_span_takes_the_normal_path(after):
+    """These answered before W6 and must again: an aria-hidden span alone is no twin."""
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "answer", verdict["reasons"]
+    assert verdict["press"] == "Delete"
+
+
+def test_w6a_a_face_only_still_refuses():
+    """T9: aria-hidden text, no name, no other text -- its accessible name is empty."""
+    after = _page(_p10_confirm("<button>" + _P10_FACE % "Delete" + "</button>"))
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "refused" and "twin_word" in verdict["reasons"], verdict["reasons"]
+
+
+@pytest.mark.parametrize(
+    "button, press",
+    [
+        pytest.param("<button>" + _P10_FACE % "Delete" + _P10_TWIN % "Delete post" + "</button>", "Delete post",
+                     id="T2_the_exact_twin_pressed_by_its_name"),
+        pytest.param("<button><span aria-hidden='true'><span>Del</span><span>ete</span></span>"
+                     + _P10_TWIN % "Delete post" + "</button>", "Delete post", id="T15_a_face_of_nested_spans"),
+        pytest.param("<button>" + _P10_FACE % "Delete" + "<span class='x visually-hidden y'>Delete post</span></button>",
+                     "Delete post", id="T17_the_twin_class_among_others"),
+    ],
+)
+def test_w6a_the_exact_twin_still_answers_and_is_pressed_by_its_name(button, press):
+    verdict = _verdict(EMPTY, _page(_p10_confirm(button)))
+    assert verdict["kind"] == "answer" and verdict["press"] == press, verdict["reasons"]
+
+
+def test_w6b_a_destructive_icon_named_by_a_visually_hidden_label_refuses_as_its_aria_label_twin_does():
+    """T11 now matches T12: both are an icon button named "Delete", which destructive_icon refuses."""
+    t11 = _verdict(EMPTY, _page(_p10_confirm("<button><li-icon type='trash'></li-icon>" + _P10_TWIN % "Delete"
+                                             + "</button>")))
+    t12 = _verdict(EMPTY, _page(_p10_confirm("<button aria-label='Delete'><li-icon type='trash'></li-icon></button>")))
+    assert t11["kind"] == t12["kind"] == "refused", (t11["reasons"], t12["reasons"])
+    assert "destructive_icon" in t11["reasons"] and "destructive_icon" in t12["reasons"]
+
+
+@pytest.mark.parametrize("word", ["Dismiss", "Close"])
+def test_w6b_a_safe_icon_named_by_a_visually_hidden_label_stays_answerable(word):
+    dismiss = "<button><svg></svg>" + _P10_TWIN % word + "</button>"
+    verdict = _verdict(EMPTY, _page(_p10_confirm(dismiss=dismiss)))
+    assert verdict["kind"] == "answer", verdict["reasons"]
+
+
+def test_w6b_a_hidden_label_that_disagrees_with_an_aria_label_refuses():
+    dismiss = "<button aria-label='Dismiss'><svg></svg>" + _P10_TWIN % "Close" + "</button>"
+    verdict = _verdict(EMPTY, _page(_p10_confirm(dismiss=dismiss)))
+    assert verdict["kind"] == "refused" and "button_names_disagree" in verdict["reasons"], verdict["reasons"]

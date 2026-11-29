@@ -67,8 +67,14 @@ THE WARM RE-READ'S THREE (review33c, 2026-11-30), each red first on its cases:
 * W6, RULED: a delete button whose visible face (an ``aria-hidden`` span) is a closed word and
   whose screen-reader twin (a ``visually-hidden`` span) is the SAME word, or that word plus the
   item's own kind, is answered, and pressed by the twin, its accessible name. Every other twin
-  text refuses, a twin on any other button refuses, and a face span with no twin refuses. It
-  leans on the class name ``visually-hidden``: a heuristic, stated so.
+  text refuses, a twin on any other button refuses, and a face span with no twin, name or other
+  text refuses. It leans on the class name ``visually-hidden``: a heuristic, stated so.
+* W6a (W-BIS): the twin path is taken ONLY when the button holds a ``visually-hidden`` span.
+  Every other button takes the normal path, so an empty ``aria-hidden`` icon span beside visible
+  text adds nothing, and a face equal to its ``aria-label`` agrees with it.
+* W6b (W-BIS): a label in ``visually-hidden`` spans ALONE is the button's NAME, so the button is
+  an icon button, exactly as its ``aria-label`` twin is: a destructive one refuses under
+  ``destructive_icon``, and a safe one (Dismiss, Close) stays answerable.
 
 THE WIRING SPEC (review33c's F10, a spec item and no code here). When a press is wired, the
 after-reading is taken only after a BOUNDED WAIT for a drawn dialog: press, then poll the page's
@@ -479,18 +485,32 @@ class _Reader(HTMLParser):
             self._count("button_content")
         if entry["disabled"]:
             self._count("button_disabled")
-        if entry["twin_faces"]:
-            # W6: a visible face hidden from assistive technology. Only the EXACT pattern is
-            # read: one face span, one visually-hidden twin, no other text, no other name.
+        other = _collapse("".join(entry["twin_other"]))
+        if entry["twin_hiddens"] and not entry["twin_faces"] and not other:
+            # W6b (W-BIS): a label in visually-hidden spans ALONE is the button's NAME, so the
+            # button is an icon button, as its aria-label twin is -- a destructive one refuses
+            # under destructive_icon, and Dismiss or Close stays answerable.
+            names = names + [_collapse("".join(entry["twin_hidden"]))]
+            face = ""
+        elif entry["twin_hiddens"]:
+            # W6, its trigger narrowed by W6a (W-BIS): the twin path only when the button holds
+            # a visually-hidden span. Only the EXACT pattern is read: one face span, one
+            # visually-hidden twin, no other text, no other name.
             twin_face = _collapse("".join(entry["twin_face"]))
             twin = _collapse("".join(entry["twin_hidden"]))
-            exact = (entry["twin_faces"] == 1 and entry["twin_hiddens"] == 1
-                     and not _collapse("".join(entry["twin_other"])) and not names)
+            exact = (entry["twin_faces"] == 1 and entry["twin_hiddens"] == 1 and not other and not names)
             if exact and twin_face in CLOSED_WORDS and twin in CLOSED_TWINS:
                 self.twin_buttons.append((twin_face, twin))
             else:
                 self._count("twin_word")
             return
+        elif entry["twin_faces"] and not names and not other:
+            # A FACE ONLY (W6's choice (a), kept by W6a): aria-hidden text with no name and no
+            # other text, so its accessible name is empty, and it refuses.
+            self._count("twin_word")
+            return
+        # Every other button takes the NORMAL path: an empty icon span adds nothing, and a
+        # face equal to its name agrees with it (W6a).
         if face:
             if any(name != face for name in names):
                 self._count("button_names_disagree")
