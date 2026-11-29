@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       227
-    documents scanned        327
-    RULED: declarations      212 claimed, 7 triaged, 0 unclaimed
+    rulings registered       229
+    documents scanned        328
+    RULED: declarations      214 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -537,6 +537,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `SEARCH-ROUTE-CLASSIC-PRIMARY` | The classic job search is the primary route while it serves; the AI search page is the fallback, and it refuses every filter not measured on it. | the job search's route, classic or AI | 2026-11-26 | [2026-11-26-rulings-search-route.md](2026-11-26-rulings-search-route.md)<br>*1. The route* |
 | `SELF-PROFILE-QUERY-VARIANT-ADMITTED` | His own profile address carrying exactly one query parameter, isSelfProfile=true, is a read address in its own right: his own profile path only, that one parameter, composed by the server and never from a page, and refused unless the landing proves his own profile. | his own profile's self-profile spelling (P D25, P A25) | 2026-11-26 | [2026-11-26-rulings-integration-4.md](2026-11-26-rulings-integration-4.md)<br>*1. His own profile's self-profile spelling (10:10)* |
 | `ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK` | A companies-search result returns at runtime each organisation's name and the /company/<segment>/ link LinkedIn drew, in a declared organisation record, as untrusted third-party text: sanitised, canonicalised to the Page root, never assembled, stored, logged or navigated, a member address refused; every other organisation record keeps the numeric-only link. | N 104's companies-search reader | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
+| `PAYMENT-READS-KIND-ONLY` | P N32's reader may return the payment kind only -- card, other or none -- never a brand, digits, expiry, billing address or names. | P N32, the payment method on his purchase history | 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md)<br>*1. The two rulings of Q2, registered* |
 
 ### reads and writes
 
@@ -544,6 +545,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `SESSION-SURFACE` | Reading the active-sessions list stays GAP, admissible only as ONE named settings page after a capture proves the address is the current settings page and that loading it changes nothing; never through the legacy path. Signing out of sessions is EXCLUDED-RULED, reopened when he names it. | the active-sessions surface | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*7. The sessions surface* |
 | `SIGN-IN-CHALLENGES-ARE-HIS` | This server never answers a sign-in or account-recovery challenge; password and second-factor entry are the operator's own gate. EXCLUDED-RULED, reopened never by this server -- he completes them himself. | sign-in and recovery challenges | 2026-10-10 | [2026-10-10-rulings-ledger-questions.md](2026-10-10-rulings-ledger-questions.md)<br>*8. Sign-in challenges are his* |
+| `INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY` | P P14's reader (ads demographics, which may show an inferred age or gender) returns only the on/off state, never the inferred value; a writer, if one is ever built, may only flip that reversible opt-out and never sets or reveals an attribute value. | P P14, his ads demographics settings | 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md)<br>*1. The two rulings of Q2, registered* |
 
 ### receipts
 
@@ -934,6 +936,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`INCIDENTAL-CAPTURE-IS-NOT-A-RULING`** -- THIS IS THE ANSWER TWO WAVES ESCALATED AS UNDECIDED AND A THIRD RE-DERIVED. It carries the three-way GENERAL FORM table that the 2026-09-21 re-derivation reconstructed from measurement. Its own citation is the 2026-09-03 ledger passage, so the chain is: census rule -> ledger asks -> 09-05 applies -> 09-19 RULES -> 09-21 re-derives.
 
+**`INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY`** -- Orchestrator's ruling Q2 (01:4x IST), on lane admit29's question 2: whether P P14's writer falls under HIS-OWN-SETTINGS-NOT-OUTWARD's sensitive-attribute exclusion. Binds the reader and any writer before either is built; moves no row. Reopener: none stated.
+
 **`J-110-SPLITS-HOME-AND-POSTS`** -- Orchestrator's call on lane build-jmn26, applying COMPOUND-ROW-SPLITS-ONLY-ON-STATE. Reopener: none stated.
 
 **`J-114-SPLITS`** -- Orchestrator's call on lane readers-jobs26's Q1; applied in its second round (J 114 COVERED-UNFIRED, J 169 entered GAP). Reopener: none stated.
@@ -1070,6 +1074,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`PAGE-MAY-VETO-NEVER-SUPPLY`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Reconciles the navigation guard with ownership checks; first applied to linkedin_surface_census feed_item.
 
+**`PAYMENT-READS-KIND-ONLY`** -- Orchestrator's ruling Q2 (01:4x IST), on lane admit29's question 2 (its record, section 12): whether a payment method's closed kind word may be returned. Binds the reader before it is built; moves no row. Reopener: none stated.
+
 **`PEOPLE-DATA-MITIGATIONS`** -- Orchestrator's call applying the operator's ruling; overridable.
 
 **`PEOPLE-GATE-COUNTS-NAME-SLOTS`** -- Orchestrator's call on lane readers-net26's section 9. Specified at 14:05 as six rules (people gate v2), before session 12. Built by lane infra26 as scripts/people_gate.py (rule N1, with the six rules as R1 to R6), merged in integration 5; the live lane wires it into its runner. Reopener: none stated.
@@ -1190,8 +1196,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 162 | 343 |
-| a bold line opening on RULING/RULED | 68 | 162 |
+| a heading naming a ruling | 163 | 345 |
+| a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |
 | the phrase standing ruling | 18 | 41 |
@@ -1327,6 +1333,7 @@ Every `RULED:` line in the corpus, and what became of it. An UNCLAIMED row fails
 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING -- a census conv | `ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING` |
 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER -- the COVERED | `BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER` |
 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) BLOCK-TITLE-AIMS-A-TYPED-FILL -- extends BLOCK-TITLE-AIM | `BLOCK-TITLE-AIMS-A-TYPED-FILL` |
+| [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | RULED: (orchestrator, 2026-11-29) PAYMENT-READS-KIND-ONLY -- P N32's reader may return the | `PAYMENT-READS-KIND-ONLY` |
 
 ### 5.1 Triaged -- a declaration hit that is not a ruling made here
 

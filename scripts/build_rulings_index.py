@@ -2579,6 +2579,37 @@ REGISTER: tuple = (
              "Reopener: a skills Page with an organisation or admins behind "
              "it, or any notification of the follow.",
     ),
+    # REGISTERED 2026-11-29 BY LANE R1CHECK30: the orchestrator's ruling Q2
+    # (final, 01:4x IST) on lane admit29's question 2 -- "for the readers'
+    # lane: register both as census rulings". The ids are the orchestrator's,
+    # and each declaration quotes its text verbatim.
+    Ruling(
+        id="PAYMENT-READS-KIND-ONLY",
+        claim="P N32's reader may return the payment kind only -- card, other "
+              "or none -- never a brand, digits, expiry, billing address or "
+              "names.",
+        binds="reads -- P N32, the payment method on his purchase history",
+        document="_audit/2026-11-29-r1check30.md",
+        anchor="RULED: (orchestrator, 2026-11-29) PAYMENT-READS-KIND-ONLY",
+        note="Orchestrator's ruling Q2 (01:4x IST), on lane admit29's question "
+             "2 (its record, section 12): whether a payment method's closed kind "
+             "word may be returned. Binds the reader before it is built; moves no "
+             "row. Reopener: none stated.",
+    ),
+    Ruling(
+        id="INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY",
+        claim="P P14's reader (ads demographics, which may show an inferred age "
+              "or gender) returns only the on/off state, never the inferred "
+              "value; a writer, if one is ever built, may only flip that "
+              "reversible opt-out and never sets or reveals an attribute value.",
+        binds="reads and writes -- P P14, his ads demographics settings",
+        document="_audit/2026-11-29-r1check30.md",
+        anchor="RULED: (orchestrator, 2026-11-29) INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY",
+        note="Orchestrator's ruling Q2 (01:4x IST), on lane admit29's question "
+             "2: whether P P14's writer falls under HIS-OWN-SETTINGS-NOT-OUTWARD's "
+             "sensitive-attribute exclusion. Binds the reader and any writer "
+             "before either is built; moves no row. Reopener: none stated.",
+    ),
     Ruling(
         id="FIXED-UI-LABEL-MATCH",
         claim="The people search's Actively-hiring filter is matched by its "
