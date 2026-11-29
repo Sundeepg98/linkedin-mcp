@@ -1202,7 +1202,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | a heading naming a ruling | 166 | 353 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
-| a named -RULING id | 48 | 128 |
+| a named -RULING id | 48 | 129 |
 | the phrase standing ruling | 18 | 41 |
 | a lead or operator ruling in prose | 48 | 116 |
 
