@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       230
-    documents scanned        334
-    RULED: declarations      215 claimed, 7 triaged, 0 unclaimed
+    rulings registered       233
+    documents scanned        335
+    RULED: declarations      218 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -41,6 +41,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `HASHTAG-ADMISSION-WAITS-FOR-A-REFUSING-BASIS` | The hashtag page /feed/hashtag/ is not admitted: READ-PAST-AN-ACT-SUBSTRING's condition, the press gate still refusing every control, is unmet because SENSITIVITY_BASES matches /feed/ by containment and gives the page the feed's press basis; N 59 and N 60 keep their ADMIT step, and containment matching is a wave-8 design item. | the hashtag page (N 59, N 60) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
 | `J175-ADMISSION-PASSES-NO-ACT-SUBSTRING` | J 175's admission of /learning/me/my-library/saved/ stands only if the address passes no act substring of the write guard or the press gate (save the one to check); measured: none of the 33 forbidden substrings, none of the press gate's markers, and no press basis, so both sanctioned shapes are refused there. | his Learning saved list (J 175) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*5. Lane jobs7's nine (13:45, 14:05, 14:30 and 15:51)* |
 | `RECEIVED-LEAF-ADMITTED-WITH-ITS-READER` | N 13's received-tab leaf, /mynetwork/invitation-manager/received/, is admitted together with its reader's landing check by the lane that owns the reader, red first: one reader is never split across two lanes. | the invitation manager's received leaf (N 13) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*4. Lane net7's seven (13:25, 17:20 and 17:50)* |
+| `LANDING-UNRECORDED-IS-INCONCLUSIVE` | A landing check that read SERVED at a different url and kept no landed address neither passed nor failed: the admission stands for exactly one more read-only landing-and-capture load that records the landed address, in a later sitting; outside the admitted address's own family the next integration reverts it, inside it passes, and no row moves on the admission alone. | J 175's admission of his Learning saved list | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md)<br>*3. J 175: a landing read SERVED at a different url, with no landed address kept* |
 
 ### admissions and presses
 
@@ -237,6 +238,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
 | `CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE` | P L7's post ideas are not MEASURED-ABSENT because one landing draws them 0 times: one surface is not a measurement of the capability (the M C39 ground, under D6); P L7 is re-aimed to a capture of the creator hub's own navigation, or a RULING if it shows the feature retired. | creator post ideas | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*3. Lane prof7's six (22:21 the day before; 13:00, 13:10 and 17:20)* |
+| `CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES` | P L7's post ideas are measured on two surfaces -- the first landing, which drew 0 ideas, and the creator hub's own navigation, which has no entry -- the case CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE foresaw: the row takes the register's retired-feature handling, in RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE's shape, citing both captures, or EXCLUDED-RULED on the fourth written ground if no retired state fits; a capture that draws a post-ideas entry returns it. | creator post ideas | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md)<br>*2. P L7: the creator hub's own navigation, captured with no post-ideas entry* |
 
 ### census row P O23
 
@@ -261,6 +263,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
 | `LEARNING-ROWS-SPLIT` | J 152, J 154 and J 156 each split on state where their halves are different capabilities: the captured half keeps the id and builds, the other half takes a new id with a CAPTURE step or, for J 154's saved list, an ADMIT of /learning/me/my-library/saved/ with its landing in session 14. | LinkedIn Learning | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*5. Lane jobs7's nine (13:45, 14:05, 14:30 and 15:51)* |
+
+### census rows J 165, N 181, J 108, N 102
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED` | A first fire whose reader withheld or read nothing of what the page drew keeps its row COVERED-UNFIRED until a local diagnosis, with no load, names which gate withheld it and on what condition: a gate's own design that a buildable change would deliver makes it GAP with that change as its next step; a page that drew nothing deliverable makes it COVERED-CANNOT-DELIVER; a reader blind on its own surface gets its new read red first against a kept page, and the row moves only on a fire that re-proves it. | a first fire that returned nothing the page drew | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md)<br>*1. J 165 and N 181, then J 108 and N 102: a first fire that returned nothing the page drew* |
 
 ### census rows J 169 and J 173
 
@@ -865,6 +873,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`COURSE-VIDEO-OUTSIDE-PURPOSE`** -- Orchestrator's call on lane admit26, applying OUTSIDE-THE-PRODUCT-PURPOSE. Reopener: he asks.
 
+**`CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES`** -- Orchestrator's ruling of 17:26 IST on lane bank15's question 3, registered and applied by lane bank15: P L7 GAP -> MEASURED-ABSENT, the census's state for a feature its pages do not draw (its record, section 12). Reopener: a capture that draws a post-ideas entry.
+
 **`CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE`** -- Orchestrator's answer to lane prof7 on rank 111 (13:00). Reopener: none stated.
 
 **`CREDENTIAL-ADJACENT-STAYS-REFUSED`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Rests on inference, not measurement.
@@ -912,6 +922,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`FILE-UPLOAD-OPENED`** -- THE OPERATOR'S decision, made 2026-09-04. No committed source records his words: it is recorded by 615a5c4 and _audit/2026-09-20-the-decides.md section 1, and registered on that record. The date shown is the record's, 2026-09-20.
 
 **`FILTER-REQUERY-COUNTS-AS-A-SEARCH`** -- Orchestrator's call, applying D1-SEARCH-AS-READS's cap of 5 test searches per session. Moves no row. Reopener: none stated.
+
+**`FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED`** -- Orchestrator's rulings of 17:26 IST on lane bank15's questions 1 and 2 (its record, section 7), registered by lane bank15, whose record section 11 is the diagnosis. Reopener: the diagnosis.
 
 **`FIXED-UI-LABEL-MATCH`** -- Orchestrator's call; overridable. Decides N 82.
 
@@ -984,6 +996,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`L1-D4-NEUTRAL-READ-VALUES`** -- Orchestrator's call on D-4. Reopener: none stated. Moves no row.
 
 **`L3-OPENS-WITH-A-DRAFT-RESIDUE-READ`** -- Orchestrator's call on lane apply-26. Reopener: none stated. Moves no row.
+
+**`LANDING-UNRECORDED-IS-INCONCLUSIVE`** -- Orchestrator's ruling of 17:26 IST on lane bank15's question 4, registered by lane bank15: the load is queue rank 147, in a later sitting and never session 16. Reopener: that load's landed address.
 
 **`LEARNING-ROWS-SPLIT`** -- Orchestrator's answer to lane jobs7's question 3 (13:45), re-ruled at 14:05 for J 154 on the lane's hold (load 25 landed on the in-progress tab), under COMPOUND-ROW-SPLITS-ONLY-ON-STATE; applied by that lane and merged in integration 7. Reopener: none stated.
 
@@ -1199,7 +1213,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 165 | 351 |
+| a heading naming a ruling | 166 | 352 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |
@@ -1338,6 +1352,9 @@ Every `RULED:` line in the corpus, and what became of it. An UNCLAIMED row fails
 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | RULED: (orchestrator, 2026-11-28) BLOCK-TITLE-AIMS-A-TYPED-FILL -- extends BLOCK-TITLE-AIM | `BLOCK-TITLE-AIMS-A-TYPED-FILL` |
 | [2026-11-29-build30.md](2026-11-29-build30.md) | RULED: (orchestrator, 2026-11-29) AI-GENERATION-FIRST-FIRE-IS-MEASURED -- under R2 (AI-GEN | `AI-GENERATION-FIRST-FIRE-IS-MEASURED` |
 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | RULED: (orchestrator, 2026-11-29) PAYMENT-READS-KIND-ONLY -- P N32's reader may return the | `PAYMENT-READS-KIND-ONLY` |
+| [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED -- ban | `FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED` |
+| [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES -- YES: this is t | `CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES` |
+| [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) LANDING-UNRECORDED-IS-INCONCLUSIVE -- the check neither | `LANDING-UNRECORDED-IS-INCONCLUSIVE` |
 
 ### 5.1 Triaged -- a declaration hit that is not a ruling made here
 

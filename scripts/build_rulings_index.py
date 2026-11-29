@@ -2843,6 +2843,68 @@ REGISTER: tuple = (
              "resume_files._press; the download stops on any sign of more than "
              "a download. Reopener: a sign recorded on a live fire.",
     ),
+    # REGISTERED 2026-11-29 BY LANE BANK15: the orchestrator's rulings of 17:26
+    # IST on the four questions of the lane's READY, on the team lead's
+    # resume note of 18:45 ("record each in _audit/RULINGS.md under its id").
+    # Questions 1 and 2 are ONE ruling: the sheet rules the second "the same
+    # ruling, in CAPTURE-SHOWS-READER-BLIND-DEMOTES' shape".
+    Ruling(
+        id="FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED",
+        claim="A first fire whose reader withheld or read nothing of what "
+              "the page drew keeps its row COVERED-UNFIRED until a local "
+              "diagnosis, with no load, names which gate withheld it and on "
+              "what condition: a gate's own design that a buildable change "
+              "would deliver makes it GAP with that change as its next step; "
+              "a page that drew nothing deliverable makes it "
+              "COVERED-CANNOT-DELIVER; a reader blind on its own surface gets "
+              "its new read red first against a kept page, and the row moves "
+              "only on a fire that re-proves it.",
+        binds="census rows J 165, N 181, J 108, N 102 -- a first fire that "
+              "returned nothing the page drew",
+        document="_audit/2026-11-29-rulings-bank15.md",
+        anchor="RULED: (orchestrator, 2026-11-29) FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED",
+        note="Orchestrator's rulings of 17:26 IST on lane bank15's questions "
+             "1 and 2 (its record, section 7), registered by lane bank15, "
+             "whose record section 11 is the diagnosis. Reopener: the "
+             "diagnosis.",
+    ),
+    Ruling(
+        id="CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES",
+        claim="P L7's post ideas are measured on two surfaces -- the first "
+              "landing, which drew 0 ideas, and the creator hub's own "
+              "navigation, which has no entry -- the case "
+              "CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE foresaw: the row takes "
+              "the register's retired-feature handling, in "
+              "RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE's shape, citing both "
+              "captures, or EXCLUDED-RULED on the fourth written ground if no "
+              "retired state fits; a capture that draws a post-ideas entry "
+              "returns it.",
+        binds="census row P L7 -- creator post ideas",
+        document="_audit/2026-11-29-rulings-bank15.md",
+        anchor="RULED: (orchestrator, 2026-11-29) CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES",
+        note="Orchestrator's ruling of 17:26 IST on lane bank15's question 3, "
+             "registered and applied by lane bank15: P L7 GAP -> "
+             "MEASURED-ABSENT, the census's state for a feature its pages do "
+             "not draw (its record, section 12). Reopener: a capture that "
+             "draws a post-ideas entry.",
+    ),
+    Ruling(
+        id="LANDING-UNRECORDED-IS-INCONCLUSIVE",
+        claim="A landing check that read SERVED at a different url and kept "
+              "no landed address neither passed nor failed: the admission "
+              "stands for exactly one more read-only landing-and-capture load "
+              "that records the landed address, in a later sitting; outside "
+              "the admitted address's own family the next integration "
+              "reverts it, inside it passes, and no row moves on the "
+              "admission alone.",
+        binds="admissions -- J 175's admission of his Learning saved list",
+        document="_audit/2026-11-29-rulings-bank15.md",
+        anchor="RULED: (orchestrator, 2026-11-29) LANDING-UNRECORDED-IS-INCONCLUSIVE",
+        note="Orchestrator's ruling of 17:26 IST on lane bank15's question 4, "
+             "registered by lane bank15: the load is queue rank 147, in a "
+             "later sitting and never session 16. Reopener: that load's "
+             "landed address.",
+    ),
 )
 
 
