@@ -14331,8 +14331,11 @@ Lane build31b closed the code-side findings of review31's LANDABLE review of lan
 F3), each red first in its own commit: the tracked live harness counts an AI generation's load as a door;
 the generation door asks the writes flag, the family's flag and the GO itself, its digest deliberately
 re-pinned; the cap counts one persistent ledger per sitting; the quota reading after the wait leaves the
-generated text out. The record is `_audit/2026-11-29-build31b.md`. Section number 132: the next free one,
-since the brief names none.
+generated text out. review31's warm re-check then found the preview broken (B1) and two limits of the cap
+(G1, G2), fixed in a second round: every generation preview renders again, the GO names its sitting and the
+grant carries it, and the ledger's root is the user's. The record is `_audit/2026-11-29-build31b.md`.
+Section number 133: written as 132, the next free one then; master's session 15 close-out took 132 first,
+and the tracked resolver renumbered this one at the merge.
 
     A DOOR IS ONLY AS NARROW AS WHAT IT ASKS ITSELF. A COUNT THAT MUST
     SURVIVE A RESTART IS A FILE. A READING TAKEN BESIDE TEXT A MODEL
@@ -14347,9 +14350,14 @@ since the brief names none.
 | `tests/test_ai_generation_cap_outlives_a_restart.py` (31): the cap across a REAL restart (a fresh process, the same environment and state directory), another sitting's own cap, the sitting's closed shape, a fire's one line on disk with its outcome, an unreadable ledger and a held lock refusing, no test writing the real ledger | 24 of 31 failed on the parent (the fresh process admitted the second fire); then 10 of 10 mutants caught (scratch `mutants_f2.json`): no persist, nothing counted, the per-feature cap dropped, the per-sitting cap off by one, an unreadable line read past, a held lock ignored, the shape unchecked, the sitting unasked, the outcome unwritten, the real directory discarded |
 | `tests/test_ai_generation_first_fire_is_measured.py`, its section 1b (6, constructed trees, no page): a draft saying a limit was reached reads nothing, a draft's numbers read no figures, the reading says what it left out, a counter and a limit phrase drawn before the generation still read after it, a repeated counter left out once | 5 of 6 failed on the parent (the counter control passed, as it must); then 5 of 5 mutants caught (scratch `mutants_f3.json`): the whole tree read, only the draft read, nothing left out, a set for the multiset, the wording reverted |
 
+| `tests/test_ai_generation_write.py`, its section 6 (B1): the preview's success path for EVERY action end to end through `writes.preview` -- one load, one grant, its token handed back, the generation block with the sitting's cap -- the spent places counted, and the two ordering cases: a block that cannot resolve loads nothing and mints nothing, a block that fails after the load mints nothing | all 7 failed on the parent, five of them on B1's own `NameError`; then 5 of 5 mutants caught (scratch `mutants_b1.json`): a deleted name read again, nothing resolved before the load, the block built after mint, the spent places uncounted, the sitting dropped |
+| `tests/test_no_package_function_reads_an_unbound_global.py` (3), review31's `undefined_names.py` made standing: by the interpreter's symbol tables, no function or class scope in `linkedin_server/` reads a global its module never binds | 1 hit on the head that had B1 (`preview_block`'s `_LEDGER`, measured on that head's file), 0 after; its control finds a planted B1 and passes a bound name, a builtin and a declared global; and B1's mutant FAILED it |
+| `tests/test_ai_generation_cap_outlives_a_restart.py`, its sections 4 (G1) and 5 (G2): the GO naming its sitting, a variable beside it binding nothing, two sittings refused, a grant refused under another sitting and fired in its own; two state directories holding one cap, the root the user's, a device-named sitting a plain file name | sections 4 and 5 failed 7 of 7 and 3 of 3 on their parents; then 5 of 5 and 4 of 4 mutants caught (scratch `mutants_g1.json`, `mutants_g2.json`) |
+
 ### 133.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/build31b/`): `mutate.py` (build31's mutant runner, pointed
 at this worktree: one exact snippet per mutant, newline-aware, the target restored byte for byte, a mutant
-caught only by a FAILED test) and `scan_corrections.py` (the back-pointer guard's own functions over the
-worktree -- candidate pairs, marker pairs, malformed markers -- without running its file).
+caught only by a FAILED test), `scan_corrections.py` (the back-pointer guard's own functions over the
+worktree -- candidate pairs, marker pairs, malformed markers -- without running its file), `unbound_probe.py`
+(the symbol-table probe the standing check grew from) and the one-off edit scripts.
