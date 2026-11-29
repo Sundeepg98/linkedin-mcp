@@ -129,7 +129,7 @@ async def test_a_planted_generation_is_the_smallest_changed_subtree_and_its_skel
     after = await _tree(page)
 
     block = change.measure(before, {"tree": after, "stable": True, "waited_ms": 2100},
-                           quota_before=change.read_quota(before))
+                           quota_before=change.quota_in_tree(before))
 
     assert block["generated"] is True, block
     assert block["text"] == "\n".join(LINES)
@@ -145,7 +145,7 @@ async def test_nothing_new_is_no_change_within_bound_and_carries_no_text(page):
     again = await _tree(page)
 
     block = change.measure(before, {"tree": again, "stable": False, "waited_ms": 30000},
-                           quota_before=change.read_quota(before))
+                           quota_before=change.quota_in_tree(before))
 
     assert block["generated"] is False, block
     assert block["reason"] == change.NO_CHANGE_WITHIN_BOUND
@@ -176,13 +176,13 @@ async def test_the_new_text_is_bounded(page):
 
 @IN_MODULE_LOOP
 async def test_the_posting_draws_no_quota_indicator(page):
-    assert change.read_quota(await _tree(page)) == {"indicator": "absent", "limit_reached": False, "numbers": []}
+    assert change.quota_in_tree(await _tree(page)) == {"indicator": "absent", "limit_reached": False, "numbers": []}
 
 
 @IN_MODULE_LOOP
 async def test_a_usage_indicator_is_read_as_closed_words_and_integers(page):
     await _plant(page, ["3 of 5 credits used this month"])
-    quota = change.read_quota(await _tree(page))
+    quota = change.quota_in_tree(await _tree(page))
 
     assert quota == {"indicator": "shown", "limit_reached": False, "numbers": [3, 5]}
     assert change.quota_refusal(quota) is None
@@ -191,7 +191,7 @@ async def test_a_usage_indicator_is_read_as_closed_words_and_integers(page):
 @IN_MODULE_LOOP
 async def test_a_limit_already_shown_refuses_before_the_act(page):
     await _plant(page, ["You have reached your monthly limit"])
-    quota = change.read_quota(await _tree(page))
+    quota = change.quota_in_tree(await _tree(page))
 
     refusal = change.quota_refusal(quota)
 

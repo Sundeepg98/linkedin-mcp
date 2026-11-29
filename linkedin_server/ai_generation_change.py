@@ -35,7 +35,7 @@ measured state only.
   :func:`changed_subtree`, :func:`skeleton`, :func:`new_text` and
   :func:`measure`.
 * :func:`await_stable`, the bounded wait, over an injected ``read``.
-* :func:`read_quota` and :func:`quota_refusal`, the page-side quota rule.
+* :func:`quota_in_tree` and :func:`quota_refusal`, the page-side quota rule.
 
 NOT HERE: the WriteSpecs, the gate, the preview, the grant, the tool, the
 ledger line, and the boundary change that lets the write door open the
@@ -212,7 +212,7 @@ def new_text(before: Any, after: Any, *, limit: int = TEXT_LIMIT) -> str:
     return "\n".join(text for _path, text in new_segments(before, after))[: max(0, int(limit))]
 
 
-def read_quota(tree: Any) -> dict[str, Any]:
+def quota_in_tree(tree: Any) -> dict[str, Any]:
     """Any usage or limit indicator the tree draws, in closed words and
     integers: ``{"indicator": "absent" | "shown", "limit_reached": bool,
     "numbers": [int, ...]}``. Never the indicator's text."""
@@ -286,7 +286,7 @@ def measure(before: Any, outcome: dict[str, Any], *, quota_before: dict[str, Any
     """The first fire's return block, from the reading before the act and the
     wait's outcome after it. Prints no claim it did not measure."""
     after = outcome.get("tree")
-    quota = {"before": quota_before, "after": read_quota(after)}
+    quota = {"before": quota_before, "after": quota_in_tree(after)}
     block: dict[str, Any] = {"waited_ms": int(outcome.get("waited_ms") or 0),
                              "stable": bool(outcome.get("stable")), "quota": quota}
     subtree = changed_subtree(before, after) if after is not None else None
