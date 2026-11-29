@@ -39,13 +39,13 @@ from linkedin_server.errors import WriteAttemptError  # noqa: E402
 def _deletes() -> dict[str, object]:
     """Each delete's write action, and a well-formed target for it."""
     return {
-        "set_post_deleted": "urn:li:activity:7100000000000000001",
+        "set_post_deleted": "urn:li:activity:12345",
         "set_comment_deleted": {
-            "item": "urn:li:activity:7100000000000000001",
-            "comment": "urn:li:comment:(activity:7100000000000000001,7100000000000000002)",
+            "item": "urn:li:activity:12345",
+            "comment": "urn:li:comment:(ugcPost:12345,67891)",
         },
         "set_scheduled_post_deleted": {"time": "2027-01-05T10:00", "text": "Draft, please ignore"},
-        "set_repost_deleted": "urn:li:activity:7100000000000000003",
+        "set_repost_deleted": "urn:li:activity:12347",
         "set_message_deleted": {"thread": "2-placeholder-thread", "text": "Please ignore (2)"},
         "set_post_draft_deleted": "Draft, please ignore",
     }
@@ -244,7 +244,7 @@ PLANTED_NAME = "Jordan Example"
     "action, target, says",
     [
         ("set_comment_deleted",
-         {"item": "urn:li:activity:7100000000000000001", "comment": PLANTED_NAME},
+         {"item": "urn:li:activity:12345", "comment": PLANTED_NAME},
          "COMMENT's own urn"),
         ("set_scheduled_post_deleted", {"time": PLANTED_NAME, "text": "Draft, please ignore"},
          "one slot YYYY-MM-DDTHH:MM"),
@@ -252,7 +252,7 @@ PLANTED_NAME = "Jordan Example"
          "one slot YYYY-MM-DDTHH:MM"),
         ("set_message_deleted", {"thread": PLANTED_NAME, "text": "Please ignore (2)"},
          "thread id"),
-        ("set_comment_deleted", {"item": "urn:li:activity:7100000000000000001", "comment": ""},
+        ("set_comment_deleted", {"item": "urn:li:activity:12345", "comment": ""},
          "needs 'comment'"),
     ],
 )
@@ -274,7 +274,7 @@ def test_the_one_normaliser_binds_the_same_target_at_both_doors():
         assert writes._target_for(spec, once) == once, action
     comment = writes.spec_for_action("set_comment_deleted")
     other = dict(_deletes()["set_comment_deleted"])
-    other["comment"] = "urn:li:comment:(activity:7100000000000000001,7100000000000000009)"
+    other["comment"] = "urn:li:comment:(ugcPost:12345,67899)"
     assert writes._target_for(comment, other) != writes._target_for(comment, _deletes()["set_comment_deleted"])
     sched = writes.spec_for_action("set_scheduled_post_deleted")
     later = dict(_deletes()["set_scheduled_post_deleted"], time="2027-01-06T10:00")

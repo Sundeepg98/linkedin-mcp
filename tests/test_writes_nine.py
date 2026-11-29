@@ -612,13 +612,13 @@ TARGETS: dict[str, object] = {
     # LANE DELETES33, 2026-11-29: the six deletes, each a well-formed target
     # of invented values -- an item urn, a comment's own urn, a date-time
     # slot, a synthetic thread id, and the approved default words.
-    "set_post_deleted": "urn:li:activity:7100000000000000001",
+    "set_post_deleted": "urn:li:activity:12345",
     "set_comment_deleted": {
-        "item": "urn:li:activity:7100000000000000001",
-        "comment": "urn:li:comment:(activity:7100000000000000001,7100000000000000002)",
+        "item": "urn:li:activity:12345",
+        "comment": "urn:li:comment:(ugcPost:12345,67891)",
     },
     "set_scheduled_post_deleted": {"time": "2027-01-05T10:00", "text": "Draft, please ignore"},
-    "set_repost_deleted": "urn:li:activity:7100000000000000003",
+    "set_repost_deleted": "urn:li:activity:12347",
     "set_message_deleted": {"thread": "2-SYNTHETICCLEANTHREAD==", "text": "Please ignore (2)"},
     "set_post_draft_deleted": "Draft, please ignore",
 }
@@ -651,7 +651,7 @@ CLEAN_COMPONENT = {
     # 2026-11-29, lane deletes33: the comment delete's content, a comment's
     # own urn (a word is refused by shape), and the scheduled-post delete's
     # subject, one strict date-time slot. Invented numbers and an invented date.
-    "comment": "urn:li:comment:(activity:7100000000000000001,7100000000000000002)",
+    "comment": "urn:li:comment:(ugcPost:12345,67891)",
     "time": "2027-01-05T10:00",
 }
 
@@ -1307,8 +1307,8 @@ CONTENT_PAIR_BY_ACTION: dict[str, tuple[str, str]] = {
     # comment's OWN urn, held to that shape, so free text is refused before
     # this property can be asked. Two invented comment numbers on one item.
     "set_comment_deleted": (
-        "urn:li:comment:(activity:7100000000000000001,7100000000000000002)",
-        "urn:li:comment:(activity:7100000000000000001,7100000000000000003)",
+        "urn:li:comment:(ugcPost:12345,67891)",
+        "urn:li:comment:(ugcPost:12345,67893)",
     ),
 }
 
