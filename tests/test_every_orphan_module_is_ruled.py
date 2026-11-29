@@ -65,6 +65,18 @@ DELIBERATELY_UNWIRED: dict[str, str] = {
         "tests/test_ai_generation_addresses.py, which is the intended shape "
         "until the write half imports it and this entry is deleted."
     ),
+    "ai_generation_change": (
+        "THE FIRST FIRE'S MEASUREMENT OF A WRITE, ITS GATE AND TOOL NOT YET "
+        "BUILT -- ruled by its author 2026-11-29 (lane build30), on "
+        "AI-GENERATION-FIRST-FIRE-IS-MEASURED under R2. It reads the change an "
+        "AI generation causes in the overlay (a closed tree before and after, "
+        "the smallest changed subtree, a text-free skeleton, the bounded wait, "
+        "the page-side quota rule) and touches no page itself. The tool that "
+        "runs it after the write door opens a composed address is the next "
+        "build, behind the boundary change and its own red-first tests. "
+        "Reached by tests/test_ai_generation_first_fire_is_measured.py until "
+        "the write half imports it and this entry is deleted."
+    ),
     "menus": (
         "AN INSTRUMENT, NOT A CAPABILITY -- ruled by its author 2026-09-19. It "
         "classifies menu labels INSIDE the page on a surface where a label is "
