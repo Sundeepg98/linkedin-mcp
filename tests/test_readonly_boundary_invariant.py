@@ -79,6 +79,7 @@ import ast
 import hashlib
 import io
 import re
+import textwrap
 import tokenize
 from pathlib import Path
 
@@ -3341,3 +3342,160 @@ def test_every_pinned_structure_hashes_its_real_content():
                 "placeholder and freezes nothing"
             )
     assert seen == set(PINNED), sorted(set(PINNED) - seen)
+
+
+# ---------------------------------------------------------------------------
+# THE GENERATION DOOR, pinned by the digest of its source (lane build31, 2026-11-29)
+# ---------------------------------------------------------------------------
+#
+# RULED BY THE TEAM LEAD, 2026-11-29 (its resume note to lane build31): the generation door --
+# ``writes.assert_generation_url`` and the door swap in ``browser.LinkedInBrowser.goto`` -- is
+# pinned "by a digest of their source in the boundary test set, the way the other boundary
+# instruments are pinned. Then any change to the door is a deliberate re-pin."
+#
+# WHY NOT IN ``PINNED`` ABOVE. That tuple names constants of ``readonly.py``, and the generation
+# door is not in ``readonly.py``: it wraps the WRITE door (``writes.assert_write_url``), which needs
+# a redeemed grant ``readonly`` knows nothing of, and its swap sits in the browser beside the
+# named-profile swaps. ``readonly.py`` did not move for it -- every digest above is unchanged -- so
+# the read door still refuses every generation address.
+#
+# WHAT IS DIGESTED, by the text rule ``<functions>`` above uses: the source of ONE function and
+# ONE statement, comments located by the tokenizer and removed, trailing whitespace stripped and
+# blank lines dropped, so a comment cannot move a digest and a change of one token does.
+#
+#     writes.assert_generation_url    the whole function
+#     browser.LinkedInBrowser.goto    its door-selection statement: the if/elif/else chain
+#                                     that opens ``if generation_of is not None:`` -- the
+#                                     generation swap, both named-profile swaps and the read
+#                                     door, as ONE statement, so moving or dropping any of the
+#                                     four doors in it is a re-pin
+#
+# RE-PINNING: in the commit that changes the door, print ``generation_door_digests()``, paste the
+# values below, and add a ledger line saying what moved and why.
+#
+# THE LEDGER. 2026-11-29, lane build31: pinned from birth, on the team lead's ruling.
+GENERATION_DOOR_PINNED: dict[str, str] = {
+    "writes.assert_generation_url": "f1dfb9ce53d3de5b",
+    "browser.LinkedInBrowser.goto: the door-selection statement": "c978a942a6c80e6c",
+}
+
+WRITES_PY = REPO / "linkedin_server" / "writes.py"
+BROWSER_PY = REPO / "linkedin_server" / "browser.py"
+
+
+def _segment_without_comments(source: str, node: ast.AST) -> str:
+    """One node's code, dedented, with its comments removed -- the
+    ``_function_source`` rule, for a node that may sit inside a class. A
+    segment the tokenizer cannot read RAISES: a pin that silently kept its
+    comments would move on a remark and say nothing about code."""
+    segment = textwrap.dedent(
+        "".join(source.splitlines(keepends=True)[node.lineno - 1 : node.end_lineno])
+    )
+    spans = [
+        (token.start, token.end)
+        for token in tokenize.generate_tokens(io.StringIO(segment).readline)
+        if token.type == tokenize.COMMENT
+    ]
+    lines = segment.splitlines()
+    for (start_row, start_col), (end_row, end_col) in reversed(spans):
+        if start_row == end_row and 1 <= start_row <= len(lines):
+            lines[start_row - 1] = lines[start_row - 1][:start_col] + lines[start_row - 1][end_col:]
+    return "\n".join(line for line in (raw.rstrip() for raw in lines) if line.strip())
+
+
+def _the_generation_door_function(tree: ast.Module) -> ast.FunctionDef:
+    found = [node for node in tree.body
+             if isinstance(node, ast.FunctionDef) and node.name == "assert_generation_url"]
+    assert len(found) == 1, "writes.py must define assert_generation_url once, at module level"
+    return found[0]
+
+
+def _the_goto_door_chain(tree: ast.Module) -> tuple[ast.If, ast.AsyncFunctionDef]:
+    classes = [node for node in tree.body
+               if isinstance(node, ast.ClassDef) and node.name == "LinkedInBrowser"]
+    assert len(classes) == 1, "browser.py must define LinkedInBrowser once"
+    gotos = [node for node in classes[0].body
+             if isinstance(node, ast.AsyncFunctionDef) and node.name == "goto"]
+    assert len(gotos) == 1, "LinkedInBrowser must define goto once"
+    chains = [
+        node for node in gotos[0].body
+        if isinstance(node, ast.If)
+        and isinstance(node.test, ast.Compare)
+        and isinstance(node.test.left, ast.Name) and node.test.left.id == "generation_of"
+        and len(node.test.ops) == 1 and isinstance(node.test.ops[0], ast.IsNot)
+        and isinstance(node.test.comparators[0], ast.Constant)
+        and node.test.comparators[0].value is None
+    ]
+    assert len(chains) == 1, "goto must open its doors with ONE `if generation_of is not None:`"
+    return chains[0], gotos[0]
+
+
+def generation_door_digests(writes_source: str | None = None,
+                            browser_source: str | None = None) -> dict[str, str]:
+    """The two digests, from the shipped sources or from the ones handed in."""
+    writes_source = WRITES_PY.read_text(encoding="utf-8") if writes_source is None else writes_source
+    browser_source = BROWSER_PY.read_text(encoding="utf-8") if browser_source is None else browser_source
+    door = _the_generation_door_function(ast.parse(writes_source))
+    chain, _goto = _the_goto_door_chain(ast.parse(browser_source))
+
+    def digest(text: str) -> str:
+        return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+    return {
+        "writes.assert_generation_url": digest(_segment_without_comments(writes_source, door)),
+        "browser.LinkedInBrowser.goto: the door-selection statement": digest(
+            _segment_without_comments(browser_source, chain)
+        ),
+    }
+
+
+def test_the_generation_door_is_where_it_was_pinned():
+    """THE PIN. A change to the door, of one token, is a deliberate re-pin."""
+    assert generation_door_digests() == GENERATION_DOOR_PINNED
+
+
+def test_the_door_is_chosen_before_any_page_is_loaded():
+    """The chain must run BEFORE goto's one ``page.goto``: a door checked
+    after the load is no door. Asserted on the tree, beside the digest, so the
+    pin cannot hold over a statement moved below the navigation."""
+    chain, goto = _the_goto_door_chain(ast.parse(BROWSER_PY.read_text(encoding="utf-8")))
+    loads = [node.lineno for node in ast.walk(goto)
+             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+             and node.func.attr == "goto"]
+    assert loads, "goto no longer loads a page; this pin is about nothing"
+    assert chain.end_lineno < min(loads), (chain.end_lineno, loads)
+
+
+@pytest.mark.parametrize(
+    "which, old, new",
+    [
+        ("writes", "    if not grant.consumed or not grant.performed:",
+         "    if not grant.consumed and not grant.performed:"),
+        ("writes", "    return assert_write_url(url, grant)\n\n\ndef _generation_address",
+         "    return url\n\n\ndef _generation_address"),
+        ("browser", "        if generation_of is not None:\n            if named_profile is True or",
+         "        if generation_of is not None:\n            if named_profile is True and"),
+        ("browser", "            writes.assert_generation_url(url, generation_of)",
+         "            writes.assert_write_url(url, generation_of)"),
+    ],
+)
+def test_control_a_one_token_change_to_the_door_moves_its_digest(which, old, new):
+    """THE CONTROL: each planted change -- one token in the door -- is seen."""
+    writes_source = WRITES_PY.read_text(encoding="utf-8").replace("\r\n", "\n")
+    browser_source = BROWSER_PY.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if which == "writes":
+        assert writes_source.count(old) == 1, old
+        writes_source = writes_source.replace(old, new)
+    else:
+        assert browser_source.count(old) == 1, old
+        browser_source = browser_source.replace(old, new)
+    assert generation_door_digests(writes_source, browser_source) != GENERATION_DOOR_PINNED
+
+
+def test_control_a_comment_does_not_move_the_door_digest():
+    """AND THE OTHER HALF: a remark inside the door is not a change to it."""
+    writes_source = WRITES_PY.read_text(encoding="utf-8").replace("\r\n", "\n")
+    anchor = "    if not grant.consumed or not grant.performed:\n"
+    assert writes_source.count(anchor) == 1
+    planted = writes_source.replace(anchor, "    # a remark, planted\n" + anchor)
+    assert generation_door_digests(planted) == GENERATION_DOOR_PINNED
