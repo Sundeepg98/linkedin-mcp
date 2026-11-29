@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import datetime as dt
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Optional
 
@@ -93,17 +94,27 @@ _NEAR_MISS_PREFIXES = ("scheduled-test-post", "scheduled test post")
 _MARKS = " \t-*>|`_"
 
 #: NEAR-MISSES BY CONTENT (the warm review's W2): the record line's words anywhere in a
-#: line, AND one of its keys holding a real date. A list of marks to strip is a deny-list,
-#: and it caught 8 of 8 old spellings and 0 of 10 new ones -- a numbered item, a + bullet,
+#: line, AND a dated key (made lenient by W2b, below). A list of marks to strip is a
+#: deny-list, and it caught 8 of 8 old spellings and 0 of 10 new ones -- a numbered item, a + bullet,
 #: a leading no-break space, underscores, an HTML comment, strikethrough, mixed separators,
 #: Unicode hyphens, a mid-line prefix, a checkbox item. Priced on the tracked records at 0
 #: false positives: every mention of the words there is a format with placeholders.
+#: W2b (W-BIS, on review33c's P5x): the KEY half is LENIENT. W2's conjunction needed a known
+#: key, ``=`` and an ISO date, so a numbered line with slash or day-first dates, a mistyped key
+#: (``schedule=``, ``delete-by=``), colons, or a zero-width character inside a word read as
+#: nothing. Now any key WORD (``schedul``, ``fire``, ``delete``), then ``=`` or ``:``, then any
+#: date-LIKE value is a dated key, and every format character (Unicode category Cf) is folded
+#: OUT of the line before either half is matched. Priced on the tracked records at 0 false
+#: positives. The price the content rule accepts, W2 and W2b alike: a real line QUOTED in a
+#: record's prose fails the check, so a record quotes the line only with placeholders.
 _DASH_CODES = (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D)
 _SPACE_CODES = (0x00A0, 0x2002, 0x2003, 0x2007, 0x2009, 0x200A, 0x202F)
 _FOLD = {**{code: "-" for code in _DASH_CODES}, **{code: " " for code in _SPACE_CODES}}
 _NEAR_WORDS = re.compile(r"scheduled[\W_]{0,3}test[\W_]{0,3}post", re.IGNORECASE)
-_NEAR_KEY = re.compile(r"(?<![A-Za-z_])(scheduled|fires|delete_by|deleted)\s*=\s*([0-9]{4}-[0-9]{2}-[0-9]{2})",
-                       re.IGNORECASE)
+_NEAR_KEY = re.compile(
+    r"(?<![A-Za-z])(?:schedul|fire|delete)[A-Za-z_-]*\s*[=:]\s*[0-9]{1,4}[-/.][0-9]{1,2}[-/.][0-9]{1,4}",
+    re.IGNORECASE,
+)
 
 
 def parse_slot(text: object) -> Optional[dt.datetime]:
@@ -205,13 +216,20 @@ def _starts_like_a_line(line: str) -> bool:
     return line.lstrip(_MARKS).casefold().startswith(_NEAR_MISS_PREFIXES)
 
 
+def _fold(line: str) -> str:
+    """The line with every format character (category Cf: the zero-width space, non-joiner
+    and joiner, the word joiner, the soft hyphen, a direction mark, a byte-order mark) taken
+    OUT, and its Unicode dashes and spaces folded to ASCII (W2, W2b)."""
+    if line.isascii():
+        return line
+    return "".join(ch for ch in line if unicodedata.category(ch) != "Cf").translate(_FOLD)
+
+
 def _carries_a_line(line: str) -> bool:
-    """The line holds the record line's words ANYWHERE, and one of its keys holds a
-    real date: it is a record line however it is dressed (W2)."""
-    folded = line.translate(_FOLD)
-    if not _NEAR_WORDS.search(folded):
-        return False
-    return any(_date(match.group(2)) is not None for match in _NEAR_KEY.finditer(folded))
+    """The line holds the record line's words ANYWHERE, and a key word holds a date-like
+    value: it is a record line however it is dressed (W2, made lenient by W2b)."""
+    folded = _fold(line)
+    return bool(_NEAR_WORDS.search(folded)) and _NEAR_KEY.search(folded) is not None
 
 
 def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[str]]:
