@@ -65,7 +65,7 @@ NAMES = tuple(f"Synthetic Organisation {word}" for word in (
 LINKS = tuple(f"https://www.linkedin.com/company/{slug}/" for slug in SLUGS)
 #: The one card whose own link is not a company link: its inner company links
 #: get a slug of their own, which must never come back.
-OTHER_SLUG = "example-organisation-other"
+NON_RESULT_SLUG = "example-organisation-other"
 
 
 def _company(node: Any) -> bool:
@@ -90,7 +90,7 @@ def _xhtml_with_plants() -> str:
             if any(isinstance(c, named.Text) for c in link.children):
                 plant_text[id(link)] = name
     for link in (n for n in nodes if _company(n) and id(n) not in plant_href):
-        plant_href[id(link)] = f"https://www.linkedin.com/company/{OTHER_SLUG}/"
+        plant_href[id(link)] = f"https://www.linkedin.com/company/{NON_RESULT_SLUG}/"
     body = next(n for n in nodes if n.tag == "body")
     out: list[str] = []
 
@@ -206,7 +206,7 @@ async def test_the_reader_returns_each_company_result_as_a_record(browser_page):
         # The tenth list item: a card whose own link is not a company link.
         "list_items_outside_a_company_result": 1,
     }
-    assert OTHER_SLUG not in repr(result)
+    assert NON_RESULT_SLUG not in repr(result)
 
 
 @IN_MODULE_LOOP
@@ -409,8 +409,7 @@ async def test_a_card_whose_link_moved_while_it_was_read_is_skipped():
 
 @IN_MODULE_LOOP
 async def test_nothing_the_page_drew_reaches_a_log(browser_page, caplog):
-    caplog.set_level(logging.DEBUG)
-    package_logger.setLevel(logging.DEBUG)
+    caplog.set_level(logging.DEBUG, logger=package_logger.name)
     result = await _read(browser_page)
     assert len(result["organisations"]) == 9
     logged = "\n".join(record.getMessage() for record in caplog.records)

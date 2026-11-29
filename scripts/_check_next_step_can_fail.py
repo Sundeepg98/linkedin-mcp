@@ -92,12 +92,15 @@ def plant(kind: str, table: pathlib.Path, queue: pathlib.Path) -> str:
         _write(queue, q)
         return "queue in-me-profile: N 9999 is not a census row"
     if kind == "G":
-        i = _first(t, lambda c: c[0] == "N 104")
+        # THE FIRST BUILD ROW, whichever it is: N 104 stood here until
+        # 2026-11-29, when lane build30 built its reader and the row left GAP.
+        i = _first(t, lambda c: c[4].startswith("BUILD:"))
         cells = t[i].split("\t")
         cells[4] = "BUILD:tests/fixtures/planted/no-such-capture.html"
         t[i] = "\t".join(cells)
         _write(table, t)
-        return "N 104: BUILD:tests/fixtures/planted/no-such-capture.html is neither a tracked fixture nor PLANNED"
+        return (f"{cells[0]}: BUILD:tests/fixtures/planted/no-such-capture.html is neither "
+                "a tracked fixture nor PLANNED")
     raise ValueError(kind)
 
 
