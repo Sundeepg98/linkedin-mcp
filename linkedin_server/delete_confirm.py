@@ -56,6 +56,28 @@ is the default: a refusal ends the sitting, and he deletes the item on the websi
 measured over-refusal is RULED away (review33c's F9, ``DIALOG-COUNTS-WHEN-DRAWN``): 104 of the
 279 tracked fixtures carry a closed ``<dialog>``, his own post's new markup carries two, and a
 closed dialog counted as drawn refused every fire there before its press.
+THE WARM RE-READ'S THREE (review33c, 2026-11-30), each red first on its cases:
+
+* W4, RULED as an amendment to ``DIALOG-COUNTS-WHEN-DRAWN``: a dialog that is ``aria-hidden`` ON
+  ITSELF still COUNTS when it holds a heading. ``aria-hidden`` hides from assistive technology,
+  not from the eye; the captures' 72 self-hidden dialogs are dormant shells holding none, so his
+  posts' permalink pages still draw no dialog before the press.
+* W5: a browser keeps the FIRST of two same-named attributes, and so does this reader. Any
+  duplicate attribute on or inside a dialog refuses (``duplicate_attribute``): never pick a value.
+* W6, RULED: a delete button whose visible face (an ``aria-hidden`` span) is a closed word and
+  whose screen-reader twin (a ``visually-hidden`` span) is the SAME word, or that word plus the
+  item's own kind, is answered, and pressed by the twin, its accessible name. Every other twin
+  text refuses, a twin on any other button refuses, and a face span with no twin refuses. It
+  leans on the class name ``visually-hidden``: a heuristic, stated so.
+
+THE WIRING SPEC (review33c's F10, a spec item and no code here). When a press is wired, the
+after-reading is taken only after a BOUNDED WAIT for a drawn dialog: press, then poll the page's
+drawn dialogs up to a bound, then read. An after-reading taken early reaches ``no_confirm`` by a
+race -- nothing pressed, and the receipt reading the item still there: safe, but the act fails for
+nothing. The one press is then found by its accessible name (the verdict's ``press``), exactly,
+inside the one drawn dialog. The bound is UNMEASURED: the first fire measures how long LinkedIn
+takes to draw its confirm.
+
 It is wired to NO press: the two deletes are sanctioned and NOT performable until the cold
 boundary review re-reads this classifier and a GO names them. Their first fire is item 4's
 sitting.
@@ -115,6 +137,14 @@ PROSE_WORDS: dict[str, frozenset[str]] = {
 #: COUNTED, never kept -- so a reading carries no page string out (review16's finding A).
 CLOSED_WORDS: frozenset[str] = (
     DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"] | SAFE_WORDS
+)
+
+#: Each act's own kind, the one word a screen-reader twin may add to its face (W6).
+KINDS: dict[str, str] = {"set_post_deleted": "post", "set_comment_deleted": "comment"}
+
+#: Every twin text this module can know: a closed word, or a closed word plus a kind (W6).
+CLOSED_TWINS: frozenset[str] = CLOSED_WORDS | frozenset(
+    word + " " + kind for word in CLOSED_WORDS for kind in KINDS.values()
 )
 
 #: Every heading word this module can know; any other heading is counted, never kept.
@@ -181,6 +211,10 @@ REASONS: dict[str, str] = {
     "dialog_name": "the dialog is named otherwise than this act's heading",
     "dialog_labelledby": "the dialog's aria-labelledby names something other than its heading",
     "described_outside": "an aria-describedby points outside the dialog",
+    "duplicate_attribute": "an element on or inside the dialog repeats an attribute, which a "
+                           "browser and this reader could read differently",
+    "twin_word": "a button's screen-reader twin is not the exact pattern: its own face, or that "
+                 "face plus the item's kind, on the one destructive button",
 }
 
 
@@ -223,6 +257,9 @@ class DialogReading:
     dialog_names: tuple[str, ...]
     prose: tuple[str, ...]
     violations: tuple[tuple[str, int], ...]
+    #: Buttons in the screen-reader twin pattern (W6): (visible face, hidden twin), both
+    #: closed words. Which act each may answer for is :func:`classify`'s to say.
+    twin_buttons: tuple[tuple[str, str], ...] = ()
 
     def violation(self, code: str) -> int:
         return dict(self.violations).get(code, 0)
@@ -235,6 +272,7 @@ class _Reader(HTMLParser):
         self.dialogs = 0
         self.buttons: list[str] = []
         self.icon_buttons: list[str] = []
+        self.twin_buttons: list[tuple[str, str]] = []
         self.headings: list[str] = []
         self.dialog_names: list[str] = []
         self.prose_chunks: list[str] = []
@@ -264,6 +302,15 @@ class _Reader(HTMLParser):
                 return entry
         return None
 
+    def _twin_part(self, button: dict[str, Any]) -> Optional[str]:
+        """Which twin span the current text sits in, inside ``button`` (W6)."""
+        for entry in reversed(self.stack):
+            if entry is button:
+                return None
+            if entry["twin"]:
+                return entry["twin"]
+        return None
+
     def _heading(self) -> Optional[dict[str, Any]]:
         for entry in reversed(self.stack):
             if entry["heading"]:
@@ -272,7 +319,16 @@ class _Reader(HTMLParser):
 
     # -- elements --------------------------------------------------------
     def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
-        attr = {name.lower(): (value or "") for name, value in attrs}
+        # W5: a browser keeps the FIRST of two same-named attributes; so does this reader,
+        # and it notes the repetition, so a dialog carrying one can refuse.
+        attr: dict[str, str] = {}
+        duplicated = False
+        for name, value in attrs:
+            key = name.lower()
+            if key in attr:
+                duplicated = True
+                continue
+            attr[key] = value or ""
         tokens = attr.get("role", "").lower().split()
         hidden = "hidden" in attr
         is_dialog = tag == "dialog" or (bool(tokens) and tokens[0] in ("dialog", "alertdialog"))
@@ -286,18 +342,42 @@ class _Reader(HTMLParser):
         visibility = own_visibility or (self.stack[-1]["visibility"] if self.stack else "visible")
         closed_dialog = tag == "dialog" and "open" not in attr
         undrawn_here = hidden or display_none or closed_dialog
-        dialog_drawn = (
+        candidate = (
             is_dialog and drawn and not undrawn_here and not self._undrawn()
             and visibility != "hidden"
-            and attr.get("aria-hidden", "").strip().lower() != "true"
         )
+        self_hidden = attr.get("aria-hidden", "").strip().lower() == "true"
+        dialog_drawn = candidate and not self_hidden
+        # W4, RULED: a dialog aria-hidden ON ITSELF is a SHELL, and it counts when it holds a
+        # heading -- decided at its end, once its content has been read.
+        shell = candidate and self_hidden
         inside = self._in_dialog()
         if dialog_drawn:
             self.dialogs += 1
+        if drawn and not undrawn_here and not self._undrawn() and (
+            tag in _HEADING_TAGS or "heading" in tokens
+        ):
+            for held in self.stack:
+                if held["shell"]:
+                    held["shell_heading"] = True
+        if duplicated and (inside or dialog_drawn or shell):
+            self._count("duplicate_attribute")
         entry = {"tag": tag, "dialog": dialog_drawn, "hidden": hidden, "undrawn": undrawn_here,
-                 "visibility": visibility, "button": False,
+                 "visibility": visibility, "button": False, "shell": shell, "shell_heading": False,
                  "heading": False, "face": [], "label": "", "title": "", "labelledby": False,
-                 "role_ok": True, "disabled": False, "content_ok": True}
+                 "role_ok": True, "disabled": False, "content_ok": True,
+                 "twin": None, "twin_faces": 0, "twin_hiddens": 0,
+                 "twin_face": [], "twin_hidden": [], "twin_other": []}
+        # W6: a span inside a button is a twin part -- the visible face when aria-hidden, the
+        # screen-reader twin when visually-hidden.
+        holder = self._button()
+        if holder is not None and tag == "span" and drawn:
+            if self_hidden:
+                entry["twin"] = "face"
+                holder["twin_faces"] += 1
+            elif "visually-hidden" in attr.get("class", "").split():
+                entry["twin"] = "hidden"
+                holder["twin_hiddens"] += 1
         if drawn and (inside or dialog_drawn):
             self._element(tag, attr, tokens, entry, dialog_drawn, inside)
         if tag in _VOID:
@@ -377,6 +457,8 @@ class _Reader(HTMLParser):
         self.stack.clear()
 
     def _finish(self, entry: dict[str, Any]) -> None:
+        if entry["shell"] and entry["shell_heading"]:
+            self.dialogs += 1  # W4: a self-hidden dialog that holds a heading is drawn
         if entry["button"]:
             self._finish_button(entry)
         elif entry["heading"]:
@@ -397,6 +479,18 @@ class _Reader(HTMLParser):
             self._count("button_content")
         if entry["disabled"]:
             self._count("button_disabled")
+        if entry["twin_faces"]:
+            # W6: a visible face hidden from assistive technology. Only the EXACT pattern is
+            # read: one face span, one visually-hidden twin, no other text, no other name.
+            twin_face = _collapse("".join(entry["twin_face"]))
+            twin = _collapse("".join(entry["twin_hidden"]))
+            exact = (entry["twin_faces"] == 1 and entry["twin_hiddens"] == 1
+                     and not _collapse("".join(entry["twin_other"])) and not names)
+            if exact and twin_face in CLOSED_WORDS and twin in CLOSED_TWINS:
+                self.twin_buttons.append((twin_face, twin))
+            else:
+                self._count("twin_word")
+            return
         if face:
             if any(name != face for name in names):
                 self._count("button_names_disagree")
@@ -418,6 +512,8 @@ class _Reader(HTMLParser):
         button = self._button()
         if button is not None:
             button["face"].append(data)
+            part = self._twin_part(button)
+            button["twin_" + part if part else "twin_other"].append(data)
             return
         heading = self._heading()
         if heading is not None:
@@ -451,6 +547,7 @@ def read_dialogs(html: str) -> DialogReading:
         dialog_names=tuple(reader.dialog_names),
         prose=tuple(kept),
         violations=tuple(sorted(reader.counts.items())),
+        twin_buttons=tuple(reader.twin_buttons),
     )
 
 
@@ -460,7 +557,7 @@ def narrow_record(reading: DialogReading) -> dict[str, Any]:
     destructive = DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"]
     kept_destructive: dict[str, int] = {}
     kept_safe: dict[str, int] = {}
-    for name in reading.buttons + reading.icon_buttons:
+    for name in reading.buttons + reading.icon_buttons + tuple(face for face, _ in reading.twin_buttons):
         bucket = kept_destructive if name in destructive else kept_safe
         bucket[name] = bucket.get(name, 0) + 1
     violations = dict(reading.violations)
@@ -521,7 +618,13 @@ def classify(action: str, before: DialogReading, after: DialogReading) -> dict[s
         ) else "button_word")
     if any(name in DESTRUCTIVE_WORDS[action] for name in after.icon_buttons):
         reasons.append("destructive_icon")
-    destructive = [name for name in after.buttons if name in DESTRUCTIVE_WORDS[action]]
+    # W6: a twin answers only as THIS act's destructive button, its twin the face itself or
+    # the face plus this act's kind; the press is the twin, the button's accessible name.
+    twins = [twin for face, twin in after.twin_buttons
+             if face in DESTRUCTIVE_WORDS[action] and twin in (face, face + " " + KINDS[action])]
+    if len(twins) != len(after.twin_buttons):
+        reasons.append("twin_word")
+    destructive = [name for name in after.buttons if name in DESTRUCTIVE_WORDS[action]] + twins
     if len(destructive) != 1:
         reasons.append("destructive_count")
     if reasons:
