@@ -21,6 +21,14 @@ The demonstrations, and the message each must produce:
        census does not hold
     G  a BUILD path neither tracked    "neither a tracked fixture nor PLANNED"
        nor planned
+    H  a held RULING row drops the     "is answered by ..., which its source
+       citation of its answer          does not cite"
+    I  a constructed RULING row on a   "is answered by ..., which its source
+       question the register answers   does not cite"
+
+H and I take their question from the register's own aliases, and H takes its
+row from the table (the first RULING row that cites its answer), so neither
+rests on a row a later census move could take away.
 
 Nothing here reaches LinkedIn, an account, or a browser.
 """
@@ -101,10 +109,42 @@ def plant(kind: str, table: pathlib.Path, queue: pathlib.Path) -> str:
         _write(table, t)
         return (f"{cells[0]}: BUILD:tests/fixtures/planted/no-such-capture.html is neither "
                 "a tracked fixture nor PLANNED")
+    if kind in ("H", "I"):
+        answered = cns.answered_questions()
+        if kind == "H":
+            # A HELD row -- its question answered, the answer cited -- loses the
+            # citation: the shape every held row had before its source named it.
+            held = [i for i, ln in enumerate(t) if i and _held(ln.split("\t"), answered)]
+            if held:
+                i = held[0]
+                cells = t[i].split("\t")
+                question = cells[4].partition(":")[2]
+                kept = [p for p in cells[6].split(" ; ")
+                        if p.strip()[len("RULING:"):] not in answered[question]]
+                cells[6] = " ; ".join(kept) or "N 37"
+                t[i] = "\t".join(cells)
+                _write(table, t)
+                return f"{cells[0]}: RULING:{question} is answered by"
+        # I, or H with no held row on the table: a row CONSTRUCTED on a question
+        # the register answers, its source naming none of the answers.
+        i = _first(t, lambda c: c[0] == "J 82")
+        cells = t[i].split("\t")
+        cited = cns.cited_rulings(cells[6])
+        question = next(q for q in sorted(answered) if not cited.intersection(answered[q]))
+        cells[4] = f"RULING:{question}"
+        t[i] = "\t".join(cells)
+        _write(table, t)
+        return f"J 82: RULING:{question} is answered by"
     raise ValueError(kind)
 
 
-DEMONSTRATIONS = ("A", "B", "C", "D", "E", "F", "G")
+def _held(cells: list[str], answered: dict[str, tuple[str, ...]]) -> bool:
+    kind, _, question = cells[4].partition(":")
+    return (kind == "RULING" and question in answered
+            and bool(cns.cited_rulings(cells[6]).intersection(answered[question])))
+
+
+DEMONSTRATIONS = ("A", "B", "C", "D", "E", "F", "G", "H", "I")
 
 
 def run(kind: str | None) -> tuple[list[str], str]:

@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 329 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 289 |
+| audit documents git tracks under `_audit` | 330 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 290 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 135 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 118 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 209 |
+| documents no correction marker touches at all | 210 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2036,6 +2036,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md) | Lane build30, 2026-11-29: the companies search reader (N 104), and the AI-generation module behind the standing gates |  |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
 | 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
+| 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | Lane r1check30: R1's red-first check, and the two rulings of Q2 |  |
 | 2026-11-29 | [2026-11-29-rejudge29.md](2026-11-29-rejudge29.md) | Lane rejudge29: two sets the orchestrator ruled, applied to the census |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
