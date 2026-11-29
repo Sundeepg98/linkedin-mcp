@@ -146,10 +146,16 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
         "winner by container length and the number is not attributable to the "
         "Page that was opened",
     ),
+    #: `N 175` MOVED UP 2026-11-29 (lane build32): its positive branch built,
+    #: `member_view`, keyed on the group's own member-list link over the three
+    #: tracked group captures. The pin moves with it and is not removed.
     ("network.md", "175"): (
-        "GAP",
-        "returned to GAP 2026-11-29 on a buildable positive branch; before "
-        "that, the direct link to a group: FIRED 2026-09-21 against three groups "
+        "COVERED-UNFIRED",
+        "the direct link to a group, its positive branch member_view keyed on "
+        "the link to the group's own member list over the three tracked group "
+        "captures (lane build32, 2026-11-29), never fired; before that, "
+        "returned to GAP 2026-11-29 on a buildable positive branch, and before "
+        "that, FIRED 2026-09-21 against three groups "
         "this account belongs to, ambiguous on all three -- feed_drawn is "
         "gated on the /feed/update/ route and a census of the captures finds "
         "that route zero times, so the positive branch cannot fire at all",
@@ -338,6 +344,8 @@ _THREE_READER_CHAIN: dict[str, tuple[str, ...]] = {
         "reachability",
         "group_page_url",
         "landed_on_the_same_group",
+        # lane build32 (2026-11-29): `N 175`'s positive branch rests on it.
+        "member_view_links",
     ),
     "dom.py": ("read_count_lines",),
     "server.py": ("linkedin_company_page_counts", "linkedin_group_page"),
@@ -953,6 +961,8 @@ def test_control_the_build30_chain_convicts_a_dropped_reader() -> None:
 _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     # ``J 16``: the search tool reads its AI route through this helper.
     "_read_job_search": ("job_search_route.read_ai_search", (("jobs.md", "16"),)),
+    # ``N 175``: the group page's member view, its positive branch.
+    "linkedin_group_page": ("group_page.member_view_links", (("network.md", "175"),)),
 }
 
 
@@ -969,9 +979,10 @@ def _function_calls(source: str, name: str) -> set[str]:
 
 
 def test_the_build32_chains_are_still_whole() -> None:
-    """``J 16`` (lane build32, 2026-11-29): ``linkedin_search_jobs`` reaches the
-    AI reader through ``_read_job_search``, the reader still reads the
-    suggested filters, and each row still claims COVERED-UNFIRED on it."""
+    """``J 16`` and ``N 175`` (lane build32, 2026-11-29): ``linkedin_search_jobs``
+    reaches the AI reader through ``_read_job_search``, the reader still reads
+    the suggested filters, ``linkedin_group_page`` still counts the member view,
+    and each row still claims COVERED-UNFIRED on its chain."""
     source = _source("server.py")
     assert "_read_job_search" in _tool_calls(source, "linkedin_search_jobs")
     route_source = _source("job_search_route.py")

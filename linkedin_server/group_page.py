@@ -83,13 +83,30 @@ wears, which is an edit to a script three other readers run and is still not
 this row's to make. Receipts: ``_audit/2026-09-21-the-fires-and-the-controls.md``,
 ``scripts/_probe_group_feed_permalinks.py``.
 
+## THE POSITIVE BRANCH THAT CAN FIRE: THE GROUP'S OWN MEMBER VIEW (lane build32, 2026-11-29)
+
+``feed_drawn`` stays, and stays unable to fire. The tracked captures draw a
+structure the positive branch CAN key on: a link to the group's own member
+list, ``/groups/<id>/members/``, drawn on both groups this account belongs to
+(``tests/fixtures/live2/group_home.html``, ``tests/fixtures/live11/
+group_member.html``: one each) and on none of the one it does not
+(``tests/fixtures/live11/group_candidate_a.html``). :func:`member_view_links`
+counts those links for the CALLER'S OWN digits, by whole path segments, and
+:func:`reachability` reads a count above zero as ``member_view``: the direct
+link reached a group whose member view this account has. The roster itself is
+never built, navigated to or read here.
+
 ## NO NAME, POST, SLUG OR ADDRESS IS A RETURN VALUE OF ANYTHING HERE
 
 * :func:`read_group_page` returns the integers ``anchors.read_anchors`` returns
   plus three named counts lifted out of them. No post text, no author, no
-  href, no heading and no label is read anywhere: the classifier reads
+  heading and no label is read anywhere: the classifier reads
   ``getAttribute("href")`` inside the page and answers with a POSITION in a
   table defined in ``anchors.py``.
+* :func:`member_view_links` is the one function that reads an href out of the
+  page's markup. Each href is reduced to its path segments and compared with
+  ``groups``, the caller's digits and ``members``; what returns is a COUNT,
+  and no href leaves the function.
 * :func:`reachability` takes the reading and returns a token from
   :data:`REACH_STATES` plus prose this module authored, with INTEGERS
   interpolated into it and nothing else.
@@ -131,7 +148,9 @@ exactly as the allowlist entry says.
 
 from __future__ import annotations
 
+from html.parser import HTMLParser
 from typing import Any, Optional
+from urllib.parse import urlsplit
 
 from linkedin_server import anchors, coerce, groups, jobfilter
 
@@ -178,6 +197,9 @@ REACH_STATES: tuple[str, ...] = (
     "off_group",
     "feed_drawn",
     "ambiguous",
+    # APPENDED (lane build32, census N 175), so every index a reading was
+    # ever taken at keeps its literal: the group's own member view drawn.
+    "member_view",
 )
 
 #: The route classes this module lifts out of the shipped tally by NAME. They
@@ -287,7 +309,7 @@ def landed_on_the_same_group(
 #: The reach states on which :func:`group_link` publishes: the page drew
 #: anchors on the same group. ``reader_blind`` (nothing drawn -- an error page
 #: at the same address looks like this) and ``off_group`` never publish.
-LINK_REACH_STATES: tuple[str, ...] = ("feed_drawn", "ambiguous")
+LINK_REACH_STATES: tuple[str, ...] = ("feed_drawn", "ambiguous", "member_view")
 
 
 def group_link(
@@ -326,6 +348,67 @@ def group_link(
     if not built.get("built"):
         return None
     return str(built["url"])
+
+
+#: The hosts a member-view link may name. A relative href names none.
+_MEMBER_VIEW_HOSTS: frozenset[str] = frozenset({"", _HOST, "linkedin.com"})
+
+
+class _Hrefs(HTMLParser):
+    """Every anchor's ``href`` in a document, kept only inside this module."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.hrefs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        if tag == "a":
+            for key, value in attrs:
+                if key == "href" and value:
+                    self.hrefs.append(value)
+
+
+def member_view_links(html: Any, identifier: Optional[str]) -> int:
+    """How many links to THIS group's own member list the page drew. An INT.
+
+    Census row ``N 175``'s positive branch (lane build32). A link counts only
+    when its path is exactly ``groups``, the caller's digits and ``members``,
+    WHOLE SEGMENTS at fixed positions (``anchors.py``'s rule): a deeper path, a
+    longer digit run, a dot segment, an encoded byte or another host never
+    matches. The query and fragment are dropped first.
+
+    ``identifier`` must be a bounded run of the TEN ASCII DIGITS, the shape
+    :func:`group_page_url` builds from; anything else counts nothing, because
+    the tracked captures themselves write a member link's id as ``x``.
+
+    IT NEVER RAISES, and no href leaves it: an unreadable page counts zero.
+    """
+    digits = str(identifier) if isinstance(identifier, str) else ""
+    if not digits or not set(digits) <= _ASCII_DIGITS or len(digits) > MAX_IDENTIFIER_DIGITS:
+        return 0
+    if not isinstance(html, str) or not html:
+        return 0
+    parser = _Hrefs()
+    try:
+        parser.feed(html)
+        parser.close()
+    except Exception:
+        return 0
+    wanted = ["groups", digits, "members"]
+    count = 0
+    for href in parser.hrefs:
+        try:
+            parts = urlsplit(href.strip())
+        except ValueError:
+            continue
+        if parts.scheme not in ("", "https") or (parts.netloc or "").lower() not in _MEMBER_VIEW_HOSTS:
+            continue
+        if parts.scheme and not parts.netloc:
+            continue
+        segments = [segment for segment in parts.path.split("/") if segment]
+        if segments == wanted and parts.path.startswith("/"):
+            count += 1
+    return count
 
 
 async def read_group_page(page: Any, html: str = "") -> dict[str, Any]:
@@ -390,8 +473,14 @@ async def read_group_page(page: Any, html: str = "") -> dict[str, Any]:
 def reachability(
     reading: Optional[dict[str, Any]],
     same_group: Optional[bool] = None,
+    member_view: Any = 0,
 ) -> dict[str, Any]:
     """Did the direct link REACH the group? A token, a boolean and a why.
+
+    ``member_view`` is :func:`member_view_links`' count for this group (lane
+    build32, census ``N 175``). Above zero, on a page that drew anchors and
+    stayed on the group, it is the positive branch that can fire:
+    ``member_view``. It goes through ``coerce.as_count`` like every field here.
 
     **A NEEDLE HANDED HERE DOES NOTHING AND LEAVES NOTHING.** A caller CAN
     pass a string -- Python has no way to stop it -- and what happens then is
@@ -463,6 +552,21 @@ def reachability(
                 "account can see. Nothing about what the posts say is read: "
                 "the classifier answers with a position in a table this "
                 "package defines." % (feed, members)
+            ),
+        }
+
+    viewing = coerce.as_count(member_view)
+    if viewing > 0:
+        return {
+            "state": "member_view",
+            "reached": True,
+            "why": (
+                "%d link(s) to this group's own member list rendered, a view "
+                "LinkedIn draws for its members (both group captures of groups "
+                "this account belongs to draw one, the capture of a group it "
+                "does not draws none), so the direct link REACHED a group this "
+                "account belongs to. The member list is not opened or read."
+                % viewing
             ),
         }
 

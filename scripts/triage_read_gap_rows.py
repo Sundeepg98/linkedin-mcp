@@ -268,8 +268,9 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
                              "until a real capture backs it"),
     "N 162": ("BUILDABLE", "", "a title-returning read of the groups root's "
                               "suggestion side, after a capture keeps that side"),
-    "N 175": ("BUILDABLE", "", "a positive branch on the member-view structure "
-                              "the tracked group skeletons draw"),
+    # `N 175` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
+    # on linkedin_group_page's member view, over the three tracked group
+    # captures, so its line goes, as a line whose row left GAP must.
     "N 180": ("BUILDABLE", "", "the recommendation sections read as Event "
                               "records, on a skeleton of the 2026-09-20 raw"),
     "N 174": ("RULING", "", "the surface is unobservable until a pending "

@@ -3953,6 +3953,16 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
         "**WHAT WOULD MAKE THIS ENTRY WRONG:** a jobs row saying something in the "
         "lane's record does not hold while leaving the record unmarked."
     ),
+    ("network.md", "2026-11-29-build32.md"): (
+        "A ROW BANKED, CITING THE LANE'S RECORD, NOT A CORRECTION OF IT. `N 175` "
+        "moved to COVERED-UNFIRED with one dated note citing the record as its "
+        "evidence, and the note says nothing in that record does not hold. The "
+        "matched word is OLDER TEXT in the same cell: its 2026-09-21 route census "
+        "of the three group captures ('that instrument failed to do and had its "
+        "headline corrected for'), about an earlier probe's own headline. "
+        "**WHAT WOULD MAKE THIS ENTRY WRONG:** a network row saying something in "
+        "the lane's record does not hold while leaving the record unmarked."
+    ),
 
 }
 

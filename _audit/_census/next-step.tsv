@@ -299,7 +299,6 @@ N 168	N	W	R3	CAPTURE:C-B5-3	NAMED	_audit/2026-10-10-lane-b5-groups-build.md::| C
 N 169	N	W	R3	SIBLING:N 168	INFERRED	N 168
 N 170	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 174	N	R	-	TARGET:a group he names to request to join (the pending list is observable only then)	NAMED	_audit/_census/read-addresses.tsv::Observable only once a pending request exists ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
-N 175	N	R	-	BUILD:tests/fixtures/live11/group_member.html	MEASURED	tests/fixtures/live11/group_member.html ; tests/fixtures/live2/group_home.html ; tests/fixtures/live11/group_candidate_a.html ; RULING:BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER
 N 176	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 178	N	R	-	SIBLING:lane-NP	NAMED	_audit/2026-10-10-rulings-ledger-questions.md::Already answered by NAMED-PROFILE-DETAIL-PAGES (lane NP)
 N 180	N	R	-	BUILD:tests/fixtures/rc/events_home.html	MEASURED	_audit/_census/capture-inventory.tsv::_state/cap-rc-events.html ; RULING:NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES

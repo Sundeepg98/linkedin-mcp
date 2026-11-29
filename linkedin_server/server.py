@@ -4363,6 +4363,10 @@ async def linkedin_group_page(group_id: str) -> dict[str, Any]:
 
         feed_drawn     feed permalinks rendered, so the link REACHED a group
                        this account can see
+        member_view    a link to the group's OWN member list rendered, a view
+                       LinkedIn draws for its members (lane build32, census
+                       N 175): the link REACHED a group this account belongs
+                       to. ``member_view_links`` is that count, never a link
         ambiguous      the page rendered and drew no feed permalink. A
                        membership gate, an empty group and a restyle each
                        produce exactly this reading and NOTHING here can
@@ -4432,7 +4436,19 @@ async def linkedin_group_page(group_id: str) -> dict[str, Any]:
                 landed, address["identifier"]
             )
             reading = await group_page.read_group_page(page)
-            reach = group_page.reachability(reading, same)
+            # THE MEMBER VIEW (lane build32, census N 175): ONE snapshot of the
+            # page's markup, read inline the way ``_read_job_search`` takes
+            # its page. A page that cannot answer gives "", which counts zero;
+            # Playwright's exception text is dropped here.
+            try:
+                group_markup = await page.content()
+            except Exception:
+                group_markup = ""
+            member_view = group_page.member_view_links(
+                group_markup if isinstance(group_markup, str) else "",
+                address["identifier"],
+            )
+            reach = group_page.reachability(reading, same, member_view)
             return {
                 "ok": True,
                 "pages_loaded": 1,
@@ -4453,6 +4469,9 @@ async def linkedin_group_page(group_id: str) -> dict[str, Any]:
                 "group_link": group_page.group_link(
                     address["identifier"], same, reach.get("state")
                 ),
+                # How many links to this group's own member list the page drew
+                # (census N 175's positive branch). A count, never a link.
+                "member_view_links": member_view,
                 "reach": reach,
                 **reading,
             }
