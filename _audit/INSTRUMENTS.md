@@ -14104,8 +14104,40 @@ record is `_audit/2026-11-29-hygiene30.md`.
 The lane's scratch tools (`_state/lane-scratch/hygiene30/`): `mutants_guard.py` (hygiene29's runner, with the
 exemption mutants N1 to N4 added) and `mutants_nav_gate.py` (the gate's three mutants), each restoring its
 target by sha256 after every run.
+## 128. A GATE THAT CANNOT BE TOLD FROM A HUNG ONE GETS ROUTED AROUND; A SPEED-UP IS AN EQUIVALENCE, HELD ON EVERY FILE; A COLD CACHE IS MADE, NOT FOUND (hygiene31, 2026-11-29)
 
-## 128. A SEARCH RESULT LEAVES AS A RECORD WITH THE LINK IT DREW; A GENERATION'S ADDRESS IS COMPOSED, NEVER COPIED; HIS PROFILE READ WAITS FOR THE REWRITE (build30, 2026-11-29)
+Lane hygiene31 made `scripts/impact_gate.py --plan-only` name its phase at least every 8 s and plan 27-46%
+faster, with the same plan, after it printed nothing in 115 s, twice, on a busy box. The record is
+`_audit/2026-11-29-hygiene31.md`.
+
+    A SILENT GATE IS ROUTED AROUND, AND THE HAND-PICKED SET IT LEAVES IS THE
+    NAME-COUPLING TRAP. A SPEED-UP THAT MAY NOT CHANGE A VERDICT SHIPS WITH
+    THE OLD READING BESIDE THE NEW ONE, COMPARED ON EVERY FILE AND ON A
+    PLANTED CASE OF EVERY SHAPE THE CORPUS LACKS.
+
+### 128.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_impact_gate_plans_fast_and_aloud.py` (11), holding `_statements` and `_STATEMENT_LISTS` against a full `ast.walk` reading (every python file, and a planted module nesting imports and docstrings in every kind of statement body), every `data_tokens` pattern's literal inside every match it makes, with `_found` answering as `search` does, and `Progress`: it names the phase while the gate is quiet, waits for a quiet interval, and a whole plan opens with a line | against master's gate, 11 failed (0 errors); ten mutants (each statement list dropped, a wrong literal, the literal test inverted, the heartbeat never beating, beating while the gate talks, naming no phase, no opening line), each killed by FAILED. Three of the four walk mutants are caught only by the planted module |
+
+### 128.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene31/`):
+
+- `measure_plan.py`: a plan in process, with wall and CPU seconds, the box's busy share, every open and
+  every subprocess, and an optional profile or open-dump.
+- `ab.sh`: master's gate and this one, back to back, with the plans compared.
+- `make_cold.py` and `cold_ab.sh`: cold runs without admin. Reading a file past the cache
+  (`FILE_FLAG_NO_BUFFERING`) drops its cached pages. Control: 932 files read in 0.10 s before, 10.19 s after,
+  0.09 s once more.
+- `cold_reads.py` and `buffered_read.py`: the cold-read floor, serial and on 8 threads.
+- `mutants_gate.py` (ten mutants) and `red_on_master.py`: each restores the gate by sha256.
+- `ident31.py`: the scoped identity test.
+- `chunks31.py`: a long test file in capped slices.
+- `apply_round2.py`: this lane's edits, each asserted on its anchor.
+
+## 129. A SEARCH RESULT LEAVES AS A RECORD WITH THE LINK IT DREW; A GENERATION'S ADDRESS IS COMPOSED, NEVER COPIED; HIS PROFILE READ WAITS FOR THE REWRITE (build30, 2026-11-29)
 
 Lane build30 built the companies search reader (`N 104`), the ADDRESS half of the AI-generation
 module (R2; its write half is held on three questions), and the bounded rewrite wait in
@@ -14117,7 +14149,7 @@ tracked skeletons. The record is `_audit/2026-11-29-build30.md`.
     AND THE TOOL'S DIGITS; THE MOVED-TO ADDRESS IS READ AND REPORTED,
     NEVER NAVIGATED TO.
 
-### 128.1 THE ENTRIES
+### 129.1 THE ENTRIES
 
 | path | shown failing by |
 |---|---|
@@ -14126,7 +14158,7 @@ tracked skeletons. The record is `_audit/2026-11-29-build30.md`.
 | `tests/test_my_profile_waits_for_the_rewrite.py` (11), holding the wait in `linkedin_my_profile` | on the unfixed tool, 9 failed on assertions (its 2 controls hold before and after); then 6 of 6 mutants (scratch `mutants_rw.py`): the wait removed, the address not read again, the signed-out check not run again, the page read before the wait, the wait's word not reported, a sleep of its own in place of the shared wait |
 | `tests/test_my_experience_entries_on_the_tracked_skeletons.py` (14), holding `dom.read_profile_detail_entries` on `tests/fixtures/live11/in_me_experience.html` and `live12`, with the section word, one synthetic form id per entry and a synthetic role planted | 3 of 3 mutants of the shipped reader (scratch `mutants_d4.py`): the entry pattern off by one word, the entry named by its last line, the count taken from the readable names; as tracked, the reader counts 0, and the count follows the plant (2 planted, 2 counted; another section's word, 0) |
 
-### 128.2 DECLARED DISPOSABLE
+### 129.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/build30/`): `probe_n104.py` and `probe_n104_tree.py`
 (the capture's structure, by shape), `probe_d4.py` and `probe_d4_text.py` (the experience reader on the
