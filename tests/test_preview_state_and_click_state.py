@@ -502,7 +502,24 @@ REACHED: dict[str, tuple[str, str, str]] = {
 #: reads it. An empty table asserts something -- that nothing is currently
 #: unreachable -- where a deleted one asserts nothing and would have to be
 #: reinvented by whoever next finds an arm they cannot drive.
-CANNOT_REACH: dict[str, str] = {}
+#:
+#: **FOUR SINCE LANE BUILD31 (2026-11-29), AND NOT FOR WANT OF A FIXTURE.** The
+#: AI generations press nothing: ``perform`` hands each to
+#: ``ai_generation_write.fire`` BEFORE gate 5, so there is no click-time reading
+#: for this file to hold against the preview's. Their preview readings are
+#: driven over the tracked captures by ``tests/test_ai_generation_write.py``.
+_NO_CLICK = (
+    "NO CLICK-TIME READING EXISTS: the act is ONE load of its composed address "
+    "and presses nothing, so perform() never calls _live_control or valid_from "
+    "for it -- the preview's reading (the feature's control drawn) is the only "
+    "one, driven by tests/test_ai_generation_write.py over the tracked captures"
+)
+CANNOT_REACH: dict[str, str] = {
+    "set_match_details_generated": _NO_CLICK,
+    "set_cover_letter_generated": _NO_CLICK,
+    "set_stand_out_generated": _NO_CLICK,
+    "set_profile_enhancement_generated": _NO_CLICK,
+}
 
 #: The reached actions whose ``from_state`` is a single named state. DERIVED,
 #: never typed: the premise this file was handed named ``update_setting`` as
@@ -801,9 +818,12 @@ def test_every_performable_action_is_either_reached_or_declared_unreachable():
     # MEASURED.
     # 35 -> 36 ON LANE MSG7 (2026-11-27): ``save_post``, reached over session
     # 11's tracked permalink. MEASURED.
-    assert len(PERFORMABLE) == 36, sorted(PERFORMABLE)
+    # 36 -> 40 PERFORMABLE ON LANE BUILD31 (2026-11-29): the four AI
+    # generations, each declared in CANNOT_REACH -- they press nothing, so no
+    # click-time reading exists. REACHED unchanged.
+    assert len(PERFORMABLE) == 40, sorted(PERFORMABLE)
     assert len(REACHED) == 36, sorted(REACHED)
-    assert len(CANNOT_REACH) == 0, sorted(CANNOT_REACH)
+    assert len(CANNOT_REACH) == 4, sorted(CANNOT_REACH)
 
 
 def test_no_corpus_this_file_fans_out_over_is_empty():

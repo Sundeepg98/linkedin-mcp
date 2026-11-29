@@ -39,7 +39,6 @@ J 69	J	W	-	TARGET:a draft application of his he names to discard	INFERRED	RULING
 J 70	J	W	-	SIBLING:lane-U	NAMED	_audit/2026-09-28-rulings-build-classes.md::`FILE-UPLOAD-UNSANCTIONED` is therefore a stale label.
 J 71	J	R+W	-	SIBLING:P M3	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:OUTWARD-CLASSES-BUILT-BEHIND-GRANTS
 J 73	J	R	-	TARGET:a job he applied to, and its poster	MEASURED	_audit/2026-11-26-readers-jobs26.md::THE PAGE TIES NO RESUME TO AN APPLICATION. ; RULING:OPERATOR-NAMES-THE-TARGET
-J 78	J	W	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::Create cover letter ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 J 79	J	W	-	TARGET:a job he names to mark Top Choice (one of three monthly marks, not refunded)	INFERRED	RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS ; J 79
 J 80	J	W	-	SIBLING:J 79	INFERRED	J 79
 J 81	J	W	-	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
@@ -70,12 +69,6 @@ J 173	J	R	-	CAPTURE:C-J173-1	MEASURED	_audit/2026-11-27-jobs7.md::the AI job sea
 J 175	J	R	-	CAPTURE:C-LRN-3	MEASURED	_audit/2026-11-27-jobs7.md::saved list is the tab beside it ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 176	J	R	-	CAPTURE:C-J111-1	MEASURED	_audit/2026-11-27-integration-7.md::J111-SPLITS-PRODUCTS-FROM-SERVICES ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 115	J	R+W	-	CAPTURE:C-JMN-3	MEASURED	_audit/2026-11-25-build-jmn26.md::NEITHER CAPTURED POSTING DRAWS ONE ; RULING:OPERATOR-NAMES-THE-TARGET
-J 116	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
-J 117	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
-J 118	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
-J 119	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
-J 120	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
-J 126	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Help+me+stand+out ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 J 129	J	W	-	TARGET:a job he applied to, and its poster	INFERRED	RULING:OPERATOR-NAMES-THE-TARGET ; J 129
 J 131	J	R	-	TARGET:a non-connection he names (the C-P5 capture: whether the composer names a credit)	NAMED	RULING:CALLER-COMPOSITION-UNDER-D6 ; _audit/2026-09-24-lane-l5-messaging.md::| C-P5 | the composer a NON-connection gets
 J 132	J	W	-	PRECONDITION:the AI role-play feature turned on for his account	NAMED	_audit/_census/jobs-directions.tsv::the leading explanation is the role-play experiment flag
@@ -498,7 +491,6 @@ P P21	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P22	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P23	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P S1	P	R	-	CAPTURE:admit-in-me-details-featured	MEASURED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/in/me/details/featured/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
-P S2	P	W	R3	BUILD:tests/fixtures/live14/in_me_profile.html	MEASURED	tests/fixtures/live14/in_me_profile.html ; _audit/_census/profile.md::the overlay is refused (no pattern, measured) ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 P S3	P	R	-	CAPTURE:admit-in-me-skill-insights-skill	MEASURED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/in/me/skill-insights/2/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 P S4	P	W	R3	CAPTURE:in-me-profile	NAMED	RULING:NO-INDEX-PINNED-JUDGEMENTS ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
 P S6	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD

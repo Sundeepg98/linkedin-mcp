@@ -560,6 +560,7 @@ class LinkedInBrowser:
         settle_ms: int = SETTLE_MS,
         named_profile: bool = False,
         named_profile_details_of: Optional[str] = None,
+        generation_of: Any = None,
     ) -> str:
         """Navigate to an allowlisted read url and let its XHRs settle.
 
@@ -586,13 +587,34 @@ class LinkedInBrowser:
         read's own token for that very address. Passing it with
         ``named_profile`` is refused: one door per navigation.
 
+        ``generation_of`` SWAPS IT FOR THE GENERATION DOOR (lane build31,
+        2026-11-29, the boundary change for LinkedIn's AI generations): given
+        the redeemed ``WriteGrant`` of one AI generation, the url must be that
+        grant's own composed address (``writes.assert_generation_url``) --
+        which the read door refuses, because AI-GENERATION-BUILT-AS-A-WRITE
+        admits no read of either overlay. One call site passes it,
+        ``ai_generation_write.fire``, from inside ``writes.perform``. Passing it
+        with either named-profile door is refused: one door per navigation.
+
         Raises:
             WriteAttemptError: url is not a permitted read surface, or, with
                 ``named_profile``, not one named profile's address, or, with
-                ``named_profile_details_of``, not a detail page of that one.
+                ``named_profile_details_of``, not a detail page of that one,
+                or, with ``generation_of``, not that grant's composed address.
             BrowserUnavailableError: the navigation itself failed.
         """
-        if named_profile_details_of is not None:
+        if generation_of is not None:
+            if named_profile is True or named_profile_details_of is not None:
+                raise WriteAttemptError(
+                    "navigation blocked: one door per navigation -- a generation "
+                    "is not a profile."
+                )
+            # Imported here: ``writes`` imports nothing of the browser, and the
+            # browser asks it only for this one door.
+            from linkedin_server import writes
+
+            writes.assert_generation_url(url, generation_of)
+        elif named_profile_details_of is not None:
             if named_profile is True:
                 raise WriteAttemptError(
                     "navigation blocked: one door per navigation -- a detail page "

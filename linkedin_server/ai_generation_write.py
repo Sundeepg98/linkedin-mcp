@@ -605,6 +605,44 @@ KEPT_SENTENCE = (
 #: The receipt's word for a load whose effect nobody could establish.
 PERFORMED_UNKNOWN = "unknown"
 
+#: What comes back on confirm, said in every preview.
+ON_CONFIRM_SENTENCE = (
+    "one load of the address above, nothing pressed, then what the overlay drew "
+    "within the bound: generated (true only if new text appeared), the new text in "
+    "an untrusted-text record bounded at 4000 characters, a text-free skeleton of "
+    "what changed, the quota words searched for and what matched, and the one "
+    "ledger line -- or NO_CHANGE_WITHIN_BOUND and no text"
+)
+
+
+def preview_block(action: str, facts: Any) -> dict[str, Any]:
+    """The generation's own lines in the block he reads before confirming:
+    the feature, what the act is, what the page showed (counts and the quota's
+    closed words, never text), the GO's cap as this process has spent it, and
+    what comes back."""
+    feature = ACTION_FEATURES[action]
+    shown = {key: value for key, value in (facts or {}).items()
+             if key in {"guide_overlay_controls", "controls_naming_this_feature",
+                        "of_them_for_this_posting", "enhance_controls", "of_them_visible",
+                        "quota"}} if isinstance(facts, dict) else {}
+    return {
+        "feature": feature,
+        "label": FEATURE_LABELS[feature],
+        "rows": list(FEATURE_ROWS[feature]),
+        "the_act": ACT_SENTENCE,
+        "what_the_page_showed": shown,
+        "cap": {
+            "per_feature": CAP_PER_FEATURE,
+            "per_session": CAP_PER_SESSION,
+            "fired_in_this_process": len(_LEDGER),
+        },
+        "on_confirm": ON_CONFIRM_SENTENCE,
+        "first_fire": (
+            "the first fire of a feature is its capture (AI-GENERATION-FIRST-FIRE-IS-MEASURED): "
+            "it measures whether this address starts a generation at all"
+        ),
+    }
+
 
 def _tree_counts(tree: Any) -> dict[str, int]:
     """Elements and text segments in a closed tree: counts, never text."""

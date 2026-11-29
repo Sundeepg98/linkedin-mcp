@@ -173,6 +173,9 @@ _TARGETS: dict[str, object] = {
     # 2026-11-26, lane build-msg2 (M C64): one group's invented digits and
     # invented words, for the group post.
     "group_and_text": {"group": "10001", "text": "A synthetic group post."},
+    # 2026-11-29, lane build31 (P S2): his own profile, which takes no id --
+    # the first performable action of this kind.
+    "self": "self",
 }
 
 
@@ -304,10 +307,19 @@ def test_the_check_fires_when_an_arm_goes_missing(monkeypatch):
 #:
 #: which matters because TWO shipped actions navigate to a ``/in/me/`` url and
 #: both are affected, not one.
+#:
+#: THE THIRD, 2026-11-29 (lane build31, census P S2), and it is the one entry
+#: here that is DERIVED, not measured, said where it is read: the enhance
+#: overlay's own address is on record in the slug form (``/in/<me>/overlay/
+#: enhance/``, captured 2026-09-20, P S2's cell), and that ``/in/me/overlay/
+#: enhance/`` lands there follows from the two measured ``/in/me/`` redirects
+#: above. The first fire measures it.
 _MEASURED_LANDINGS: dict[str, str] = {
     "send_invitation": "https://www.linkedin.com/in/alex-r-12ab34/",
     "update_profile_field":
         "https://www.linkedin.com/in/alex-r-12ab34/edit/intro",
+    "set_profile_enhancement_generated":
+        "https://www.linkedin.com/in/alex-r-12ab34/overlay/enhance/",
 }
 
 

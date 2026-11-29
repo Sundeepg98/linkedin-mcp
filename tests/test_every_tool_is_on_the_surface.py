@@ -545,4 +545,7 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # refuse (census P M3, P M1), measured off the registry.
     # ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29): one READ, the
     # companies search (census N 104), measured off this branch's registry.
-    assert len(_tool_names()) == 118
+    # ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29): four WRITES, the
+    # AI generations (census J 116 to J 120, J 78, J 126, P S2), measured off
+    # this branch's registry.
+    assert len(_tool_names()) == 122

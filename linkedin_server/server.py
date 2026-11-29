@@ -1,4 +1,17 @@
-"""The tool surface: one hundred and eighteen tools, thirty-six of which write to LinkedIn.
+"""The tool surface: one hundred and twenty-two tools, forty of which write to LinkedIn.
+
+THE HUNDRED-AND-NINETEENTH TO HUNDRED-AND-TWENTY-SECOND ARE WRITES, 2026-11-29,
+on lane build31 (census ``J 116`` to ``J 120``, ``J 78``, ``J 126`` and ``P S2``):
+LinkedIn's AI generations on his own account -- ``linkedin_set_match_details_generated``,
+``linkedin_set_cover_letter_generated``, ``linkedin_set_stand_out_generated``
+and ``linkedin_set_profile_enhancement_generated``. Each is ONE load of
+LinkedIn's own address for the feature, composed from the caller's argument,
+through the generation door (``writes.assert_generation_url``); nothing is
+pressed; the text returns at runtime only. Each is off unless the writes flag,
+the family's own flag and a GO naming the feature and its target are set.
+Measured off this branch's registry, not summed: forty write and six are
+write-shaped. The headline read "one hundred and eighteen tools, thirty-six of
+which write" until then.
 
 THE HUNDRED-AND-EIGHTEENTH IS A READ, 2026-11-29, on lane build30 (census
 ``N 104``): ``linkedin_search_companies``, one companies search page read as
@@ -593,9 +606,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-SIX read, THIRTY-SIX write, and SIX are write-shaped,
-registered, gated and unable to act. Seventy-six plus thirty-six plus six is
-one hundred and eighteen. (Seventy-five, thirty-six and six, summing to one
+needs: SEVENTY-SIX read, FORTY write, and SIX are write-shaped,
+registered, gated and unable to act. Seventy-six plus forty plus six is
+one hundred and twenty-two. (Seventy-six, thirty-six and six, summing to one
+hundred and eighteen, until lane build31's four writes, 2026-11-29.
+Seventy-five, thirty-six and six, summing to one
 hundred and seventeen, until lane build30's read, 2026-11-29.
 Seventy-five, thirty-six and four, summing to one
 hundred and fifteen, until lane build28's two refusing writes, 2026-11-28.
@@ -813,11 +828,13 @@ the moment ``update_profile_field`` was given an address while still refusing.
 always meant: an address is not a permission.
 
 NOTE THE ACTION THAT HAS NO TOOL. ``writes.SANCTIONED_WRITES`` holds
-FORTY-THREE actions where this surface registers FORTY-TWO write-shaped
+FORTY-SEVEN actions where this surface registers FORTY-SIX write-shaped
 tools, and the missing one is ``set_open_to_work``: it is sanctioned, it is
 refused by ``_refuse_unperformable``, and no tool was ever registered for it.
-So forty-two counts TOOLS and forty-three counts ACTIONS, and a reader
-comparing the two numbers is not looking at a discrepancy. (FORTY-ONE and
+So forty-six counts TOOLS and forty-seven counts ACTIONS, and a reader
+comparing the two numbers is not looking at a discrepancy. (FORTY-THREE and
+FORTY-TWO until lane build31's four AI generations, 2026-11-29, added four to
+each. FORTY-ONE and
 FORTY, MEASURED on lane build28's base, master 9ec91965 -- this sentence read
 forty and thirty-nine there, one behind each, lane msg7's save_post never
 added to it -- until that lane's two refusing writes, 2026-11-28, added two
@@ -1443,7 +1460,7 @@ mcp = FastMCP(
         "keywords he typed, never the people the same list names -- and "
         "closes it with Escape; to run one again, pass its keywords to the "
         "search tool for its vertical. "
-        "THIRTY-SIX WRITE: linkedin_save_job, "
+        "FORTY WRITE: linkedin_save_job, "
         "linkedin_unsave_job, linkedin_unfollow_company, "
         "linkedin_follow_company, linkedin_apply_job, "
         "linkedin_update_setting, linkedin_react_to_item, "
@@ -1463,7 +1480,10 @@ mcp = FastMCP(
         "linkedin_mark_not_interested, linkedin_save_post, "
         "linkedin_set_conversation_muted, linkedin_unset_conversation_muted, "
         "linkedin_mark_conversation_unread, linkedin_set_conversation_archived, "
-        "linkedin_set_conversation_deleted and linkedin_publish_group_post. "
+        "linkedin_set_conversation_deleted, linkedin_publish_group_post, "
+        "linkedin_set_match_details_generated, linkedin_set_cover_letter_generated, "
+        "linkedin_set_stand_out_generated and "
+        "linkedin_set_profile_enhancement_generated. "
         "ONE MORE IS WRITE-SHAPED AND REFUSES: linkedin_set_tracker_stage, the "
         "stage move on a saved job, whose control -- an item in the tracker "
         "row's overflow menu -- has never been captured; it reads his Saved "
@@ -1556,6 +1576,18 @@ mcp = FastMCP(
         "group's public feed: it presses the share box only where its trigger "
         "says 'Start a public post', and nothing confirms the post, so offer "
         "it only for a group and words he names, and tell him to look. "
+        "THE THIRTY-SEVENTH TO FORTIETH, linkedin_set_match_details_generated, "
+        "linkedin_set_cover_letter_generated, linkedin_set_stand_out_generated "
+        "and linkedin_set_profile_enhancement_generated, each ask LinkedIn's AI "
+        "for ONE generation on his own account -- match details, a cover letter "
+        "draft or stand-out tips for one posting he names, or suggestions on his "
+        "own profile -- by ONE load of LinkedIn's own address for the feature, "
+        "composed from his argument, pressing nothing. Each is off unless "
+        "LINKEDIN_ENABLE_AI_GENERATION is set and the live session's GO "
+        "(LINKEDIN_AI_GENERATION_GO) names the feature and its target, at most "
+        "one fire per feature and two per process; the text comes back once, as "
+        "untrusted text, and is never saved, attached or applied. Offer one only "
+        "when a GO names it. "
         "THE THIRTY-SIXTH, linkedin_save_post, saves ONE feed item he names "
         "by its urn to his Saved items, from that item's own permalink menu: "
         "it presses 'Save' only inside the menu the item's own trigger owns, "
@@ -10247,6 +10279,13 @@ async def _write_tool(
     if not writes.writes_enabled():
         return _writes_off(action)
     spec = writes.spec_for_action(action)
+    # AN AI GENERATION'S OWN GATES, BEFORE ANY BROWSER SESSION OPENS (lane
+    # build31, 2026-11-29): the family's flag, a GO naming this feature and
+    # this target, and the cap. A refused generation opens nothing and loads
+    # nothing. ``None`` for every other write.
+    generation_refused = writes.generation_gate(spec, target)
+    if generation_refused is not None:
+        return generation_refused
     async with BROWSER.session() as page:
         if not str(confirm_token or "").strip():
             return await writes.preview(
@@ -15577,6 +15616,164 @@ async def linkedin_search_companies(keywords: str) -> dict[str, Any]:
 
 
 # ---- end lane build30 ----
+
+
+# ---- lane build31 ----
+# LINKEDIN'S AI GENERATIONS ON HIS OWN ACCOUNT (lane build31, 2026-11-29),
+# census rows J 116 to J 120, J 78, J 126 and P S2, under
+# AI-GENERATION-IS-A-NON-OUTWARD-WRITE, AI-GENERATION-BUILT-AS-A-WRITE (R2)
+# and AI-GENERATION-FIRST-FIRE-IS-MEASURED: four WRITES behind the writes
+# flag, the family's own flag, a GO naming the feature and its target, the
+# cap and the single-use grant. Each is ONE load of LinkedIn's own address
+# for the feature, composed from the caller's argument, through the
+# generation door; nothing is pressed; the text returns at runtime only.
+# Every tool this lane registers is in this one contiguous block.
+
+
+@mcp.tool()
+async def linkedin_set_match_details_generated(
+    job_id: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Ask LinkedIn's AI for its match details on ONE posting you name -- a WRITE on your own account.
+
+    THIS IS A WRITE: its one load asks LinkedIn's AI to create a generation
+    on your account, and what LinkedIn keeps of it is unmeasured.
+
+    'Show match details', the control a Premium posting draws (census rows
+    ``J 116`` to ``J 120``: the "How you match" panel). Same two-step shape as
+    ``linkedin_save_job``: no ``confirm_token``, no action -- you get a block
+    to read and a token that works ONCE, for this posting and this feature,
+    within two minutes.
+
+    OFF UNLESS THREE THINGS ARE SET in the server's environment, and this
+    holds for all four generation tools: ``LINKEDIN_ENABLE_WRITES=1``,
+    ``LINKEDIN_ENABLE_AI_GENERATION=1``, and ``LINKEDIN_AI_GENERATION_GO``
+    naming this feature and its target, as a live session's GO does
+    (``feature:target`` entries, at most one per feature and two in all).
+    Fires are capped at ONE per feature and TWO per process; a refused call
+    loads nothing.
+
+    THE PREVIEW loads the posting and reads that it draws this feature's own
+    control, for this posting, and the quota words in its section. It loads
+    nothing else and presses nothing.
+
+    THE CONFIRMED CALL makes ONE load -- LinkedIn's own guide address for
+    'Show match details', composed from your job id and LinkedIn's words,
+    never from the page -- presses nothing, and returns what the overlay drew
+    within its bound: ``generated``, the new text in an untrusted-text record
+    (at most 4000 characters, kept nowhere by this server), a text-free
+    skeleton of what changed, the quota words searched for and what matched,
+    and the one ledger line. Or ``NO_CHANGE_WITHIN_BOUND`` and no text.
+
+    Its outcome is declared unverifiable, and whether a generation leaves
+    anything you can see or remove is unmeasured: the first fire of each
+    feature is its capture. See the module and the receipt for the detail.
+
+    Args:
+        job_id: the numeric LinkedIn job id, as it appears in /jobs/view/<id>.
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to make the one load.
+    """
+    try:
+        return await _write_tool("set_match_details_generated", job_id, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_cover_letter_generated(
+    job_id: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Ask LinkedIn's AI to draft a cover letter for ONE posting you name -- a WRITE on your own account.
+
+    THIS IS A WRITE: its one load asks LinkedIn's AI to create a generation
+    on your account, and what LinkedIn keeps of it is unmeasured.
+
+    'Create cover letter', the control a Premium posting draws (census row
+    ``J 78``). Two steps, as ``linkedin_set_match_details_generated``: the
+    preview loads the posting and reads that it draws this feature's control
+    for this posting; the confirmed call makes ONE load of LinkedIn's own
+    guide address for 'Create cover letter', composed from your job id,
+    presses nothing, and returns what the overlay drew -- the draft as
+    untrusted text, at runtime only.
+
+    NOTHING IS SAVED, ATTACHED OR SENT: attaching a letter to an application
+    stays under APPLY-FLOW-IS-THE-APPLICATION, a separate act. The outcome is
+    declared unverifiable; the first fire is the feature's capture.
+
+    Args:
+        job_id: the numeric LinkedIn job id, as it appears in /jobs/view/<id>.
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to make the one load.
+    """
+    try:
+        return await _write_tool("set_cover_letter_generated", job_id, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_stand_out_generated(
+    job_id: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Ask LinkedIn's AI how to stand out for ONE posting you name -- a WRITE on your own account.
+
+    THIS IS A WRITE: its one load asks LinkedIn's AI to create a generation
+    on your account, and what LinkedIn keeps of it is unmeasured.
+
+    'Help me stand out', the control a Premium posting draws (census row
+    ``J 126``, Premium's AI job-fit tips). Two steps, as
+    ``linkedin_set_match_details_generated``: the preview reads the posting;
+    the confirmed call makes ONE load of LinkedIn's own guide address for
+    'Help me stand out', composed from your job id, presses nothing, and
+    returns what the overlay drew as untrusted text, at runtime only.
+
+    The outcome is declared unverifiable; the first fire is the feature's
+    capture.
+
+    Args:
+        job_id: the numeric LinkedIn job id, as it appears in /jobs/view/<id>.
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to make the one load.
+    """
+    try:
+        return await _write_tool("set_stand_out_generated", job_id, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_profile_enhancement_generated(
+    confirm_token: str = "",
+) -> dict[str, Any]:
+    """Ask LinkedIn's AI for its suggestions on your own profile -- a WRITE on your own account.
+
+    THIS IS A WRITE: its one load asks LinkedIn's AI to create a generation
+    on your account, and what LinkedIn keeps of it is unmeasured.
+
+    'Enhance profile', the Premium control your profile draws (census row
+    ``P S2``). It takes no id: the address is your own enhance overlay in
+    the ``/in/me/`` form, so it can name nobody else. Two steps: the preview
+    loads your profile and reads that it draws a visible 'Enhance profile'
+    control, pressing nothing; the confirmed call makes ONE load of
+    ``/in/me/overlay/enhance/`` and returns what the overlay drew -- the
+    suggestions as untrusted text, at runtime only.
+
+    NOTHING IS APPLIED TO YOUR PROFILE: applying a suggestion is a separate,
+    separately gated edit (SELF-PROFILE-EDITS-NOT-OUTWARD). The outcome is
+    declared unverifiable; the first fire is the feature's capture.
+
+    Args:
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to make the one load.
+    """
+    try:
+        return await _write_tool("set_profile_enhancement_generated", "self", confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+# ---- end lane build31 ----
 
 
 def main() -> None:  # pragma: no cover - process entry point

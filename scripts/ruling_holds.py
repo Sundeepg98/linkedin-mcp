@@ -245,6 +245,17 @@ ROW_RELEASES: dict[str, Release] = {
     "HIS-OWN-SETTINGS-NOT-OUTWARD": Release(
         gist="a setting of his own account is not an outward act: read, "
              "benign value, read back, restore the exact original, read back"),
+    #: Ruled 2026-11-25 by the orchestrator (``_audit/2026-11-25-rulings-end-of-
+    #: wave.md`` section 6), and cited as a release by lane build31 on
+    #: 2026-11-29, the boundary change that built the generations: an AI
+    #: generation on his own account, toward no person, is a NON-OUTWARD write,
+    #: so it needs no named person. Its fire conditions ride with
+    #: AI-GENERATION-FIRST-FIRE-IS-MEASURED and are the fire's, not a hold: a GO
+    #: naming the feature and its target, one per feature and two per session.
+    "AI-GENERATION-IS-A-NON-OUTWARD-WRITE": Release(
+        gist="an AI generation on his own account is not an outward act: "
+             "fired only under a GO naming the feature and its target, one per "
+             "feature and two per session"),
 }
 
 #: ``**HELD BY `<ID>`**`` -- the bold is optional, the backticked id is not.

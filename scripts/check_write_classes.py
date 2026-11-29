@@ -208,6 +208,15 @@ WRITE_CLASS_ACTS: dict[str, str] = {
     "endorse": "R3",
     "delete-or-withdraw-own": "R3",
     "remove-relation": "R3",
+    # Added 2026-11-29 (lane build31, the boundary change for LinkedIn's AI
+    # generations) for `P S2`, the one AI-generation row with a direction cell
+    # (the jobs slice has none: `J 78`, `J 116` to `J 120` and `J 126` have no
+    # line here). AI-GENERATION-IS-A-NON-OUTWARD-WRITE rules a generation on his
+    # own account, toward no person, a NON-OUTWARD write, and the orchestrator's
+    # brief to lane build31 holds `outward_classes.OUTWARD_CLASS_NAMES` at its
+    # ruled three -- so the act is R3, not R2's outward cut, and the first
+    # round's R1 is untouched.
+    "ai-generation": "R3",
 }
 
 #: The passage each non-residual class RESTS ON. A line of that class must cite

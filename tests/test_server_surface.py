@@ -1,4 +1,9 @@
-"""The tool surface: one hundred and eighteen tools, seventy-six of which do not write.
+"""The tool surface: one hundred and twenty-two tools, seventy-six of which do not write.
+
+**IT READ "one hundred and eighteen tools, seventy-six of which do not write"
+UNTIL LANE BUILD31 (2026-11-29)**: four WRITES, LinkedIn's AI generations
+(census ``J 116`` to ``J 120``, ``J 78``, ``J 126``, ``P S2``), so the non-write
+count holds. Measured off this branch's registry, not summed.
 
 **IT READ "one hundred and seventeen tools, seventy-five of which do not write"
 UNTIL LANE BUILD30 (2026-11-29)**: one READ, ``linkedin_search_companies``
@@ -338,6 +343,15 @@ SANCTIONED_WRITE_TOOLS = frozenset(SANCTIONED_WRITES) & {
     # 2026-11-26 (lane build-msg2, census M C64): a post in one group he
     # names.
     "linkedin_publish_group_post",
+    # 2026-11-29 (lane build31, census J 116 to J 120, J 78, J 126, P S2):
+    # LinkedIn's AI generations on his own account, each ONE load of its
+    # composed address through the generation door, nothing pressed. Their
+    # names announce a write by ``set`` -- the verb the conservation law
+    # admits; "generate" is no write verb.
+    "linkedin_set_match_details_generated",
+    "linkedin_set_cover_letter_generated",
+    "linkedin_set_stand_out_generated",
+    "linkedin_set_profile_enhancement_generated",
     # THE FIFTEENTH, 2026-09-24 (census rows M M10 and, by D6, M M17; the
     # fourteenth on lane L5's branch, before lane L7's merge landed): a
     # reply inside a conversation he names by thread id. Its NAME announces
@@ -765,6 +779,12 @@ EXPECTED_TOOLS = {
     # 2026-11-26 (lane build-msg2, census M C64): a WRITE, a post in one
     # group he names; see SANCTIONED_WRITE_TOOLS.
     "linkedin_publish_group_post",
+    # 2026-11-29 (lane build31): four WRITES, LinkedIn's AI generations; see
+    # SANCTIONED_WRITE_TOOLS.
+    "linkedin_set_match_details_generated",
+    "linkedin_set_cover_letter_generated",
+    "linkedin_set_stand_out_generated",
+    "linkedin_set_profile_enhancement_generated",
     "linkedin_publish_post",
     "linkedin_comment_on_item",
     # THE THIRTY-SIXTH, 2026-09-03. A READ that SHIPS REFUSING: the read
@@ -1006,8 +1026,13 @@ async def tools():
     return {t.name: t for t in await mcp.list_tools()}
 
 
-async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
-    """RENAMED AGAIN ON LANE BUILD30 (2026-11-29), to
+async def test_the_surface_is_exactly_the_one_hundred_and_twenty_two_tools(tools):
+    """RENAMED AGAIN ON LANE BUILD31 (2026-11-29), to
+    ``..._one_hundred_and_twenty_two_tools``: four WRITES, LinkedIn's AI
+    generations (census J 116 to J 120, J 78, J 126, P S2), beside the one
+    hundred and eighteen. MEASURED off this branch's registry.
+
+    RENAMED AGAIN ON LANE BUILD30 (2026-11-29), to
     ``..._one_hundred_and_eighteen_tools``: one READ, ``linkedin_search_companies``
     (census N 104), beside the one hundred and seventeen. MEASURED off this
     branch's registry; the name moved with the pin.
@@ -1695,7 +1720,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
     # (census P M3, P M1), so the split moves on its write side.
     # ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29): one READ, the
     # companies search (census N 104). MEASURED off mcp.list_tools().
-    assert len(tools) == 118
+    # ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29): four WRITES, the
+    # AI generations (census J 116 to J 120, J 78, J 126, P S2), so the split
+    # moves on its write side. MEASURED off mcp.list_tools().
+    assert len(tools) == 122
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -1742,6 +1770,11 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
         # 2026-11-26 (lane build-msg2, census M C64): a post in one group he
         # names.
         "linkedin_publish_group_post",
+        # 2026-11-29 (lane build31): LinkedIn's AI generations.
+        "linkedin_set_match_details_generated",
+        "linkedin_set_cover_letter_generated",
+        "linkedin_set_stand_out_generated",
+        "linkedin_set_profile_enhancement_generated",
         "linkedin_send_reply",
         "linkedin_withdraw_from_group",
         "linkedin_connect_from_profile",
@@ -2021,8 +2054,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
     # refusing writes hold the non-write count. MEASURED.
     # SEVENTY-SIX AND ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29):
     # its one READ, the companies search. MEASURED.
+    # SEVENTY-SIX AND ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29):
+    # its four WRITES hold the non-write count. MEASURED.
     assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 76
-    assert len(tools) == 118
+    assert len(tools) == 122
 
 
 def test_the_read_that_was_nearly_named_a_write():
@@ -2145,6 +2180,11 @@ async def test_the_exemption_covers_only_the_names_on_it(tools):
         # 2026-11-26 (lane build-msg2, census M C64): a post in one group he
         # names.
         "linkedin_publish_group_post",
+        # 2026-11-29 (lane build31): LinkedIn's AI generations.
+        "linkedin_set_match_details_generated",
+        "linkedin_set_cover_letter_generated",
+        "linkedin_set_stand_out_generated",
+        "linkedin_set_profile_enhancement_generated",
         "linkedin_send_reply",
         "linkedin_withdraw_from_group",
         "linkedin_connect_from_profile",
@@ -2670,6 +2710,12 @@ async def test_server_info_stops_claiming_read_only_once_writes_are_on(monkeypat
         # 2026-11-26 (lane build-msg2), typed here by hand: an act on one
         # conversation's own options menu (census M M26, M27, M29, M31).
         "set_conversation_muted",
+        # 2026-11-29 (lane build31, census J 78, J 116 to J 120, P S2), typed
+        # here by hand: LinkedIn's AI generations, one load each, nothing
+        # pressed, the outcome declared unverifiable.
+        "set_cover_letter_generated",
+        "set_match_details_generated",
+        "set_profile_enhancement_generated",
         # 2026-11-25 (census J 31, lane build-jmn26), typed here by hand: a
         # job search's own alert switch, set and unset, each the other's inverse.
         "set_search_job_alert",
@@ -2677,6 +2723,8 @@ async def test_server_info_stops_claiming_read_only_once_writes_are_on(monkeypat
         # typed here by hand: the similar-jobs alert switch on one posting,
         # set and unset, each the other's inverse.
         "set_similar_jobs_alert",
+        # 2026-11-29 (lane build31, census J 126): the fourth AI generation.
+        "set_stand_out_generated",
         "unfollow_company",
         "unsave_job",
         # 2026-11-26 (lane build-msg2), typed here by hand: an act on one
@@ -2794,6 +2842,12 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
         # 2026-11-26 (lane build-msg2), typed here by hand: an act on one
         # conversation's own options menu (census M M26, M27, M29, M31).
         "set_conversation_muted",
+        # 2026-11-29 (lane build31, census J 78, J 116 to J 120, P S2), typed
+        # here by hand: LinkedIn's AI generations, one load each, nothing
+        # pressed, the outcome declared unverifiable.
+        "set_cover_letter_generated",
+        "set_match_details_generated",
+        "set_profile_enhancement_generated",
         # 2026-11-25 (census J 31, lane build-jmn26), typed here by hand: a
         # job search's own alert switch, set and unset, each the other's inverse.
         "set_search_job_alert",
@@ -2801,6 +2855,8 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
         # typed here by hand: the similar-jobs alert switch on one posting,
         # set and unset, each the other's inverse.
         "set_similar_jobs_alert",
+        # 2026-11-29 (lane build31, census J 126): the fourth AI generation.
+        "set_stand_out_generated",
         "unfollow_company",
         "unsave_job",
         # 2026-11-26 (lane build-msg2), typed here by hand: an act on one
@@ -3234,6 +3290,9 @@ async def test_the_server_instructions_name_every_write_that_ships():
         34: "thirty-four", 35: "thirty-five",
         # THIRTY-SIX ON LANE MSG7 (2026-11-27): save_post, the KeyError named it.
         36: "thirty-six",
+        # FORTY ON LANE BUILD31 (2026-11-29): the four AI generations, the
+        # KeyError named it.
+        37: "thirty-seven", 38: "thirty-eight", 39: "thirty-nine", 40: "forty",
     }
     assert f"{words[len(writes.PERFORMABLE)]} write" in text
     for action in writes.PERFORMABLE:

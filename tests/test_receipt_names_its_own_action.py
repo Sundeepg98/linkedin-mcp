@@ -786,8 +786,15 @@ def test_the_action_set_is_the_one_this_file_was_measured_against():
     # ``_VERIFIED_FROM`` row reads the permalink IN PLACE; the phrase-owner
     # checks in this file re-derive that neither holds a phrase another
     # action owns.
-    assert len(writes.PERFORMABLE) == 36, (
-        "writes.PERFORMABLE holds %d actions, not the 36 this file was "
+    # FORTY ON LANE BUILD31 (2026-11-29): the four AI generations. Each has
+    # its own ``_WHERE_TO_LOOK`` row -- the feature's own control on the
+    # posting, or his profile's Enhance, opened by hand -- which
+    # ``perform``'s generation path puts on the fire's receipt, and no
+    # ``_VERIFIED_FROM`` row: each outcome is declared unverifiable. The
+    # phrase-owner checks in this file re-derive that none holds a phrase
+    # another action owns.
+    assert len(writes.PERFORMABLE) == 40, (
+        "writes.PERFORMABLE holds %d actions, not the 40 this file was "
         "measured against: %s. Re-derive the phrase owners in this file for "
         "the new action, then update this count."
         % (len(writes.PERFORMABLE), sorted(writes.PERFORMABLE))

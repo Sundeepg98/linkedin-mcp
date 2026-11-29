@@ -234,6 +234,15 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     # 2026-10-10, lane S (settings): ONE control on ONE admitted settings
     # page, behind the single-use grant. Census P O17 moves; see the pin note.
     "linkedin_set_admitted_setting": ("confirm_token", "control", "settings_page", "value"),
+    # 2026-11-29, lane build31: LinkedIn's AI generations, BANKED IN THE SAME
+    # COMMIT (GAP -> COVERED-UNFIRED, built and never fired) -- census J 78,
+    # J 116 to J 120 and J 126 for the three posting features, P S2 for his
+    # profile's, on AI-GENERATION-BUILT-AS-A-WRITE and
+    # AI-GENERATION-FIRST-FIRE-IS-MEASURED.
+    "linkedin_set_cover_letter_generated": ("confirm_token", "job_id"),
+    "linkedin_set_match_details_generated": ("confirm_token", "job_id"),
+    "linkedin_set_profile_enhancement_generated": ("confirm_token",),
+    "linkedin_set_stand_out_generated": ("confirm_token", "job_id"),
     # 2026-11-26, lane build-jobs2: SANCTIONED AND REFUSING -- clearing his
     # recent job searches. Census J 19 does NOT move: what the press opens has
     # never been captured (J-19-BUILT-BEHIND-THE-GRANT).
@@ -925,8 +934,16 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: `linkedin_search_companies(keywords)`, beside the 117 and 173, counted off
 #: `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE SAME COMMIT:
 #: `N 104` GAP -> COVERED-UNFIRED, never fired. See `_audit/2026-11-29-build30.md`.
-PINNED_TOOL_COUNT = 118
-PINNED_PARAMETER_COUNT = 174
+#: **122 TOOLS AND 181 PARAMETERS ON LANE BUILD31 (2026-11-29)** -- four WRITES,
+#: LinkedIn's AI generations: `linkedin_set_match_details_generated(confirm_token,
+#: job_id)`, `linkedin_set_cover_letter_generated(confirm_token, job_id)`,
+#: `linkedin_set_stand_out_generated(confirm_token, job_id)` and
+#: `linkedin_set_profile_enhancement_generated(confirm_token)`, beside the 118
+#: and 174, counted off `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN
+#: THE SAME COMMIT: `J 116` to `J 120`, `J 78`, `J 126` and `P S2` GAP ->
+#: COVERED-UNFIRED, built and never fired. See `_audit/2026-11-29-build31.md`.
+PINNED_TOOL_COUNT = 122
+PINNED_PARAMETER_COUNT = 181
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

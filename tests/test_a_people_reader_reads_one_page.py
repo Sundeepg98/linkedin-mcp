@@ -178,8 +178,8 @@ PACKAGE = ROOT / "linkedin_server"
 #: drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK). Held to every rule here.
 #: ``GeneratedText`` joined 2026-11-29 (lane build31, R2): what one AI
 #: generation drew, runtime only. Its one builder is the generation's
-#: measurement, a WRITE's receipt, which no tool reaches until the boundary
-#: change wires it behind the write door.
+#: measurement, a WRITE's receipt behind the write door -- see
+#: :data:`PREVIEW_BUILDERS`.
 RECORD_CLASSES = frozenset(
     {"Person", "Group", "Event", "Post", "Organisation", "OrganisationProse", "Category",
      "OrganisationResult", "GeneratedText"}
@@ -281,8 +281,17 @@ WRITE_DOOR: "Key" = ("server", "_write_tool")
 #:   only as an organisation record. Measured behind the door and only
 #:   there: the unfollow is a write tool, so no read tool is derived through
 #:   it.
+#: * ``("ai_generation_write", "_measure_after_the_load")`` -- since lane
+#:   build31's boundary change (2026-11-29, R2): the RECEIPT of one AI
+#:   generation, not a preview, and on this side of the door on purpose. It
+#:   builds one ``people_data.GeneratedText`` record of what the overlay drew,
+#:   reached only through ``writes.perform`` from the write door, inside a
+#:   write that loads ONE page under the write gate's own rules (the GO, the
+#:   cap, the single-use grant). Declaring it a reader would hold a write's
+#:   measurement to reader rules it is never under.
 PREVIEW_BUILDERS: FrozenSet["Key"] = frozenset(
     {
+        ("ai_generation_write", "_measure_after_the_load"),
         ("people_seam", "person"),
         ("threads", "name_the_reply_recipient"),
         ("threads", "conversation_with"),

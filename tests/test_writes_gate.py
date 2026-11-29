@@ -96,6 +96,13 @@ _UNMEASURED_REVERSIBILITY = {
     # 2026-11-26 (lane build-msg2, census M C64). Whether a group post can be
     # deleted has never been observed; no delete is built.
     "publish_group_post",
+    # 2026-11-29 (lane build31, census J 116 to J 120, J 78, J 126, P S2). No
+    # generation has been fired or watched: whether one leaves anything he
+    # can see or remove is the first fire's capture to say.
+    "set_match_details_generated",
+    "set_cover_letter_generated",
+    "set_stand_out_generated",
+    "set_profile_enhancement_generated",
     # 2026-09-24. Whether LinkedIn lets a sent reply be recalled has never
     # been observed. This comment used to add "and recalling one is
     # destruction this server may not perform at any confirm level either
@@ -198,6 +205,12 @@ REVERSIBILITY_CLASS = {
     "mark_conversation_unread": "STILL-UNKNOWN",
     "set_conversation_archived": "STILL-UNKNOWN",
     "set_conversation_deleted": "STILL-UNKNOWN",
+    # 2026-11-29 (lane build31). STILL-UNKNOWN, all four: see
+    # _UNMEASURED_REVERSIBILITY.
+    "set_match_details_generated": "STILL-UNKNOWN",
+    "set_cover_letter_generated": "STILL-UNKNOWN",
+    "set_stand_out_generated": "STILL-UNKNOWN",
+    "set_profile_enhancement_generated": "STILL-UNKNOWN",
     # 2026-11-26 (lane build-msg2). STILL-UNKNOWN: see _UNMEASURED_REVERSIBILITY.
     "publish_group_post": "STILL-UNKNOWN",
     # 2026-09-27. STILL-UNKNOWN whether a group left can be rejoined; it
@@ -262,6 +275,10 @@ REVERSIBILITY_MEASURED = {
     "set_conversation_archived": False,
     "set_conversation_deleted": False,
     "publish_group_post": False,
+    "set_match_details_generated": False,
+    "set_cover_letter_generated": False,
+    "set_stand_out_generated": False,
+    "set_profile_enhancement_generated": False,
     "send_reply": False,
     "send_attachment": False,
     "withdraw_from_group": False,

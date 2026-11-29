@@ -54,20 +54,8 @@ _PKG = _ROOT / "linkedin_server"
 DELIBERATELY_UNWIRED: dict[str, str] = {
     # ``ai_generation`` and ``ai_generation_change`` (lane build30) LEFT THIS
     # TABLE on 2026-11-29, as each entry said they would: lane build31's write
-    # half imports both.
-    "ai_generation_write": (
-        "THE WRITE HALF OF AN AI GENERATION, ITS BOUNDARY CHANGE THE NEXT "
-        "COMMIT -- ruled by its author 2026-11-29 (lane build31), on "
-        "AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED. "
-        "It holds the family's own flag, the GO and its cap, the ledger, the "
-        "preview's readings and the fire, and loads nothing by itself: its one "
-        "load asks the browser for the generation door, which does not exist "
-        "until the boundary change adds it with the four WriteSpecs, the door "
-        "and the tools, red first, in its own commit. Wiring it before then "
-        "would put a fire one call from a door nothing checks. Reached by "
-        "tests/test_ai_generation_write.py until writes imports it and this "
-        "entry is deleted."
-    ),
+    # half imports both. ``ai_generation_write`` left it the same day, in the
+    # boundary change that made ``writes`` import it.
     "menus": (
         "AN INSTRUMENT, NOT A CAPABILITY -- ruled by its author 2026-09-19. It "
         "classifies menu labels INSIDE the page on a surface where a label is "

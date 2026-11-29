@@ -210,6 +210,7 @@ from typing import Any, Optional, Union
 from urllib.parse import urlsplit
 
 from linkedin_server import (
+    ai_generation_write,
     attachments,
     coerce,
     company_interest,
@@ -515,6 +516,74 @@ class WriteSpec:
     #: that word would follow the action to any address its pattern ever
     #: admits. Keyed by the address, it cannot. Empty for every other action.
     exempt_substrings_at: tuple[tuple[str, frozenset[str]], ...] = ()
+
+
+# ---------------------------------------------------------------------------
+# THE AI GENERATIONS' SHARED WORDS (lane build31, 2026-11-29, the boundary
+# change). Four specs below -- one per feature -- carry these; what differs is
+# the feature, its label and its rows, which ``ai_generation_write`` holds.
+# ---------------------------------------------------------------------------
+
+_GENERATION_REVERSIBILITY = (
+    "STILL-UNKNOWN whether a generation leaves anything he can see or remove"
+)
+_GENERATION_EVIDENCE = (
+    "NOT MEASURED: no generation has been fired or watched. Under "
+    "AI-GENERATION-FIRST-FIRE-IS-MEASURED the first fire per feature is its "
+    "capture; whether LinkedIn keeps a conversation in his history, and whether "
+    "a generation spends a metered allowance, are that capture's to say."
+)
+_GENERATION_REVERSIBLE_BY = (
+    "NOT this server: nothing it builds removes a generation. Whether LinkedIn "
+    "offers a way -- deleting a guide conversation, say -- is unmeasured."
+)
+_GENERATION_RESIDUE = (
+    "The text is returned to you once, in the receipt, and kept nowhere by this "
+    "server. UNMEASURED: whether LinkedIn keeps the generation, whether it counts "
+    "against a Premium allowance (no capture draws a counter; the quota words are "
+    "searched for and reported, never assumed), and whether the composed address "
+    "starts a generation at all -- the reopener of AI-GENERATION-BUILT-AS-A-WRITE."
+)
+_GENERATION_PROCEDURE = (
+    "The first fire, ONCE, inside a live session whose GO names this feature and "
+    "its target (AI-GENERATION-FIRST-FIRE-IS-MEASURED): its text-free skeleton is "
+    "the capture, and the census cell records what it showed."
+)
+_GENERATION_UNVERIFIABLE = Unverifiable(
+    surface_that_would_confirm=(
+        "wherever LinkedIn keeps a generation once it is drawn -- a guide "
+        "conversation in his history, or the overlay drawing it again -- which no "
+        "capture shows"
+    ),
+    why_it_cannot=(
+        "no capture shows a generation at all, so no reader knows where one is "
+        "kept; the fire's own measurement reads the overlay it opened, which is "
+        "the receipt, not a second surface"
+    ),
+    what_he_must_do=(
+        "Read the receipt: generated, the text and the skeleton are what the "
+        "overlay drew within the bound. To see whether LinkedIn kept it, open the "
+        "posting's AI guide, or your profile's Enhance, yourself."
+    ),
+)
+_POSTING_GENERATION_NOTE = (
+    "This act starts from the feature's own control drawn on the posting, for "
+    "this posting, with no limit-reached phrase in its section. A posting that "
+    "draws no such control, draws it only for another posting, or shows a limit "
+    "phrase there is not acted on: nothing is loaded and no generation is asked for."
+)
+
+
+def _posting_generation_source(label: str) -> str:
+    """Where a posting feature's state is read, in the gate's own words."""
+    return (
+        "the posting /jobs/view/<id>/, read by this gate: its guide-overlay "
+        f"anchors, one carrying LinkedIn's own label '{label}' as its query and "
+        "naming THIS posting, and the quota words in that anchor's section. The "
+        "anchor's address is NOT used: the act loads the address composed from "
+        "your job id and LinkedIn's words (measured on "
+        "tests/fixtures/job_detail_hydrated.html, its posting urn planted back)."
+    )
 
 
 #: The complete set of writes this server may ever perform without a new,
@@ -4237,6 +4306,139 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
         ),
     ),
     # ------------------------------------------------------ end lane build-msg2
+    # ---------------------------------------------------------- lane build31
+    # LINKEDIN'S AI GENERATIONS ON HIS OWN ACCOUNT (2026-11-29, census rows
+    # ``J 116`` to ``J 120``, ``J 78``, ``J 126`` and ``P S2``), under
+    # AI-GENERATION-IS-A-NON-OUTWARD-WRITE, AI-GENERATION-BUILT-AS-A-WRITE (R2)
+    # and AI-GENERATION-FIRST-FIRE-IS-MEASURED. PERFORMABLE behind three flags
+    # -- the writes flag, the family's own (``ai_generation_write.FEATURE_FLAG``)
+    # and a GO naming the feature and its target -- and the single-use grant.
+    # NO PRESS: the act is ONE load of R2's composed address, rebuilt from the
+    # grant by :func:`assert_write_url` and opened through the generation door
+    # (:func:`assert_generation_url`), because the read door refuses it and R2
+    # admits no read of either overlay. ``perform`` hands each to
+    # ``ai_generation_write.fire``, which measures what the overlay drew.
+    "linkedin_set_match_details_generated": WriteSpec(
+        action="set_match_details_generated",
+        tool_name="linkedin_set_match_details_generated",
+        url_template=ai_generation_write.url_template("set_match_details_generated"),
+        url_pattern=ai_generation_write.url_pattern("set_match_details_generated"),
+        exempt_substring=None,
+        summary=(
+            "Ask LinkedIn's AI for its match details on one posting you name -- "
+            "'Show match details' (census J 116 to J 120): one load of LinkedIn's "
+            "own guide address for it, composed from your job id; the text it "
+            "draws returns to you at runtime only."
+        ),
+        from_state=ai_generation_write.FEATURE_DRAWN,
+        to_state=ai_generation_write.GENERATION_MEASURED,
+        target_kind="job_id",
+        state_from=ai_generation_write.POSTING_STATE_FROM,
+        direction_source=_posting_generation_source("Show match details"),
+        wrong_state_note=_POSTING_GENERATION_NOTE,
+        reversibility=_GENERATION_REVERSIBILITY,
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=_GENERATION_EVIDENCE,
+        reversible_by=_GENERATION_REVERSIBLE_BY,
+        residue=_GENERATION_RESIDUE,
+        unverifiable=_GENERATION_UNVERIFIABLE,
+        reversibility_procedure=_GENERATION_PROCEDURE,
+    ),
+    "linkedin_set_cover_letter_generated": WriteSpec(
+        action="set_cover_letter_generated",
+        tool_name="linkedin_set_cover_letter_generated",
+        url_template=ai_generation_write.url_template("set_cover_letter_generated"),
+        url_pattern=ai_generation_write.url_pattern("set_cover_letter_generated"),
+        exempt_substring=None,
+        summary=(
+            "Ask LinkedIn's AI to draft a cover letter for one posting you name -- "
+            "'Create cover letter' (census J 78): one load of LinkedIn's own guide "
+            "address for it, composed from your job id; the draft returns to you at "
+            "runtime only, and nothing is saved, attached or sent."
+        ),
+        from_state=ai_generation_write.FEATURE_DRAWN,
+        to_state=ai_generation_write.GENERATION_MEASURED,
+        target_kind="job_id",
+        state_from=ai_generation_write.POSTING_STATE_FROM,
+        direction_source=_posting_generation_source("Create cover letter"),
+        wrong_state_note=_POSTING_GENERATION_NOTE,
+        reversibility=_GENERATION_REVERSIBILITY,
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=_GENERATION_EVIDENCE,
+        reversible_by=_GENERATION_REVERSIBLE_BY,
+        residue=_GENERATION_RESIDUE,
+        unverifiable=_GENERATION_UNVERIFIABLE,
+        reversibility_procedure=_GENERATION_PROCEDURE,
+    ),
+    "linkedin_set_stand_out_generated": WriteSpec(
+        action="set_stand_out_generated",
+        tool_name="linkedin_set_stand_out_generated",
+        url_template=ai_generation_write.url_template("set_stand_out_generated"),
+        url_pattern=ai_generation_write.url_pattern("set_stand_out_generated"),
+        exempt_substring=None,
+        summary=(
+            "Ask LinkedIn's AI how to stand out for one posting you name -- 'Help "
+            "me stand out' (census J 126): one load of LinkedIn's own guide address "
+            "for it, composed from your job id; its tips return to you at runtime only."
+        ),
+        from_state=ai_generation_write.FEATURE_DRAWN,
+        to_state=ai_generation_write.GENERATION_MEASURED,
+        target_kind="job_id",
+        state_from=ai_generation_write.POSTING_STATE_FROM,
+        direction_source=_posting_generation_source("Help me stand out"),
+        wrong_state_note=_POSTING_GENERATION_NOTE,
+        reversibility=_GENERATION_REVERSIBILITY,
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=_GENERATION_EVIDENCE,
+        reversible_by=_GENERATION_REVERSIBLE_BY,
+        residue=_GENERATION_RESIDUE,
+        unverifiable=_GENERATION_UNVERIFIABLE,
+        reversibility_procedure=_GENERATION_PROCEDURE,
+    ),
+    "linkedin_set_profile_enhancement_generated": WriteSpec(
+        action="set_profile_enhancement_generated",
+        tool_name="linkedin_set_profile_enhancement_generated",
+        url_template=ai_generation_write.url_template("set_profile_enhancement_generated"),
+        url_pattern=ai_generation_write.url_pattern("set_profile_enhancement_generated"),
+        exempt_substring=None,
+        summary=(
+            "Ask LinkedIn's AI for its suggestions on your own profile -- 'Enhance "
+            "profile' (census P S2): one load of your own enhance overlay, "
+            "/in/me/overlay/enhance/; the suggestions return to you at runtime only, "
+            "and nothing is applied to your profile -- applying one is a separate, "
+            "separately gated act (SELF-PROFILE-EDITS-NOT-OUTWARD)."
+        ),
+        from_state=ai_generation_write.FEATURE_DRAWN,
+        to_state=ai_generation_write.GENERATION_MEASURED,
+        target_kind="self",
+        state_from=ai_generation_write.PROFILE_STATE_FROM,
+        direction_source=(
+            "your own profile, /in/me/, read by this gate: the buttons the role "
+            "engine exposes named exactly 'Enhance profile' -- two on "
+            "tests/fixtures/live14/in_me_profile.html, where a third sits in an "
+            "aria-hidden, inert container -- and the quota words in the first "
+            "visible one's section. None is pressed: the act loads the enhance "
+            "overlay's own address."
+        ),
+        wrong_state_note=(
+            "This act starts from a visible 'Enhance profile' control on your own "
+            "profile, with no limit-reached phrase in its section. A profile that "
+            "draws none, or shows a limit phrase there, is not acted on: nothing is "
+            "loaded and no generation is asked for."
+        ),
+        reversibility=_GENERATION_REVERSIBILITY,
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=_GENERATION_EVIDENCE,
+        reversible_by=_GENERATION_REVERSIBLE_BY,
+        residue=_GENERATION_RESIDUE,
+        unverifiable=_GENERATION_UNVERIFIABLE,
+        reversibility_procedure=_GENERATION_PROCEDURE,
+    ),
+    # ------------------------------------------------------ end lane build31
 }
 
 
@@ -4528,6 +4730,16 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
             "page for a grant to be permission to act on. Give it a measured "
             "surface before making it performable, not after."
         )
+    # AN AI GENERATION'S OWN GATES, AT ISSUE (lane build31, 2026-11-29): the
+    # family's flag, a GO naming this feature and this target, and the cap.
+    # Asked again here although the tool asked before it opened a browser:
+    # a grant that exists is a grant a caller holds, so none is issued for a
+    # generation the GO does not name.
+    generation_refused = generation_gate(spec, target)
+    if generation_refused is not None:
+        raise WriteAttemptError(
+            f"no grant is minted for {action!r}: " + generation_refused["message"]
+        )
     target = _target_for(spec, target)
     observation = _take_observation(receipt, spec=spec, target=target)
     grant = WriteGrant(
@@ -4696,6 +4908,56 @@ def assert_write_url(url: str, grant: WriteGrant) -> str:
                 + ")"
             )
     return url
+
+
+def assert_generation_url(url: str, grant: WriteGrant) -> str:
+    """THE GENERATION DOOR: return ``url`` only if it is THIS AI generation
+    grant's own composed address, the grant redeemed and its write entered.
+    Else raise. (Lane build31, 2026-11-29: the boundary change.)
+
+    WHY A DOOR OF ITS OWN. Every other write's address is a page the READ door
+    admits, and ``browser.LinkedInBrowser.goto`` checks the read door on each
+    navigation. R2 (AI-GENERATION-BUILT-AS-A-WRITE) admits NO read of the guide
+    overlay or the enhance overlay, so the read door refuses these addresses --
+    it is untouched, and still does. This is the second door a navigation may
+    take instead, as ``named_profile=`` swaps in the named-profile door: the
+    browser takes it only when handed ``generation_of=<the grant>``, and one
+    function in the package hands it one (``ai_generation_write.fire``).
+
+    IT IS NARROWER THAN THE WRITE DOOR IT WRAPS, never wider:
+
+    * the grant is a ``WriteGrant`` for one of the four generation actions
+      (``ai_generation_write.ACTIONS``) -- no other write's grant opens it;
+    * ``consume`` redeemed it and ``perform`` entered it -- a minted, unredeemed
+      or re-presented grant opens nothing;
+    * and then :func:`assert_write_url` in full: the address REBUILT from the
+      grant and compared whole, its own anchored pattern, and the forbidden
+      list unshortened (no generation spec excuses any entry).
+    """
+    if not isinstance(grant, WriteGrant) or grant.action not in ai_generation_write.ACTIONS:
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only for an AI "
+            "generation's own grant."
+        )
+    if not grant.consumed or not grant.performed:
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only for a grant that "
+            "consume() redeemed and perform() entered."
+        )
+    return assert_write_url(url, grant)
+
+
+def generation_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
+    """For an AI generation: the family's own refusal -- its flag off, no GO
+    naming this feature and target, or the cap spent -- as a block that loads
+    nothing; ``None`` when it may go on. ``None`` for every other action.
+
+    Asked by ``server._write_tool`` BEFORE a browser session opens, by
+    :func:`preview` before it reads, by :func:`mint` before a grant exists,
+    and by ``ai_generation_write.fire`` before the load."""
+    if spec.action not in ai_generation_write.ACTIONS:
+        return None
+    return ai_generation_write.gate_refusal(spec.action, target)
 
 
 def spec_for_action(action: str) -> WriteSpec:
@@ -7358,6 +7620,51 @@ async def observe(
         )
     target = _target_for(spec, target)
 
+    if spec.state_from == ai_generation_write.POSTING_STATE_FROM:
+        # AN AI GENERATION ON A POSTING (lane build31, 2026-11-29). ONE load,
+        # of the posting the feature is drawn on, through the READ door. It is
+        # NOT the act's page: the act loads the composed guide-overlay address,
+        # which the read door refuses (R2), so this reading is a different
+        # surface and says so. The posting is identified as every posting write
+        # identifies it; then the feature's own control is counted -- for THIS
+        # posting -- and the quota words in its section are read.
+        url = JOB_POSTING_URL.format(target=target)
+        landed = await _load(navigator, page, url, surface="job posting")
+        facts = await _read_posting_facts(page, target, navigator=navigator)
+        reading = await ai_generation_write.posting_control_reading(
+            page, feature=ai_generation_write.ACTION_FEATURES[spec.action], job_id=target
+        )
+        state, why = ai_generation_write.posting_control_state(reading)
+        facts.update(reading)
+        return _record(
+            spec,
+            target=target,
+            facts=facts,
+            facts_url=landed,
+            state=state,
+            state_why=why,
+            state_url=landed,
+            same_page_as_action=False,
+        )
+
+    if spec.state_from == ai_generation_write.PROFILE_STATE_FROM:
+        # HIS PROFILE'S AI GENERATION (lane build31, 2026-11-29, census P S2).
+        # ONE load, of his own profile in the /in/me/ form, through the READ
+        # door; the act's page is the enhance overlay, which it refuses (R2).
+        landed = await _load(navigator, page, PROFILE_URL, surface="profile")
+        reading = await ai_generation_write.profile_control_reading(page)
+        state, why = ai_generation_write.profile_control_state(reading)
+        return _record(
+            spec,
+            target=target,
+            facts=dict(reading),
+            facts_url=landed,
+            state=state,
+            state_why=why,
+            state_url=landed,
+            same_page_as_action=False,
+        )
+
     if spec.state_from == "posting_page":
         # ONE load. The state and the action share a page, which is the only
         # shape where the thing being described and the thing being acted on
@@ -8380,6 +8687,12 @@ def _render(
             "follow. This surface has no pagination control, so the rest were "
             "not shown and could not have been."
         )
+    elif spec.state_from == ai_generation_write.PROFILE_STATE_FROM:
+        # HIS OWN PROFILE'S ENHANCE CONTROL (lane build31, P S2): the "self"
+        # kind's branch below prints a name and a headline this reading never
+        # takes. What the page showed is counts and the quota's closed words.
+        where["whose"] = "your own profile: its 'Enhance profile' control"
+        where["what_the_page_showed"] = observation.facts
     elif spec.target_kind == "self" and spec.state_from == "jobs_home_recent_searches":
         # HIS OWN JOBS HOME, NOT HIS PROFILE (lane build-jobs2, J 19): the
         # "self" kind's branch below names his profile, which this act never
@@ -8497,6 +8810,12 @@ def _render(
         "performed": False,
     }
 
+    # AN AI GENERATION SAYS WHAT IT IS (lane build31): the feature, the one
+    # load and no press, the counts the page showed, the cap, and what comes
+    # back -- closed words and integers only.
+    if spec.action in ai_generation_write.ACTIONS:
+        out["generation"] = ai_generation_write.preview_block(spec.action, observation.facts)
+
     # A CLEAR SAYS IT IS ONE (2026-10-10, census row P A8). The value printed
     # above is the empty string, and an empty value next to a field reads as
     # nothing at all -- so the block says it twice, as ``clear: True`` and in
@@ -8609,6 +8928,11 @@ async def preview(
     redeemed by :func:`mint`, and discarded in the ``finally`` below whatever
     happens, so no reading survives the call that made it.
     """
+    # AN AI GENERATION'S OWN GATES BEFORE ANYTHING IS READ (lane build31): a
+    # refused generation loads nothing, here as at the tool.
+    generation_refused = generation_gate(spec, target)
+    if generation_refused is not None:
+        return generation_refused
     observation = await observe(navigator, page, spec, target)
     try:
         direction = _direction(spec, observation, to_state)
@@ -9310,6 +9634,26 @@ PERFORMABLE: frozenset[str] = frozenset(
         #
         # ENABLING IS NOT FIRING: no grant was issued.
         "publish_group_post",
+        # 2026-11-29 (lane build31, census J 116 to J 120, J 78, J 126, P S2),
+        # on AI-GENERATION-FIRST-FIRE-IS-MEASURED: "each generation is
+        # PERFORMABLE behind the grant from its first build". Three flags (the
+        # writes flag, the family's own, a GO naming the feature and its
+        # target), the cap, and the single-use grant.
+        #
+        #   a measured surface   the posting's guide-overlay anchors (the
+        #                        hydrated capture) and his profile's Enhance
+        #                        control (session 14's capture)
+        #   a measured anchor    LinkedIn's own label for the feature, which the
+        #                        preview reads drawn; nothing is pressed
+        #   an aimable target    the job id HE supplies, or his own profile
+        #   a measurement        ai_generation_write.fire: the overlay's change,
+        #                        its text runtime only; the outcome DECLARED
+        #                        unverifiable
+        #   a new door           assert_generation_url, the read door untouched
+        #
+        # ENABLING IS NOT FIRING: no grant was issued, and no fire is made before
+        # the cold boundary review passes.
+        *sorted(ai_generation_write.ACTIONS),
     }
 )
 
@@ -9645,6 +9989,13 @@ def anchor_label_for(
     a table. The row is pinned separately, by company id; see
     ``dom.unfollow_control_selector``.
     """
+    if spec.action in ai_generation_write.ACTIONS:
+        # AN AI GENERATION AIMS AT ITS FEATURE BY LINKEDIN'S OWN WORD (lane
+        # build31) -- the label the preview reads drawn ('Show match details',
+        # 'Enhance profile') -- and PRESSES NOTHING: ``perform`` hands it to
+        # ``ai_generation_write.fire`` before any control is read, and the act
+        # is the load of its composed address.
+        return ai_generation_write.FEATURE_LABELS[ai_generation_write.ACTION_FEATURES[spec.action]]
     if spec.action == "comment_on_item":
         # THE EDITOR, and there is no submit to name. Unlike publish_post,
         # whose submit is drawn from the start, this action's submit does not
@@ -10352,6 +10703,14 @@ _WRITE_SURFACE_FOR_ACTION: dict[str, str] = {
 #: ``verification.read_from``; this field answers the different question of
 #: where a HUMAN goes, and he can open a page this server may not.
 _WHERE_TO_LOOK: dict[str, str] = {
+    # LANE BUILD31, 2026-11-29: the AI generations. Where a generation could be
+    # seen again is unmeasured (each spec declares its outcome unverifiable),
+    # so the place named is the one he opens himself to ask again: the
+    # feature's own control on the posting, or his profile's Enhance.
+    "set_match_details_generated": "LinkedIn's own AI guide for this job, its 'Show match details', opened by hand from the job's page",
+    "set_cover_letter_generated": "LinkedIn's own AI guide for this job, its 'Create cover letter', opened by hand from the job's page",
+    "set_stand_out_generated": "LinkedIn's own AI guide for this job, its 'Help me stand out', opened by hand from the job's page",
+    "set_profile_enhancement_generated": "the 'Enhance profile' overlay of your own profile, opened by hand",
     "save_job": "your saved jobs",
     "unsave_job": "your saved jobs",
     "apply_job": "the Applied tab of your job tracker",
@@ -10783,6 +11142,25 @@ def _assert_landed_on_target(
     could not drive a write gate -- the distinction the coercion wave drew when
     it refused to convert a gate's ``raise`` into a substituted zero.
     """
+    if spec.action in ai_generation_write.POSTING_ACTIONS:
+        # A POSTING'S AI GENERATION (lane build31) lands on the guide overlay,
+        # not on the posting, so the job id is not in a /jobs/view/ path to
+        # compare: ``ai_generation_write.landed_on_generation`` holds the path
+        # and, while the landing carries it, the posting key. ASKED BEFORE the
+        # job-id branch below, which would refuse every correct landing. (His
+        # profile's generation lands on /in/<member>/overlay/enhance/ and takes
+        # the self-profile shape further down, unchanged.)
+        on_target, where_it_is = ai_generation_write.landed_on_generation(
+            spec.action, grant.target, landed
+        )
+        if not on_target:
+            raise WriteAttemptError(
+                "refusing to measure: this generation is for the guide overlay its "
+                f"grant composed, and the browser landed somewhere that is {where_it_is}. "
+                "THE LANDING IS WITHHELD rather than named; what is safe to say about "
+                f"it -- {landing.withheld(landed)}."
+            )
+        return
     if spec.target_kind == "job_id":
         landed_id = re.search(dom.JOB_HREF, str(landed))
         if not landed_id or landed_id.group(1) != grant.target:
@@ -14090,6 +14468,28 @@ async def perform(
             "preview that re-read the target live, so one without an "
             "observation was not built by preview and will not be acted on."
         )
+
+    if spec.action in ai_generation_write.ACTIONS:
+        # AN AI GENERATION TAKES ITS OWN PATH FROM HERE (lane build31,
+        # 2026-11-29, the boundary change). The four gates above have run --
+        # the flag, the grant redeemed, single use at this door, the reading.
+        # Gate 5, the live label, has nothing to read: NOTHING IS PRESSED. The
+        # act is ONE load of the composed address, rebuilt from the grant by
+        # the write door (gate 3) and opened through the generation door
+        # INSTEAD of the read door (gate 4), which refuses it (R2: no read
+        # admission of either overlay). ``ai_generation_write.fire`` asks the
+        # family's own gates again, takes the preview's quota reading, writes
+        # the one ledger line, loads once and measures; nothing raises after
+        # the load.
+        generation_url = assert_write_url(
+            str(spec.url_template or "").format(target=url_target_of(spec, grant.target)),
+            grant,
+        )
+        generation_receipt = await ai_generation_write.fire(
+            navigator, page, grant, spec=spec, url=generation_url
+        )
+        generation_receipt["where_to_look"] = _where_to_look(spec.action)
+        return generation_receipt
 
     anchor = anchor_label_for(spec, grant.target)
     if anchor is None and spec.action not in _SAVE_FAMILY:

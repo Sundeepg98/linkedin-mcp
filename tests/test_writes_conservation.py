@@ -209,6 +209,14 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD-MSG2, the same day: a post in one group he names (census
         # M C64), sanctioned and performable in the same move.
         "publish_group_post",
+        # LANE BUILD31, 2026-11-29: LinkedIn's AI generations on his own
+        # account (census J 116 to J 120, J 78, J 126, P S2), sanctioned and
+        # performable in one move -- the boundary change, which also added
+        # the generation door; nothing is pressed.
+        "set_match_details_generated",
+        "set_cover_letter_generated",
+        "set_stand_out_generated",
+        "set_profile_enhancement_generated",
         # SIXTEEN FROM LANE L5'S MERGE OF MASTER 66aaa95, the same day (fifteen
         # on the lane's branch): the reply inside a conversation he names
         # (census M M10), sanctioned and performable in the same move.
@@ -394,6 +402,14 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD-MSG2, the same day: a post in one group he names (census
         # M C64), sanctioned and performable in the same move.
         "publish_group_post",
+        # LANE BUILD31, 2026-11-29: LinkedIn's AI generations on his own
+        # account (census J 116 to J 120, J 78, J 126, P S2), sanctioned and
+        # performable in one move -- the boundary change, which also added
+        # the generation door; nothing is pressed.
+        "set_match_details_generated",
+        "set_cover_letter_generated",
+        "set_stand_out_generated",
+        "set_profile_enhancement_generated",
         # THE FIFTEENTH, 2026-09-24 (the fourteenth on lane L5's branch), and
         # the first write that CONFIRMS ITSELF
         # FROM THE SURFACE A PERSON READS: a reply inside a conversation he
