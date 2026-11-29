@@ -14104,3 +14104,28 @@ record is `_audit/2026-11-29-hygiene30.md`.
 The lane's scratch tools (`_state/lane-scratch/hygiene30/`): `mutants_guard.py` (hygiene29's runner, with the
 exemption mutants N1 to N4 added) and `mutants_nav_gate.py` (the gate's three mutants), each restoring its
 target by sha256 after every run.
+
+## 128. A SEARCH RESULT LEAVES AS A RECORD WITH THE LINK IT DREW; A GENERATION'S ADDRESS IS COMPOSED, NEVER COPIED; HIS PROFILE READ WAITS FOR THE REWRITE (build30, 2026-11-29)
+
+Lane build30 built the companies search reader (`N 104`), the ADDRESS half of the AI-generation
+module (R2; its write half is held on three questions), and the bounded rewrite wait in
+`linkedin_my_profile` (`P D4`, `P D10`). The record is `_audit/2026-11-29-build30.md`.
+
+    A PAGE MAY VETO, NEVER SUPPLY: THE RESULT'S LINK IS THE ONE IT DREW,
+    REDUCED TO ITS ROOT; THE GENERATION'S ADDRESS IS LINKEDIN'S OWN WORDS
+    AND THE TOOL'S DIGITS; THE MOVED-TO ADDRESS IS READ AND REPORTED,
+    NEVER NAVIGATED TO.
+
+### 128.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_company_search_results.py` (41), holding `search_vertical_results.read_company_results`, `people_data.OrganisationResult` and `linkedin_search_companies` | 9 of 9 mutants of the reader's rules (scratch `mutants_n104.py`); the card-visibility mutant first SURVIVED, and the test now hides the card and shows its name; and through HTML's parser the reader finds no card, which is why the test loads the capture as XHTML |
+| `tests/test_ai_generation_addresses.py` (with the orphan guard, 62), holding `ai_generation.compose_posting_generation` and `compose_profile_enhance` | 6 of 6 mutants (scratch `mutants_ai.py`): a page-minted key written, the job-id check dropped, a label off the posting's words, the urn's kind changed, the enhance overlay in the slug form, an unknown feature accepted; its control plants an allowlist line and the read door then admits a composed address |
+| `tests/test_my_profile_waits_for_the_rewrite.py` (11), holding the wait in `linkedin_my_profile` | on the unfixed tool, 9 failed on assertions (its 2 controls hold before and after); then 6 of 6 mutants (scratch `mutants_rw.py`): the wait removed, the address not read again, the signed-out check not run again, the page read before the wait, the wait's word not reported, a sleep of its own in place of the shared wait |
+
+### 128.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build30/`): `probe_n104.py` and `probe_n104_tree.py`
+(the capture's structure, by shape), `counts_n104.py`, `bank30_n104.py`, `pins30.py`, and the three
+mutant runners above, each restoring its target byte for byte after every run.
