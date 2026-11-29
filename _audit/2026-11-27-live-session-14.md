@@ -6216,7 +6216,7 @@ read, and every press is a disclosure closed on Escape.
   - R8b in slice r8: on r7b, all five non-canonical forms were accepted
     (the `-`, `/` and upper-case forms, the mention inside another switch's
     quoted value, and the one after a lone `--`). The commit that added this
-    section said "the four"; THE HEAD (25.13) corrects it.
+    section said "the four"; the next commit corrected it (25.14).
 
 ### 25.2 Item 2: `fire_queue`, driven by the queue's data
 
@@ -6381,10 +6381,11 @@ read, and every press is a disclosure closed on Escape.
 
 ### 25.7 The mutants
 
-`s18/mutants_r8.py` ran 32 mutants, each against the check that must catch
-it, and each had to turn its named check red. **32 of 32 were caught**
-(`s18/out/mutants_r8_live18.txt`), and every mutant file was deleted after.
-- **22 runner mutants, against slice r8.** Among them:
+`s18/mutants_r8.py` ran 33 mutants, each against the check that must catch
+it, and each had to turn its named check red. **33 of 33 were caught**, on
+the build with 25.13's fix (`s18/out/mutants_r8_old.txt`; 32 of 32 before
+it). Every mutant file was deleted after.
+- **23 runner mutants, against slice r8.** Among them:
   - the attach judge back to r7b's close (R8b);
   - the fold dropping every combining mark (R8c);
   - the key getting the link, not the slug (R8d);
@@ -6397,7 +6398,8 @@ it, and each had to turn its named check red. **32 of 32 were caught**
   - live18 refused, or the record or the flag carrying the constant
     session (R8o);
   - the capture ranks never reading live17's Page, or live17's winning
-    over this session's (R8g).
+    over this session's (R8g);
+  - `OLD` back on the removed worktree (R8p).
 - **5 close mutants, against the close checks:** any form accepted (K6b); a
   lone `--` not ending the switches (K6b); the kill back to `taskkill /T`
   (K7, K10); a later binding not refused (K11); the handle without the right
@@ -6409,9 +6411,10 @@ it, and each had to turn its named check red. **32 of 32 were caught**
 
 ### 25.8 r8 installed, and every check set re-certified
 
-- **The build.** `patch_s14c_r8.py` builds r8 from r7b with 18 anchored
-  edits. Each is refused unless its anchor occurs once, and the build is LF
-  only. r8 was installed at 01:56:55:
+- **The build.** `patch_s14c_r8.py` builds r8 from r7b with 19 anchored
+  edits, the 19th being 25.13's fix. Each is refused unless its anchor
+  occurs once, and the build is LF only. r8 was installed at 01:56:55, and
+  again with the fix at 02:41:14:
   - `runner_s14c.py` and `runner_s14c_r8.py` are r8, and r7b is kept as
     `runner_s14c_r7b.py`;
   - `gate_checks_s14c.py` is the r8 gate (`s18/make_gate_r8.py`): r7b's gate,
@@ -6428,20 +6431,22 @@ it, and each had to turn its named check red. **32 of 32 were caught**
     none of the tools r8 fires (DERIVED, from the diff of `server.py`).
   - deletes33's section 15 on master is byte for byte the copy read in its
     worktree.
-- **Re-certified on the installed r8**, in check mode, 01:57 to 02:09:
+- **Re-certified on the installed r8, twice,** in check mode: at 01:57 to
+  02:09, and on the build with 25.13's fix at 02:41 to 02:50. The two runs
+  read the same, but where the table says otherwise:
 
-| set | r8 |
+| set | r8, with the fix |
 |---|---|
 | the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
 | the gate, slices c14, q29, r5, r6 | 30 of 30; 13 of 13; 34 of 34; 10 of 10 |
-| the gate, slices r7, r7b, r8 | 23 of 23; 11 of 11; 15 of 15 |
-| the close set | 31 of 31 alone; 30 of 31 in a wave of four (below) |
+| the gate, slices r7, r7b, r8 | 23 of 23; 11 of 11; 16 of 16 (15 of 15 before R8p) |
+| the close set | 31 of 31, run alone; the first run, in a wave of four, read 30 of 31 (below) |
 | K5 to K7 | 5 of 5 |
 | the table checks | red class 3 of 3, control 1 of 1 |
 | the tabs checks (r7b) | 18 of 18 |
 | the entry refusals | 17 of 20 as named, its output identical to r7b's; the same 3 read the E5 veto by `s16/entry_e5_s16.py` (3 of 3) |
 | review16's `q6_capture.py` | 22 of 22 |
-| review17c's I3 | 0 verbatim, 0 keyed, 0 unkeyed, no match file; its report identical to r7b's |
+| review17c's I3 | 0 verbatim, 0 keyed, 0 unkeyed, no match file; its report identical to r7b's but for the run ledger's two load times |
 | the preservation checks | 5 of 5 |
 | the r8 close checks | 12 of 12 |
 | the os_check checks | 5 of 5, with `os_check_r7b.ps1` as the old side |
@@ -6469,8 +6474,10 @@ it, and each had to turn its named check red. **32 of 32 were caught**
   - the r8 close by name;
   - the capture queue that `fire_queue` counts from (a data file, which a
     check coupled to code names would miss);
+  - the two kept files under `OLD` that rank 167 and `del_own_post` read,
+    data files too (25.13);
   - the r8 kit by file, 36 files, with r7b's kept files among them;
-  - the r8 checks in `s18/`, 5 files;
+  - the r8 checks in `s18/` and the GO's preflight, 6 files;
   - the import closure, 128 modules (125 before master's three new
     modules).
 - **`verify_pins_s14c_r8.py` is THE pin check.** It re-hashes every pin, and
@@ -6480,12 +6487,15 @@ it, and each had to turn its named check red. **32 of 32 were caught**
   - `runner_is_r7b_patched`: the installed runner is exactly r7b with the
     patch's edits, rebuilt in memory;
   - `pins_are_r8`: the pins file is r8's, so another round's reads False.
-- **The verifier, shown failing** (`s18/out/verify_demo_*.json`):
-  - on a demo pins file written at 02:11:29, every key reads True but the
+- **The verifier, shown failing** (`s18/out/verify_demo2_*.json`, on the
+  build with 25.13's fix):
+  - on a demo pins file written at 02:51:09, every key reads True but the
     tracked tree's, since this record was not yet committed;
   - with one kit hash replaced, it reads False, naming `lane_fs_s14c.py`;
-  - on r7b's live17 pins, it reads False by 11 keys, `pins_are_r8` among
-    them;
+  - with the kept memberships' hash replaced, it reads False on
+    `kept_memberships_sha256`;
+  - on r7b's live17 pins, it reads False by 13 keys, `pins_are_r8` and both
+    kept files among them;
   - r7b's verifier reads False on the r8 demo pins (the close, and
     `pins_are_r7b`);
   - in a demo kit left at r7b, `installed_is_r8` reads False, naming all
@@ -6516,7 +6526,8 @@ count of the store (`s18/preflight_s18.py`, read only).
 | 7 | `del_own_post` | S1-3: P-1, K-1 (R-1 HELD) | 3 | 0 | two presses |
 | 8 | `del_own_comment` | S1-4: K-1 | 1 | 0 | only if line 7 met no comment of his; the tail |
 
-- **The total: at most 18 loads and 1 search.** Nothing is padded.
+- **The total: at most 18 loads and 1 search.** Nothing is padded. Lines 1
+  and 7 read the kept files under `OLD`, on disk again since 25.13.
 - **The items** come from a gitignored items file in live18:
   - `ranks` for each call;
   - `member_group` for rank 167: one group among his kept memberships;
@@ -6554,15 +6565,48 @@ count of the store (`s18/preflight_s18.py`, read only).
 - **Any write.** deletes33's F5, the shared writes framework, must LAND
   before any write fires.
 
-### 25.13 READY, and THE HEAD
+### 25.13 Found at READY: the kept files under a removed worktree
 
-**THE HEAD** is the commit after the one that adds this section, on master
-`dbaf5b0e`. It corrects one count in 25.1 (R8b's non-canonical forms on
-r7b: five, not four), read against the check's own output before lane CI
-had finished on the first commit. It holds the record and the derived
-views regenerated by their scripts. The runner, its kit and its checks are
-gitignored. After it:
-- the pins name THE HEAD (25.9);
+- **The finding.** The runner's `OLD` still named the previous live lane's
+  worktree. The orchestrator preserved that worktree and removed it on
+  11-28 (MEASURED: the folder is gone). Two of the plan's lines read files
+  under `OLD`:
+  - rank 167 needs his kept memberships, so `membership_ids()` read an
+    empty set, and `fire_queue` would have refused line 1's whole call
+    before any load;
+  - `del_own_post` needs the kept rail, so `veto_own_post` would have
+    refused after the line's first load.
+- **Why nothing caught it.** Session 17 used neither file. Slice r8 stubs
+  both reads, and no other check reads them (lesson 51).
+- **The fix: `OLD` reads the orchestrator's preserved copy** of that
+  worktree's state, in the main checkout's gitignored `_state/preserved/`.
+  - Its three files (the kept rail, the memberships with 5 identifiers, and
+    the targets file) match that copy's own `_MANIFEST.sha256`
+    (`s18/check_preserved_old.py`: booleans and counts only).
+  - The vetoes are unchanged, and they still refuse if a file is missing.
+- **Red first:** R8p checks that `OLD` lies under the preserved state, names
+  no worktree, and holds both files (their existence only; no value is
+  read). On the build before the fix, slice r8 read 15 of 16, failing
+  exactly R8p. On r7b it read 0 of 16. On the fix it reads 16 of 16. Mutant
+  m23 (`OLD` back on the worktree) turns R8p red.
+- **The pins now cover both files by sha** (25.9), so a move or a change
+  reads False before a GO.
+- **The GO's preflight reads them too.** `s18/preflight_s18.py` prints the
+  plan's kept data through the runner's own readers, as counts and
+  booleans. On the runner before the fix, it read 0 memberships and 0 rail
+  ids (02:31:10).
+
+### 25.14 READY, and THE HEAD
+
+**THE HEAD** is the commit that adds 25.13, on master `dbaf5b0e`.
+- Before it, the commit that adds this section counted R8b's non-canonical
+  forms on r7b as four (25.1), and the next commit corrected that to five.
+  CI was stopped on both before it finished.
+- THE HEAD holds the record and the derived views regenerated by their
+  scripts. The runner, its kit and its checks are gitignored.
+
+After THE HEAD:
+- the pins name it (25.9);
 - lane CI runs on it, read by sha, the full matrix too.
 
 The ids are in the READY message, with the r8 delta note (in
@@ -6839,4 +6883,11 @@ re-checks, and then for a GO.
     member's profile does not draw it (25.4). Built as written, it could
     never read CONFIRMED. Before a verdict is designed on a field, find the
     shipped reader that draws it, or say that none does.
+51. **A path into another worktree outlives the worktree.** The runner's
+    `OLD` named the previous live lane's worktree. The orchestrator preserved
+    and removed that worktree on 11-28, and nothing failed: session 17 used
+    neither file under it, and slice r8 stubbed both reads (25.13). Two of
+    session 18's eight lines would have refused. A data file that every
+    check stubs is never checked, so pin it by sha, and a move reads False
+    before a GO.
 
