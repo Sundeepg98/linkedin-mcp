@@ -6092,6 +6092,11 @@ async def _read_job_search(
                 "results_label": reading["total"],
                 "pager": reading["pager"],
                 "easy_apply_filter": reading["easy_apply_toggle"],
+                # THE FILTERS LINKEDIN SUGGESTED FOR THIS QUERY (lane build32,
+                # census J 16), read off the same snapshot's filter bar: one
+                # load, nothing pressed. See
+                # ``job_search_route._suggested_filters``.
+                "suggested_filters": reading["suggested_filters"],
             }
             if easy_apply:
                 rows, extra["easy_apply_post_filter"] = (
@@ -6607,6 +6612,13 @@ async def linkedin_search_jobs(
                     "with no address, so a next page cannot be asked for yet. Each "
                     "row's easy_apply is its card's own mark."
                 )
+            # THE SUGGESTED FILTERS (lane build32, census J 16), the same
+            # sentence on both routes: they ride the one load already made.
+            note += (
+                " suggested_filters lists the filters LinkedIn suggested for "
+                "this query, read off the page's own filter bar beyond its fixed "
+                "filters, each with whether it is applied; nothing was pressed."
+            )
             receipt = result.get("easy_apply_post_filter")
             if receipt:
                 note += (

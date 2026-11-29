@@ -1403,7 +1403,8 @@ PINNED = {
     #: 279 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 287).
     #: 280 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 279).
     #: 288 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 280).
-    "adjudicated": 288,
+    #: 289 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 288).
+    "adjudicated": 289,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1564,7 +1565,8 @@ PINNED = {
     #: 201 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 195).
     #: 202 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 201).
     #: 210 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 202).
-    "delivered_broad": 210,
+    #: 211 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 210).
+    "delivered_broad": 211,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1754,7 +1756,8 @@ PINNED = {
     #: 506 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 498).
     #: 505 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 506).
     #: 497 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 505).
-    "gap": 497,
+    #: 496 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 497).
+    "gap": 496,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1930,7 +1933,8 @@ PINNED = {
     #: 104 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 99).
     #: 105 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 104).
     #: 113 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 105).
-    "unfired": 113,
+    #: 114 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 113).
+    "unfired": 114,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2115,7 +2119,8 @@ PINNED = {
     #: 103 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `J 86` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `P I14` made: `linkedin_mark_company_interest` presses the very 'I'm interested' control that J 86's own Help article documents (`_audit/2026-11-28-census-calls.md` section 2); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 104).
     #: 99 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 103).
     #: 92 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 99).
-    "gap_unknown": 92,
+    #: 91 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 92).
+    "gap_unknown": 91,
     "gap_ambiguous": 0,
     #: BUCKET 3, MEASURED 2026-09-23 (`_audit/2026-09-23-bucket3-addresses.md`),
     #: counted off `_audit/_census/read-addresses.tsv`, whose every verdict
@@ -2633,7 +2638,8 @@ PINNED = {
     #: 74 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 69).
     #: 75 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 74).
     #: 83 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 75).
-    "b1_no_ruling": 83,
+    #: 84 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 83).
+    "b1_no_ruling": 84,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -2726,7 +2732,8 @@ PINNED = {
     #: 103 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `J 86` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `P I14` made: `linkedin_mark_company_interest` presses the very 'I'm interested' control that J 86's own Help article documents (`_audit/2026-11-28-census-calls.md` section 2); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 104).
     #: 99 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 103).
     #: 92 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 99).
-    "jobs_gap": 92,
+    #: 91 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 92).
+    "jobs_gap": 91,
     #: 40 AT LANE S'S OFFLINE FRONTIER (2026-09-28), MEASURED: the five rows
     #: bucket 3 called blocked on nothing, taken one by one. `M M53`, `N 195`
     #: and `P S5` (three R rows ADMITTED and gated READER) and `J 107` (the one
@@ -2759,7 +2766,8 @@ PINNED = {
     #: 45 ON LANE JOBS7 (2026-11-27), MEASURED by --check, never summed: `J 169` GAP -> COVERED-UNFIRED, headcount over time and notable alumni, read by `company_tabs.read_insights_tab` from the table summarised `Total employee count` and the member cards under `Notable company alumni` on session 12's load 20 (`_audit/2026-11-27-jobs7.md` section 11.7); a read entering bucket 1 held by no ruling.
     #: 41 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 45).
     #: 35 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 41).
-    "jobs_dir_r": 35,
+    #: 34 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 35).
+    "jobs_dir_r": 34,
     #: 60 AT LANE L8'S MERGE OF MASTER (2026-09-27), MEASURED: `J 69` and
     #: `J 87`, both W.
     #: 58 ON LANE K's APPLICATION OF THE RULINGS OF 2026-10-10, MEASURED: `J
@@ -2814,7 +2822,8 @@ PINNED = {
     #: 43 ON LANE JOBS7 (2026-11-27), MEASURED by --check, never summed: `J 174` GAP -> COVERED-UNFIRED, job openings by function, read by `company_tabs.read_insights_tab` from the one table summarised `Total job openings` on J114-READS-ITS-OWN-TABLE (`_audit/2026-11-27-jobs7.md` section 11.6); a read entering bucket 1 held by no ruling.
     #: 42 ON LANE JOBS7 (2026-11-27), MEASURED by --check, never summed: `J 169` GAP -> COVERED-UNFIRED, headcount over time and notable alumni, read by `company_tabs.read_insights_tab` from the table summarised `Total employee count` and the member cards under `Notable company alumni` on session 12's load 20 (`_audit/2026-11-27-jobs7.md` section 11.7); a read entering bucket 1 held by no ruling.
     #: 38 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 42).
-    "jobs_admitted": 38,
+    #: 37 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 38).
+    "jobs_admitted": 37,
     #: 11 ON LANE A'S J 38 BUILD (2026-10-10), MEASURED: `J 38` GAP -> COVERED-UNFIRED by D6 --
     #: an alert's delivered job ids, read off the notifications page (never fired).
     #: 11 AT LANE A'S MERGE OF MASTER 71d83ca (2026-10-10), MEASURED on the
@@ -3288,6 +3297,11 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: feature and its target, after the cold boundary review -- which each
         #: cell states.
         "J 78", "J 116", "J 117", "J 118", "J 119", "J 120", "J 126", "P S2",
+        #: `J 16` entered on lane build32 (2026-11-29): the filters the AI job search
+        #: suggested for his query, read off its own filter bar in the search's one load
+        #: (`linkedin_search_jobs`, `suggested_filters`), over live session 11's
+        #: capture; never fired. A read, and no ruling holds it.
+        "J 16",
     ),
 }
 

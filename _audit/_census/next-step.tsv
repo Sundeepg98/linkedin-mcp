@@ -13,7 +13,6 @@ J 12	J	R	-	CAPTURE:C-SRCH-3d	MEASURED	_audit/2026-11-26-live-session-12.md::REDI
 J 13	J	R	-	CAPTURE:C-SRCH-3e	MEASURED	_audit/2026-11-26-live-session-12.md::REDIRECTED to the AI route ; RULING:RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE
 J 14	J	R	-	CAPTURE:C-SRCH-3e	MEASURED	_audit/2026-11-26-live-session-12.md::REDIRECTED to the AI route ; RULING:RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE
 J 15	J	R	-	CAPTURE:C-SRCH-3a	MEASURED	_audit/2026-11-26-live-session-12.md::REDIRECTED to the AI route ; RULING:RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE
-J 16	J	R	-	CAPTURE:admit-jobs-search-results-keywords	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/jobs/search-results/?keywords=placeholder ; RULING:READ-PAST-AN-ACT-SUBSTRING
 J 17	J	R	-	CAPTURE:C-SRCH-2b	MEASURED	_audit/2026-11-27-live-session-13.md::The AI job search ignores a text ; RULING:RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE
 J 18	J	R	-	SIBLING:J 3	MEASURED	_audit/2026-11-26-live-session-12.md::REDIRECTED to the AI route ; RULING:RETIRED-ROUTE-ROWS-RETURN-ON-CAPTURE
 J 19	J	W	-	TARGET:his order to clear his recent job searches, the press being the act	MEASURED	_audit/2026-11-25-build-jmn26.md::What the press opens -- a confirmation, or nothing ; RULING:J-19-BUILT-BEHIND-THE-GRANT

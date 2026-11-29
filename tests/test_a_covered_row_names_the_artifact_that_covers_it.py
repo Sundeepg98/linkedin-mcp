@@ -942,3 +942,51 @@ def test_control_the_build30_chain_convicts_a_dropped_reader() -> None:
     reader = "search_vertical_results.read_company_results"
     assert reader in _tool_calls(source, "linkedin_search_companies")
     assert reader not in _tool_calls(mutated, "linkedin_search_companies")
+
+
+# ---------------------------------------------------------------------------
+# lane build32 (2026-11-29): each read row it banked, the tool to its reader
+# ---------------------------------------------------------------------------
+
+#: An ``async def`` in ``server.py`` -> (the reader call it makes, the rows
+#: banked COVERED-UNFIRED on it).
+_BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
+    # ``J 16``: the search tool reads its AI route through this helper.
+    "_read_job_search": ("job_search_route.read_ai_search", (("jobs.md", "16"),)),
+}
+
+
+def _function_calls(source: str, name: str) -> set[str]:
+    """Every call made inside the function ``name``, plain or async."""
+    tree = ast.parse(source)
+    return {
+        ast.unparse(inner.func)
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name
+        for inner in ast.walk(node)
+        if isinstance(inner, ast.Call)
+    }
+
+
+def test_the_build32_chains_are_still_whole() -> None:
+    """``J 16`` (lane build32, 2026-11-29): ``linkedin_search_jobs`` reaches the
+    AI reader through ``_read_job_search``, the reader still reads the
+    suggested filters, and each row still claims COVERED-UNFIRED on it."""
+    source = _source("server.py")
+    assert "_read_job_search" in _tool_calls(source, "linkedin_search_jobs")
+    route_source = _source("job_search_route.py")
+    assert "_suggested_filters" in _function_calls(route_source, "read_ai_search")
+    for tool, (reader, rows) in _BUILD32_CHAINS.items():
+        assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
+        for slice_name, row in rows:
+            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+
+
+def test_control_the_build32_chain_convicts_a_dropped_reader() -> None:
+    """SHOWN FAILING against a MUTATED SOURCE: the AI reader's suggestion read removed."""
+    source = _source("job_search_route.py")
+    old = '"suggested_filters": _suggested_filters(root),'
+    assert source.count(old) == 1
+    mutated = source.replace(old, '"suggested_filters": {},', 1)
+    assert "_suggested_filters" in _function_calls(source, "read_ai_search")
+    assert "_suggested_filters" not in _function_calls(mutated, "read_ai_search")
