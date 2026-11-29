@@ -1213,7 +1213,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 165 | 351 |
+| a heading naming a ruling | 166 | 352 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |

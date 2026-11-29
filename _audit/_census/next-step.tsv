@@ -66,7 +66,7 @@ J 170	J	W	-	CAPTURE:C-J170-1	MEASURED	_audit/2026-11-27-jobs7.md::one alert row'
 J 171	J	R	-	CAPTURE:C-LRN-1	MEASURED	_audit/2026-11-27-jobs7.md::LinkedIn's browsable index, the same for every member ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 172	J	W	-	CAPTURE:C-LRN-2	MEASURED	_audit/2026-11-27-jobs7.md::seeing his goal is a read of his own page ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 173	J	R	-	CAPTURE:C-J173-1	MEASURED	_audit/2026-11-27-jobs7.md::the AI job search's Experience level facet for that company ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
-J 175	J	R	-	CAPTURE:C-LRN-3	MEASURED	_audit/2026-11-27-jobs7.md::saved list is the tab beside it ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
+J 175	J	R	-	CAPTURE:C-LRN-3	MEASURED	_audit/2026-11-27-jobs7.md::saved list is the tab beside it ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE ; RULING:LANDING-UNRECORDED-IS-INCONCLUSIVE
 J 176	J	R	-	CAPTURE:C-J111-1	MEASURED	_audit/2026-11-27-integration-7.md::J111-SPLITS-PRODUCTS-FROM-SERVICES ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 115	J	R+W	-	CAPTURE:C-JMN-3	MEASURED	_audit/2026-11-25-build-jmn26.md::NEITHER CAPTURED POSTING DRAWS ONE ; RULING:OPERATOR-NAMES-THE-TARGET
 J 129	J	W	-	TARGET:a job he applied to, and its poster	INFERRED	RULING:OPERATOR-NAMES-THE-TARGET ; J 129
@@ -438,7 +438,6 @@ P K8	P	R	-	PRECONDITION:a Top Voice badge awarded to his account	NAMED	tests/fix
 P K9	P	W	R3	PRECONDITION:a Top Voice badge	NAMED	_audit/_census/write-classes.tsv::queued:NO-TOP-VOICE-BADGE
 P L3	P	W	R3	CAPTURE:C-MSG7-2	MEASURED	_audit/2026-11-27-msg7.md::second radiogroup is empty ; tests/fixtures/live12/article_author_toggle-open.html ; RULING:ARTICLE-COMPOSER-ONE-CAPTURE
 P L4	P	R	-	PRECONDITION:a newsletter he authors	INFERRED	_audit/_census/read-addresses.tsv::the page listing his newsletters links no analytics address
-P L7	P	R	-	CAPTURE:creator-hub-on-the-dashboard	MEASURED	tests/fixtures/live12/dashboard.html ; _audit/2026-11-27-prof7.md::CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE
 P M1	P	W	R3	TARGET:the file he names, uploaded and read back, then deleted by P M3 in the same session, the inverse proven first	MEASURED	_audit/2026-11-28-build28.md::a round trip inside one session ; RULING:OPERATOR-NAMES-THE-TARGET
 P M3	P	W	R3	TARGET:the file he names, deleted after P M1's upload of it in one session's round trip, Delete's dialog captured inside the act	MEASURED	_audit/2026-11-28-build28.md::delete the same copy (the inverse) ; RULING:OPERATOR-NAMES-THE-TARGET
 P M5	P	R	-	TARGET:a job he applied to, and its poster	MEASURED	_audit/2026-11-26-readers-jobs26.md::THE PAGE TIES NO RESUME TO AN APPLICATION. ; RULING:OPERATOR-NAMES-THE-TARGET
