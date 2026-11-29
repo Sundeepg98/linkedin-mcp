@@ -718,32 +718,69 @@ ON_CONFIRM_SENTENCE = (
 )
 
 
-def preview_block(action: str, facts: Any) -> dict[str, Any]:
-    """The generation's own lines in the block he reads before confirming:
-    the feature, what the act is, what the page showed (counts and the quota's
-    closed words, never text), the GO's cap as this process has spent it, and
-    what comes back."""
+#: The facts of a preview's reading that its block shows: counts and the
+#: quota's closed words, never text.
+_SHOWN_FACTS = frozenset({"guide_overlay_controls", "controls_naming_this_feature",
+                          "of_them_for_this_posting", "enhance_controls", "of_them_visible", "quota"})
+
+
+def preview_preflight(action: str) -> dict[str, Any]:
+    """EVERYTHING THE PREVIEW'S GENERATION BLOCK NEEDS THAT NO PAGE HOLDS,
+    resolved BEFORE the preview loads anything (lane build31b, 2026-11-29:
+    review31's B1): the feature, its label and rows, the act's sentences, and
+    the cap as this sitting has spent it, read from its persistent ledger.
+
+    WHY BEFORE. B1: the block read a module list lane build31b had deleted,
+    and every generation preview raised -- after its one load and after
+    ``mint``, a grant left behind with a token nobody was handed. Resolved
+    here, anything the block cannot resolve RAISES before the load and before
+    any grant; ``writes.preview`` calls this first."""
     feature = ACTION_FEATURES[action]
-    shown = {key: value for key, value in (facts or {}).items()
-             if key in {"guide_overlay_controls", "controls_naming_this_feature",
-                        "of_them_for_this_posting", "enhance_controls", "of_them_visible",
-                        "quota"}} if isinstance(facts, dict) else {}
+    sitting = _sitting()
+    if sitting is None:
+        raise WriteAttemptError("no sitting is set, so the preview loaded nothing.")
+    try:
+        fired = len(ai_generation_ledger.read(sitting))
+    except ai_generation_ledger.LedgerRefusal as exc:
+        raise WriteAttemptError(f"{exc}; the preview loaded nothing.") from None
     return {
         "feature": feature,
         "label": FEATURE_LABELS[feature],
         "rows": list(FEATURE_ROWS[feature]),
         "the_act": ACT_SENTENCE,
-        "what_the_page_showed": shown,
         "cap": {
             "per_feature": CAP_PER_FEATURE,
-            "per_session": CAP_PER_SESSION,
-            "fired_in_this_process": len(_LEDGER),
+            "per_sitting": CAP_PER_SESSION,
+            "sitting": sitting,
+            "fired_in_this_sitting": fired,
         },
         "on_confirm": ON_CONFIRM_SENTENCE,
         "first_fire": (
             "the first fire of a feature is its capture (AI-GENERATION-FIRST-FIRE-IS-MEASURED): "
             "it measures whether this address starts a generation at all"
         ),
+    }
+
+
+def preview_block(action: str, facts: Any, *, preflight: Optional[dict[str, Any]] = None) -> dict[str, Any]:
+    """The generation's own lines in the block he reads before confirming:
+    the feature, what the act is, what the page showed (counts and the quota's
+    closed words, never text), the GO's cap as this sitting has spent it, and
+    what comes back. ``preflight`` is what :func:`preview_preflight` resolved
+    before the load; without it, it is resolved now. The page's half is a
+    filter of the reading's facts, and nothing else."""
+    resolved = preflight if preflight is not None else preview_preflight(action)
+    shown = ({key: value for key, value in facts.items() if key in _SHOWN_FACTS}
+             if isinstance(facts, dict) else {})
+    return {
+        "feature": resolved["feature"],
+        "label": resolved["label"],
+        "rows": list(resolved["rows"]),
+        "the_act": resolved["the_act"],
+        "what_the_page_showed": shown,
+        "cap": dict(resolved["cap"]),
+        "on_confirm": resolved["on_confirm"],
+        "first_fire": resolved["first_fire"],
     }
 
 

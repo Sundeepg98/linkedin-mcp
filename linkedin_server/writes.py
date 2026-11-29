@@ -8649,6 +8649,8 @@ def _render(
     observation: Observation,
     direction: dict[str, Any],
     token: Optional[str],
+    *,
+    generation_block: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
     """Build the block a human reads before confirming.
 
@@ -8842,7 +8844,12 @@ def _render(
     # load and no press, the counts the page showed, the cap, and what comes
     # back -- closed words and integers only.
     if spec.action in ai_generation_write.ACTIONS:
-        out["generation"] = ai_generation_write.preview_block(spec.action, observation.facts)
+        # BUILT BEFORE mint BY preview (lane build31b, review31's B1), and
+        # passed in; built here only for a caller that did not.
+        out["generation"] = (
+            generation_block if generation_block is not None
+            else ai_generation_write.preview_block(spec.action, observation.facts)
+        )
 
     # A CLEAR SAYS IT IS ONE (2026-10-10, census row P A8). The value printed
     # above is the empty string, and an empty value next to a field reads as
@@ -8961,11 +8968,28 @@ async def preview(
     generation_refused = generation_gate(spec, target)
     if generation_refused is not None:
         return generation_refused
+    # AND WHAT ITS BLOCK NEEDS THAT NO PAGE HOLDS, RESOLVED BEFORE THE LOAD
+    # (lane build31b, 2026-11-29: review31's B1). The block once read a
+    # deleted name and raised after the load and after mint; resolved here,
+    # anything it cannot resolve raises with nothing loaded and nothing minted.
+    generation_preflight = (
+        ai_generation_write.preview_preflight(spec.action)
+        if spec.action in ai_generation_write.ACTIONS else None
+    )
     observation = await observe(navigator, page, spec, target)
     try:
         direction = _direction(spec, observation, to_state)
         token: Optional[str] = None
         grant: Optional[WriteGrant] = None
+        # AND THE WHOLE GENERATION BLOCK BEFORE mint: its page half is a filter
+        # of what the load read, and a block that cannot be built leaves no
+        # grant behind with a token nobody was handed.
+        generation_block = (
+            ai_generation_write.preview_block(
+                spec.action, observation.facts, preflight=generation_preflight
+            )
+            if generation_preflight is not None else None
+        )
         # ASKED THE SAME WAY mint ANSWERS IT, rather than by a proxy.
         # This used to test `url_template is not None`, so an addressed
         # but unperformable action reached mint and its refusal escaped
@@ -8976,7 +9000,7 @@ async def preview(
                 spec.action, observation.target, receipt=observation.receipt
             )
             token = grant.token
-        block = _render(spec, observation, direction, token)
+        block = _render(spec, observation, direction, token, generation_block=generation_block)
         if grant is not None:
             # THE STORED BLOCK IS ASSIGNED BEFORE THE LABEL EXISTS, and the
             # order is the enforcement rather than a convention. See
