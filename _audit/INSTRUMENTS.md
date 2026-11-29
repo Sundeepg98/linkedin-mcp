@@ -14202,3 +14202,67 @@ FAILED test), `edit.py` (a newline-aware snippet editor that refuses an unexpect
 `carry_overlay_js.py`, `splice_section3.py` and `append_door_pin.py` (one-off edits), `bank31.py` (the
 banking), `pins31.py` (the re-pin from `--check`'s measured values) and `scan_corrections.py` (every line
 citing a record, with the back-pointer guard's own vocabulary and window, each match placed).
+
+## 131. A CLOSE IS CHECKED FOR A NEW DOCUMENT AT EVERY POINT IT READS, EACH POINT TESTED BY A CASE THAT REACHES ONLY IT, AND A PIN COVERS WHAT THE RUNNER IMPORTS (live-s13, 2026-11-29)
+
+The live lane built these for session 14c-quater's runner, r4 (the main checkout's gitignored
+`_state/live-runner/s14c/`), and harvested review14cq's QR1 into them at the close-out, as the GO
+ordered. Each is named by its sha256 (short), so a changed copy shows. None of them loads LinkedIn. The
+gate's slices drive the runner's real code in a local headless Chromium, with every request aborted and
+every `linkedin.com` address fulfilled from a synthetic page. The pins verifier imports the runner in a
+child process, with no browser. The record is `_audit/2026-11-27-live-session-14.md`, sections 16 and 17.
+
+    A CHECK THAT GUARDS A READ AT SEVERAL POINTS IS TESTED BY A CASE THAT
+    REACHES EACH POINT ALONE: A READ THAT RAISES, AND A READ THAT RETURNS
+    OVER A NEW DOCUMENT. A PIN OVER A RUNNER COVERS EVERY MODULE IT IMPORTS,
+    FOUND BY IMPORTING IT, AND READS FALSE BY NAME.
+
+### 131.1 THE ENTRIES
+
+| path, in `_state/live-runner/s14c/` | sha256 | what it measures | shown failing by |
+|---|---|---|---|
+| `gate_checks_s14c.py`, slice q29 (`S14B_GATE_SLICE=q29`): Q29a to Q29h and QA1 to QA5 | `36a30f05598ee3c1` | lesson 29's fix: a document during a close, between a press and its close, or late for its own press (Q29a to Q29d, Q29f and Q29h), with Q29g as the control; the stop record (Q29e); `alert_state`'s reader and veto, on 14c-ter's real skeleton and on synthetic managers (QA1 to QA5) | on r3: 1 of 13, the control only. On a mutant of r4 with no document count: Q29b and Q29d (the record, 16.2). On review14cq's M2, r4 with `close_all`'s checks before and after the read removed: Q29h alone, `escape_1` over a reloaded page (17.8) |
+| `verify_pins_s14c_r4.py`, with `closure_s14c_r4.py` and `pins_s14c_r4.py` | `079d03bc70893951`, `6de90a4d02f6e05b` and `e0e56b9e0f218c3c` | the live16 pins: 14c's keys, the r4 kit by file (17), the alerts baseline, the hashing key, and the import closure (115 modules, with Python's and Playwright's versions), each key read FALSE by name | on a demo pins file: one comment line appended to an imported module read `import_closure` FALSE, naming the module; restored, ALL-MATCH True again (16.4) |
+
+- **Q29h is review14cq's QR1**, from its `scratch/q29mine/build_gate_mine.py`: `close_all` on a flipped
+  trigger whose Escape reloads the page. The trigger's stale `get_attribute` error is swallowed, so only
+  the checks before and after the read can name the new document. Q29b's popup handle raises, so it
+  reaches only the check after a raise.
+- **The gate's bytes before the harvest** are kept beside it as `gate_checks_s14c_pre_qr1.py`
+  (`340d5b5a4d82831b`). Those are the bytes the live16 pins name, so the pins no longer match the gate
+  file until the next re-pin.
+- **QR1's two siblings stay the review's.** QR2 and QR3 measured findings F3 and F4, which fail safe;
+  they are listed for r5 or 14d (the record, 17.9).
+
+### 131.2 THE LANE'S OWN CHECKS THAT ALSO HELD LIVE (session 14c-quater; the record, 17.3 and 17.4)
+
+- **`alert_state`'s reader and veto (QA1 to QA5): HELD LIVE at load 21.** The veto passed the
+  baseline (`070a346b`) and the hashing key (`77e297c8`). His alerts manager read 5 rows, unchanged in
+  the compared classes, and the phase exited 0.
+- **The stop record (Q29e): HELD LIVE at rank 30's STOP-ALL.** `stop_contact_info.json` held the kind,
+  the where, and one link of class and frames (file, function and line). It held no message and no root
+  path.
+- **The closure pins: HELD at the GO.** ALL-MATCH True at 11:01 (the orchestrator), 11:48:19 and
+  11:49:23, over 115 closure modules.
+- **The window gate (W1 to W4 of slice c14): HELD LIVE 4 more times,** at phases 25 to 27 and rank 30.
+  The tab read usable at the first reading, and no OS foreground was taken.
+
+**Fired live, verdict DERIVED** (not entered): `close_opened`'s check that the page is closed ended
+14c-quater at rank 30's form, as it ended 14c-bis (125.2). The skeleton at the stop equals his root's
+first in 5,870 of its 5,871 lines, and the one line is an inline style. So 14d's fix for lesson 28 has
+to mask what the page changes by itself (lesson 31).
+
+### 131.3 DECLARED DISPOSABLE
+
+- **The lane's** (the main checkout's gitignored `_state/live-runner/s14c_quater/`), each run for one
+  proof the record holds:
+  - `entry_e5_q.py`: 16.3's E5 refusals, asked of preflight in its own process;
+  - `alert_rows_probe.py`: the reader's rows on 14c-ter's skeleton, before r4 took the reader;
+  - `pins_demo.json`: 16.4's demo pins;
+  - `q29h/make_m2.py`: M2, re-made from r4 for 17.8 and removed after its run;
+  - `queue_cells_s14c_quater.py`: the nine queue cells (17.7).
+- **Kept for the next sitting, not entered:** `cpu_sampler.ps1`, the box's CPU load once a second for a
+  bounded time. It ran beside 14c-ter (516 samples) and 14c-quater (395), and it read 98% once, at
+  Chrome's start, a known busy moment. It is a meter with no verdict, so it is kept, not entered.
+- **The review's other instruments** stay in its folder (`_state/lane-scratch/review14cq/scratch/`), for
+  the orchestrator to rule.
