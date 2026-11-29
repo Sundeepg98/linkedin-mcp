@@ -64,7 +64,7 @@ def _go(action: str) -> str:
 
 
 def _url(action: str, target: str = "") -> str:
-    return w.url_template(action).format(target=target or _target(action))
+    return w.address_template(action).format(target=target or _target(action))
 
 
 def _grant(action: str, *, consumed: bool = True, performed: bool = True, target: str = "") -> Any:
@@ -90,8 +90,8 @@ def test_each_generation_is_a_sanctioned_performable_write_with_its_own_tool(act
 @pytest.mark.parametrize("action", EVERY)
 def test_each_spec_addresses_the_composed_address_and_excuses_no_forbidden_word(action):
     spec = writes.spec_for_action(action)
-    assert spec.url_template == w.url_template(action)
-    assert spec.url_pattern.pattern == w.url_pattern(action).pattern
+    assert spec.url_template == w.address_template(action)
+    assert spec.url_pattern.pattern == w.address_pattern(action).pattern
     assert spec.exempt_substring is None and spec.exempt_substrings == () and spec.exempt_substrings_at == ()
     assert spec.target_kind == ("self" if action in w.PROFILE_ACTIONS else "job_id")
     assert spec.state_from == (w.PROFILE_STATE_FROM if action in w.PROFILE_ACTIONS else w.POSTING_STATE_FROM)
@@ -256,13 +256,15 @@ def test_exactly_one_function_in_the_package_asks_for_the_generation_door():
     assert sorted(set(callers)) == [("ai_generation_write.py", "fire")]
 
 
-def test_the_generation_door_is_called_only_by_the_browser():
+def test_the_generation_door_is_called_by_the_browser_and_the_fire_alone():
+    """The browser swaps the door in; the fire checks it before its one load,
+    as ``writes._load`` checks the read door before the navigator does."""
     users = set()
     for path, tree in _package_sources():
         for node in ast.walk(tree):
             if isinstance(node, ast.Attribute) and node.attr == "assert_generation_url":
                 users.add(path.name)
-    assert users == {"browser.py"}, users
+    assert users == {"browser.py", "ai_generation_write.py"}, users
 
 
 # ---------------------------------------------------------------------------
@@ -354,6 +356,19 @@ async def test_perform_hands_a_generation_to_the_fire_for_one_load(monkeypatch):
     with pytest.raises(WriteAttemptError):
         await writes.perform(navigator, object(), grant)
     assert len(navigator.calls) == 1
+
+
+async def test_the_fire_checks_the_door_before_its_one_load(monkeypatch):
+    """The fire checks the generation door itself, before the load, as
+    ``writes._load`` checks the read door: handed an address its grant did not
+    compose, it loads nothing and writes no ledger line."""
+    action = POSTING[0]
+    _on(monkeypatch, _go(action))
+    navigator = _Navigator()
+    with pytest.raises(WriteAttemptError):
+        await w.fire(navigator, object(), _grant(action), spec=writes.spec_for_action(action),
+                     url=_url(action, OTHER_JOB))
+    assert navigator.calls == [] and w.ledger_lines() == []
 
 
 async def test_perform_refuses_a_generation_with_no_go_before_any_load(monkeypatch):

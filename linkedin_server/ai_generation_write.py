@@ -566,7 +566,7 @@ def landing_carries_the_posting(landed: Any) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def url_template(action: str) -> str:
+def address_template(action: str) -> str:
     """The spec's ``url_template``: the composed address, ``{target}`` where the
     job id goes, or his enhance overlay's fixed address. One composer for both
     the write door and this module (``ai_generation``)."""
@@ -576,7 +576,7 @@ def url_template(action: str) -> str:
     return ai_generation.posting_generation_template(feature)
 
 
-def url_pattern(action: str) -> "re.Pattern[str]":
+def address_pattern(action: str) -> "re.Pattern[str]":
     """The spec's ``url_pattern``, anchored at both ends."""
     feature = ACTION_FEATURES[action]
     if feature == ENHANCE_FEATURE:
@@ -722,6 +722,10 @@ async def fire(navigator: Any, page: Any, grant: Any, *, spec: Any, url: str) ->
             "the section that draws this feature's control, so the act is refused and "
             "nothing was loaded. The phrase is not quoted."
         )
+    # THE GENERATION DOOR, CHECKED HERE BEFORE THE LOAD as well as inside the
+    # navigator, as ``writes._load`` checks the read door: a navigator that
+    # skipped it still cannot load an address this grant did not compose.
+    writes.assert_generation_url(url, grant)
     # 2. THE ONE LEDGER LINE, before the load.
     line = _reserve(feature, str(grant.target))
     clock = WAIT["clock"]

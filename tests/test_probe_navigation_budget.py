@@ -101,6 +101,12 @@ SECOND_DOOR_GUARDS = frozenset({
     # checked against the segment he named. ``tests/test_named_profile_detail_pages.py``
     # pins that this is the only function asking the browser for it.
     ("named_details.py", "load_the_confirmed_details", "assert_named_profile_details_url"),
+    # 2026-11-29, lane build31 (AI-GENERATION-BUILT-AS-A-WRITE): the generation
+    # door, at its one place -- one AI generation's composed address, checked
+    # against its redeemed grant before the one load; the read door refuses every
+    # such address (R2). ``tests/test_ai_generation_boundary.py`` pins that this
+    # is the only function asking the browser for it.
+    ("ai_generation_write.py", "fire", "assert_generation_url"),
 })
 
 #: RAW SITES THAT EXIST TODAY WITH NO GUARD, recorded with the commit that owns

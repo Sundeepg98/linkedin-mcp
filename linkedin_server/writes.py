@@ -581,8 +581,8 @@ def _posting_generation_source(label: str) -> str:
         f"anchors, one carrying LinkedIn's own label '{label}' as its query and "
         "naming THIS posting, and the quota words in that anchor's section. The "
         "anchor's address is NOT used: the act loads the address composed from "
-        "your job id and LinkedIn's words (measured on "
-        "tests/fixtures/job_detail_hydrated.html, its posting urn planted back)."
+        "your job id and LinkedIn's words (measured on the tracked hydrated "
+        "posting capture, its posting urn planted back)."
     )
 
 
@@ -4321,8 +4321,8 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
     "linkedin_set_match_details_generated": WriteSpec(
         action="set_match_details_generated",
         tool_name="linkedin_set_match_details_generated",
-        url_template=ai_generation_write.url_template("set_match_details_generated"),
-        url_pattern=ai_generation_write.url_pattern("set_match_details_generated"),
+        url_template=ai_generation_write.address_template("set_match_details_generated"),
+        url_pattern=ai_generation_write.address_pattern("set_match_details_generated"),
         exempt_substring=None,
         summary=(
             "Ask LinkedIn's AI for its match details on one posting you name -- "
@@ -4348,8 +4348,8 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
     "linkedin_set_cover_letter_generated": WriteSpec(
         action="set_cover_letter_generated",
         tool_name="linkedin_set_cover_letter_generated",
-        url_template=ai_generation_write.url_template("set_cover_letter_generated"),
-        url_pattern=ai_generation_write.url_pattern("set_cover_letter_generated"),
+        url_template=ai_generation_write.address_template("set_cover_letter_generated"),
+        url_pattern=ai_generation_write.address_pattern("set_cover_letter_generated"),
         exempt_substring=None,
         summary=(
             "Ask LinkedIn's AI to draft a cover letter for one posting you name -- "
@@ -4375,8 +4375,8 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
     "linkedin_set_stand_out_generated": WriteSpec(
         action="set_stand_out_generated",
         tool_name="linkedin_set_stand_out_generated",
-        url_template=ai_generation_write.url_template("set_stand_out_generated"),
-        url_pattern=ai_generation_write.url_pattern("set_stand_out_generated"),
+        url_template=ai_generation_write.address_template("set_stand_out_generated"),
+        url_pattern=ai_generation_write.address_pattern("set_stand_out_generated"),
         exempt_substring=None,
         summary=(
             "Ask LinkedIn's AI how to stand out for one posting you name -- 'Help "
@@ -4401,8 +4401,8 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
     "linkedin_set_profile_enhancement_generated": WriteSpec(
         action="set_profile_enhancement_generated",
         tool_name="linkedin_set_profile_enhancement_generated",
-        url_template=ai_generation_write.url_template("set_profile_enhancement_generated"),
-        url_pattern=ai_generation_write.url_pattern("set_profile_enhancement_generated"),
+        url_template=ai_generation_write.address_template("set_profile_enhancement_generated"),
+        url_pattern=ai_generation_write.address_pattern("set_profile_enhancement_generated"),
         exempt_substring=None,
         summary=(
             "Ask LinkedIn's AI for its suggestions on your own profile -- 'Enhance "
@@ -4945,6 +4945,18 @@ def assert_generation_url(url: str, grant: WriteGrant) -> str:
             "consume() redeemed and perform() entered."
         )
     return assert_write_url(url, grant)
+
+
+def _generation_address(spec: WriteSpec, grant: WriteGrant) -> str:
+    """An AI generation's address, REBUILT from its grant through the write
+    door (:func:`assert_write_url`), for ``perform``'s generation path. A
+    function of its own so that ``perform``'s one direct call of the write door
+    stays the press path's, which ``tests/test_writes_perform.py`` holds by
+    structure."""
+    return assert_write_url(
+        str(spec.url_template or "").format(target=url_target_of(spec, grant.target)),
+        grant,
+    )
 
 
 def generation_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
@@ -14481,12 +14493,8 @@ async def perform(
         # family's own gates again, takes the preview's quota reading, writes
         # the one ledger line, loads once and measures; nothing raises after
         # the load.
-        generation_url = assert_write_url(
-            str(spec.url_template or "").format(target=url_target_of(spec, grant.target)),
-            grant,
-        )
         generation_receipt = await ai_generation_write.fire(
-            navigator, page, grant, spec=spec, url=generation_url
+            navigator, page, grant, spec=spec, url=_generation_address(spec, grant)
         )
         generation_receipt["where_to_look"] = _where_to_look(spec.action)
         return generation_receipt

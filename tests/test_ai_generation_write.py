@@ -129,7 +129,7 @@ def test_every_action_is_named_on_a_verb_the_conservation_law_admits(action):
 
 @pytest.mark.parametrize("action", sorted(w.ACTION_FEATURES))
 def test_each_spec_address_is_the_composed_address(action):
-    template, pattern = w.url_template(action), w.url_pattern(action)
+    template, pattern = w.address_template(action), w.address_pattern(action)
     if action in w.PROFILE_ACTIONS:
         assert template == ai_generation.ENHANCE_OVERLAY_URL and "{target}" not in template
         assert pattern.match(template) and not pattern.match(template + "x")
@@ -169,8 +169,8 @@ _MATCH = "set_match_details_generated"
         (_ENHANCE, "self", "https://www.linkedin.com/feed/", (False, w.NOT_A_MEMBER_URL)),
         (_ENHANCE, "self", "https://evil.example/in/me/overlay/enhance/", (False, w.OFF_HOST)),
         (_MATCH, JOB, "https://www.linkedin.com/preload/guideOverlay/", (True, "")),
-        (_MATCH, JOB, w.url_template(_MATCH).format(target=JOB), (True, "")),
-        (_MATCH, JOB, w.url_template(_MATCH).format(target=OTHER_JOB), (False, w.ANOTHER_POSTING)),
+        (_MATCH, JOB, w.address_template(_MATCH).format(target=JOB), (True, "")),
+        (_MATCH, JOB, w.address_template(_MATCH).format(target=OTHER_JOB), (False, w.ANOTHER_POSTING)),
         (_MATCH, JOB, "https://www.linkedin.com/jobs/view/" + JOB + "/", (False, w.NOT_THE_GUIDE_OVERLAY)),
         (_MATCH, JOB, "http://www.linkedin.com/preload/guideOverlay/", (False, w.OFF_HOST)),
     ],
@@ -434,7 +434,7 @@ def _spec(action: str) -> Any:
 
 
 def _url(action: str, target: str) -> str:
-    return w.url_template(action).format(target=target)
+    return w.address_template(action).format(target=target)
 
 
 @IN_MODULE_LOOP
