@@ -19,6 +19,12 @@ deadline check. They are the ninth and tenth declarations below. The note named 
 `DIALOG-COUNTS-WHEN-DRAWN`; it ruled the second "YES" without a name, and
 `DEADLINE-CHECK-RUNS-DAILY` is the lane's name for it.
 
+After the lane landed, the warm re-read (review33c) found W1 to W7, and the team lead ruled two of them
+in two more notes (`_TEAM_LEAD_LAND_THEN_W.md` and `_TEAM_LEAD_W6_REQUIRED.md`, read and acked by
+deletion on 2026-11-30 at 01:20 and 01:2x): W4, an amendment to `DIALOG-COUNTS-WHEN-DRAWN`, and W6.
+They are the eleventh and twelfth declarations below. Neither note named them;
+`ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` and `DELETE-BUTTON-SCREEN-READER-TWIN` are the lane's names.
+
 ## The declarations
 
 RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED -- capture D-1, the post draft saved and
@@ -82,6 +88,18 @@ C17 deadline check runs on a DAILY schedule on the free runner, without --no-ove
 on any overdue or near-miss line. It must exist, and be shown red on a seeded overdue line, BEFORE
 S-1 ever schedules a post: a check that runs only on a push stays silent on a quiet day.
 
+RULED: (orchestrator, 2026-11-30) ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS -- an amendment to
+DIALOG-COUNTS-WHEN-DRAWN, on the warm re-read's W4: a dialog marked aria-hidden="true" ON ITSELF still
+COUNTS when it holds a heading. aria-hidden hides a dialog from assistive technology, not from the eye,
+so a stacked modal, or one open before the press, is drawn. The captures' 72 self-hidden dialogs are
+dormant shells that hold no heading, so both post permalinks stay answerable.
+
+RULED: (orchestrator, 2026-11-30) DELETE-BUTTON-SCREEN-READER-TWIN -- on the warm re-read's W6: the
+delete's ONE destructive button may carry the common pattern of a visible label paired with a hidden
+screen-reader twin, EXACTLY and nothing wider. Its visible face is a closed-vocabulary word, and its
+hidden twin is the SAME word, or the same word plus the item's own kind. Every other twin text still
+refuses. Red first on review33c's case, with the 20 must-refuse dialogs still refusing.
+
 ## Where each one binds in code
 
 - `ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE` and `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE`:
@@ -100,3 +118,7 @@ S-1 ever schedules a post: a check that runs only on a push stays silent on a qu
   `tests/test_delete_confirm.py`, section 7.
 - `DEADLINE-CHECK-RUNS-DAILY`: `.github/workflows/deadline-check.yml` (master only, daily, with a
   seeded dispatch), held by `tests/test_the_deadline_check_runs_daily.py`.
+- `ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` and `DELETE-BUTTON-SCREEN-READER-TWIN`:
+  `linkedin_server/delete_confirm.py` (a self-hidden shell counted at its end when it held a heading;
+  the twin read only in its exact shape, pressed by its accessible name), held by
+  `tests/test_delete_confirm.py`, section 8.
