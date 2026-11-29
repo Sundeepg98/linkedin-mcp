@@ -260,3 +260,49 @@ def test_mask_never_shows_the_run():
     shape = builder.mask(line, spans, tracked.redact)
     assert spans and "#" in shape, shape
     assert token not in shape and token.upper() not in shape, shape
+
+
+# ---------------------------------------------------------------------------
+# B. The pre-commit gate
+# ---------------------------------------------------------------------------
+
+
+def _pre_commit(repo: Path, monkeypatch, key_path: Path):
+    gate = _load("pre_commit_identity_gate", "_pre_commit_digest")
+    monkeypatch.setattr(gate, "REPO", repo)
+    monkeypatch.setattr(gate._sweep(), "KEY_PATH", key_path)
+    return gate
+
+
+def test_the_pre_commit_gate_refuses_a_staged_digest(key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    token = _token(12)
+    repo.write("notes.md", f"a heading\nas its record says (`{token}`)\n")
+    gate = _pre_commit(repo.root, monkeypatch, key)
+    assert gate.main() == 1
+    err = capsys.readouterr().err
+    assert f"notes.md:2  [{CLASS}]" in err, err
+    assert "DIGEST PREFIX" in err, err
+    assert token not in err and token.upper() not in err, "the gate printed the digest"
+
+
+def test_the_pre_commit_gate_refuses_a_digest_in_a_staged_path_name(
+        key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    token = _token(form="word", algorithm="md5")
+    repo.write(f"report-{token}.md", "nothing in here\n")
+    gate = _pre_commit(repo.root, monkeypatch, key)
+    assert gate.main() == 1
+    err = capsys.readouterr().err
+    assert f"[{CLASS}]" in err and "path name" in err, err
+    assert token not in err, "the gate printed the digest in the path"
+
+
+def test_the_pre_commit_gate_passes_shas_and_pins(key, tmp_path, monkeypatch, capsys):
+    repo = Repo(tmp_path / "work")
+    pin = hashlib.sha256(b"a synthetic file's bytes\n").hexdigest()
+    repo.write("notes.md", f"commit {repo.base} and {repo.base[:8]}; pin {pin[:12]} {pin}\n")
+    gate = _pre_commit(repo.root, monkeypatch, key)
+    assert gate.main() == 0
+    err = capsys.readouterr().err
+    assert "0 hits" in err and "digests" in err, err
