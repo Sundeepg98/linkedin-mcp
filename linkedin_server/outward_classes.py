@@ -649,28 +649,36 @@ OUTWARD_CLASS_SPECS: dict[str, OutwardClassSpec] = {
             "and its audience has read it."
         ),
         live_proof=(
-            "HE NAMES a post of his own he wants deleted. Two permalink "
-            "loads and one verification read."
+            "HE NAMES the post: item 4's own test post, its urn read from his "
+            "activity in the same sitting. It is published, then deleted "
+            "minutes apart, then re-read (ruling "
+            "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM, his answer b, 2026-11-29). "
+            "Two permalink loads and one verification read."
         ),
+        # RE-AIMED 2026-11-29 (lane deletes33, on his answer b to Q1). This
+        # capture read "'delete post' pressed on a post he names for deletion,
+        # a drawn confirmation cancelled". He chose instead that the delete
+        # answer a confirmation it has not seen, first on item 4's own post,
+        # and only one delete_confirm CLASSIFIES as this delete's -- anything
+        # else refused before any press. So what is still owed BEFORE that
+        # fire is the read-only P-1: the menu, on the markup served now.
         capture=CaptureSpec(
-            page=_PERMALINK + " -- a post HE NAMES FOR DELETION",
+            page=_PERMALINK + " -- one of HIS OWN existing posts",
             state=(
-                "the control menu opened through the shipped disclosing "
-                "press (as share_link opens it) and its 'delete post' item "
-                "pressed"
+                "the control menu opened through a disclosing press, scrolled "
+                "into view first, its items read and closed on Escape, nothing "
+                "inside pressed (P-1, the r8 phase specs)"
             ),
             element=(
-                "whatever that press draws -- expected a confirmation dialog "
-                "with a confirm and a cancel control -- and, if it draws "
-                "none, the permalink's state after it"
+                "the menu's trigger and items on the NEW markup -- 'Delete "
+                "post' and 'Edit post' among them, the owner veto -- their "
+                "roles and container"
             ),
             why_it_cannot_fire=(
-                "the menu open is a disclosure. Pressing 'delete post' MAY "
-                "itself delete if LinkedIn draws no confirmation, so this "
-                "capture is taken ONLY on a post he names for deletion, where "
-                "either outcome is the act he ordered. If a dialog is drawn "
-                "the capture presses its cancel (or Escape) and nothing is "
-                "deleted."
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and deletes nothing; nothing inside it is pressed, and "
+                "Escape closes it. 'Delete post' is pressed only by the act "
+                "itself, at item 4's sitting, after the cold review and a GO."
             ),
         ),
         # Lane deletes33, 2026-11-29: registered in writes as a sanctioned,
@@ -705,26 +713,33 @@ OUTWARD_CLASS_SPECS: dict[str, OutwardClassSpec] = {
             "comment, and the item's author was notified when it posted."
         ),
         live_proof=(
-            "HE NAMES a comment of his own he wants deleted. Two permalink "
-            "loads and one verification read."
+            "HE NAMES the comment: his comment under item 4's own test post, "
+            "made and deleted in that sitting (ruling "
+            "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM, his answer b, 2026-11-29). "
+            "Two permalink loads and one verification read."
         ),
+        # RE-AIMED 2026-11-29 (lane deletes33, on his answer b), as
+        # delete_own_post's: what is owed before the first fire is the
+        # read-only K-1; the dialog is met at that fire, answered only if
+        # delete_confirm classifies it.
         capture=CaptureSpec(
-            page=_PERMALINK + " -- the item carrying a comment HE NAMES FOR "
-            "DELETION",
+            page=_PERMALINK + " -- an item carrying one of HIS OWN existing "
+            "comments",
             state=(
-                "that comment's overflow menu opened, aimed by the comment's "
-                "id, and its 'Delete' item pressed"
+                "that comment's own options menu opened, aimed structurally "
+                "inside the comment his author link marks, its items read and "
+                "closed on Escape, nothing inside pressed (K-1)"
             ),
             element=(
                 "the comment's id on its element (so a later aim needs no "
-                "name), and whatever 'Delete' draws -- expected a "
-                "confirmation dialog"
+                "name), and the menu's items on the new markup -- 'Edit' and "
+                "'Delete', the author's menu"
             ),
             why_it_cannot_fire=(
-                "opening the menu is a disclosure; pressing 'Delete' may "
-                "itself delete, so the capture is taken ONLY on a comment he "
-                "names for deletion. If a dialog is drawn the capture "
-                "presses cancel (or Escape) and nothing is deleted."
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and deletes nothing; nothing inside it is pressed, and "
+                "Escape closes it. 'Delete' is pressed only by the act itself, "
+                "at item 4's sitting, after the cold review and a GO."
             ),
         ),
         # Lane deletes33, 2026-11-29: as delete_own_post.

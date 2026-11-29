@@ -175,6 +175,22 @@ async def test_the_preview_loads_nothing_and_issues_no_token(writes_on, action):
     assert block["receipt_once_built"]["ruling"] == delete_receipts.RULING
 
 
+async def test_the_post_and_comment_deletes_print_the_one_confirm_they_will_answer(writes_on):
+    """DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM reaches M C19 and M C31 only: their
+    blocks print the closed list, the other four print no confirm rule at all."""
+    from linkedin_server import delete_confirm
+
+    for action, target in _deletes().items():
+        spec = writes.spec_for_action(action)
+        block = await writes.preview(spec, target=target, navigator=_NoPage(), page=_NoPage())
+        if action in ("set_post_deleted", "set_comment_deleted"):
+            rule = block["confirm_once_built"]
+            assert rule["ruling"] == delete_confirm.RULING
+            assert rule["answers_exactly_one_of"] == sorted(delete_confirm.DESTRUCTIVE_WORDS[action])
+        else:
+            assert "confirm_once_built" not in block, action
+
+
 @pytest.mark.parametrize("action", sorted(_deletes()))
 async def test_the_tool_door_opens_no_browser(writes_on, monkeypatch, action):
     from linkedin_server import server

@@ -215,6 +215,7 @@ from linkedin_server import (
     coerce,
     company_interest,
     conversation_menu,
+    delete_confirm,
     delete_receipts,
     dom,
     endorse_skill,
@@ -4504,9 +4505,11 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
         ),
         irreversible=True,
         reversibility_procedure=(
-            "None is owed: the act has no inverse. Its first fire, on a post "
-            "he names for deletion, measures what the press draws and what the "
-            "permalink draws once the post is gone."
+            "None is owed: the act has no inverse. Its first fire is item 4's "
+            "sitting, on the test post published minutes before: it measures "
+            "what the press draws -- a confirmation answered only if "
+            "delete_confirm classifies it -- and what the permalink draws once "
+            "the post is gone."
         ),
     ),
     "linkedin_set_comment_deleted": WriteSpec(
@@ -4555,9 +4558,11 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
         ),
         irreversible=True,
         reversibility_procedure=(
-            "None is owed: the act has no inverse. Its first fire, on a comment "
-            "he names for deletion, measures what Delete draws and what the "
-            "permalink draws once the comment is gone."
+            "None is owed: the act has no inverse. Its first fire is item 4's "
+            "sitting, on his comment under the test post: it measures what "
+            "Delete draws -- a confirmation answered only if delete_confirm "
+            "classifies it -- and what the permalink draws once the comment is "
+            "gone."
         ),
     ),
     "linkedin_set_scheduled_post_deleted": WriteSpec(
@@ -5353,14 +5358,16 @@ def generation_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
 CAPTURE_PENDING: dict[str, str] = {
     "set_post_deleted": (
         "P-1: his own post's control menu opened, read and closed on the new "
-        "markup at /feed/update/<urn>/ (sitting 1); then the step after its "
-        "'Delete post', which this build does not make"
+        "markup at /feed/update/<urn>/ (sitting 1); then the act built on it, "
+        "which answers at most one CLASSIFIED confirmation (delete_confirm), "
+        "reviewed cold and named by a GO before it can perform"
     ),
     "set_comment_deleted": (
         "K-1: one of his own comments' menu opened, read and closed at its "
         "item's /feed/update/<urn>/, and the attribute its id sits on "
-        "(sitting 1); then the step after its 'Delete', which this build does "
-        "not make"
+        "(sitting 1); then the act built on it, which answers at most one "
+        "CLASSIFIED confirmation (delete_confirm), reviewed cold and named by "
+        "a GO before it can perform"
     ),
     "set_scheduled_post_deleted": (
         "S-1: one test post scheduled 30 or more days out, and its row and the "
@@ -5413,7 +5420,7 @@ def capture_pending_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any
                 "value given is not one. It is not repeated here."
             )
     plan = delete_receipts.RECEIPT_PLANS[spec.action]
-    return {
+    block: dict[str, Any] = {
         "action": spec.action,
         "what": spec.summary,
         "refused": "capture_pending",
@@ -5443,6 +5450,20 @@ def capture_pending_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any
             "LinkedIn yourself is the backstop, never the plan."
         ),
     }
+    if spec.action in delete_confirm.ACTIONS:
+        # THE ONE CONFIRMATION THIS DELETE WILL ANSWER, once it is built
+        # (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM): printed so the rule is read
+        # before the act exists, never applied here -- nothing is pressed.
+        block["confirm_once_built"] = {
+            "ruling": delete_confirm.RULING,
+            "answers_exactly_one_of": sorted(delete_confirm.DESTRUCTIVE_WORDS[spec.action]),
+            "and_nothing_else": (
+                "one dialog, opened by the delete press, its one destructive "
+                "button from that closed list and every other button safe; any "
+                "other dialog is refused before any press"
+            ),
+        }
+    return block
 
 
 def spec_for_action(action: str) -> WriteSpec:
@@ -11060,9 +11081,11 @@ _NINE_REFUSALS: dict[str, str] = {
         "/feed/update/<urn>/ has drawn the NEW markup since live session 11 "
         "(load 30), where its one control-menu trigger was found and could not "
         "be clicked. WHAT WOULD LIFT IT: capture P-1, that menu opened, read "
-        "and closed on the new markup; then the step after the press of "
-        "'Delete post', which this build does not make; then a receipt by "
-        "differential (delete_receipts)."
+        "and closed on the new markup; then the act built on it, which may "
+        "answer exactly ONE confirmation, and only one delete_confirm "
+        "classifies as this delete's (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM), "
+        "refusing anything else before any press; then a receipt by "
+        "differential (delete_receipts), a cold review and a GO."
     ),
     "set_comment_deleted": (
         "set_comment_deleted is sanctioned and cannot be performed: what it "
@@ -11073,8 +11096,10 @@ _NINE_REFUSALS: dict[str, str] = {
         "triggers; no comment menu has been opened on the new markup, and a "
         "comment's own id has been read on one page only. WHAT WOULD LIFT IT: "
         "capture K-1 at the item's /feed/update/<urn>/, the comment found by "
-        "his author link and its menu read; then the step after 'Delete', "
-        "which this build does not make; then a receipt by differential."
+        "his author link and its menu read; then the act built on it, which "
+        "may answer exactly ONE confirmation delete_confirm classifies as this "
+        "delete's, refusing anything else before any press; then a receipt by "
+        "differential, a cold review and a GO."
     ),
     "set_scheduled_post_deleted": (
         "set_scheduled_post_deleted is sanctioned and cannot be performed: no "
