@@ -22,9 +22,12 @@ no capture to aim a reader, the first fire reads the CHANGE:
   fixture after the identity sweep. This module writes no file.
 
 And on quota (Q3): any usage or limit indicator inside the overlay is READ
-before and after and returned as observed, or ``absent``; a limit-reached state
-already shown means NO act -- ``refused: QUOTA_STATE_SHOWN``, a refusal on a
-measured state only.
+before and after and returned as what the search MATCHED -- with what it
+searched for and where, never a boolean that reads as a limit state; a
+limit-reached phrase matched BEFORE the act means NO act -- ``refused:
+QUOTA_STATE_SHOWN``, a refusal on a measured state only (the wording since lane
+build31, 2026-11-29: the reading said ``limit_reached: False`` about a counter
+nobody had read).
 
 ## WHAT IS HERE, AND WHAT IS NOT
 
@@ -48,8 +51,8 @@ No capture draws a Premium generation counter or a limit state. So
 :data:`QUOTA_INDICATOR` and :data:`LIMIT_REACHED` are a closed guess at
 LinkedIn's interface words, and they are written as one: the first fire's
 skeleton is what measures them, and the census cell records what it showed.
-A reading that matches neither is ``absent``, which claims nothing about a
-quota.
+A reading that matches neither says it matched ``nothing``, beside the words it
+searched for, which claims nothing about a quota.
 """
 
 from __future__ import annotations
@@ -134,6 +137,40 @@ LIMIT_REACHED = re.compile(
     r"\b(?:reached\s+(?:your|the)\s+(?:\w+\s+)?limit|limit\s+reached|no\s+(?:more\s+)?"
     r"(?:credits|generations)\s+(?:left|remaining))\b", re.IGNORECASE)
 
+#: WHAT A QUOTA READING SEARCHED FOR, said in every reading it returns (lane
+#: build31's brief: "The returned field must say WHAT it searched for and
+#: whether anything was found"). The two patterns above, in words.
+QUOTA_SEARCHED_FOR = (
+    "a text segment holding one of the words 'remaining', 'credit', 'credits', "
+    "'limit' or 'usage', or a count written 'N of M' or 'N/M' followed by "
+    "'credit(s)', 'generation(s)' or 'use(s)'; and, as a limit-reached state, "
+    "'reached your (or the) ... limit', 'limit reached', or 'no (more) credits "
+    "or generations left (or remaining)'"
+)
+
+#: WHAT A READING CANNOT SAY, in every reading: the words are a guess.
+QUOTA_WORDS_ARE = (
+    "UNMEASURED: no capture draws a generation counter or a limit state, so the "
+    "words searched for are a guess at LinkedIn's. A reading that matched nothing "
+    "is silent about any limit: it neither finds one nor rules one out. Only a "
+    "matched limit-reached phrase refuses an act, and the first fire's capture "
+    "is what measures the words."
+)
+
+#: What a reading matched, in closed words, never the page's text.
+MATCHED_NOTHING = "nothing"
+MATCHED_USAGE_WORD = "a usage or limit word"
+MATCHED_LIMIT_STATE = "a limit-reached phrase"
+
+#: WHERE a reading searched, in closed words.
+SEARCHED_IN_TREE = "the reading's whole tree"
+SEARCHED_IN_FEATURE_CARD = "the section of the page that draws the feature's control"
+SEARCHED_IN_FIRST_READING = "the overlay as first read after its page loaded"
+SEARCHED_IN_AFTER = "the overlay after the wait"
+SEARCHED_IN: frozenset[str] = frozenset({
+    SEARCHED_IN_TREE, SEARCHED_IN_FEATURE_CARD, SEARCHED_IN_FIRST_READING, SEARCHED_IN_AFTER,
+})
+
 
 def _texts(tree: Any, path: tuple[int, ...] = ()) -> list[tuple[tuple[int, ...], str]]:
     """Every text segment in document order, with the path of its parent element."""
@@ -212,24 +249,45 @@ def new_text(before: Any, after: Any, *, limit: int = TEXT_LIMIT) -> str:
     return "\n".join(text for _path, text in new_segments(before, after))[: max(0, int(limit))]
 
 
-def quota_in_tree(tree: Any) -> dict[str, Any]:
-    """Any usage or limit indicator the tree draws, in closed words and
-    integers: ``{"indicator": "absent" | "shown", "limit_reached": bool,
-    "numbers": [int, ...]}``. Never the indicator's text."""
+def quota_in_tree(tree: Any, *, searched_in: str = SEARCHED_IN_TREE) -> dict[str, Any]:
+    """What a search of the tree for a usage or limit indicator found, in
+    closed words and integers. Never the indicator's text.
+
+    Returns ``{"searched_in", "searched_for", "matched", "numbers",
+    "the_words_are"}``: WHERE it searched (one of :data:`SEARCHED_IN`), WHAT
+    it searched for (:data:`QUOTA_SEARCHED_FOR`), what MATCHED
+    (:data:`MATCHED_NOTHING`, :data:`MATCHED_USAGE_WORD` or
+    :data:`MATCHED_LIMIT_STATE`), the integers in the matching segments, and
+    what no reading can say (:data:`QUOTA_WORDS_ARE`).
+
+    THIS SAID ``{"indicator": "absent", "limit_reached": False}`` UNTIL LANE
+    BUILD31 (2026-11-29), and the second key was a claim: a reading that
+    matched nothing printed that no limit was reached, about a counter no
+    capture has ever drawn. No field here is a boolean, so none can be read as
+    a limit state the search did not find.
+    """
+    where = searched_in if searched_in in SEARCHED_IN else SEARCHED_IN_TREE
     shown = [text for _path, text in _texts(tree) if QUOTA_INDICATOR.search(text) or LIMIT_REACHED.search(text)]
     if not shown:
-        return {"indicator": "absent", "limit_reached": False, "numbers": []}
+        matched = MATCHED_NOTHING
+    elif any(LIMIT_REACHED.search(text) for text in shown):
+        matched = MATCHED_LIMIT_STATE
+    else:
+        matched = MATCHED_USAGE_WORD
     numbers = [int(n) for text in shown for n in re.findall(r"\d+", text)][:8]
-    return {"indicator": "shown", "limit_reached": any(LIMIT_REACHED.search(t) for t in shown),
-            "numbers": numbers}
+    return {"searched_in": where, "searched_for": QUOTA_SEARCHED_FOR, "matched": matched,
+            "numbers": numbers, "the_words_are": QUOTA_WORDS_ARE}
 
 
 def quota_refusal(quota_before: dict[str, Any]) -> Optional[dict[str, Any]]:
-    """The refusal to act when the overlay ALREADY shows a limit-reached
-    state; None otherwise. A refusal on a measured state only."""
-    if quota_before.get("limit_reached") is True:
+    """The refusal to act when a reading taken BEFORE the act matched a
+    limit-reached phrase; None otherwise. A refusal on a measured state only:
+    a usage word, a count that reads full, or a reading that matched nothing
+    never refuses, and nothing infers a limit from them."""
+    if isinstance(quota_before, dict) and quota_before.get("matched") == MATCHED_LIMIT_STATE:
         return {"refused": QUOTA_STATE_SHOWN,
-                "why": "the overlay already shows a limit-reached state, so nothing was pressed",
+                "why": ("a reading taken before the act matched a limit-reached phrase, so the "
+                        "act was not made; the phrase is not quoted"),
                 "quota": {"before": quota_before}}
     return None
 
@@ -286,7 +344,7 @@ def measure(before: Any, outcome: dict[str, Any], *, quota_before: dict[str, Any
     """The first fire's return block, from the reading before the act and the
     wait's outcome after it. Prints no claim it did not measure."""
     after = outcome.get("tree")
-    quota = {"before": quota_before, "after": quota_in_tree(after)}
+    quota = {"before": quota_before, "after": quota_in_tree(after, searched_in=SEARCHED_IN_AFTER)}
     block: dict[str, Any] = {"waited_ms": int(outcome.get("waited_ms") or 0),
                              "stable": bool(outcome.get("stable")), "quota": quota}
     subtree = changed_subtree(before, after) if after is not None else None

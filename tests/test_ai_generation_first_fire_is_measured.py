@@ -174,9 +174,39 @@ async def test_the_new_text_is_bounded(page):
     assert len(change.new_text(before, after)) == change.TEXT_LIMIT
 
 
+#: THE QUOTA READING'S KEYS, exactly (lane build31): what was searched, where,
+#: what matched, the integers beside a match, and what a reading cannot say.
+QUOTA_KEYS = {"searched_in", "searched_for", "matched", "numbers", "the_words_are"}
+
+
+def _quota_words(quota: Any) -> str:
+    return repr(quota).casefold()
+
+
 @IN_MODULE_LOOP
 async def test_the_posting_draws_no_quota_indicator(page):
-    assert change.quota_in_tree(await _tree(page)) == {"indicator": "absent", "limit_reached": False, "numbers": []}
+    quota = change.quota_in_tree(await _tree(page), searched_in=change.SEARCHED_IN_FEATURE_CARD)
+
+    assert set(quota) == QUOTA_KEYS, quota
+    assert quota["matched"] == change.MATCHED_NOTHING and quota["numbers"] == []
+    assert quota["searched_in"] == change.SEARCHED_IN_FEATURE_CARD
+    assert quota["searched_for"] == change.QUOTA_SEARCHED_FOR
+
+
+@IN_MODULE_LOOP
+async def test_a_reading_that_matched_nothing_claims_no_limit_and_no_absence_of_one(page):
+    """THE QUOTA WORDING (lane build31's brief): the reading says WHAT it
+    searched for and whether anything matched. It never says "no limit", and
+    a reading that matched nothing carries no field that reads as a limit
+    state -- the old ``limit_reached: False`` did, about a counter nobody had
+    read."""
+    quota = change.quota_in_tree(await _tree(page))
+
+    assert "limit_reached" not in quota, quota
+    assert quota["matched"] == change.MATCHED_NOTHING
+    assert quota["searched_for"] and "unmeasured" in quota["the_words_are"].casefold()
+    assert "no limit" not in _quota_words(quota)
+    assert False not in quota.values() and True not in quota.values(), quota
 
 
 @IN_MODULE_LOOP
@@ -184,7 +214,21 @@ async def test_a_usage_indicator_is_read_as_closed_words_and_integers(page):
     await _plant(page, ["3 of 5 credits used this month"])
     quota = change.quota_in_tree(await _tree(page))
 
-    assert quota == {"indicator": "shown", "limit_reached": False, "numbers": [3, 5]}
+    assert set(quota) == QUOTA_KEYS
+    assert quota["matched"] == change.MATCHED_USAGE_WORD and quota["numbers"] == [3, 5]
+    assert "credits used" not in _quota_words(quota)
+    assert change.quota_refusal(quota) is None
+
+
+@IN_MODULE_LOOP
+async def test_a_full_count_is_not_read_as_a_limit_state(page):
+    """QUOTA_STATE_SHOWN REFUSES ONLY ON A FOUND LIMIT STATE: a count that
+    reads full is a usage word and two integers, and nothing infers a limit
+    from them."""
+    await _plant(page, ["5 of 5 credits used"])
+    quota = change.quota_in_tree(await _tree(page))
+
+    assert quota["matched"] == change.MATCHED_USAGE_WORD and quota["numbers"] == [5, 5]
     assert change.quota_refusal(quota) is None
 
 
@@ -195,9 +239,18 @@ async def test_a_limit_already_shown_refuses_before_the_act(page):
 
     refusal = change.quota_refusal(quota)
 
-    assert quota["limit_reached"] is True
+    assert quota["matched"] == change.MATCHED_LIMIT_STATE
     assert refusal is not None and refusal["refused"] == change.QUOTA_STATE_SHOWN
     assert "reached your monthly limit" not in repr(refusal)
+
+
+def test_the_refusal_reads_the_matched_word_and_nothing_else():
+    """Only the closed limit-state word refuses: a hand-built reading that
+    carries the old key, or any other word, does not."""
+    assert change.quota_refusal({"limit_reached": True}) is None
+    assert change.quota_refusal({"matched": change.MATCHED_USAGE_WORD}) is None
+    assert change.quota_refusal({"matched": change.MATCHED_NOTHING}) is None
+    assert change.quota_refusal({"matched": change.MATCHED_LIMIT_STATE})["refused"] == change.QUOTA_STATE_SHOWN
 
 
 # ---------------------------------------------------------------------------
