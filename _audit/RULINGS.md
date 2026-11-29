@@ -8,15 +8,34 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       233
-    documents scanned        335
-    RULED: declarations      218 claimed, 7 triaged, 0 unclaimed
+    rulings registered       243
+    documents scanned        337
+    RULED: declarations      228 claimed, 7 triaged, 0 unclaimed
 
 ---
 
 ## 1. THE REGISTER, BY WHAT IT BINDS
 
 Scan the CLAIM column against your question. Every claim is a paraphrase written to be matched; the ARGUMENT is in the document, under the section named.
+
+### M C13 and M C17
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE` | For M C17 only, one test post with item 2's default text may be scheduled 30 or more days out before its delete is built; the tool, or he as the backstop, deletes it at least 7 days before its date, and the record carries that deadline as a dated line. | the one scheduled test post | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
+### M C17
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `DEADLINE-CHECK-RUNS-DAILY` | The C17 deadline check runs daily on the free runner, on master, with its alarm on, failing loudly on any overdue or near-miss line, and is shown red on a seeded overdue line before S-1 schedules a post. | the one scheduled test post's deadline | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
+### M C19 and M C31
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM` | For M C19 and M C31 only, the delete may answer exactly one confirmation, and only a dialog classified as its confirm: opened by the press, the only dialog, one destructive button from a closed vocabulary, naming no other item. Anything else refuses before any press, keeping a narrow record. | the post's and the comment's delete (a narrow exception to J-163-RECEIPT-ONLY-WRITE) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+| `DIALOG-COUNTS-WHEN-DRAWN` | Under DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM a dialog counts only when drawn: a <dialog open>, or a visible role=dialog or role=alertdialog element (not hidden, not aria-hidden, not under display:none or visibility:hidden as the markup states). A closed <dialog> does not count; a second open or visible dialog refuses. | which dialogs the classifier counts | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### address family
 
@@ -89,6 +108,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `ARTICLE-EDITOR-PRESSES` | Three article-editor presses are session-14 capture specs: (a) Drafts in Manage, a read of his own lists; (b) Create newsletter, its form read with nothing typed and closed unsubmitted; (c) ATTENDED ONLY, a fixed placeholder title, Next, the publish settings read and closed without Publish, the draft deleted and verified absent; no Publish press is ever in the runner's closed list, and an unverifiable deletion is STOP-ALL. | the article editor (M C44, M C46, M C47, M C50) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*1. Lane msg7's nine (12:35, 13:30 and 17:20)* |
 | `JOB-ALERT-ROW-CONTROL-ATTENDED` | J 170's alert-row control is captured in session 14, attended: one row's control pressed once and read only, nothing typed or chosen, closed and verified gone, the alert manager read before and after with no change. | one job alert's own control (J 170) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*5. Lane jobs7's nine (13:45, 14:05, 14:30 and 15:51)* |
 | `RESUME-BUILDER-LANDING-FIRST` | The capture that finds LinkedIn's resume builder is one load of the inferred /resume-builder/ address, admitted by one exact pattern, nothing typed or pressed, the landing and any draft recorded; a landing that is not a builder makes P M11 MEASURED-ABSENT. | the resume builder (P M11) | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
+| `DRAFT-CAPTURE-RUNS-UNATTENDED` | Capture D-1, his post draft saved and deleted inside item 2's yes, runs unattended: Post and Schedule are never in its closed press list, only the approved default text is typed, and the draft is saved, re-read and deleted in the same sitting. | the post composer's draft (M C12 and its inverse) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### census convention
 
@@ -289,6 +309,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `APPLY-DRY-WALK-FIRES-THE-STEP-ROWS` | A dry walk of the apply flow on a named posting, every step read back and the draft discarded and verified, fires the step rows J 61 to J 65; the submission row still needs a real send. | the apply flow's steps | 2026-11-25 | [2026-11-25-rulings-end-of-wave.md](2026-11-25-rulings-end-of-wave.md)<br>*4. Lane apply-26's seven (22:40, the final head at 23:08)* |
 
+### census rows M C20, M C21 and M C22
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `REPOSTS-WAIT-ON-AN-OLD-REPOST` | R-0 reads his activity first. An old repost of his, if one exists, is captured, built on and proven on; otherwise M C20, M C21 and M C22 are held. | census rows M C20, M C21 and M C22 | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
 ### census rows M C3, M C4, M C6, M C7
 
 | id | what was ruled | binds | when | where (document / section) |
@@ -418,11 +444,23 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `OUTWARD-ACTS-NEED-THE-OPERATOR` | Only acts toward other people, or irreversible ones, need the operator. Every other call -- search keywords, self-only presses, his own notification state, allowlist and press-gate defaults -- is the orchestrator's, on evidence, recorded here and overridable. | what is escalated to the operator | 2026-09-23 | [2026-09-23-rulings-write-class-and-delegated-calls.md](2026-09-23-rulings-write-class-and-delegated-calls.md)<br>*What needs the operator* |
 
+### every delete's receipt (the six deletes his census ask needs)
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `DELETE-RECEIPTS-BY-DIFFERENTIAL` | The first fire of each delete measures its absent state, and every delete's receipt reads by differential only: present exactly once before, absent after on a fresh re-read of a surface the reader could see, unknown otherwise. | every delete's receipt (the six deletes his census ask needs) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
 ### guards
 
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
 | `READER-INVENTORY-BY-QUALIFIED-NAME` | The pinned inventory of readers outside dom.py matches a call to module.function, never to a bare name, so a same-named reader in another module cannot pass as wired. | the readers-outside-dom inventory | 2026-11-26 | [2026-11-26-rulings-integration-6.md](2026-11-26-rulings-integration-6.md)<br>*5. Lane build-msg2's five (22:33)* |
+
+### item 5's test messages (M M10, M M11, M M12)
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `TEST-MESSAGE-ORDINAL-SUFFIX` | The approved default test message plus a short ordinal suffix is inside his do-all: the same message, made unique so a delete has exactly one target. | item 5's test messages (M M10, M M11, M M12) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### live captures
 
@@ -500,6 +538,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `SEARCH-BOX-TYPEAHEAD-DISCLOSURE` | The search box's typeahead is a sanctioned disclosure shape over [role=search] input[aria-autocomplete] on an admitted page, refused at runtime unless exactly one is drawn; nothing is typed, only the recent-searches group is read (HIS-OWN-TEXT-AT-RUNTIME), people options are never read, and Escape closes it with the listbox verified gone. | the search box's recent searches (N 95) | 2026-11-26 | [2026-11-26-rulings-integration-5.md](2026-11-26-rulings-integration-5.md)<br>*2. Two answers for lane build-net2 (17:10)* |
 | `SELF-ROOT-LINK-PRESS-BY-EXACT-MATCH` | A link drawn on his own profile root is pressed, attended only, only when its target is EXACTLY the address the read boundary admits, including any constant query the admission carries, with the proven landed member read as me; any other query, parameter or fragment vetoes; a navigating press is a load; nothing typed or saved; closed and verified gone; the root read before and after. | links on his own profile root (session 14) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*3. Lane prof7's six (22:21 the day before; 13:00, 13:10 and 17:20)* |
 | `RESUME-MENU-DOWNLOAD-SANCTIONED` | A tool or capture may open his own stored resume's card menu and press its Download item. It fetches his own file through P C8's transport (D4-NO-OWN-BROWSER-CONTEXT) and changes nothing on his account. Any sign that the item does more than download (a dialog, a share sheet, a state change) stops the act and is recorded. | his stored resumes' Download item (J 72, P M4) | 2026-11-28 | [2026-11-28-build28.md](2026-11-28-build28.md)<br>*6. Questions for the orchestrator, and the answers (19:35 IST)* |
+| `PER-MESSAGE-MENU-PREVIEW-PRESS` | CONVERSATION-MENU-PREVIEW-PRESS extends to one per-message menu preview: the one message's menu opened, read and closed on Escape, nothing inside pressed; reviewed like any press. | one message's own options menu (M M11, M M12) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### read boundary
 
@@ -636,6 +675,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `BLOCK-TITLE-AIMS-A-TYPED-FILL` | BLOCK-TITLE-AIMS-THE-BADGE-PRESS extends to a typed fill in exactly three blocks of his own intro editor (Headline, First name, Last name) under its five conditions; the first live proof is a dry fill (the names typed back unchanged, the headline plus one trailing space, never Save or Enter, then Cancel or Escape and a re-read), which is not outward; a saved first or last name is his identity and his to order. | update_profile_field for P A2, P A4, P A6 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
 | `AI-GENERATION-FIRST-FIRE-IS-MEASURED` | Under R2, each AI generation is performable behind the grant from its first build (flag off by default, a single-use grant bound to the feature and its target, a fire only under a GO naming both); its first fire returns what it measured -- the overlay's change: generated, the new text bounded and runtime-only, and a text-free skeleton of the changed subtree, which is the capture -- or NO_CHANGE_WITHIN_BOUND; quota is read, never assumed, a limit already shown refusing the act (QUOTA_STATE_SHOWN). | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md)<br>*2.5 The three questions, ruled (the orchestrator, 2026-11-29 07:4x IST), registered as one* |
 
+### writes.PERMANENTLY_FORBIDDEN['any_loop_sweep_or_scheduled_write'], as read for M C13 and M C17
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE` | One post he schedules on LinkedIn is one write of his, not a Claude-side any_loop_sweep_or_scheduled_write, which still refuses this server's own loops, sweeps and scheduled writes. | writes.PERMANENTLY_FORBIDDEN['any_loop_sweep_or_scheduled_write'], as read for M C13 and M C17 | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
 ---
 
 ## 2. THE ALIAS MAP -- every other name a registered ruling wears
@@ -672,6 +717,14 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | DECIDE not MEASURE | `GROUPS-ADDRESS-BUYS-NO-WRITE` |
 | decide-retire-rulings section 2 | `BOUNDARY-IS-NOT-A-REASON` |
 | DEFECT ONE | `GATE-IS-SAFE-AND-BLIND` |
+| deletes33 Q1 | `DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM` |
+| deletes33 Q2 | `DRAFT-CAPTURE-RUNS-UNATTENDED` |
+| deletes33 Q3 (i) | `ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE` |
+| deletes33 Q3 (ii) | `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE` |
+| deletes33 Q4 | `REPOSTS-WAIT-ON-AN-OLD-REPOST` |
+| deletes33 Q5 (i) | `TEST-MESSAGE-ORDINAL-SUFFIX` |
+| deletes33 Q5 (ii) | `PER-MESSAGE-MENU-PREVIEW-PRESS` |
+| deletes33 Q6 | `DELETE-RECEIPTS-BY-DIFFERENTIAL` |
 | ERROR-MESSAGE-PROVENANCE | `ERROR-MESSAGE-RULED-AT-THE-RAISE` |
 | ERROR-URL-PER-SITE | `ERROR-URL-ASKED-FOR-OR-NOTHING` |
 | FILE-UPLOAD-UNSANCTIONED | `FILE-UPLOAD-OPENED` |
@@ -738,6 +791,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | Q-VERIFICATIONS-PAGE | `VERIFICATIONS-PAGE-ADMITTED` |
 | Q-VOLUNTEERING-ID-FROM-HIS-ARGUMENTS | `VOLUNTEERING-FALLBACK-BOUNDARY` |
 | Q-VOLUNTEERING-PROFILE-ID | `VOLUNTEERING-BARE-SPELLING-FIRST` |
+| Q1 answer b | `DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM` |
 | R11 | `MESSAGING-SETTINGS-CAPABILITY-LEVEL` |
 | R9 | `DO-NOT-OPEN-MESSAGING` |
 | RECEIVED-BADGE-IS-THE-READ'S-COST | `RECEIVED-BADGE-IS-THE-READS-COST` |
@@ -748,6 +802,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | request C | `CONVERSATION-OVERFLOW-BOTH-WAVES-RIGHT` |
 | request D | `PUBLISHED-SPLIT-REPORT-NOW-GATE-LATER` |
 | request E | `CREATOR-HUB-AND-POST-COMMENT-LEDGER-OVERCOUNTS` |
+| review33c F2 (b) | `DEADLINE-CHECK-RUNS-DAILY` |
+| review33c F9 | `DIALOG-COUNTS-WHEN-DRAWN` |
 | ruling (b) | `WRITE-CLASS-B` |
 | safety is a property of the code | `STANDING-SHAPE-OF-A-WRITE-RULING` |
 | SCROLL | `SCROLL-NOT-SANCTIONED` |
@@ -893,7 +949,17 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`D6-CAPABILITY-OVER-AFFORDANCE`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Question: _audit/2026-09-21-the-read-triage.md D6. Governs N 132 and J 107.
 
+**`DEADLINE-CHECK-RUNS-DAILY`** -- The team lead's ruling on the cold review's F2 (b), named by the lane. Held in code by the deadline-check workflow; its local controls are tests/test_the_deadline_check_runs_daily.py.
+
+**`DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM`** -- The operator's answer b to lane deletes33's Q1 (20:15), ruled by the team lead. Held in code by linkedin_server/delete_confirm.py; its first fire is item 4's sitting, after the cold review and a GO. Not extended to M C17, M C22, M M12 or the draft.
+
+**`DELETE-RECEIPTS-BY-DIFFERENTIAL`** -- The team lead's answer to lane deletes33's Q6. Held in code by linkedin_server/delete_receipts.py.
+
+**`DIALOG-COUNTS-WHEN-DRAWN`** -- The team lead's ruling on the cold review's F9, measured on his own post's new markup (two closed dialogs). Held in code by linkedin_server/delete_confirm.py.
+
 **`DOM-WAIVER-25-J110`** -- Orchestrator's call, answering integration 2's question about the budget move its J 110 fix made by commit (24 -> 25). Applies THIRD-PARTY-TEXT-AT-RUNTIME.
+
+**`DRAFT-CAPTURE-RUNS-UNATTENDED`** -- The team lead's answer to lane deletes33's Q2. Reopener: a publish sign on a live run.
 
 **`EDITOR-TYPEAHEAD-ONLY-ATTENDED`** -- Orchestrator's answer to lane s12-prep's third call, as that lane's plan records it; the merge-notes entries do not carry it in words. The capture itself is EDITOR-TYPEAHEAD-SANCTIONED's (P A11, P A13, P A17 on C-B1a); this adds only when it runs. Moves no row. Reopener: none stated.
 
@@ -1065,6 +1131,10 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`ONE-ENTRY-IS-ONE-SHAPE`** -- Orchestrator's answer to lane build-net2's question (about 20:00), recorded at 20:36, 21:46 and 21:55 and written in full in that lane's record; built and merged in integration 6. Reopener: none stated.
 
+**`ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE`** -- The team lead's answer to lane deletes33's Q3 (i): lane R's delegated reading of 2026-09-23, now registered.
+
+**`ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE`** -- The team lead's answer to lane deletes33's Q3 (ii). Held in code by linkedin_server/schedule_window.py and scripts/check_scheduled_test_posts.py (INSTRUMENTS section 136).
+
 **`OPEN-TO-WORK-EDITOR-ATTENDED-ONLY`** -- Orchestrator's call on lane admit26. Moves its 11 rows to CAPTURE. Reopener: the card changing.
 
 **`OPERATOR-NAMES-THE-TARGET`** -- Amended 2026-11-26 for JOB APPLICATIONS only by RATIFIED-POLICY-NAMES-APPLICATION-TARGETS: a policy he ratified names those targets by rule. Every other outward act is unchanged.
@@ -1096,6 +1166,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`PEOPLE-DATA-MITIGATIONS`** -- Orchestrator's call applying the operator's ruling; overridable.
 
 **`PEOPLE-GATE-COUNTS-NAME-SLOTS`** -- Orchestrator's call on lane readers-net26's section 9. Specified at 14:05 as six rules (people gate v2), before session 12. Built by lane infra26 as scripts/people_gate.py (rule N1, with the six rules as R1 to R6), merged in integration 5; the live lane wires it into its runner. Reopener: none stated.
+
+**`PER-MESSAGE-MENU-PREVIEW-PRESS`** -- The team lead's answer to lane deletes33's Q5 (ii). Its first use is capture T-1 (the r8 phase specs); no shipped press is built.
 
 **`PERMALINK-READ-IS-ALLOWED`** -- `M C42` records that this ruling DID NOT REACH naming the target -- which is why that row cannot rest on it. See the DISPUTED section of `_audit/2026-09-21-what-was-ruled.md`.
 
@@ -1138,6 +1210,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`REINVITE-BY-CALLER-COMPOSITION`** -- Orchestrator's call on the lane-K ledger's question; applied by lane readers-net26's second round. Reopener: none stated.
 
 **`RELATION-REMOVALS-BUILT-BEHIND-GRANTS`** -- Orchestrator's call applying the operator's 08:11 principle and OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Decides N 29, N 141 and N A14, which lane L8 left outside the three classes.
+
+**`REPOSTS-WAIT-ON-AN-OLD-REPOST`** -- The team lead's answer to lane deletes33's Q4. Reopener: a repost of his that exists, or a ruling admitting one repost of his own item-4 post with the post's delete as its backstop.
 
 **`RESUME-BUILDER-LANDING-FIRST`** -- Orchestrator's ruling of 20:5x (R5); amends the trigger of RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE, and the admission goes through admit-prep28's admission path. Reopener: a capture that draws a builder entry on another surface.
 
@@ -1183,6 +1257,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`SKILLS-PAGE-FOLLOW-IS-HIS-CURATION`** -- Orchestrator's addendum ruling of 21:0x (R8), applying HIS-OWN-CURATION-NOT-OUTWARD and bounding EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS; J 32 stays his. Reopener: a skills Page with an organisation or admins behind it, or any notification of the follow.
 
+**`TEST-MESSAGE-ORDINAL-SUFFIX`** -- The team lead's answer to lane deletes33's Q5 (i).
+
 **`THIRD-PARTY-PROFILE-FOR-A-NAMED-TARGET`** -- The orchestrator applying WRITE-CLASS-B and OPERATOR-NAMES-THE-TARGET; overridable. Unblocks N 1, N 4, N 5, M M1 and M M6 as builds.
 
 **`THIRD-PARTY-TEXT-AT-RUNTIME`** -- Orchestrator's call applying NAMES-AT-RUNTIME; overridable. Decides M C43 and J 110.
@@ -1213,12 +1289,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 166 | 353 |
+| a heading naming a ruling | 168 | 359 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
-| a named -RULING id | 47 | 126 |
+| a named -RULING id | 48 | 129 |
 | the phrase standing ruling | 18 | 41 |
-| a lead or operator ruling in prose | 47 | 121 |
+| a lead or operator ruling in prose | 48 | 122 |
 
 **The ruling that caused this register to be written is in the first row and not in the scan.** `BOUNDARY-IS-NOT-A-REASON` is phrased as a quoted ledger rule under a heading that carries no marker at all. It is registered because a person read it, and nothing here would have found it.
 
@@ -1355,6 +1431,7 @@ Every `RULED:` line in the corpus, and what became of it. An UNCLAIMED row fails
 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED -- ban | `FIRST-FIRE-WITHHELD-STAYS-UNFIRED-UNTIL-DIAGNOSED` |
 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES -- YES: this is t | `CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES` |
 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) LANDING-UNRECORDED-IS-INCONCLUSIVE -- the check neither | `LANDING-UNRECORDED-IS-INCONCLUSIVE` |
+| [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md) | RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED -- capture D-1, the post d | `DRAFT-CAPTURE-RUNS-UNATTENDED` |
 
 ### 5.1 Triaged -- a declaration hit that is not a ruling made here
 

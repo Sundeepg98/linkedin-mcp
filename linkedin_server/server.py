@@ -1,4 +1,16 @@
-"""The tool surface: one hundred and twenty-five tools, forty of which write to LinkedIn.
+"""The tool surface: one hundred and thirty-one tools, forty of which write to LinkedIn.
+
+THE HUNDRED-AND-TWENTY-SIXTH TO HUNDRED-AND-THIRTY-FIRST ARE WRITE-SHAPED AND
+REFUSE, 2026-11-29, on lane deletes33 (census ``M C19``, ``M C31``, ``M C17``,
+``M C22``, ``M M12`` and ``M C12``'s inverse): the six deletes his census ask
+needs -- ``linkedin_set_post_deleted``, ``linkedin_set_comment_deleted``,
+``linkedin_set_scheduled_post_deleted``, ``linkedin_set_repost_deleted``,
+``linkedin_set_message_deleted`` and ``linkedin_set_post_draft_deleted``. Each
+is sanctioned and NOT performable until its capture lands; a call checks its
+target's shape and loads nothing, opens no browser and issues no token. Measured
+off this branch's registry, not summed: forty write and twelve are
+write-shaped. The headline read "one hundred and twenty-five tools, forty of
+which write" until then.
 
 THE HUNDRED-AND-TWENTY-FIFTH IS A READ, 2026-11-29, on lane build32 (census
 ``N 57``): ``linkedin_newsletter_titles``, which newsletters he subscribes to,
@@ -622,9 +634,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-NINE read, FORTY write, and SIX are write-shaped,
-registered, gated and unable to act. Seventy-nine plus forty plus six is
-one hundred and twenty-five. (Seventy-eight, forty and six, summing to one
+needs: SEVENTY-NINE read, FORTY write, and TWELVE are write-shaped,
+registered, gated and unable to act. Seventy-nine plus forty plus twelve is
+one hundred and thirty-one. (Seventy-nine, forty and six, summing to one
+hundred and twenty-five, until lane deletes33's six refusing deletes,
+2026-11-29. Seventy-eight, forty and six, summing to one
 hundred and twenty-four, until lane build32's newsletter titles, 2026-11-29.
 Seventy-six, forty and six, summing to one
 hundred and twenty-two, until lane build32's two reads, 2026-11-29.
@@ -1524,6 +1538,17 @@ mcp = FastMCP(
         "because what the Delete item opens and what the page does with a file "
         "have never been captured -- take a copy first with "
         "linkedin_download_resume. "
+        "AND SIX MORE, the deletes of his own items, each refusing until its "
+        "capture lands and LOADING NOTHING when called -- no page, no browser, "
+        "no token: linkedin_set_post_deleted (a post of his, by urn), "
+        "linkedin_set_comment_deleted (a comment of his, by its own urn and "
+        "its item's), linkedin_set_scheduled_post_deleted (a post he "
+        "scheduled, by its words and time), linkedin_set_repost_deleted (a "
+        "repost of his, by the repost's urn), linkedin_set_message_deleted (a "
+        "message he sent inside the 60-minute window, by thread id and its "
+        "exact words) and linkedin_set_post_draft_deleted (a post draft of "
+        "his, by its words). Each refusal names the capture that would lift "
+        "it; a delete's receipt, once built, reads by differential. "
         "THE NINETEENTH, linkedin_set_admitted_setting, changes ONE control "
         "on ONE settings page of his own account that is admitted by name, "
         "one page at a time; two are admitted: Share profile updates, whose "
@@ -10287,6 +10312,38 @@ _WHY_NOT_PERFORMED: dict[str, str] = {
         "preview checks the file against the page's own rule, and refuses; "
         "mint declines a grant at issue."
     ),
+    # LANE DELETES33, 2026-11-29: the six deletes his census ask needs, each
+    # refusing until its capture lands, and each LOADING NOTHING when called.
+    "set_post_deleted": (
+        "his post's control menu has not been captured on the markup LinkedIn "
+        "serves now, nor what its Delete post draws (capture P-1). The call "
+        "loads nothing and opens no browser; mint declines a grant at issue."
+    ),
+    "set_comment_deleted": (
+        "no comment menu has been opened on the new markup, nor what its "
+        "Delete draws (capture K-1). The call loads nothing and opens no "
+        "browser; mint declines a grant at issue."
+    ),
+    "set_scheduled_post_deleted": (
+        "no post of his is scheduled -- the list was drawn empty -- so no row "
+        "control exists to capture (capture S-1). The call loads nothing and "
+        "opens no browser; mint declines a grant at issue."
+    ),
+    "set_repost_deleted": (
+        "no repost of his has been captured, and whether one exists is "
+        "unverified (captures R-0 and R-2). The call loads nothing and opens "
+        "no browser; mint declines a grant at issue."
+    ),
+    "set_message_deleted": (
+        "the per-message menu has never been opened, inside the 60-minute "
+        "window or past it (captures T-1 and T-2). The call loads nothing and "
+        "opens no browser; mint declines a grant at issue."
+    ),
+    "set_post_draft_deleted": (
+        "no draft of his exists, so its prompt and its own controls have never "
+        "been drawn (capture D-1). The call loads nothing and opens no "
+        "browser; mint declines a grant at issue."
+    ),
 }
 
 
@@ -10343,6 +10400,13 @@ async def _write_tool(
     generation_refused = writes.generation_gate(spec, target)
     if generation_refused is not None:
         return generation_refused
+    # A DELETE WHOSE CAPTURE HAS NOT LANDED, BEFORE ANY BROWSER SESSION OPENS
+    # (lane deletes33, 2026-11-29): its target is checked by shape, and the
+    # block it returns loads nothing and issues no token, whatever token was
+    # handed in. ``None`` for every other write.
+    capture_pending = writes.capture_pending_gate(spec, target)
+    if capture_pending is not None:
+        return capture_pending
     async with BROWSER.session() as page:
         if not str(confirm_token or "").strip():
             return await writes.preview(
@@ -15034,6 +15098,177 @@ async def linkedin_set_conversation_deleted(thread_id: str, confirm_token: str =
         return await _write_tool("set_conversation_deleted", str(thread_id).strip(), confirm_token)
     except Exception as exc:
         return _error(exc)
+
+
+# ------------------------------------------------------------- lane deletes33
+# THE SIX DELETES HIS CENSUS ASK NEEDS (lane deletes33, 2026-11-29, the team
+# lead's PHASE2 note), one contiguous block. Each is a sanctioned write that
+# REFUSES until its capture lands: the call checks its target by shape, and
+# ``_write_tool`` returns ``writes.capture_pending_gate``'s block BEFORE any
+# browser session opens -- no page is loaded and no token is issued, whatever
+# token is handed in. Census rows M C19, M C31, M C17, M C22, M M12 and M C12's
+# inverse; none moves on this build (the lane's record, section 16).
+
+
+@mcp.tool()
+async def linkedin_set_post_deleted(item: str, confirm_token: str = "") -> dict[str, Any]:
+    """Delete ONE post of yours, named by its urn. A write with no inverse, and it REFUSES today.
+
+    Census row ``M C19``. THIS TOOL CANNOT PERFORM: his post's control menu has
+    not been captured on the markup LinkedIn serves now, nor what its "Delete
+    post" draws (capture P-1, sitting 1), so no confirm token is ever issued.
+
+    WHAT A CALL DOES. The urn is normalised, and the call returns the refusal
+    block -- the capture that would lift it, and how its receipt will read by
+    differential once built -- with NO PAGE LOADED and no browser opened.
+
+    Args:
+        item: the post's urn, as linkedin_my_activity_items returns it.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        return await _write_tool("set_post_deleted", str(item).strip(), confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_comment_deleted(
+    item: str, comment: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Delete ONE comment of yours, named by its own urn and its item's. A write with no inverse, and it REFUSES today.
+
+    Census row ``M C31``. THIS TOOL CANNOT PERFORM: no comment menu has been
+    opened on the markup LinkedIn serves now, nor what its "Delete" draws
+    (capture K-1, sitting 1), so no confirm token is ever issued.
+
+    WHAT A CALL DOES. The comment's urn is checked by shape -- a word, and so
+    a name, is refused and never repeated -- and the call returns the refusal
+    block with NO PAGE LOADED and no browser opened.
+
+    Args:
+        item: the urn of the item the comment sits under.
+        comment: the comment's own urn, ``urn:li:comment:(...)``. Never a name.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        target = {"item": str(item).strip(), "comment": str(comment).strip()}
+        return await _write_tool("set_comment_deleted", target, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_scheduled_post_deleted(
+    text: str, scheduled_for: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Delete ONE post you scheduled, before it publishes, named by its words and time. A write, and it REFUSES today.
+
+    Census row ``M C17``. THIS TOOL CANNOT PERFORM: no post of yours is
+    scheduled -- your scheduled list was drawn empty -- so no row and no row
+    control has been captured (capture S-1, sitting 2), and no confirm token
+    is ever issued. A scheduled test post is held to its window by
+    ``scripts/check_scheduled_test_posts.py``: 30 or more days out, deleted at
+    least 7 days before it fires.
+
+    WHAT A CALL DOES. The time is checked as one slot and the call returns the
+    refusal block with NO PAGE LOADED and no browser opened.
+
+    Args:
+        text: the scheduled post's exact words.
+        scheduled_for: the date and time it is scheduled for, with its UTC
+            offset: ``YYYY-MM-DDTHH:MM`` then ``Z`` or ``+HH:MM`` / ``-HH:MM``,
+            as your scheduled list shows it in your zone. Two spellings of one
+            instant name the same post.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        target = {"time": str(scheduled_for).strip(), "text": text}
+        return await _write_tool("set_scheduled_post_deleted", target, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_repost_deleted(repost: str, confirm_token: str = "") -> dict[str, Any]:
+    """Delete ONE repost of yours, named by the repost's own urn. A write with no inverse, and it REFUSES today.
+
+    Census row ``M C22``. THIS TOOL CANNOT PERFORM: no repost of yours has
+    ever been captured, and whether one exists is unverified (captures R-0 and
+    R-2, sitting 1), so no confirm token is ever issued.
+
+    WHAT A CALL DOES. The urn is normalised, and the call returns the refusal
+    block with NO PAGE LOADED and no browser opened.
+
+    Args:
+        repost: the repost's own urn -- not the urn of the item reposted.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        return await _write_tool("set_repost_deleted", str(repost).strip(), confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_message_deleted(
+    thread_id: str, text: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Delete ONE message you sent, inside LinkedIn's 60-minute window, by thread and words. A write, and it REFUSES today.
+
+    Census row ``M M12``. THIS TOOL CANNOT PERFORM: the per-message menu has
+    never been opened (captures T-1 and T-2, sitting 1 and item 5's first test
+    message), so no confirm token is ever issued. The words must be exactly
+    one message of yours: each fresh test message carries its own ordinal.
+
+    WHAT A CALL DOES. The thread id is checked by shape and the call returns
+    the refusal block with NO PAGE LOADED and no browser opened -- messaging
+    is not opened at all.
+
+    Args:
+        thread_id: the part of the conversation's address after
+            /messaging/thread/, copied from your own browser.
+        text: the exact words of the message to delete.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        if not threads.valid_thread_id(thread_id):
+            return _thread_id_refusal()
+        target = {"thread": str(thread_id).strip(), "text": text}
+        return await _write_tool("set_message_deleted", target, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_set_post_draft_deleted(text: str, confirm_token: str = "") -> dict[str, Any]:
+    """Delete the post draft you saved, named by its exact words. A write, and it REFUSES today.
+
+    Census row ``M C12``'s inverse. THIS TOOL CANNOT PERFORM: no draft of
+    yours exists -- the composer opened empty -- so its prompt and the draft's
+    own controls have never been captured (capture D-1, sitting 2), and no
+    confirm token is ever issued.
+
+    WHAT A CALL DOES. The call returns the refusal block with NO PAGE LOADED
+    and no browser opened; the composer is not opened at all.
+
+    Args:
+        text: the draft's exact words.
+        confirm_token: accepted for the shape every write shares; no token is
+            ever issued for this tool, so none can be redeemed.
+    """
+    try:
+        return await _write_tool("set_post_draft_deleted", text, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+# --------------------------------------------------------- end lane deletes33
 
 
 @mcp.tool()

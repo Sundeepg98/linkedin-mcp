@@ -14442,3 +14442,49 @@ The lane's scratch tools (`_state/lane-scratch/build32/`, gitignored): `probe_sh
 `probe_filters.py` and `probe_tree.py` (structure and keyed-shape readings; no word printed), the four
 mutant runners above (each restoring its target byte for byte), and the banking helpers `bank32_lib.py`,
 `bank32_j16.py`, `bank32_n175.py`, `bank32_recs.py`, `bank32_n57.py` and `pins32.py`.
+
+## 136. A DELETE WHOSE CAPTURE HAS NOT LANDED LOADS NOTHING; ITS RECEIPT IS A DIFFERENTIAL OR NOTHING; A CONFIRM IS ANSWERED ONLY WHEN CLASSIFIED; A SCHEDULED TEST POST CARRIES ITS DEADLINE AS A DATED LINE (deletes33, 2026-11-29)
+
+Lane deletes33 built:
+- the six deletes his census ask needs, as sanctioned writes that cannot perform until their captures
+  land (`M C19`, `M C31`, `M C17`, `M C22`, `M M12` and `M C12`'s inverse);
+- the differential their receipts will read by;
+- the classifier of the one confirmation the post's and the comment's delete may answer;
+- the deadline check of the one test post that may be scheduled before its delete exists.
+
+No row moved. The record is `_audit/2026-11-29-deletes33.md`.
+
+    A REFUSAL THAT LOADED A PAGE HAS SPENT IT; AN ABSENCE PROVES A
+    DELETION ONLY BESIDE A PRESENCE THE SAME READER SAW; A DIALOG NOBODY
+    HAS SEEN IS ANSWERED ONLY IF IT IS EXACTLY THE ONE THE RULE DESCRIBES;
+    A DEADLINE NOBODY CAN READ IS A DEADLINE NOBODY IS HOLDING.
+
+### 136.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_delete_writes.py` (44), holding `writes.capture_pending_gate`, `writes.CAPTURE_PENDING`, the six specs and the tool door `server._write_tool` | 20 of 44 fail with the gate answering `None` (the mutant `mutant_no_gate.py`, re-measured at the lane CI fix pass; 19 of 43 at the first build): every preview, tool-door and token case, and the thread-id shape; and, in the file, `test_without_the_gate_the_preview_reaches_observe` empties the table and shows the preview falling through to `observe` |
+| `tests/test_delete_receipts.py` (49), holding `delete_receipts.Reading`, `verdict`, `before_refusal` and the six `RECEIPT_PLANS` | the collection failed on the base (no module); seven weaker receipts planted in the file (absence alone, freshness ignored, a blind reader read as absent, a doubled target accepted, and, from the cold review's F3, completeness ignored, the surface ignored, a stale before-reading) each disagree with the shipped verdict; the mutant `stale_ok` fails 2 of 49; review33c's P4 read True on 4 of 4 non-deletions at the head review33c read, and its four cases are rows here |
+| `scripts/check_scheduled_test_posts.py` and `linkedin_server/schedule_window.py`, held by `tests/test_schedule_window.py` (70) | the collection failed on the base; with both refusals answering `None` (the mutant `no_window`) 8 of 70 fail; the script exits 1 on a planted bad line and on each of the 8 near-misses, and 2 on a planted overdue post; with the modules of the head review33c read swapped back in, 36 of 70 fail (the cold review's F2 and F4: the near-misses, the late delete, the summary under `--no-overdue`, Unicode digits, the offset, aware instants, one canonical slot) |
+| `tests/test_outward_classes.py` (20), its `write_action` rule and the four new records | 14 of 20 failed on the base (no field, no records); then the rule fired on all six records until their writes existed; the plant `write_action='set_nothing_deleted'` fires it |
+| `tests/test_delete_confirm.py` (291), holding `delete_confirm.read_dialogs`, `classify` and `narrow_record` on synthetic dialogs (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM), rebuilt as an allow-list of the exact shape on the cold review's F1 | the collection failed on the first base; on the classifier of the head review33c read, 96 of 167 rows failed: review33c's 20 must-refuse dialogs (all 20 answered), and the taxonomy rows -- 24 of 29 ARIA widget roles, 12 of 22 input types, 27 of 28 interactive elements, 4 of 6 interactive attributes, 9 of 10 shape breaks -- while its 13 controls held; and on that rebuilt classifier, before the ruling DIALOG-COUNTS-WHEN-DRAWN (the cold review's F9), 114 of 291 rows failed -- every tracked fixture holding a closed `<dialog>` (104 of 104: cutting the closed dialogs out moved the count), his own post's new-markup capture, 7 of 9 dialogs that are not drawn, and the controls K23 and K24 -- while a second open or visible dialog refused on both sides; the mutant `loose_confirm` fails 139 of 291 |
+| `tests/test_perform_admits_only_a_live_handed_out_grant.py` (285), holding `writes.perform`'s grant gates, `consume`'s registry and `mint`'s supersede, over EVERY action in `PERFORMABLE` (the cold review's F5) | with `writes.py` of the head review33c read swapped back in, 245 of 285 fail -- G1 (a grant held past its life), G2 (built by hand, and a copy of a handed-out one), G3 (two previews, and a preview after redemption) and the capture-pending door, 40 of 40 each, and 5 single rows -- while the 40 controls, a grant granted properly reaching the trapped load, pass on both sides |
+| `.github/workflows/deadline-check.yml`, held by `tests/test_the_deadline_check_runs_daily.py` (7): the daily, master-only run of the deadline check with its alarm on (ruling DEADLINE-CHECK-RUNS-DAILY, the cold review's F2 (b)) | with no workflow, 6 of 7 failed; each line its seed step plants turns the same check red (the overdue seed exits 2, the near-miss seed exits 1); the red run ON GITHUB is owed once it lands on master, a dispatch with `seed=overdue`, before S-1 |
+
+### 136.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/deletes33/`, gitignored): the two mutant plugins
+`mutant_no_gate.py` and `mutant_rules.py` (each a pytest plugin patching one function for one run,
+nothing written), and the commit message files.
+
+Also disposable, each a one-off over this branch:
+- `modal_census.py` counts what the tracked fixtures' modals draw, by structure only; it measured the
+  347 `tabindex` attributes (307 of them -1) the rebuilt classifier allows -1 on.
+- `f5_controls.py` printed what each performable write's control did under the F5 traps, which found
+  the harness's placeholder item that the write door's pattern refuses.
+- `l5_plan.py` and `script_plan.py` print the impact gate's own `impact_set` for one path. They
+  traced the lane-l5 plan's 223 (section 16.8 of the record, cause 4); the shipped instrument is
+  the gate's test, which caught it.
+- `i8_over_diff.py` runs review17c's I8 tool over this lane's diff. That tool, imported read-only,
+  runs its own selftest first.
+- `shorten_urns.py` and `resolve_register.py` are literal edits, each made once.

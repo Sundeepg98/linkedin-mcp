@@ -553,4 +553,8 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # measured off this branch's registry.
     # ONE HUNDRED AND TWENTY-FIVE LATER ON THE SAME LANE: one READ, the
     # newsletter titles (census N 57), measured off this branch's registry.
-    assert len(_tool_names()) == 125
+    # ONE HUNDRED AND THIRTY-ONE ON LANE DELETES33 (2026-11-29): six WRITES that
+    # refuse and load nothing, the deletes his census ask needs (census M C19,
+    # M C31, M C17, M C22, M M12, M C12's inverse), measured off this branch's
+    # registry.
+    assert len(_tool_names()) == 131

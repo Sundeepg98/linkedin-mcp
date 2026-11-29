@@ -102,6 +102,12 @@ OUTWARD_TARGET_KINDS: tuple[str, ...] = (
     "invitation_id",
     "group_id",
     "none",
+    # Lane deletes33, 2026-11-29: the deletes of a post draft, a scheduled
+    # post and a sent message. Each is HIS OWN words (and, for a scheduled
+    # post, the time he chose), or a thread id plus his words -- never a name.
+    "post_text",
+    "post_text_and_time",
+    "thread_id_and_text",
 )
 
 #: What remains in ``writes.PERMANENTLY_FORBIDDEN`` after the ruling: the six
@@ -242,6 +248,13 @@ class OutwardClassSpec:
     capture: Optional[CaptureSpec] = None
     #: Required for BLOCKED: what stands first, in words.
     blocked_by: str = ""
+    #: THE WRITE THAT PERFORMS THIS ACT, when its action name differs from
+    #: the record's (lane deletes33, 2026-11-29). The deletes are recorded
+    #: under the act (``delete_own_post``) and registered in ``writes`` under
+    #: the verb the conservation law admits (``set_post_deleted``). Empty
+    #: means the record's own action names its write. BUILT is judged on THIS
+    #: name, so a record cannot claim a build its write does not have.
+    write_action: str = ""
 
 
 _PERMALINK = "https://www.linkedin.com/feed/update/<urn>/"
@@ -636,30 +649,41 @@ OUTWARD_CLASS_SPECS: dict[str, OutwardClassSpec] = {
             "and its audience has read it."
         ),
         live_proof=(
-            "HE NAMES a post of his own he wants deleted. Two permalink "
-            "loads and one verification read."
+            "HE NAMES the post: item 4's own test post, its urn read from his "
+            "activity in the same sitting. It is published, then deleted "
+            "minutes apart, then re-read (ruling "
+            "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM, his answer b, 2026-11-29). "
+            "Two permalink loads and one verification read."
         ),
+        # RE-AIMED 2026-11-29 (lane deletes33, on his answer b to Q1). This
+        # capture read "'delete post' pressed on a post he names for deletion,
+        # a drawn confirmation cancelled". He chose instead that the delete
+        # answer a confirmation it has not seen, first on item 4's own post,
+        # and only one delete_confirm CLASSIFIES as this delete's -- anything
+        # else refused before any press. So what is still owed BEFORE that
+        # fire is the read-only P-1: the menu, on the markup served now.
         capture=CaptureSpec(
-            page=_PERMALINK + " -- a post HE NAMES FOR DELETION",
+            page=_PERMALINK + " -- one of HIS OWN existing posts",
             state=(
-                "the control menu opened through the shipped disclosing "
-                "press (as share_link opens it) and its 'delete post' item "
-                "pressed"
+                "the control menu opened through a disclosing press, scrolled "
+                "into view first, its items read and closed on Escape, nothing "
+                "inside pressed (P-1, the r8 phase specs)"
             ),
             element=(
-                "whatever that press draws -- expected a confirmation dialog "
-                "with a confirm and a cancel control -- and, if it draws "
-                "none, the permalink's state after it"
+                "the menu's trigger and items on the NEW markup -- 'Delete "
+                "post' and 'Edit post' among them, the owner veto -- their "
+                "roles and container"
             ),
             why_it_cannot_fire=(
-                "the menu open is a disclosure. Pressing 'delete post' MAY "
-                "itself delete if LinkedIn draws no confirmation, so this "
-                "capture is taken ONLY on a post he names for deletion, where "
-                "either outcome is the act he ordered. If a dialog is drawn "
-                "the capture presses its cancel (or Escape) and nothing is "
-                "deleted."
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and deletes nothing; nothing inside it is pressed, and "
+                "Escape closes it. 'Delete post' is pressed only by the act "
+                "itself, at item 4's sitting, after the cold review and a GO."
             ),
         ),
+        # Lane deletes33, 2026-11-29: registered in writes as a sanctioned,
+        # refusing write, no address and no grant until this capture lands.
+        write_action="set_post_deleted",
     ),
     "delete_own_comment": OutwardClassSpec(
         action="delete_own_comment",
@@ -689,28 +713,284 @@ OUTWARD_CLASS_SPECS: dict[str, OutwardClassSpec] = {
             "comment, and the item's author was notified when it posted."
         ),
         live_proof=(
-            "HE NAMES a comment of his own he wants deleted. Two permalink "
-            "loads and one verification read."
+            "HE NAMES the comment: his comment under item 4's own test post, "
+            "made and deleted in that sitting (ruling "
+            "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM, his answer b, 2026-11-29). "
+            "Two permalink loads and one verification read."
         ),
+        # RE-AIMED 2026-11-29 (lane deletes33, on his answer b), as
+        # delete_own_post's: what is owed before the first fire is the
+        # read-only K-1; the dialog is met at that fire, answered only if
+        # delete_confirm classifies it.
         capture=CaptureSpec(
-            page=_PERMALINK + " -- the item carrying a comment HE NAMES FOR "
-            "DELETION",
+            page=_PERMALINK + " -- an item carrying one of HIS OWN existing "
+            "comments",
             state=(
-                "that comment's overflow menu opened, aimed by the comment's "
-                "id, and its 'Delete' item pressed"
+                "that comment's own options menu opened, aimed structurally "
+                "inside the comment his author link marks, its items read and "
+                "closed on Escape, nothing inside pressed (K-1)"
             ),
             element=(
                 "the comment's id on its element (so a later aim needs no "
-                "name), and whatever 'Delete' draws -- expected a "
-                "confirmation dialog"
+                "name), and the menu's items on the new markup -- 'Edit' and "
+                "'Delete', the author's menu"
             ),
             why_it_cannot_fire=(
-                "opening the menu is a disclosure; pressing 'Delete' may "
-                "itself delete, so the capture is taken ONLY on a comment he "
-                "names for deletion. If a dialog is drawn the capture "
-                "presses cancel (or Escape) and nothing is deleted."
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and deletes nothing; nothing inside it is pressed, and "
+                "Escape closes it. 'Delete' is pressed only by the act itself, "
+                "at item 4's sitting, after the cold review and a GO."
             ),
         ),
+        # Lane deletes33, 2026-11-29: as delete_own_post.
+        write_action="set_comment_deleted",
+    ),
+    # ---- the four deletes his census ask needed that had no record -----------
+    # LANE DELETES33, 2026-11-29 (the team lead's PHASE2 note; the lane's
+    # record, _audit/2026-11-29-deletes33.md, sections 2, 3, 5 and 7). Each is
+    # deleting one of HIS OWN items, the class this module's ruling built, and
+    # each is registered in writes as a sanctioned, REFUSING write with no
+    # address: no grant exists until its capture lands.
+    "delete_scheduled_post": OutwardClassSpec(
+        action="delete_scheduled_post",
+        outward_class="delete_or_withdraw_own",
+        status="NEEDS-CAPTURE",
+        target_kind="post_text_and_time",
+        target=(
+            "the words of the post he scheduled and the date and time it is "
+            "scheduled for, both as the schedule act supplied them; the row "
+            "is vetoed unless exactly one row carries both, and is never "
+            "chosen by its position"
+        ),
+        census_rows=("M C17",),
+        summary="Delete one post he scheduled, before it fires, by its words and time.",
+        carried_facts=(
+            "MEASURED on live session 11 (load 25): the composer's Schedule "
+            "post dialog draws Date and Time inputs, a calendar, View all "
+            "scheduled posts, Back, Next and Cancel, and View all scheduled "
+            "posts draws a dialog headed Scheduled posts in an EMPTY state, "
+            "its headline No scheduled posts yet "
+            "(tests/fixtures/live11/sharebox_scheduled_list_open.html). No "
+            "post of his is scheduled, so no row and no row control has ever "
+            "been drawn. linkedin_scheduled_posts (M C14) reads that list, "
+            "ZERO only on the drawn headline."
+        ),
+        reversible_by=(
+            "NOBODY: no control this server knows restores a deleted "
+            "scheduled post; it can only be scheduled again as a new one. "
+            "Nothing was published, so no audience saw it."
+        ),
+        live_proof=(
+            "HE NAMES the test post by its words and time: the one post S-1 "
+            "schedules with item 2's default text, 30 or more days out "
+            "(ruling ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE). Two composer "
+            "loads and one verification read of the list."
+        ),
+        capture=CaptureSpec(
+            page=(
+                "https://www.linkedin.com/preload/sharebox/ -- the composer, "
+                "its Schedule post dialog, then View all scheduled posts"
+            ),
+            state=(
+                "the list holding the ONE post S-1 scheduled 30 or more days "
+                "out, its row and the row's own controls drawn"
+            ),
+            element=(
+                "what identifies the row (its words, its date and time), the "
+                "row's own menu or controls, and what its delete draws when "
+                "pressed -- expected a confirmation"
+            ),
+            why_it_cannot_fire=(
+                "reading the list presses only the two composer buttons the "
+                "shipped read already presses, and types nothing; opening the "
+                "row's menu is a disclosure. Pressing its delete MAY delete at "
+                "once, so that press is taken only on the test post S-1 made "
+                "for deletion, where either outcome is the act he ordered and "
+                "nothing has been published; a drawn confirmation is captured "
+                "and cancelled."
+            ),
+        ),
+        write_action="set_scheduled_post_deleted",
+    ),
+    "delete_repost": OutwardClassSpec(
+        action="delete_repost",
+        outward_class="delete_or_withdraw_own",
+        status="NEEDS-CAPTURE",
+        target_kind="item_urn",
+        target=(
+            "the urn of HIS OWN repost -- not the reposted item's -- as his "
+            "activity list returns it, handed back by him; the page may veto "
+            "(the item must be repost-shaped and its menu draw its delete "
+            "exactly once), never supply"
+        ),
+        census_rows=("M C22",),
+        summary="Delete one repost he made, by the repost's own urn.",
+        carried_facts=(
+            "NO REPOST OF HIS HAS EVER BEEN CAPTURED, and whether one exists "
+            "is UNVERIFIED on the new markup: session 2's capture of "
+            "/in/me/recent-activity/all/ (tests/fixtures/live2/activity_all.html) "
+            "read 0 activity permalinks, by selectors the new markup no "
+            "longer carries. The Repost control is a disclosure "
+            "(aria-expanded) whose menu has never been opened (repost_item). "
+            "Ruling REPOSTS-WAIT-ON-AN-OLD-REPOST: R-0 reads his activity "
+            "first; an old repost, if one exists, is captured, built on and "
+            "proven on, and otherwise M C20 to M C22 are held."
+        ),
+        reversible_by=(
+            "NOBODY: a deleted repost is re-made only as a new repost, and "
+            "its audience has seen it either way."
+        ),
+        live_proof=(
+            "HE NAMES an old repost of his, by its urn from R-0's reading, "
+            "that he is willing to delete. Two loads of his activity list "
+            "and one verification read."
+        ),
+        capture=CaptureSpec(
+            page=(
+                "https://www.linkedin.com/in/me/recent-activity/all/ -- his "
+                "own activity, admitted 2026-09-24"
+            ),
+            state=(
+                "a repost-shaped item of his drawn -- an item holding a nested "
+                "update whose actor is not him -- and its control-menu trigger "
+                "pressed once as a disclosure (R-2)"
+            ),
+            element=(
+                "that menu's items -- expected a delete or an undo of the "
+                "repost beside the items an original post draws -- and, on a "
+                "repost he names for deletion only, what its delete draws"
+            ),
+            why_it_cannot_fire=(
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and deletes nothing; nothing inside it is pressed and "
+                "Escape closes it. Its delete item is pressed only on a repost "
+                "he names for deletion, where either outcome is the act he "
+                "ordered."
+            ),
+        ),
+        write_action="set_repost_deleted",
+    ),
+    "delete_sent_message": OutwardClassSpec(
+        action="delete_sent_message",
+        outward_class="delete_or_withdraw_own",
+        status="NEEDS-CAPTURE",
+        target_kind="thread_id_and_text",
+        target=(
+            "the thread id of the conversation he names and the EXACT words "
+            "of his own message in it, under 60 minutes old; each fresh test "
+            "message carries the approved default plus a short ordinal "
+            "(ruling TEST-MESSAGE-ORDINAL-SUFFIX), so exactly one event of "
+            "his carries them"
+        ),
+        census_rows=("M M12",),
+        summary="Delete one message he sent, inside the 60-minute window, by thread and words.",
+        carried_facts=(
+            "MEASURED on live session 11 (load 40, "
+            "tests/fixtures/live11/msg_thread.html): an opened conversation "
+            "draws each of his messages as an event without the --other "
+            "modifier, each with ONE options trigger "
+            "(button.msg-s-event-listitem__options-trigger, aria-expanded "
+            "false) whose content container is EMPTY while closed. That menu "
+            "has never been opened, so its items -- an Edit and a Delete "
+            "expected inside 60 minutes, help a550661 by its title -- are "
+            "unseen. What Delete draws, and what the other member keeps, are "
+            "UNVERIFIED; the email copy stays whatever the delete does."
+        ),
+        reversible_by=(
+            "NOBODY: no control this server knows restores a deleted "
+            "message, the other member may have read it, and the email copy "
+            "stays."
+        ),
+        live_proof=(
+            "HE NAMES the conversation, by its recorded id, and the fresh test "
+            "message's exact words; the message is sent and deleted inside 60 "
+            "minutes in the same sitting. Two guarded thread loads, for the "
+            "preview and the perform, and one guarded verification read."
+        ),
+        capture=CaptureSpec(
+            page=(
+                "https://www.linkedin.com/messaging/thread/<id>/ -- the "
+                "conversation he names, opened behind the receipt guard at 0 "
+                "unread"
+            ),
+            state=(
+                "one of HIS messages under 60 minutes old (item 5's first test "
+                "message), its options trigger pressed once as a disclosure "
+                "(T-2); T-1 takes the same on an OLD message first, the "
+                "negative control"
+            ),
+            element=(
+                "the menu's items -- Edit and Delete expected inside the "
+                "window and absent past it -- their roles and container, and, "
+                "on a message he names for deletion only, what Delete draws"
+            ),
+            why_it_cannot_fire=(
+                "the trigger declares aria-expanded, so pressing it opens a "
+                "menu and sends or deletes nothing; nothing inside it is "
+                "pressed, and Escape closes it, verified by the container "
+                "reading empty again (ruling PER-MESSAGE-MENU-PREVIEW-PRESS)."
+            ),
+        ),
+        write_action="set_message_deleted",
+    ),
+    "delete_post_draft": OutwardClassSpec(
+        action="delete_post_draft",
+        outward_class="delete_or_withdraw_own",
+        status="NEEDS-CAPTURE",
+        target_kind="post_text",
+        target=(
+            "the EXACT words of the draft he saved -- item 2's approved "
+            "default; the composer address is a constant and the words never "
+            "enter a navigation; the page may veto (the re-opened composer "
+            "must hold exactly those words), never supply"
+        ),
+        census_rows=("M C12",),
+        summary="Delete the post draft he saved, by its exact words.",
+        carried_facts=(
+            "MEASURED: the post composer opened EMPTY on live sessions 11 to "
+            "13 (tests/fixtures/live11/sharebox.html), so no draft of his "
+            "exists to capture, and a capture may not type into a composer "
+            "(CAPTURE-PRESS-UNDER-PROBE-RULE). The composer's dismiss prompt, "
+            "and where a saved draft shows, are UNVERIFIED; the shipped "
+            "scheduled-posts read treats a re-opened composer as where a kept "
+            "draft would show. 17 candidate draft addresses were refused by "
+            "the read boundary on 2026-08-31."
+        ),
+        reversible_by=(
+            "NOBODY: a deleted draft is not restored; it can only be typed "
+            "again. A draft is visible to nobody but him."
+        ),
+        live_proof=(
+            "HE NAMES the draft by its exact words, the approved default, "
+            "saved, re-read and deleted in the same sitting (ruling "
+            "DRAFT-CAPTURE-RUNS-UNATTENDED). Composer loads only: one to "
+            "save, one to read it back, one to verify it gone."
+        ),
+        capture=CaptureSpec(
+            page=(
+                "https://www.linkedin.com/preload/sharebox/ -- the post "
+                "composer, opened three times in one sitting"
+            ),
+            state=(
+                "the approved default typed, the composer dismissed and its "
+                "prompt read, Save as draft pressed, the composer re-opened "
+                "holding the draft, dismissed again and the draft deleted (D-1)"
+            ),
+            element=(
+                "the dismiss prompt's controls, where the saved draft shows on "
+                "re-opening, and the control that deletes it, each read by "
+                "its exact whole word"
+            ),
+            why_it_cannot_fire=(
+                "no publish control is in the run's closed press list -- Post "
+                "and Schedule are never pressed -- so the capture cannot "
+                "publish. Its own delete is the act he ordered, on a draft it "
+                "made for deletion, and the composer is read empty after it "
+                "(an unverifiable deletion is STOP-ALL, a private draft left "
+                "for him)."
+            ),
+        ),
+        write_action="set_post_draft_deleted",
     ),
     # BLOCKED -> BUILT, 2026-11-26 (lane build-net2, census row N 10). The
     # ground this record stood on -- the Sent manager refused by the read

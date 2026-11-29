@@ -609,6 +609,18 @@ TARGETS: dict[str, object] = {
     # and one file in the declared upload folder (census P M3, P M1).
     "set_resume_deleted": "Example resume.pdf",
     "set_resume_uploaded": "example-resume.pdf",
+    # LANE DELETES33, 2026-11-29: the six deletes, each a well-formed target
+    # of invented values -- an item urn, a comment's own urn, a date-time
+    # slot, a synthetic thread id, and the approved default words.
+    "set_post_deleted": "urn:li:activity:12345",
+    "set_comment_deleted": {
+        "item": "urn:li:activity:12345",
+        "comment": "urn:li:comment:(ugcPost:12345,67891)",
+    },
+    "set_scheduled_post_deleted": {"time": "2027-01-05T10:00Z", "text": "Draft, please ignore"},
+    "set_repost_deleted": "urn:li:activity:12347",
+    "set_message_deleted": {"thread": "2-SYNTHETICCLEANTHREAD==", "text": "Please ignore (2)"},
+    "set_post_draft_deleted": "Draft, please ignore",
 }
 
 #: A clean value for every component name the five composite kinds use, so a
@@ -636,6 +648,11 @@ CLEAN_COMPONENT = {
     # 2026-11-26, lane build-msg2: the group post's subject, a group's
     # NUMERIC id -- a name is refused by shape. Invented digits.
     "group": "10001",
+    # 2026-11-29, lane deletes33: the comment delete's content, a comment's
+    # own urn (a word is refused by shape), and the scheduled-post delete's
+    # subject, one strict date-time slot. Invented numbers and an invented date.
+    "comment": "urn:li:comment:(ugcPost:12345,67891)",
+    "time": "2027-01-05T10:00Z",
 }
 
 #: THE TWO CONTENTS OF A FILE KIND (lane U, ``thread_and_file``): two files
@@ -1018,9 +1035,37 @@ async def test_each_refusal_is_a_fresh_reading_of_the_specs_own_surface(
     own ``state_from`` names.
     """
     spec = spec_for_action(action)
+    if action in PREVIEW_LOADS_NOTHING:
+        # THE ONE PINNED DEPARTURE (lane deletes33): a delete whose capture has
+        # not landed has no captured surface to read, so its preview reads
+        # NOTHING -- zero loads, asserted, rather than skipped.
+        _block, nav = await _preview_the_refusal(browser_page, action)
+        assert nav.gotos == [], (action, nav.gotos)
+        return
     expected = _expected_surface_url(spec)
     _block, nav = await _preview_the_refusal(browser_page, action)
     assert nav.gotos == [expected], (action, nav.gotos)
+
+
+#: THE REFUSING ACTIONS WHOSE PREVIEW LOADS NOTHING (lane deletes33,
+#: 2026-11-29). Each is a delete whose capture has not landed
+#: (``writes.CAPTURE_PENDING``): its surface has never been captured in the
+#: state the act needs, so a reading would bear on nothing and spend a load
+#: of the shared meter. Pinned BY NAME, and held equal to the writes table
+#: below, so the departure cannot widen by a new entry in either place alone.
+PREVIEW_LOADS_NOTHING: frozenset = frozenset({
+    "set_post_deleted",
+    "set_comment_deleted",
+    "set_scheduled_post_deleted",
+    "set_repost_deleted",
+    "set_message_deleted",
+    "set_post_draft_deleted",
+})
+
+
+def test_the_previews_that_load_nothing_are_exactly_the_capture_pending_deletes():
+    assert PREVIEW_LOADS_NOTHING == set(writes.CAPTURE_PENDING)
+    assert PREVIEW_LOADS_NOTHING <= set(REFUSING)
 
 
 # (``test_the_message_gate_never_opens_messaging`` stood here: send_message's
@@ -1257,6 +1302,13 @@ CLEAN_SUBJECT_BY_ACTION: dict[str, str] = {
 CONTENT_PAIR_BY_ACTION: dict[str, tuple[str, str]] = {
     "set_admitted_setting": tuple(
         writes.settings_writer.ADMITTED_PAGES[0].controls[0].values[:2]
+    ),
+    # LANE DELETES33, 2026-11-29: the comment delete's content is the
+    # comment's OWN urn, held to that shape, so free text is refused before
+    # this property can be asked. Two invented comment numbers on one item.
+    "set_comment_deleted": (
+        "urn:li:comment:(ugcPost:12345,67891)",
+        "urn:li:comment:(ugcPost:12345,67893)",
     ),
 }
 
@@ -1626,6 +1678,10 @@ def test_every_surface_these_actions_read_is_already_on_the_read_boundary():
         "item_comment_box",
         # LANE BUILDS-26, 2026-11-24: the endorsement pair's refusing previews.
         "named_profile",
+        # LANE DELETES33, 2026-11-29: the six deletes, whose state_from names
+        # NO read at all -- writes.capture_pending_gate answers before observe,
+        # loading nothing (see PREVIEW_LOADS_NOTHING).
+        writes.CAPTURE_PENDING_STATE_FROM,
     }
     # AND ``feed_item`` LEFT ``_SURFACE_READS`` WITH ITS LAST CLAIMANT on the
     # same day. The equality above already refuses an orphan -- it is what

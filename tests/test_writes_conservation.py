@@ -274,6 +274,16 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD28, 2026-11-28 (census P M3, P M1): the same shape.
         "set_resume_deleted",
         "set_resume_uploaded",
+        # LANE DELETES33, 2026-11-29 (census M C19, M C31, M C17, M C22, M M12
+        # and M C12's inverse): the six deletes his census ask needs, each
+        # sanctioned and NOT performable until its capture lands
+        # (writes.CAPTURE_PENDING), each loading nothing when called.
+        "set_post_deleted",
+        "set_comment_deleted",
+        "set_scheduled_post_deleted",
+        "set_repost_deleted",
+        "set_message_deleted",
+        "set_post_draft_deleted",
     }
     # THREE UNTIL 2026-08-25, four until 2026-08-30, five since. This line read
     # ``{"save_job", "unsave_job", "unfollow_company"}``.
@@ -502,6 +512,14 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD28, 2026-11-28 (census P M3, P M1): the same shape.
         "set_resume_deleted",
         "set_resume_uploaded",
+        # LANE DELETES33, 2026-11-29: the six deletes, by registration, each
+        # refusing until its capture lands.
+        "set_post_deleted",
+        "set_comment_deleted",
+        "set_scheduled_post_deleted",
+        "set_repost_deleted",
+        "set_message_deleted",
+        "set_post_draft_deleted",
     }
     # AND EVERY ONE OF THEM MUST SAY WHY, individually. The dict is keyed by
     # action, so a fourteenth spec that is not performable and writes no
@@ -535,6 +553,14 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD28, 2026-11-28 (census P M3, P M1): the same shape.
         "set_resume_deleted",
         "set_resume_uploaded",
+        # LANE DELETES33, 2026-11-29: the six deletes, each its own refusal
+        # naming the capture that lifts it.
+        "set_post_deleted",
+        "set_comment_deleted",
+        "set_scheduled_post_deleted",
+        "set_repost_deleted",
+        "set_message_deleted",
+        "set_post_draft_deleted",
     }, sorted(writes._NINE_REFUSALS)
     for action in sanctioned_actions - writes.PERFORMABLE:
         if action == "set_open_to_work":
@@ -621,6 +647,14 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE BUILD28, 2026-11-28 (census P M3, P M1): the same shape.
         "set_resume_deleted",
         "set_resume_uploaded",
+        # LANE DELETES33, 2026-11-29: the six deletes, each naming no surface
+        # until its capture lands.
+        "set_post_deleted",
+        "set_comment_deleted",
+        "set_scheduled_post_deleted",
+        "set_repost_deleted",
+        "set_message_deleted",
+        "set_post_draft_deleted",
     }
     # AND THE ONE THAT LEFT, asserted rather than left as an absence -- the
     # same treatment apply got when its surface was measured.
@@ -937,11 +971,26 @@ async def test_exactly_the_performable_writes_are_registered():
     #       control, its rule and the file named against it -- and refuse
     #       because what the Delete item opens, and what the page does with a
     #       file, have never been captured.
+    #   linkedin_set_post_deleted, linkedin_set_comment_deleted,
+    #   linkedin_set_scheduled_post_deleted, linkedin_set_repost_deleted,
+    #   linkedin_set_message_deleted and linkedin_set_post_draft_deleted (lane
+    #       deletes33, 2026-11-29, census M C19, M C31, M C17, M C22, M M12 and
+    #       M C12's inverse) read NO surface -- the one departure from the
+    #       2026-08-30 argument above, pinned as tests/test_writes_nine.py's
+    #       PREVIEW_LOADS_NOTHING -- and refuse because the capture each names
+    #       in writes.CAPTURE_PENDING has not landed: a reading would bear on
+    #       nothing the act could use, and would spend a load for it.
     assert grant_incapable == [
         "linkedin_endorse_skill",
+        "linkedin_set_comment_deleted",
+        "linkedin_set_message_deleted",
+        "linkedin_set_post_deleted",
+        "linkedin_set_post_draft_deleted",
         "linkedin_set_recent_job_searches_cleared",
+        "linkedin_set_repost_deleted",
         "linkedin_set_resume_deleted",
         "linkedin_set_resume_uploaded",
+        "linkedin_set_scheduled_post_deleted",
         "linkedin_set_tracker_stage",
         "linkedin_withdraw_endorsement",
     ], (

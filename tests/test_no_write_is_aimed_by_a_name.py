@@ -128,6 +128,10 @@ TARGET_CLASSES: dict[str, str] = {
     # put in the declared upload root, and nothing else -- not his words, not
     # an identifier, not a person.
     "own_file": "a file of his own from the declared upload root",
+    # ADDED BY LANE DELETES33 (2026-11-29), for set_scheduled_post_deleted: the
+    # date and time he scheduled his own post for, one strict slot, and the
+    # post's words -- not an identifier, and not a person.
+    "own_time_and_text": "a date and time he chose, and his own words; no person is chosen",
     NAME_CLASS: "a word for a person, matched against what the page draws",
 }
 
@@ -209,6 +213,21 @@ TARGET_KIND_CLASS: dict[str, tuple[str, str]] = {
         "id",
         "the conversation-menu acts: a thread id the caller supplies, "
         "shape-checked, never read off a page",
+    ),
+    # 2026-11-29, lane deletes33: the comment delete, the item's urn and the
+    # comment's OWN urn, the second held to the urn:li:comment: shape so a
+    # word -- and so a name -- is refused and never repeated.
+    "item_and_comment": (
+        "id",
+        "set_comment_deleted: the item's urn and the comment's own urn, the "
+        "comment shape-checked; a name is refused",
+    ),
+    # 2026-11-29, lane deletes33: the scheduled-post delete, the slot he
+    # scheduled his post for and the post's words; it picks no person.
+    "time_and_text": (
+        "own_time_and_text",
+        "set_scheduled_post_deleted: one strict date-time slot, shape-checked, "
+        "and his own words",
     ),
     # LANE L5'S TWO, classified at its merge of master 52b55b6 (2026-09-27).
     # The parser is writes._target_for -> named_profile.parse_profile_target.

@@ -1,0 +1,72 @@
+name: scheduled test post deadline
+
+# Is any scheduled TEST post on record past its delete-by date, or is any record
+# line a near-miss of one? Ruling DEADLINE-CHECK-RUNS-DAILY (the team lead's answer
+# to the cold boundary review's F2 (b), 2026-11-29).
+#
+# THE SCHEDULE IS THE POINT. tests/test_schedule_window.py runs this same check over
+# the tracked records on every push, and fails loudly on an overdue post. But a push
+# is not a clock: on a day nobody pushes, a post past its delete-by date raises
+# nothing, and it publishes on its date. This job asks every day, whatever moved.
+#
+# MASTER ONLY, as vendored-current.yml is, and for a reason of its own:
+# scripts/lane_ci.py reads a lane's verdict BY SHA AND EVENT, with no workflow
+# filter, so a second workflow running on a ci/ ref would be a second run that
+# reader could take for the lane's own.
+#
+# RED MEANS: a post is still standing after its delete-by date -- delete it NOW, by
+# the tool or on the website, before it fires, and write deleted=YYYY-MM-DD on its
+# line -- or a record line is malformed, a near-miss included. The check prints
+# dates, counts and file:line, never a post's words.
+#
+# SHOWN RED BEFORE S-1 SCHEDULES ANYTHING: dispatch it on master with seed=overdue,
+# or seed=near_miss. That plants ONE synthetic line in this runner's own checkout --
+# never committed -- and the same check step must then fail. Its local controls are
+# in tests/test_the_deadline_check_runs_daily.py, which every branch runs.
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Plant one synthetic line in this runner's checkout only, to show the alarm red"
+        type: choice
+        options: [none, overdue, near_miss]
+        default: none
+
+permissions:
+  contents: read
+
+jobs:
+  deadline:
+    name: scheduled test post deadline
+    # Master only, however it was triggered: a dispatch on a ci/ ref is a no-op.
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Plant one synthetic line (a dispatched demonstration only)
+        if: github.event_name == 'workflow_dispatch' && inputs.seed != 'none'
+        env:
+          SEED: ${{ inputs.seed }}
+        run: |
+          case "$SEED" in
+            overdue)   line='SCHEDULED-TEST-POST scheduled=2026-10-01 fires=2026-11-15 delete_by=2026-11-08' ;;
+            near_miss) line='- SCHEDULED-TEST-POST scheduled=2026-10-01 fires=2026-11-15 delete_by=2026-11-08' ;;
+            *) echo "unknown seed: $SEED"; exit 64 ;;
+          esac
+          printf '# A SEEDED DEMONSTRATION, in this runner only\n\n%s\n' "$line" > _audit/9999-12-31-seeded-demonstration.md
+          echo "planted one synthetic $SEED line; the check below must now fail"
+
+      # Pure stdlib: nothing to install. NO --no-overdue: the alarm is the job.
+      - name: The deadline check, alarm on
+        run: python scripts/check_scheduled_test_posts.py

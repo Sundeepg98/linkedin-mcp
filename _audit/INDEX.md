@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 336 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 296 |
+| audit documents git tracks under `_audit` | 338 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 298 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 136 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 120 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 214 |
+| documents no correction marker touches at all | 216 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2054,12 +2054,14 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-build31.md](2026-11-29-build31.md) | Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire | **CORRECTED x1** |
 | 2026-11-29 | [2026-11-29-build31b.md](2026-11-29-build31b.md) | Lane build31b, 2026-11-29: the AI generation's first-fire hardening -- the meter counts it, the door asks the flags and the GO, the cap outlives a restart, the after-quota leaves the draft out | corrects x1 |
 | 2026-11-29 | [2026-11-29-build32.md](2026-11-29-build32.md) | Lane build32, 2026-11-29: more READ readers, job-search rows first |  |
+| 2026-11-29 | [2026-11-29-deletes33.md](2026-11-29-deletes33.md) | Lane deletes33: the deletes his census ask needs, measured before any is built (phase 1) |  |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
 | 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
 | 2026-11-29 | [2026-11-29-hygiene31.md](2026-11-29-hygiene31.md) | Lane hygiene31: the impact gate names its phase every 8 s and plans 27-46% faster, the same plan |  |
 | 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | Lane r1check30: R1's red-first check, and the two rulings of Q2 |  |
 | 2026-11-29 | [2026-11-29-rejudge29.md](2026-11-29-rejudge29.md) | Lane rejudge29: two sets the orchestrator ruled, applied to the census |  |
 | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | Rulings of 2026-11-29 on lane bank15's four questions, registered by lane bank15 |  |
+| 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md) | The rulings on lane deletes33's READY-PLAN, registered (2026-11-29) |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
 
