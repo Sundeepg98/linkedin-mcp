@@ -2610,6 +2610,30 @@ REGISTER: tuple = (
              "sensitive-attribute exclusion. Binds the reader and any writer "
              "before either is built; moves no row. Reopener: none stated.",
     ),
+    # REGISTERED 2026-11-29 BY LANE BUILD30: the orchestrator's rulings on the
+    # lane's three AI-generation questions (07:4x IST, on disk), registered as
+    # ONE ruling under R2 on the orchestrator's order, its declaration in the
+    # lane's record.
+    Ruling(
+        id="AI-GENERATION-FIRST-FIRE-IS-MEASURED",
+        claim="Under R2, each AI generation is performable behind the grant from "
+              "its first build (flag off by default, a single-use grant bound to "
+              "the feature and its target, a fire only under a GO naming both); "
+              "its first fire returns what it measured -- the overlay's change: "
+              "generated, the new text bounded and runtime-only, and a text-free "
+              "skeleton of the changed subtree, which is the capture -- or "
+              "NO_CHANGE_WITHIN_BOUND; quota is read, never assumed, a limit "
+              "already shown refusing the act (QUOTA_STATE_SHOWN).",
+        binds="writes -- AI generation (J 78, J 116 to J 120, J 126, P S2)",
+        document="_audit/2026-11-29-build30.md",
+        anchor="RULED: (orchestrator, 2026-11-29) AI-GENERATION-FIRST-FIRE-IS-MEASURED",
+        note="Orchestrator's rulings of 07:4x IST on lane build30's questions 1 "
+             "to 3 (its record, section 2.4), registered as one, citing "
+             "AI-GENERATION-BUILT-AS-A-WRITE (R2). Every fire is a ledger line "
+             "counted as one load; the GO caps fires at 1 per feature and 2 per "
+             "session. Reopener: two captures showing the quota model re-rule "
+             "the cap; no live fire before the cold boundary review passes.",
+    ),
     Ruling(
         id="FIXED-UI-LABEL-MATCH",
         claim="The people search's Actively-hiring filter is matched by its "
