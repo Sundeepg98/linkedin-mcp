@@ -14442,3 +14442,35 @@ The lane's scratch tools (`_state/lane-scratch/build32/`, gitignored): `probe_sh
 `probe_filters.py` and `probe_tree.py` (structure and keyed-shape readings; no word printed), the four
 mutant runners above (each restoring its target byte for byte), and the banking helpers `bank32_lib.py`,
 `bank32_j16.py`, `bank32_n175.py`, `bank32_recs.py`, `bank32_n57.py` and `pins32.py`.
+
+## 136. A DELETE WHOSE CAPTURE HAS NOT LANDED LOADS NOTHING; ITS RECEIPT IS A DIFFERENTIAL OR NOTHING; A CONFIRM IS ANSWERED ONLY WHEN CLASSIFIED; A SCHEDULED TEST POST CARRIES ITS DEADLINE AS A DATED LINE (deletes33, 2026-11-29)
+
+Lane deletes33 built:
+- the six deletes his census ask needs, as sanctioned writes that cannot perform until their captures
+  land (`M C19`, `M C31`, `M C17`, `M C22`, `M M12` and `M C12`'s inverse);
+- the differential their receipts will read by;
+- the classifier of the one confirmation the post's and the comment's delete may answer;
+- the deadline check of the one test post that may be scheduled before its delete exists.
+
+No row moved. The record is `_audit/2026-11-29-deletes33.md`.
+
+    A REFUSAL THAT LOADED A PAGE HAS SPENT IT; AN ABSENCE PROVES A
+    DELETION ONLY BESIDE A PRESENCE THE SAME READER SAW; A DIALOG NOBODY
+    HAS SEEN IS ANSWERED ONLY IF IT IS EXACTLY THE ONE THE RULE DESCRIBES;
+    A DEADLINE NOBODY CAN READ IS A DEADLINE NOBODY IS HOLDING.
+
+### 136.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_delete_writes.py` (43), holding `writes.capture_pending_gate`, `writes.CAPTURE_PENDING`, the six specs and the tool door `server._write_tool` | 19 of 43 failed with the gate answering `None` (the mutant `mutant_no_gate.py`): every preview, tool-door and token case, and the thread-id shape; and, in the file, `test_without_the_gate_the_preview_reaches_observe` empties the table and shows the preview falling through to `observe` |
+| `tests/test_delete_receipts.py` (30), holding `delete_receipts.verdict`, `before_refusal` and the six `RECEIPT_PLANS` | the collection failed on the base (no module); four weaker receipts planted in the file (absence alone, freshness ignored, a blind reader read as absent, a doubled target accepted) each disagree with the shipped verdict; the mutant `stale_ok` fails the same-page case |
+| `scripts/check_scheduled_test_posts.py` and `linkedin_server/schedule_window.py`, held by `tests/test_schedule_window.py` (31) | the collection failed on the base; with both refusals answering `None` (the mutant `no_window`) 7 of 31 fail: four schedules under 30 days, two delete-by dates under 7 days, and the 6-day line; the script exits 1 on a planted bad line and 2 on a planted overdue post |
+| `tests/test_outward_classes.py` (20), its `write_action` rule and the four new records | 14 of 20 failed on the base (no field, no records); then the rule fired on all six records until their writes existed; the plant `write_action='set_nothing_deleted'` fires it |
+| `tests/test_delete_confirm.py` (37), holding `delete_confirm.read_dialogs`, `classify` and `narrow_record` on synthetic dialogs (DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM) | the collection failed on the base; a loose classifier answering any dialog holding a "Delete" button (the mutant `loose_confirm`) fails 14 of 37; each unclassified kind in the file must refuse with no press |
+
+### 136.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/deletes33/`, gitignored): the two mutant plugins
+`mutant_no_gate.py` and `mutant_rules.py` (each a pytest plugin patching one function for one run,
+nothing written), and the commit message files.

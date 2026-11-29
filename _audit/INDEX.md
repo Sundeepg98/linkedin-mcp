@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 336 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 296 |
+| audit documents git tracks under `_audit` | 337 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 297 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 136 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 120 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 214 |
+| documents no correction marker touches at all | 215 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2060,6 +2060,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-hygiene31.md](2026-11-29-hygiene31.md) | Lane hygiene31: the impact gate names its phase every 8 s and plans 27-46% faster, the same plan |  |
 | 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | Lane r1check30: R1's red-first check, and the two rulings of Q2 |  |
 | 2026-11-29 | [2026-11-29-rejudge29.md](2026-11-29-rejudge29.md) | Lane rejudge29: two sets the orchestrator ruled, applied to the census |  |
+| 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md) | The rulings on lane deletes33's READY-PLAN, registered (2026-11-29) |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
 

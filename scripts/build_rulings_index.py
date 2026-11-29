@@ -2843,6 +2843,114 @@ REGISTER: tuple = (
              "resume_files._press; the download stops on any sign of more than "
              "a download. Reopener: a sign recorded on a live fire.",
     ),
+    # REGISTERED 2026-11-29 BY LANE DELETES33, on the team lead's rulings note
+    # on its READY-PLAN (Q2 to Q6; Q7 was an allocation, and Q1 is held).
+    Ruling(
+        id="DRAFT-CAPTURE-RUNS-UNATTENDED",
+        claim="Capture D-1, his post draft saved and deleted inside item 2's yes, "
+              "runs unattended: Post and Schedule are never in its closed press "
+              "list, only the approved default text is typed, and the draft is "
+              "saved, re-read and deleted in the same sitting.",
+        binds="captures -- the post composer's draft (M C12 and its inverse)",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED",
+        aliases=("deletes33 Q2",),
+        note="The team lead's answer to lane deletes33's Q2. Reopener: a publish "
+             "sign on a live run.",
+    ),
+    Ruling(
+        id="ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE",
+        claim="One post he schedules on LinkedIn is one write of his, not a "
+              "Claude-side any_loop_sweep_or_scheduled_write, which still "
+              "refuses this server's own loops, sweeps and scheduled writes.",
+        binds="writes.PERMANENTLY_FORBIDDEN['any_loop_sweep_or_scheduled_write'], "
+              "as read for M C13 and M C17",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE",
+        aliases=("deletes33 Q3 (i)",),
+        note="The team lead's answer to lane deletes33's Q3 (i): lane R's "
+             "delegated reading of 2026-09-23, now registered.",
+    ),
+    Ruling(
+        id="ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE",
+        claim="For M C17 only, one test post with item 2's default text may be "
+              "scheduled 30 or more days out before its delete is built; the "
+              "tool, or he as the backstop, deletes it at least 7 days before "
+              "its date, and the record carries that deadline as a dated line.",
+        binds="M C13 and M C17 -- the one scheduled test post",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE",
+        aliases=("deletes33 Q3 (ii)",),
+        note="The team lead's answer to lane deletes33's Q3 (ii). Held in code by "
+             "linkedin_server/schedule_window.py and "
+             "scripts/check_scheduled_test_posts.py (INSTRUMENTS section 136).",
+    ),
+    Ruling(
+        id="REPOSTS-WAIT-ON-AN-OLD-REPOST",
+        claim="R-0 reads his activity first. An old repost of his, if one exists, "
+              "is captured, built on and proven on; otherwise M C20, M C21 and "
+              "M C22 are held.",
+        binds="census rows M C20, M C21 and M C22",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) REPOSTS-WAIT-ON-AN-OLD-REPOST",
+        aliases=("deletes33 Q4",),
+        note="The team lead's answer to lane deletes33's Q4. Reopener: a repost "
+             "of his that exists, or a ruling admitting one repost of his own "
+             "item-4 post with the post's delete as its backstop.",
+    ),
+    Ruling(
+        id="TEST-MESSAGE-ORDINAL-SUFFIX",
+        claim="The approved default test message plus a short ordinal suffix is "
+              "inside his do-all: the same message, made unique so a delete has "
+              "exactly one target.",
+        binds="item 5's test messages (M M10, M M11, M M12)",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) TEST-MESSAGE-ORDINAL-SUFFIX",
+        aliases=("deletes33 Q5 (i)",),
+        note="The team lead's answer to lane deletes33's Q5 (i).",
+    ),
+    Ruling(
+        id="PER-MESSAGE-MENU-PREVIEW-PRESS",
+        claim="CONVERSATION-MENU-PREVIEW-PRESS extends to one per-message menu "
+              "preview: the one message's menu opened, read and closed on "
+              "Escape, nothing inside pressed; reviewed like any press.",
+        binds="presses -- one message's own options menu (M M11, M M12)",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) PER-MESSAGE-MENU-PREVIEW-PRESS",
+        aliases=("deletes33 Q5 (ii)",),
+        note="The team lead's answer to lane deletes33's Q5 (ii). Its first use "
+             "is capture T-1 (the r8 phase specs); no shipped press is built.",
+    ),
+    Ruling(
+        id="DELETE-RECEIPTS-BY-DIFFERENTIAL",
+        claim="The first fire of each delete measures its absent state, and every "
+              "delete's receipt reads by differential only: present exactly once "
+              "before, absent after on a fresh re-read of a surface the reader "
+              "could see, unknown otherwise.",
+        binds="every delete's receipt (the six deletes his census ask needs)",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) DELETE-RECEIPTS-BY-DIFFERENTIAL",
+        aliases=("deletes33 Q6",),
+        note="The team lead's answer to lane deletes33's Q6. Held in code by "
+             "linkedin_server/delete_receipts.py.",
+    ),
+    Ruling(
+        id="DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM",
+        claim="For M C19 and M C31 only, the delete may answer exactly one "
+              "confirmation, and only a dialog classified as its confirm: opened "
+              "by the press, the only dialog, one destructive button from a "
+              "closed vocabulary, naming no other item. Anything else refuses "
+              "before any press, keeping a narrow record.",
+        binds="M C19 and M C31 -- the post's and the comment's delete (a narrow "
+              "exception to J-163-RECEIPT-ONLY-WRITE)",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM",
+        aliases=("deletes33 Q1", "Q1 answer b"),
+        note="The operator's answer b to lane deletes33's Q1 (20:15), ruled by the "
+             "team lead. Held in code by linkedin_server/delete_confirm.py; its "
+             "first fire is item 4's sitting, after the cold review and a GO. Not "
+             "extended to M C17, M C22, M M12 or the draft.",
+    ),
 )
 
 
