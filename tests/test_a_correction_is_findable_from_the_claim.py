@@ -3942,6 +3942,32 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
         "record does not hold while leaving it unmarked."
     ),
 
+    # 2026-11-29, lane build32. READ, not inferred from the filenames: the
+    # one matched word is older text in the cited row's own cell.
+    ("jobs.md", "2026-11-29-build32.md"): (
+        "A ROW BANKED, CITING THE LANE'S RECORD, NOT A CORRECTION OF IT. `J 16` "
+        "moved to COVERED-UNFIRED with one dated note citing the record as its "
+        "evidence, and the note says nothing in that record does not hold. The "
+        "matched word is OLDER TEXT in the same cell: its 2026-09-19 note ('a "
+        "zero on the wrong mode'), about a needle fired on the classic search. "
+        "**WHAT WOULD MAKE THIS ENTRY WRONG:** a jobs row saying something in the "
+        "lane's record does not hold while leaving the record unmarked."
+    ),
+    ("network.md", "2026-11-29-build32.md"): (
+        "ROWS BANKED, CITING THE LANE'S RECORD, NOT A CORRECTION OF IT. `N 175`, "
+        "`N 162`, `N 180` and `N 57` each moved to COVERED-UNFIRED with one dated note "
+        "citing the record as its evidence, and no note says anything in that "
+        "record does not hold. Every matched word is OLDER TEXT: `N 175`'s own "
+        "2026-09-21 route census ('that instrument failed to do and had its "
+        "headline corrected for'), and TABLE-ROW PROXIMITY to its neighbours' "
+        "2026-09-21 notes on their own text -- row 161 ('TWO CORRECTIONS', 'A "
+        "PLAUSIBLE WRONG ANSWER', `is_read_url` returns False), row 163 ('THAT "
+        "ADDRESS CLAUSE IS FALSE AT THIS TREE ... THE CORRECTION') and row 179 "
+        "(`is_read_url` returns False). **WHAT WOULD MAKE THIS ENTRY WRONG:** a "
+        "network row saying something in the lane's record does not hold while "
+        "leaving the record unmarked."
+    ),
+
 }
 
 

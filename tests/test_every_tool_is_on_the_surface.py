@@ -548,4 +548,9 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # ONE HUNDRED AND TWENTY-TWO ON LANE BUILD31 (2026-11-29): four WRITES, the
     # AI generations (census J 116 to J 120, J 78, J 126, P S2), measured off
     # this branch's registry.
-    assert len(_tool_names()) == 122
+    # ONE HUNDRED AND TWENTY-FOUR ON LANE BUILD32 (2026-11-29): two READS, the
+    # suggested groups and the recommended events (census N 162, N 180),
+    # measured off this branch's registry.
+    # ONE HUNDRED AND TWENTY-FIVE LATER ON THE SAME LANE: one READ, the
+    # newsletter titles (census N 57), measured off this branch's registry.
+    assert len(_tool_names()) == 125

@@ -182,6 +182,14 @@ HIDE_FIRST_HEADLINE = (
     ".style.display = 'none'; }"
 )
 CLEAR_THE_PAGE = "() => { document.body.innerHTML = ''; }"
+#: Lane build32 (census N 175): the capture writes the group's id in its member
+#: list link as ``x``; this writes the caller's id there, so the tool's member
+#: view count has a link to its own group to find. Asserted to edit one link.
+PLANT_THE_MEMBER_VIEW = (
+    "() => { const links = document.querySelectorAll('a[href=\"/groups/x/members/\"]');"
+    " if (links.length !== 1) { throw new Error('the capture draws ' + links.length); }"
+    " links[0].setAttribute('href', '/groups/" + GROUP_ID + "/members/'); }"
+)
 
 #: Reader scenarios: (mutate script, its argument, a module patch, extra read).
 READER_SCENARIOS: dict[str, dict[str, Any]] = {
@@ -215,6 +223,8 @@ TOOL_SCENARIOS: dict[str, tuple] = {
     "page_other": ("linkedin_group_page", GROUP_HOME, OTHER_GROUP, {"group_id": GROUP_ID}),
     "page_blank": ("linkedin_group_page", GROUP_HOME, "", {"group_id": GROUP_ID},
                    CLEAR_THE_PAGE),
+    "page_member_view": ("linkedin_group_page", GROUP_HOME, "", {"group_id": GROUP_ID},
+                         PLANT_THE_MEMBER_VIEW),
 }
 
 

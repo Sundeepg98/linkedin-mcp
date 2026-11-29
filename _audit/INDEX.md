@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 335 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 295 |
+| audit documents git tracks under `_audit` | 336 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 296 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 136 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 120 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 213 |
+| documents no correction marker touches at all | 214 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2053,6 +2053,7 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md) | Lane build30, 2026-11-29: the companies search reader (N 104), the AI-generation module's address half, and the rewrite wait in his own profile read |  |
 | 2026-11-29 | [2026-11-29-build31.md](2026-11-29-build31.md) | Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire | **CORRECTED x1** |
 | 2026-11-29 | [2026-11-29-build31b.md](2026-11-29-build31b.md) | Lane build31b, 2026-11-29: the AI generation's first-fire hardening -- the meter counts it, the door asks the flags and the GO, the cap outlives a restart, the after-quota leaves the draft out | corrects x1 |
+| 2026-11-29 | [2026-11-29-build32.md](2026-11-29-build32.md) | Lane build32, 2026-11-29: more READ readers, job-search rows first |  |
 | 2026-11-29 | [2026-11-29-deletes33.md](2026-11-29-deletes33.md) | Lane deletes33: the deletes his census ask needs, measured before any is built (phase 1) |  |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
 | 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
