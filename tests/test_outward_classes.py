@@ -56,10 +56,18 @@ def _record_problems(records, performable, sanctioned_actions) -> list[str]:
             problems.append(f"{tag}: target kind {rec.target_kind!r} is off the closed list")
         if "name" in rec.target_kind:
             problems.append(f"{tag}: a target kind may never be a name")
-        built = rec.action in performable and rec.action in sanctioned_actions
+        # THE WRITE THAT PERFORMS THE ACT (lane deletes33, 2026-11-29). A
+        # record keyed by the act may name its write by another action name
+        # -- the deletes are records ``delete_*`` and writes ``set_*_deleted``,
+        # the verb the conservation law admits -- and a named write must be
+        # sanctioned: a record pointing at no spec is a claim nobody built.
+        write = rec.write_action or rec.action
+        if rec.write_action and rec.write_action not in sanctioned_actions:
+            problems.append(f"{tag}: write_action {rec.write_action!r} names no sanctioned write")
+        built = write in performable and write in sanctioned_actions
         if rec.status == "BUILT" and not built:
             problems.append(f"{tag}: says BUILT and writes cannot perform it")
-        if rec.status != "BUILT" and rec.action in performable:
+        if rec.status != "BUILT" and write in performable:
             problems.append(f"{tag}: writes can perform it and the record says {rec.status}")
         if rec.status == "NEEDS-CAPTURE":
             cap = rec.capture
@@ -160,8 +168,43 @@ def test_the_brief_s_acts_each_have_a_record():
         "withdraw_invitation",
         "withdraw_application",
         "withdraw_from_group",
+        # Lane deletes33, 2026-11-29 (the team lead's PHASE2 note): the four
+        # deletes his census ask needs that had no record.
+        "delete_scheduled_post",
+        "delete_repost",
+        "delete_sent_message",
+        "delete_post_draft",
     ):
         assert action in outward_classes.OUTWARD_CLASS_SPECS, action
+
+
+#: The six deletes his census ask needs, by record, and the refusing write
+#: each names (lane deletes33). Held in a function, not a module constant, on
+#: the impact gate's rule above.
+def _delete_records() -> dict[str, str]:
+    return {
+        "delete_own_post": "set_post_deleted",
+        "delete_own_comment": "set_comment_deleted",
+        "delete_scheduled_post": "set_scheduled_post_deleted",
+        "delete_repost": "set_repost_deleted",
+        "delete_sent_message": "set_message_deleted",
+        "delete_post_draft": "set_post_draft_deleted",
+    }
+
+
+def test_each_delete_record_names_its_refusing_write():
+    """Each delete's record names a SANCTIONED write that cannot perform yet,
+    and carries no address: built behind the grant, refusing until its
+    capture lands (the team lead's PHASE2 note, 2026-11-29)."""
+    for record, write in _delete_records().items():
+        rec = outward_classes.OUTWARD_CLASS_SPECS[record]
+        assert rec.write_action == write, record
+        assert rec.status == "NEEDS-CAPTURE", record
+        spec = writes.spec_for_action(write)
+        assert spec.tool_name == "linkedin_" + write, write
+        assert write not in writes.PERFORMABLE, write
+        assert spec.url_template is None and spec.url_pattern is None, write
+        assert writes.grant_is_possible(spec) is False, write
 
 
 @pytest.mark.parametrize(
@@ -176,6 +219,8 @@ def test_the_brief_s_acts_each_have_a_record():
         ("repost_item", "live_proof", "two loads", "what HE NAMES"),
         ("repost_item", "carried_facts", "", "carried_facts is not stated"),
         ("repost_item", "reversible_by", "", "reversible_by is not stated"),
+        # Lane deletes33: a record naming a write nobody registered.
+        ("delete_own_post", "write_action", "set_nothing_deleted", "names no sanctioned write"),
     ],
 )
 def test_each_record_rule_is_shown_failing(plant, field, value, expect):

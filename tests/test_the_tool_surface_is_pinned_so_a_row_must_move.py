@@ -277,6 +277,16 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     # per-skill control has never been captured.
     "linkedin_endorse_skill": ("confirm_token", "profile", "skill"),
     "linkedin_withdraw_endorsement": ("confirm_token", "profile", "skill"),
+    # Lane deletes33, 2026-11-29: the six deletes his census ask needs, each
+    # sanctioned and REFUSING until its capture lands. NO ROW MOVED: a tool
+    # that loads nothing and can hold no grant serves no capability yet, so
+    # M C19, M C31, M C17, M C22, M M12 and M C12 stay GAP (the commit says so).
+    "linkedin_set_post_deleted": ("confirm_token", "item"),
+    "linkedin_set_comment_deleted": ("comment", "confirm_token", "item"),
+    "linkedin_set_scheduled_post_deleted": ("confirm_token", "scheduled_for", "text"),
+    "linkedin_set_repost_deleted": ("confirm_token", "repost"),
+    "linkedin_set_message_deleted": ("confirm_token", "text", "thread_id"),
+    "linkedin_set_post_draft_deleted": ("confirm_token", "text"),
     "linkedin_surface_census": ("item", "surface"),
     "linkedin_unfollow_company": ("company_id", "confirm_token"),
     "linkedin_unsave_job": ("confirm_token", "job_id"),
@@ -967,8 +977,20 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: newsletters he subscribes to, counted off `mcp.list_tools()`, never summed.
 #: THE CENSUS DECISION, IN THE SAME COMMIT: `N 57` GAP -> COVERED-UNFIRED,
 #: built and never fired.
-PINNED_TOOL_COUNT = 125
-PINNED_PARAMETER_COUNT = 181
+#: **131 TOOLS AND 196 PARAMETERS ON LANE DELETES33 (2026-11-29)** -- six WRITES
+#: that REFUSE and load nothing, the deletes his census ask needs:
+#: `linkedin_set_post_deleted(confirm_token, item)`,
+#: `linkedin_set_comment_deleted(comment, confirm_token, item)`,
+#: `linkedin_set_scheduled_post_deleted(confirm_token, scheduled_for, text)`,
+#: `linkedin_set_repost_deleted(confirm_token, repost)`,
+#: `linkedin_set_message_deleted(confirm_token, text, thread_id)` and
+#: `linkedin_set_post_draft_deleted(confirm_token, text)`, beside the 125 and
+#: 181, counted off `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE
+#: SAME COMMIT: NO ROW MOVES -- each tool is sanctioned and not performable until
+#: its capture lands, so `M C19`, `M C31`, `M C17`, `M C22`, `M M12` and `M C12`
+#: stay GAP. See `_audit/2026-11-29-deletes33.md`.
+PINNED_TOOL_COUNT = 131
+PINNED_PARAMETER_COUNT = 196
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

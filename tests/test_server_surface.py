@@ -1,4 +1,10 @@
-"""The tool surface: one hundred and twenty-five tools, seventy-nine of which do not write.
+"""The tool surface: one hundred and thirty-one tools, seventy-nine of which do not write.
+
+**IT READ "one hundred and twenty-five tools, seventy-nine of which do not write"
+UNTIL LANE DELETES33 (2026-11-29)**: six WRITES that refuse and load nothing,
+the deletes his census ask needs (census ``M C19``, ``M C31``, ``M C17``,
+``M C22``, ``M M12``, ``M C12``'s inverse). Measured off this branch's
+registry, not summed.
 
 **IT READ "one hundred and twenty-four tools, seventy-eight of which do not write"
 LATER ON LANE BUILD32 (2026-11-29)**: one READ, ``linkedin_newsletter_titles``
@@ -411,6 +417,16 @@ SANCTIONED_WRITE_TOOLS = frozenset(SANCTIONED_WRITES) & {
     # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
     "linkedin_set_resume_deleted",
     "linkedin_set_resume_uploaded",
+    # 2026-11-29 (lane deletes33): the six deletes, sanctioned and REFUSING
+    # (census M C19, M C31, M C17, M C22, M M12, M C12's inverse). Each NAME
+    # announces the write on "set", a verb the conservation law admits, and
+    # each docstring describes one, so each is on both exemptions.
+    "linkedin_set_post_deleted",
+    "linkedin_set_comment_deleted",
+    "linkedin_set_scheduled_post_deleted",
+    "linkedin_set_repost_deleted",
+    "linkedin_set_message_deleted",
+    "linkedin_set_post_draft_deleted",
     # 2026-11-26 (lane build-net2, census N 15, N 16, N 10): one pending
     # invitation he names, accepted, ignored or withdrawn. Their NAMES announce
     # the write ("accept" beside "connect"; "connect"; "withdraw") and their
@@ -951,6 +967,14 @@ EXPECTED_TOOLS = {
     # 2026-11-28 (lane build28): two WRITES that refuse (census P M3, P M1).
     "linkedin_set_resume_deleted",
     "linkedin_set_resume_uploaded",
+    # 2026-11-29 (lane deletes33): six WRITES that refuse and load nothing
+    # (census M C19, M C31, M C17, M C22, M M12, M C12's inverse).
+    "linkedin_set_post_deleted",
+    "linkedin_set_comment_deleted",
+    "linkedin_set_scheduled_post_deleted",
+    "linkedin_set_repost_deleted",
+    "linkedin_set_message_deleted",
+    "linkedin_set_post_draft_deleted",
     # 2026-11-26 (lane build-jobs2): a READ -- his job alerts off LinkedIn's
     # alert manager on the jobs home (census J 37, the list half).
     "linkedin_job_alerts",
@@ -1047,8 +1071,14 @@ async def tools():
     return {t.name: t for t in await mcp.list_tools()}
 
 
-async def test_the_surface_is_exactly_the_one_hundred_and_twenty_five_tools(tools):
-    """RENAMED AGAIN LATER ON LANE BUILD32 (2026-11-29), to
+async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools):
+    """RENAMED AGAIN ON LANE DELETES33 (2026-11-29), to
+    ``..._one_hundred_and_thirty_one_tools``: six WRITES that refuse and load
+    nothing, the deletes his census ask needs (census M C19, M C31, M C17,
+    M C22, M M12, M C12's inverse), beside the one hundred and twenty-five.
+    MEASURED off this branch's registry.
+
+    RENAMED AGAIN LATER ON LANE BUILD32 (2026-11-29), to
     ``..._one_hundred_and_twenty_five_tools``: one READ, which newsletters he
     subscribes to (census N 57), beside the one hundred and twenty-four.
     MEASURED off this branch's registry.
@@ -1759,7 +1789,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_twenty_five_tools(tool
     # split moves on its read side. MEASURED off mcp.list_tools().
     # ONE HUNDRED AND TWENTY-FIVE LATER ON LANE BUILD32: one READ, the
     # newsletter titles (census N 57). MEASURED off mcp.list_tools().
-    assert len(tools) == 125
+    # ONE HUNDRED AND THIRTY-ONE ON LANE DELETES33 (2026-11-29): six WRITES that
+    # refuse (census M C19, M C31, M C17, M C22, M M12, M C12's inverse), so
+    # the split moves on its write side. MEASURED off mcp.list_tools().
+    assert len(tools) == 131
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -1830,6 +1863,13 @@ async def test_the_surface_is_exactly_the_one_hundred_and_twenty_five_tools(tool
         # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
         "linkedin_set_resume_deleted",
         "linkedin_set_resume_uploaded",
+        # 2026-11-29 (lane deletes33): the six deletes, sanctioned and REFUSING.
+        "linkedin_set_post_deleted",
+        "linkedin_set_comment_deleted",
+        "linkedin_set_scheduled_post_deleted",
+        "linkedin_set_repost_deleted",
+        "linkedin_set_message_deleted",
+        "linkedin_set_post_draft_deleted",
         # 2026-11-26 (lane build-net2): the three invitation answers.
         "linkedin_accept_invitation_to_connect",
         "linkedin_ignore_invitation_to_connect",
@@ -2096,8 +2136,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_twenty_five_tools(tool
     # (2026-11-29): its two READS. MEASURED.
     # SEVENTY-NINE AND ONE HUNDRED AND TWENTY-FIVE LATER ON THE SAME LANE: its
     # third READ. MEASURED.
+    # SEVENTY-NINE AND ONE HUNDRED AND THIRTY-ONE ON LANE DELETES33
+    # (2026-11-29): its six refusing WRITES hold the non-write count. MEASURED.
     assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 79
-    assert len(tools) == 125
+    assert len(tools) == 131
 
 
 def test_the_read_that_was_nearly_named_a_write():
@@ -2244,6 +2286,13 @@ async def test_the_exemption_covers_only_the_names_on_it(tools):
         # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
         "linkedin_set_resume_deleted",
         "linkedin_set_resume_uploaded",
+        # 2026-11-29 (lane deletes33): the six deletes, sanctioned and REFUSING.
+        "linkedin_set_post_deleted",
+        "linkedin_set_comment_deleted",
+        "linkedin_set_scheduled_post_deleted",
+        "linkedin_set_repost_deleted",
+        "linkedin_set_message_deleted",
+        "linkedin_set_post_draft_deleted",
         # 2026-11-26 (lane build-net2): the three invitation answers.
         "linkedin_accept_invitation_to_connect",
         "linkedin_ignore_invitation_to_connect",
@@ -2977,10 +3026,15 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
     # set_resume_deleted AND set_resume_uploaded JOINED 2026-11-28 (lane
     # build28, census P M3, P M1): refusing until what the Delete item opens,
     # and what the page does with a file, are captured -- the delete first.
+    # THE SIX DELETES JOINED 2026-11-29 (lane deletes33, census M C19, M C31,
+    # M C17, M C22, M M12, M C12's inverse): each refusing until its capture
+    # lands, and loading nothing when called.
     assert set(not_performed) == {
         "set_open_to_work", "set_tracker_stage", "endorse_skill",
         "withdraw_endorsement", "set_recent_job_searches_cleared",
         "set_resume_deleted", "set_resume_uploaded",
+        "set_post_deleted", "set_comment_deleted", "set_scheduled_post_deleted",
+        "set_repost_deleted", "set_message_deleted", "set_post_draft_deleted",
     }
     assert "update_setting" not in set(not_performed)
     # update_profile_field LEFT THIS FIELD ON 2026-09-02 by shipping, which is
@@ -3413,10 +3467,14 @@ async def test_the_server_instructions_name_every_write_that_ships():
     # named in the instructions beside the three.
     # AND TWO MORE 2026-11-28 (lane build28, census P M3, P M1), looked at and
     # named in the instructions beside the four.
+    # AND SIX MORE 2026-11-29 (lane deletes33), looked at and named in the
+    # instructions as the deletes of his own items, each loading nothing.
     assert examined == {
         "set_tracker_stage", "endorse_skill", "withdraw_endorsement",
         "set_recent_job_searches_cleared",
         "set_resume_deleted", "set_resume_uploaded",
+        "set_post_deleted", "set_comment_deleted", "set_scheduled_post_deleted",
+        "set_repost_deleted", "set_message_deleted", "set_post_draft_deleted",
     }, examined
     # AND THE CLAIM THAT NAMED THEM AS REFUSING HAD TO BE CORRECTED. It said
     # "none of them can act" of a set that is now empty, and a sentence

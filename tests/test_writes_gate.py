@@ -157,6 +157,14 @@ _UNMEASURED_REVERSIBILITY = {
     # 2026-11-28 (lane build28, P M3, P M1). No delete or upload has been made.
     "set_resume_deleted",
     "set_resume_uploaded",
+    # 2026-11-29 (lane deletes33). None of the six deletes has been made or
+    # watched, and none can be until its capture lands.
+    "set_post_deleted",
+    "set_comment_deleted",
+    "set_scheduled_post_deleted",
+    "set_repost_deleted",
+    "set_message_deleted",
+    "set_post_draft_deleted",
 }
 
 REVERSIBILITY_CLASS = {
@@ -242,6 +250,13 @@ REVERSIBILITY_CLASS = {
     # 2026-11-28 (lane build28): see _UNMEASURED_REVERSIBILITY.
     "set_resume_deleted": "STILL-UNKNOWN",
     "set_resume_uploaded": "STILL-UNKNOWN",
+    # 2026-11-29 (lane deletes33): see _UNMEASURED_REVERSIBILITY.
+    "set_post_deleted": "STILL-UNKNOWN",
+    "set_comment_deleted": "STILL-UNKNOWN",
+    "set_scheduled_post_deleted": "STILL-UNKNOWN",
+    "set_repost_deleted": "STILL-UNKNOWN",
+    "set_message_deleted": "STILL-UNKNOWN",
+    "set_post_draft_deleted": "STILL-UNKNOWN",
 }
 
 #: Which actions have had their reversibility MEASURED. Split out from the
@@ -297,6 +312,12 @@ REVERSIBILITY_MEASURED = {
     "set_recent_job_searches_cleared": False,
     "set_resume_deleted": False,
     "set_resume_uploaded": False,
+    "set_post_deleted": False,
+    "set_comment_deleted": False,
+    "set_scheduled_post_deleted": False,
+    "set_repost_deleted": False,
+    "set_message_deleted": False,
+    "set_post_draft_deleted": False,
 }
 
 def test_the_two_reversibility_tables_agree_with_each_other():

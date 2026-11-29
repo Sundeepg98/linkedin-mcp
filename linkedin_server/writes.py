@@ -215,6 +215,7 @@ from linkedin_server import (
     coerce,
     company_interest,
     conversation_menu,
+    delete_receipts,
     dom,
     endorse_skill,
     feed_curation,
@@ -234,6 +235,7 @@ from linkedin_server import (
     profile_editor,
     recent_searches_clear,
     resume_files,
+    schedule_window,
     search_alert_switch,
     settings_writer,
     shape,
@@ -595,6 +597,12 @@ def _posting_generation_source(label: str) -> str:
 #: least reversible actions, none of them measured, on the least
 #: automation-tolerant platform in the family, on his only account. They return
 #: only with reversibility measured rather than assumed.
+#: The ``state_from`` of a delete whose capture has not landed (lane deletes33,
+#: 2026-11-29): it names NO live read, so :func:`observe` would refuse it with
+#: nothing loaded -- and :func:`capture_pending_gate` answers before observe is
+#: ever asked. See :data:`CAPTURE_PENDING`.
+CAPTURE_PENDING_STATE_FROM = "capture_pending"
+
 SANCTIONED_WRITES: dict[str, WriteSpec] = {
     "linkedin_save_job": WriteSpec(
         action="save_job",
@@ -4439,6 +4447,325 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
         reversibility_procedure=_GENERATION_PROCEDURE,
     ),
     # ------------------------------------------------------ end lane build31
+    # ---------------------------------------------------------- lane deletes33
+    # THE SIX DELETES HIS CENSUS ASK NEEDS (lane deletes33, 2026-11-29, the team
+    # lead's PHASE2 note): each SANCTIONED and NOT PERFORMABLE until its capture
+    # lands, so each holds NO address and no grant can exist for it. Each one's
+    # record is in outward_classes (``write_action``), its refusal in
+    # _NINE_REFUSALS, its capture in CAPTURE_PENDING, and its receipt plan --
+    # by differential -- in delete_receipts. A call LOADS NOTHING: see
+    # :func:`capture_pending_gate`. Census rows M C19, M C31, M C17, M C22,
+    # M M12 and M C12's inverse; none moves on this build.
+    "linkedin_set_post_deleted": WriteSpec(
+        action="set_post_deleted",
+        tool_name="linkedin_set_post_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete ONE post of yours, named by its urn (census M C19). "
+            "Refuses until its capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="item_urn",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: this delete's capture has not landed (P-1, his "
+            "own post's control menu on the markup LinkedIn serves since live "
+            "session 11), so the gate refuses before any page opens. Once "
+            "built, the state is read on the post's own permalink and in his "
+            "own activity, by differential (delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from one post of his drawn exactly once, its "
+            "control menu drawing 'Delete post' and 'Edit post' once each. "
+            "Anything else is not read as anything to delete."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted post: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no post has been deleted or watched being deleted, "
+            "and what pressing 'Delete post' draws -- a confirmation or the "
+            "deletion itself -- has never been captured. Nothing that "
+            "restores a deleted post has been seen on any surface this server "
+            "holds."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: no control restores a deleted "
+            "post, and what its audience read stays read. Treat a delete as "
+            "permanent."
+        ),
+        residue=(
+            "IRREVERSIBLE, AS FAR AS ANYTHING HERE KNOWS, and the post's "
+            "audience has already seen it. Whether its comments, reposts and "
+            "notifications go with it is unmeasured."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on a post "
+            "he names for deletion, measures what the press draws and what the "
+            "permalink draws once the post is gone."
+        ),
+    ),
+    "linkedin_set_comment_deleted": WriteSpec(
+        action="set_comment_deleted",
+        tool_name="linkedin_set_comment_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete ONE comment of yours, named by its own urn and its item's "
+            "(census M C31). Refuses until its capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="item_and_comment",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: this delete's capture has not landed (K-1, one of "
+            "his own comments' menu on the new markup, and the attribute its "
+            "id sits on), so the gate refuses before any page opens. Once "
+            "built, the comment is found by its own id, never by a name, and "
+            "read by differential (delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from one comment of his found by its own id, "
+            "its menu drawing 'Edit' and 'Delete' once each -- 'Edit' is drawn "
+            "only for the author. Anything else is not read as anything to "
+            "delete."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted comment: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: a comment's own menu drew Copy link to comment, Edit "
+            "and Delete on 2026-09-04 (prose only, no fixture), and what "
+            "pressing Delete draws has never been captured. Nothing that "
+            "restores a deleted comment has been seen."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: no control restores a deleted "
+            "comment, and the item's author was notified when it was posted."
+        ),
+        residue=(
+            "IRREVERSIBLE, AS FAR AS ANYTHING HERE KNOWS: deleting the comment "
+            "does not recall the notification its item's author received."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on a comment "
+            "he names for deletion, measures what Delete draws and what the "
+            "permalink draws once the comment is gone."
+        ),
+    ),
+    "linkedin_set_scheduled_post_deleted": WriteSpec(
+        action="set_scheduled_post_deleted",
+        tool_name="linkedin_set_scheduled_post_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete ONE post you scheduled, before it publishes, named by its "
+            "words and its scheduled time (census M C17). Refuses until its "
+            "capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="time_and_text",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: no post of his is scheduled -- the composer's "
+            "scheduled list was drawn EMPTY on live session 11 -- so no row and "
+            "no row control has been captured (S-1), and the gate refuses "
+            "before any page opens. Once built, the row is read in "
+            "linkedin_scheduled_posts' list, by differential (delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from one row carrying both the words and the "
+            "time given. Two rows of those words, a different time, or a row "
+            "the read cannot parse is not read as anything to delete."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted scheduled post: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no scheduled post exists on his account, so neither "
+            "its delete nor any restore has been seen. Nothing was published, "
+            "so nothing reached an audience."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: a deleted scheduled post can "
+            "only be scheduled again as a new one."
+        ),
+        residue=(
+            "A scheduled post that is NOT deleted publishes on its date. So "
+            "the test post this act exists for is scheduled 30 or more days "
+            "out and carries a dated delete-by line at least 7 days before it "
+            "fires (schedule_window; scripts/check_scheduled_test_posts.py)."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on the test "
+            "post S-1 scheduled, measures what the row's delete draws and what "
+            "the list draws once the row is gone."
+        ),
+    ),
+    "linkedin_set_repost_deleted": WriteSpec(
+        action="set_repost_deleted",
+        tool_name="linkedin_set_repost_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete ONE repost of yours, named by the repost's own urn (census "
+            "M C22). Refuses until its capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="item_urn",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: no repost of his has ever been captured, and "
+            "whether one exists is unverified on the new markup (R-0 reads his "
+            "activity first), so the gate refuses before any page opens. Once "
+            "built, the repost is read in his own activity by differential "
+            "(delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from one repost-shaped item of his drawn "
+            "exactly once. An item that draws 'Delete post' is one of his "
+            "ORIGINAL posts, never a repost, and is not read as anything to "
+            "delete here."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted repost: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no repost of his has been captured, so neither its "
+            "own menu nor any restore has been seen."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: a deleted repost is re-made only "
+            "as a new repost, and its audience has seen it either way."
+        ),
+        residue=(
+            "IRREVERSIBLE IN AUDIENCE: his network saw the repost; deleting it "
+            "removes it, not what was read."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on an old "
+            "repost he names for deletion, measures what its delete draws and "
+            "what his activity draws once it is gone."
+        ),
+    ),
+    "linkedin_set_message_deleted": WriteSpec(
+        action="set_message_deleted",
+        tool_name="linkedin_set_message_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete ONE message you sent, inside LinkedIn's 60-minute window, "
+            "named by its conversation's thread id and its exact words (census "
+            "M M12). Refuses until its capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="thread_and_text",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: the per-message menu has never been opened (T-1 "
+            "on an old message, T-2 inside 60 minutes), so the gate refuses "
+            "before any page opens. Once built, the thread is opened behind the "
+            "receipt guard and his events carrying the words are counted, by "
+            "differential (delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from exactly one event of HIS carrying the "
+            "words given, under 60 minutes old, its menu drawing 'Delete' once. "
+            "Two events of those words -- two identical test messages -- are "
+            "not read as anything to delete: each test message carries its own "
+            "ordinal for that reason."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted message: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no message has been deleted or watched being "
+            "deleted; what Delete draws, and what the other member keeps, have "
+            "never been seen."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: a deleted message is not "
+            "restored, the other member may have read it, and its email copy "
+            "stays."
+        ),
+        residue=(
+            "IRREVERSIBLE IN WHAT WAS READ: a delete removes the message from "
+            "the thread, as far as anything here knows, and never from the "
+            "other member's email or memory."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on a fresh "
+            "test message inside 60 minutes, measures what Delete draws and "
+            "what the thread draws once the message is gone."
+        ),
+    ),
+    "linkedin_set_post_draft_deleted": WriteSpec(
+        action="set_post_draft_deleted",
+        tool_name="linkedin_set_post_draft_deleted",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Delete the post draft you saved, named by its exact words (census "
+            "M C12's inverse). Refuses until its capture lands."
+        ),
+        from_state=delete_receipts.PRESENT_ONCE,
+        to_state=delete_receipts.ABSENT,
+        target_kind="post_text",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: no draft of his exists -- the composer opened "
+            "empty on live sessions 11 to 13 -- so its dismiss prompt and the "
+            "draft's own controls have never been captured (D-1), and the gate "
+            "refuses before any page opens. Once built, the re-opened composer "
+            "is read by differential (delete_receipts)."
+        ),
+        wrong_state_note=(
+            "This act starts only from a re-opened composer holding exactly the "
+            "words given. Any other text is another draft, and is not read as "
+            "anything to delete."
+        ),
+        reversibility="STILL-UNKNOWN whether LinkedIn restores a deleted draft: treat it as permanent",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no draft has been saved or deleted on his account, "
+            "so neither the delete nor any restore has been seen. A draft is "
+            "visible to nobody but him."
+        ),
+        reversible_by=(
+            "NOBODY that this server knows of: a deleted draft can only be "
+            "typed again."
+        ),
+        residue=(
+            "NOTHING PUBLIC: a draft reaches nobody. The risk sits beside it: "
+            "the same composer's Post publishes in one press, so no press list "
+            "for this act ever holds Post or Schedule."
+        ),
+        irreversible=True,
+        reversibility_procedure=(
+            "None is owed: the act has no inverse. Its first fire, on the draft "
+            "D-1's capture leaves the shape of, measures what the delete draws "
+            "and what the re-opened composer draws once the draft is gone."
+        ),
+    ),
+    # ------------------------------------------------------ end lane deletes33
 }
 
 
@@ -4746,6 +5073,16 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
         raise WriteAttemptError(
             f"no grant is minted for {action!r}: " + generation_refused["message"]
         )
+    # A DELETE WHOSE CAPTURE HAS NOT LANDED (lane deletes33). Unreachable
+    # while every such action is outside PERFORMABLE -- the refusal above fires
+    # first -- and kept so that entering PERFORMABLE alone is not enough: the
+    # action must also leave CAPTURE_PENDING, which is the capture landing.
+    if spec.action in CAPTURE_PENDING:
+        raise WriteAttemptError(
+            f"no grant is minted for {action!r}: its capture has not landed ("
+            + CAPTURE_PENDING[spec.action]
+            + "), so there is no measured control a grant could permit pressing."
+        )
     target = _target_for(spec, target)
     observation = _take_observation(receipt, spec=spec, target=target)
     grant = WriteGrant(
@@ -4996,6 +5333,116 @@ def generation_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
     if spec.action not in ai_generation_write.ACTIONS:
         return None
     return ai_generation_write.gate_refusal(spec.action, target)
+
+
+#: THE DELETES WHOSE CAPTURE HAS NOT LANDED (lane deletes33, 2026-11-29, on the
+#: team lead's PHASE2 note: "each delete as a WriteSpec, SANCTIONED but NOT
+#: PERFORMABLE until its capture lands"). Each value names the capture that
+#: lifts it, by its id in the lane's record (sections 2 to 7, and section 15's
+#: r8 phase specs for sitting 1).
+#:
+#: A CAPTURE-PENDING WRITE LOADS NOTHING AND OPENS NO BROWSER. The surface it
+#: would read has never been captured in the state the act needs, so a preview
+#: reading it would measure nothing the act could use and spend a load of the
+#: shared 40-load meter for it. That is the departure from the refusing writes
+#: before it, each of which reads its own surface: the departure is pinned by
+#: name in ``tests/test_writes_nine.py`` rather than left to a skip.
+#:
+#: An action leaves this table the day its capture lands, and while it is here
+#: it may not be in PERFORMABLE (``tests/test_delete_writes.py``).
+CAPTURE_PENDING: dict[str, str] = {
+    "set_post_deleted": (
+        "P-1: his own post's control menu opened, read and closed on the new "
+        "markup at /feed/update/<urn>/ (sitting 1); then the step after its "
+        "'Delete post', which this build does not make"
+    ),
+    "set_comment_deleted": (
+        "K-1: one of his own comments' menu opened, read and closed at its "
+        "item's /feed/update/<urn>/, and the attribute its id sits on "
+        "(sitting 1); then the step after its 'Delete', which this build does "
+        "not make"
+    ),
+    "set_scheduled_post_deleted": (
+        "S-1: one test post scheduled 30 or more days out, and its row and the "
+        "row's delete read in the composer's scheduled list at "
+        "/preload/sharebox/ (sitting 2)"
+    ),
+    "set_repost_deleted": (
+        "R-0 and R-2: an old repost of his found on "
+        "/in/me/recent-activity/all/ and its menu read (sitting 1); with none, "
+        "the act is held"
+    ),
+    "set_message_deleted": (
+        "T-1 and T-2: the per-message menu read on an old message of his and on "
+        "one under 60 minutes old, at /messaging/thread/<id>/ (sitting 1, and "
+        "item 5's first test message)"
+    ),
+    "set_post_draft_deleted": (
+        "D-1: the approved default typed, saved as a draft, re-read and "
+        "deleted at /preload/sharebox/ (sitting 2), so the prompt and the "
+        "draft's own controls are captured"
+    ),
+}
+
+
+def capture_pending_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
+    """For a delete whose capture has not landed: its refusal, as a block that
+    loads NOTHING; ``None`` for every other action.
+
+    Asked by ``server._write_tool`` BEFORE a browser session opens, by
+    :func:`preview` before it reads, and by :func:`mint` before a grant exists
+    -- the three places :func:`generation_gate` is asked, for the same reason:
+    a refusal that opened a page first would have spent the page.
+
+    THE TARGET IS NORMALISED FIRST, through :func:`_target_for`, so a target of
+    the wrong shape -- a word where a comment's urn belongs, a time that is not
+    one slot, a thread id that is not one -- is refused for its shape and never
+    repeated. A well-formed target then gets the block: no token, nothing
+    performed, no page loaded, and the capture that would lift it.
+    """
+    if spec.action not in CAPTURE_PENDING:
+        return None
+    canonical = _target_for(spec, target)
+    if spec.target_kind == "thread_and_text":
+        thread = canonical.partition(TARGET_JOIN)[0]
+        if not threads.valid_thread_id(thread):
+            raise WriteAttemptError(
+                f"{spec.action!r} is addressed by one conversation's thread id -- "
+                "the part of its address after /messaging/thread/: a digit "
+                "first, then letters, digits, '-', '_', '=' and '%' -- and the "
+                "value given is not one. It is not repeated here."
+            )
+    plan = delete_receipts.RECEIPT_PLANS[spec.action]
+    return {
+        "action": spec.action,
+        "what": spec.summary,
+        "refused": "capture_pending",
+        "lifted_by": CAPTURE_PENDING[spec.action],
+        "where": {
+            "url": (
+                "UNMEASURED -- this delete's capture has not landed, so it "
+                "cannot name the page it would act on."
+            ),
+        },
+        "receipt_once_built": {
+            "ruling": delete_receipts.RULING,
+            "reads": plan.surface,
+            "present_means": plan.present_means,
+            "absent_state": plan.absent_state,
+        },
+        "reversibility": spec.reversibility,
+        "reversible_by": spec.reversible_by,
+        "pages_loaded": 0,
+        "to_confirm": None,
+        "performed": False,
+        "what_happens_next": (
+            "NOTHING has been done, and nothing can be: NO CONFIRM TOKEN IS "
+            "ISSUED for this action, and no page was loaded. Its capture has "
+            "not landed -- see lifted_by -- so there is no measured control to "
+            "press. Until it lands this server deletes nothing; deleting it in "
+            "LinkedIn yourself is the backstop, never the plan."
+        ),
+    }
 
 
 def spec_for_action(action: str) -> WriteSpec:
@@ -5256,7 +5703,24 @@ _COMPOSITE_TARGET_KINDS: dict[str, tuple[str, str]] = {
     # the value -- and only it reaches a url; the CONTENT is his post, typed
     # and never composed here.
     "group_and_text": ("group", "text"),
+    # 2026-11-29, lane deletes33, ``set_comment_deleted`` (census M C31). The
+    # SUBJECT is the urn of the item the comment sits under, opaque as
+    # ``react_to_item``'s is; the CONTENT is the comment's OWN urn, which must
+    # read as a ``urn:li:comment:`` urn -- a word, and so a name, is refused
+    # by shape and never repeated.
+    "item_and_comment": ("item", "comment"),
+    # 2026-11-29, lane deletes33, ``set_scheduled_post_deleted`` (census
+    # M C17). The SUBJECT is the date and time his post is scheduled for, one
+    # strict ``YYYY-MM-DDTHH:MM`` slot (``schedule_window.parse_slot``); the
+    # CONTENT is the post's words. The pair names one row of HIS scheduled
+    # list, and neither part names a person.
+    "time_and_text": ("time", "text"),
 }
+
+#: A comment's own urn, as the shape a reader would return it. The parenthesised
+#: part is LinkedIn's (the item and the comment's number) and is held to a
+#: closed alphabet, so no word -- and so no name -- passes (lane deletes33).
+_COMMENT_URN = re.compile(r"urn:li:comment:\([A-Za-z0-9:,_-]{3,200}\)")
 
 #: THE TARGET KINDS OF A NAMED PERSON'S PROFILE (2026-09-27). The one-part
 #: kind is Connect's; the two-part kind is Message's. Both are CANONICAL AS
@@ -5675,6 +6139,37 @@ def _composite_target(spec: WriteSpec, target: Any) -> str:
                 "is not repeated here either."
             )
         return digits + TARGET_JOIN + _clean_target_part(spec, second, content)
+    if spec.target_kind in ("item_and_comment", "time_and_text"):
+        # LANE DELETES33, 2026-11-29: the two deletes whose second part is not
+        # his words. Each part is checked by SHAPE before anything else, and a
+        # refusal names the shape, never the value -- a word here could be a
+        # person's name, and an error message is a page string like any other.
+        if isinstance(target, str) and target.count(TARGET_JOIN) == 1:
+            subject, _, content = target.partition(TARGET_JOIN)
+        elif isinstance(target, dict):
+            subject, content = target.get(first), target.get(second)
+        else:
+            raise WriteAttemptError(
+                f"{spec.action!r} is addressed by {first!r} AND {second!r} "
+                "together, as a mapping of the two."
+            )
+        head = _clean_target_part(spec, first, subject)
+        tail = _clean_target_part(spec, second, content)
+        if spec.target_kind == "item_and_comment" and not _COMMENT_URN.fullmatch(tail):
+            raise WriteAttemptError(
+                f"{spec.action!r} is addressed by the item's urn and the "
+                "COMMENT's own urn -- 'urn:li:comment:(...)', as a reader "
+                "returns it -- and the comment value given is not one. A name "
+                "is not accepted, and it is not repeated here."
+            )
+        if spec.target_kind == "time_and_text" and schedule_window.parse_slot(head) is None:
+            raise WriteAttemptError(
+                f"{spec.action!r} is addressed by the date and time the post is "
+                "scheduled for, as one slot YYYY-MM-DDTHH:MM (local time, to the "
+                "minute), and the value given is not one. It is not repeated "
+                "here."
+            )
+        return head + TARGET_JOIN + tail
     if isinstance(target, str) and target.count(TARGET_JOIN) == 1:
         # THE CANONICAL FORM IS A VALID SPELLING OF THE TARGET, and accepting
         # it is what makes this function IDEMPOTENT. It was not, and the
@@ -8978,6 +9473,11 @@ async def preview(
     generation_refused = generation_gate(spec, target)
     if generation_refused is not None:
         return generation_refused
+    # A DELETE WHOSE CAPTURE HAS NOT LANDED READS NOTHING (lane deletes33): its
+    # block is the refusal, with no page loaded and no token.
+    capture_pending = capture_pending_gate(spec, target)
+    if capture_pending is not None:
+        return capture_pending
     # AND WHAT ITS BLOCK NEEDS THAT NO PAGE HOLDS, RESOLVED BEFORE THE LOAD
     # (lane build31b, 2026-11-29: review31's B1). The block once read a
     # deleted name and raised after the load and after mint; resolved here,
@@ -10547,6 +11047,76 @@ _NINE_REFUSALS: dict[str, str] = {
         "declared folder, with what the page draws after it read and nothing "
         "it offers pressed; then a verification reading the new card, and the "
         "delete of that same resume."
+    ),
+    # LANE DELETES33, 2026-11-29 (the team lead's PHASE2 note): the six deletes
+    # his census ask needs, each sanctioned and refusing until its capture
+    # lands (CAPTURE_PENDING). None loads a page; see capture_pending_gate.
+    "set_post_deleted": (
+        "set_post_deleted is sanctioned and cannot be performed: what it would "
+        "press has not been captured on the markup LinkedIn serves now. "
+        "MEASURED: his own post's control menu was read on the OLD markup on "
+        "2026-09-23 and 2026-09-24 -- eight items, 'delete post' and 'edit "
+        "post' among them, absent on another member's item -- and his post at "
+        "/feed/update/<urn>/ has drawn the NEW markup since live session 11 "
+        "(load 30), where its one control-menu trigger was found and could not "
+        "be clicked. WHAT WOULD LIFT IT: capture P-1, that menu opened, read "
+        "and closed on the new markup; then the step after the press of "
+        "'Delete post', which this build does not make; then a receipt by "
+        "differential (delete_receipts)."
+    ),
+    "set_comment_deleted": (
+        "set_comment_deleted is sanctioned and cannot be performed: what it "
+        "would press has not been captured on the markup LinkedIn serves now. "
+        "MEASURED: a comment's own menu drew 3 items on 2026-09-04 -- Copy link "
+        "to comment, Edit, Delete -- read as prose and kept in no fixture, and "
+        "his post on live session 2 (2026-09-28) drew 7 closed comment option "
+        "triggers; no comment menu has been opened on the new markup, and a "
+        "comment's own id has been read on one page only. WHAT WOULD LIFT IT: "
+        "capture K-1 at the item's /feed/update/<urn>/, the comment found by "
+        "his author link and its menu read; then the step after 'Delete', "
+        "which this build does not make; then a receipt by differential."
+    ),
+    "set_scheduled_post_deleted": (
+        "set_scheduled_post_deleted is sanctioned and cannot be performed: no "
+        "post of his is scheduled, so no row of the scheduled list, and no "
+        "control on one, has ever been drawn. MEASURED: the composer's "
+        "scheduled list at /preload/sharebox/ was drawn EMPTY on live session "
+        "11 (load 25), its headline 'No scheduled posts yet'. WHAT WOULD LIFT "
+        "IT: capture S-1 -- ONE test post with item 2's default text, "
+        "scheduled 30 or more days out (schedule_window), its row and the "
+        "row's delete read -- then the build on that capture, and the post "
+        "deleted at least 7 days before it fires."
+    ),
+    "set_repost_deleted": (
+        "set_repost_deleted is sanctioned and cannot be performed: no repost of "
+        "his has ever been captured, and whether one exists is unverified on "
+        "the new markup. MEASURED: his all-activity list at "
+        "/in/me/recent-activity/all/ (live session 2, 2026-09-28) read 0 "
+        "activity permalinks, by selectors the new markup no longer carries. "
+        "WHAT WOULD LIFT IT: R-0, that list read for a repost-shaped item of "
+        "his, and R-2, its menu read with nothing pressed; with no repost of "
+        "his, this act and the repost acts stay held."
+    ),
+    "set_message_deleted": (
+        "set_message_deleted is sanctioned and cannot be performed: the menu it "
+        "would press has never been opened. MEASURED: the conversation he "
+        "named, at /messaging/thread/<id>/ on live session 11 (load 40), draws "
+        "2 events of his, each with ONE closed options trigger and an empty "
+        "menu container; its Edit and Delete are expected only inside 60 "
+        "minutes of sending (help a550661, by its title). WHAT WOULD LIFT IT: "
+        "T-1, that menu read on an old message of his, and T-2, on one under 60 "
+        "minutes old; then the build, and a fresh test message deleted inside "
+        "the window."
+    ),
+    "set_post_draft_deleted": (
+        "set_post_draft_deleted is sanctioned and cannot be performed: no draft "
+        "of his exists, so its controls have never been drawn. MEASURED: the "
+        "post composer at /preload/sharebox/ opened EMPTY on live sessions 11 "
+        "to 13, and 17 candidate draft addresses were refused by the read "
+        "boundary on 2026-08-31. WHAT WOULD LIFT IT: capture D-1 -- the "
+        "approved default typed, saved as a draft, re-read and deleted in one "
+        "sitting, Post and Schedule never pressed -- then the build on what it "
+        "read."
     ),
 }
 
