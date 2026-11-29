@@ -3527,6 +3527,179 @@ exported to tracked fixtures: no order named an export.
    checkout's `_state/live-runner/`, identical by sha256, and the copy under
    `lane-scratch/live-s13/` is gone.
 
+## 16. Session 14c-quater, PHASE A (offline): r4, the closure pins and the plan
+
+Everything here is offline. Nothing loaded, 9224 was untouched, and the flag
+was never raised. Every command ran in this worktree, as the 14c-ter GO's rules
+require.
+
+**THE ORDER** (`_TEAM_LEAD_14C_QUATER.md`, 10:1x IST). It was read whole,
+copied to the runner's gitignored notes folder, and deleted as the ack at
+10:13:28. 14c-quater runs on the s14c runner with the minimal fixes below; 14d
+stays the next design. Its four items:
+
+1. lesson 29's fix, red first;
+2. every s14c check set re-certified against master `52aad253`;
+3. pins over the runner's import closure, shown failing first;
+4. the plan: his alerts manager read FIRST against 14c-ter's skeleton,
+   then phases 20, 22 to 24, 25 to 27, then 10, then rank 30.
+
+### 16.1 r4
+
+`runner_s14c.py` is r4, the same bytes as `runner_s14c_r4.py`, sha256
+`a58d8189780f6023`. It is built from r3 (`c0d61e0dd07b5ed7`, kept as
+`runner_s14c_r3.py`) by `patch_s14c_r4.py` (`be5ed2dbe7a4d180`), 32 anchored
+edits, each occurring once. r4 is r3 plus:
+
+- **R4-1, lesson 29's fix.** Each page's document watch now counts its
+  main-frame documents.
+  - Every close reads that count before it touches a handle taken before
+    its press, again after the read, and again when the read raises.
+  - A document during a close is STOP-ALL `close_loaded_a_document`, with
+    the reading kept on the stop. It still ends the session (ruling 4).
+  - This covers the generic close, the self-root press's close and the
+    attended close (Escape and Dismiss alike). The All filters panel's own
+    close and the newsletter form's are guarded the same way.
+  - A document between a press and its close ends the opening
+    (`navigated_before_close`), and nothing from before is evaluated on the
+    new document.
+  - An attended press whose own document came late is the press's load, as
+    if it had come during the click: the page is left open.
+- **R4-2, the stop record.** Every stop writes `stop_<phase>.json`. It holds
+  the kind and where, and, for each exception down the cause chain, its class
+  and raising frames (file, function and line only), plus the reading the
+  raise site carried. No message, source line or page string is written. The
+  two attended phases and the Drafts phase now write their own reading before
+  a stop ends the session (lesson 26).
+- **R4-3, `alert_state` (item 4a).** It makes ONE load of `/jobs/jam/`, the
+  address and capture of 14c-ter's load 19, and reads it only.
+  - Its rows are compared, by the skeleton's own tokens, with 14c-ter's
+    skeleton from before the press. Per row: hidden or not, the alert's
+    title, place and status lines, and its control's label.
+  - The count line (new jobs) is not part of an alert's state.
+  - A difference is STOP-ALL `alert_state_changed`, with the verdict kept: rows
+    changed, the first row changed, or another row changed.
+  - A manager with no rows is STOP-ALL `alert_state_unread`.
+  - Before any contact, the veto refuses three cases: a baseline that is not
+    14c-ter's (sha256 `070a346b`), a hashing key that is not the one it was
+    made under (live16's `shape.key`, `77e297c8`), or a baseline with no
+    rows. Nothing is pressed.
+  - On 14c-ter's real skeleton the reader finds 5 rows, 2 of them hidden.
+
+### 16.2 Red first (VERIFIED, check mode, slice q29 of `gate_checks_s14c.py`)
+
+The slice drives the real code on synthetic pages, as the other slices do. The
+gate file is now `340d5b5a4d82831b`; the copy from before the slice is kept as
+`gate_checks_s14c_pre_q.py` (`7e15fd0e`).
+
+| check | what it asks | r3 | r4 |
+|---|---|---|---|
+| Q29a | 14c-ter's live shape: the alert editor's Escape loads a document. STOP-ALL `close_loaded_a_document`, its reading kept | **red** (`press_outcome_unread`, no reading) | pass |
+| Q29b | the generic close, a popup whose Escape loads a document | **red** (a raw `Error`) | pass |
+| Q29c | a self-root press whose Escape loads a document | **red** (no stop at all) | pass |
+| Q29d | a document between the press and its close reads `navigated_before_close` | **red** (`Error`) | pass |
+| Q29e | the stop record: classes and frames down the cause chain, the reading, no message | **red** (none) | pass |
+| Q29f | an attended press whose own document came late is left open as its load | **red** (`profile_changed`) | pass |
+| Q29g | control: an editor that closes in place, closed by Escape, the manager unchanged | pass | pass |
+| QA1 | 14c-ter's real skeleton: unchanged; the first row's status; the count line (unchanged); one row fewer; no rows | **red** (no reader) | pass |
+| QA2 to QA4 | his alerts read end to end on a synthetic manager: unchanged but for the count line; a changed status is `alert_state_changed`; no rows is `alert_state_unread` | **red** | pass |
+| QA5 | a baseline that is not 14c-ter's, or another hashing key, refuses before any load | **red** | pass |
+
+- r3 passes 1 of 12, the control; r4 passes 12 of 12.
+- **A mutant of r4 with no document count** passes 10 of 12. It FAILED on
+  Q29b and Q29d, the generic close's two paths. Q29a and Q29c still pass
+  through the watch's own late count. So both halves of R4-1 are tested.
+  The mutant was removed after its run.
+
+### 16.3 Every s14c check set, re-certified on r4 against master `52aad253`
+
+Check mode, each step under the 2-minute bound. The box read 54 to 100% busy
+from other work.
+
+| set | r4 |
+|---|---|
+| the gate, slice main | 31 of 31 (101 s alone; it ran out of time once beside the phase slice, at 29 of 29 passed) |
+| the gate, slice phase | 20 of 20 |
+| the gate, slices r1 and r2 | 16 of 16, and 16 of 16 |
+| the gate, slice c14 | 30 of 30 |
+| the gate, slice q29 | 12 of 12 |
+| the close set, whole | 31 of 31 (red class 24 of 24, controls 7 of 7, 106 s) |
+| the table checks | red class 3 of 3, control 1 of 1, and K9's code 6 of 6 |
+| the tabs checks | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the other 3 below |
+
+- **The 3 entry refusals that need E5 UNPROVEN** read "the flag is not
+  raised" instead. live16 has held E5's proof since 14c's phase 1, and it
+  carries over by design.
+  - Their own properties hold: no browser contact, and the id file kept.
+  - `entry_e5_q.py` (disposable) imports r4 with no browser, makes the self
+    block's reader answer "unproven" in its own process only, and asks
+    preflight directly. All 3 read "VETOED: E5 has not proven his root". It
+    also hashes 6 of live16's files before and after: unchanged.
+- live16's file list still equals its preserved 14c-ter copy after every run.
+
+### 16.4 The pins now cover the import closure (VERIFIED, shown failing first)
+
+- `closure_s14c_r4.py` (`6de90a4d`) imports the runner by file location, in a
+  child process, with no browser. It keeps every module file it loads from
+  this worktree, beside itself and from the installed job-pipeline skill: 115
+  (111, 1 and 3). It also pins Python 3.13.14 and Playwright 1.63.0.
+- `pins_s14c_r4.py` (`e0e56b9e`) writes 14c's pin keys, the r4 kit by file
+  (17), the alerts baseline, the hashing key and the closure.
+- `verify_pins_s14c_r4.py` (`079d03bc`) checks them all. It recomputes the
+  closure and reads FALSE by name for a module added, gone or changed, or for
+  a version moved.
+- **Shown failing, on a demo pins file:**
+  1. Fresh pins read ALL-MATCH True.
+  2. With one comment line appended to an imported module
+     (`linkedin_server/paths.py`), it reads `import_closure` FALSE, naming
+     the module.
+  3. Restored by `git checkout` (sha256 back to `fa410fdd`, 0 tracked
+     changes), it reads ALL-MATCH True again.
+- Its compare also names a gone module, an added one and a moved version.
+- **The gap it closes:** the old verifier hashes 5 tracked files. Of the 12
+  imported modules master changed since `f060d77d`, it pins none. So a re-pin
+  of `branch_head` alone would have read ALL-MATCH over changed code.
+
+### 16.5 The plan for 14c-quater
+
+| order | phase | rank | most loads | expected |
+|---|---|---|---|---|
+| 1 | `alert_state` (r4) | 145's alert, item 4a | 1 | 1 |
+| 2 | 20 `learning_saved` | 147 | 1 | 1 |
+| 3 | 22 `search_history` | 156 | 1 | 1 |
+| 4 | 23 `download_data` | 157 | 1 | 1 |
+| 5 | 24 `skill_insights`, with the named index | 71 | 1 | 1 |
+| 6 to 8 | 25 to 27, the self-root presses (K6) | 64, 67, 68 | 3 each | 1 to 2 each |
+| 9 | 10 `article_drafts` | 1 | 3 | 1 to 2 |
+| 10 | 9 `contact_info` (K6), rank 30's capture | 30 | 3 | 1 |
+
+- **Loads:** 20 at most, which is live16's room exactly: it holds 20 of its
+  40. Between 10 and 13 are expected. The code caps the sitting at the smaller
+  of the account's free count and the session's 20. **Searches:** 0.
+- **Not called:** phases 3, 7, 11 to 19 (all run), 21 and 28.
+- **The stops:** UNREAD-SKIPPED, K6 and the exit rules stand. An exit 3
+  ends the session; `scroll_no_progress` is the only phase stop. The first
+  phase's two kinds, and `close_loaded_a_document`, are STOP-ALL.
+- **For the GO's words, two trade-offs:**
+  - Phase 10 may stop if Drafts routes in the page with no document (15.7's
+    hypothesis; r4 records the raising frame either way). Rank 30's close
+    is r3's: it may false-stop as in 14c-bis (A), or pass (B). Each stop
+    forfeits whatever comes after it, so the GO picks which runs last.
+  - Q1's press race stays accepted in phases 25 to 27.
+
+### 16.6 READY
+
+**THE HEAD** is the commit that adds this section: the record alone, on top
+of master `52aad253`. The runner and its kit are gitignored. After it:
+
+- the live16 pins are rewritten by `pins_s14c_r4.py`, naming this head and the
+  closure;
+- `verify_pins_s14c_r4.py` reads them;
+- lane CI runs on this head, read by sha.
+
+The ids are in the READY message. **HOLD** for the cold review and the GO.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -3663,4 +3836,9 @@ exported to tracked fixtures: no order named an export.
     and the next use of the handle raised, which ended the session (15.2). A
     check that may outlive a navigation re-takes its handles, or reads the
     page as new.
+30. **A pin over the files you named cannot see the files you import.** The
+    live16 pins hashed 5 tracked files. Master then changed 12 modules the
+    runner imports, and a re-pin of the head alone would have read ALL-MATCH
+    (16.4). Pin the import closure, found by importing the code, and compare
+    it module by module.
 
