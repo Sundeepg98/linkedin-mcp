@@ -4000,9 +4000,10 @@ review14cq's QR1 is now check Q29h of slice q29 in `gate_checks_s14c.py`.
 - **Master:** `52aad253`, already this branch's base, so there is nothing
   to merge. It is read again before the push.
 - **The first commit** is this record, with the GO note deleted.
-- **THE HEAD** is the commit after it: the nine queue cells (17.7),
-  INSTRUMENTS 131, and the derived views regenerated. Lane CI runs on it and
-  is read by sha, the full matrix too.
+- **THE HEAD** is the commit after it: the nine queue cells (17.7) and
+  INSTRUMENTS 131. The derived views were regenerated on it and came out
+  unchanged, and `census_completion --check` holds every pin. Lane CI runs
+  on it and is read by sha, the full matrix too.
 - **No re-pin** was ordered, so none was made (17.8).
 
 ## Lessons (for the orchestrator to harvest)
