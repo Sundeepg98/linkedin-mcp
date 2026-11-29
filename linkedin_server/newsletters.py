@@ -38,13 +38,28 @@ around an illustration carrying no text at all, once around the title. The one
 question this surface was opened to settle is *how many*, and a reader
 publishing the anchor count answers **ten** to it while looking entirely
 correct.
+
+## SINCE 2026-11-29, WHICH NEWSLETTERS MAY BE SAID, ON THE CALLER'S OPT-IN
+
+NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES (the orchestrator, 2026-11-28)
+returns each newsletter's title "with its drawn link" at runtime, never stored,
+synthetic markup moving no row (census ``N 57``, lane build32).
+:func:`read_newsletter_subscriptions` keeps its redacted rows and its count
+unchanged. :func:`subscription_titles` is the title-returning read, a PURE
+function over the page's serialised markup (one ``page.content()`` snapshot,
+taken by the tool only when ``include_titles`` is passed): each newsletter a
+``people_data.NewsletterResult``, its title and the root of the link LinkedIn
+drew. Every row's third anchor, its author's profile, is never read. Its
+markup is the 2026-09-20 capture of this list, tracked as
+``tests/fixtures/rc/newsletter_subscriptions.html``.
 """
 from __future__ import annotations
 
 import re
+from collections import Counter
 from typing import Any, Optional
 
-from linkedin_server import shape
+from linkedin_server import markup_tree, people_data, shape
 
 #: THE ADDRESS. Admitted to the read allowlist on 2026-09-05 and MEASURED to
 #: SERVE on 2026-09-05 -- relation ``SERVED, exact``. That measurement is the
@@ -374,3 +389,83 @@ async def read_newsletter_subscriptions(page: Any) -> dict[str, Any]:
             out["published"] += 1
     out["distinct"] = len(seen)
     return out
+
+
+#: The most newsletters returned from one page.
+MAX_TITLES = 50
+
+#: Every reason a newsletter link is skipped, closed.
+TITLE_SKIP_REASONS: tuple[str, ...] = ("no_title", "empty_title", "beyond_the_cap")
+
+
+def subscription_titles(markup: Any) -> dict[str, Any]:
+    """WHICH newsletters he subscribes to: each a ``NewsletterResult``. Census ``N 57``.
+
+    A newsletter link is an anchor whose href reduces to
+    ``people_data.canonical_drawn_newsletter_link`` -- the slug and its
+    nineteen-digit id, the shape the read boundary admits. The anchors are
+    grouped by that root, in page order (LinkedIn draws each row twice: an
+    illustration with no text, and the title). The TITLE is the first
+    paragraph's text inside the first anchor of the group that holds a
+    paragraph, the aim :func:`read_newsletter_subscriptions` measured; the
+    ``title_matches_slug`` control is COUNTED per row, never returned beside
+    it. An anchor naming ``/newsletters/`` in any other shape is counted and
+    not read, and the author's profile link each row draws is never read.
+
+    ``heading_seen`` is the same control as the shipped reader's: zero
+    newsletters beside a heading is a fact about his account, beside no
+    heading a fact about this reader. PURE: no page, no navigation.
+    """
+    root = markup_tree.parse(markup)
+    heading_seen = sum(
+        1 for n in markup_tree.walk(root)
+        if n.tag in ("h1", "h2", "h3") and markup_tree.text(n).strip().lower() == HEADING_WORD
+    )
+    groups: dict[str, list[Any]] = {}
+    unshaped = 0
+    anchors_seen = 0
+    for node in markup_tree.walk(root):
+        if node.tag != "a":
+            continue
+        href = node.attrs.get("href") or ""
+        if "/newsletters/" not in href:
+            continue
+        anchors_seen += 1
+        link = people_data.canonical_drawn_newsletter_link(href)
+        if link is None:
+            unshaped += 1
+            continue
+        groups.setdefault(link, []).append(node)
+    records: list[dict[str, Any]] = []
+    skipped: Counter[str] = Counter()
+    matching = 0
+    for link, anchors in groups.items():
+        if len(records) >= MAX_TITLES:
+            skipped["beyond_the_cap"] += 1
+            continue
+        with_text = [
+            a for a in anchors if any(n.tag == "p" for n in markup_tree.walk(a) if n is not a)
+        ]
+        if not with_text:
+            skipped["no_title"] += 1
+            continue
+        first = next(n for n in markup_tree.walk(with_text[0]) if n.tag == "p")
+        record = people_data.NewsletterResult.from_page(title=markup_tree.text(first), href=link)
+        if record is None:
+            skipped["empty_title"] += 1
+            continue
+        if title_matches_slug(link, record.title) is True:
+            matching += 1
+        records.append(record.envelope())
+    return {
+        "heading_seen": heading_seen,
+        "newsletters": records,
+        "denominators": {
+            "anchors_seen": anchors_seen,
+            "anchors_not_in_the_admitted_shape": unshaped,
+            "distinct_links": len(groups),
+            "returned": len(records),
+            "titles_matching_slug": matching,
+            "skipped": {reason: skipped.get(reason, 0) for reason in TITLE_SKIP_REASONS},
+        },
+    }

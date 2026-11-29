@@ -3955,7 +3955,7 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
     ),
     ("network.md", "2026-11-29-build32.md"): (
         "ROWS BANKED, CITING THE LANE'S RECORD, NOT A CORRECTION OF IT. `N 175`, "
-        "`N 162` and `N 180` each moved to COVERED-UNFIRED with one dated note "
+        "`N 162`, `N 180` and `N 57` each moved to COVERED-UNFIRED with one dated note "
         "citing the record as its evidence, and no note says anything in that "
         "record does not hold. Every matched word is OLDER TEXT: `N 175`'s own "
         "2026-09-21 route census ('that instrument failed to do and had its "

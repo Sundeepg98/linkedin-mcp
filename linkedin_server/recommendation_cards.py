@@ -46,10 +46,14 @@ PURE. Every function here takes the page's serialised markup
 from __future__ import annotations
 
 from collections import Counter
-from html.parser import HTMLParser
-from typing import Any, Iterable, Optional
+from typing import Any
 
 from linkedin_server import events, people_data
+from linkedin_server.markup_tree import Node as _Node
+from linkedin_server.markup_tree import classes as _classes
+from linkedin_server.markup_tree import parse as _parse
+from linkedin_server.markup_tree import text as _text
+from linkedin_server.markup_tree import walk as _walk
 
 #: The most suggestions read from one page.
 MAX_SUGGESTIONS = 25
@@ -94,88 +98,7 @@ SKIP_REASONS: tuple[str, ...] = (
     "beyond_the_cap",
 )
 
-_VOID = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
-                   "meta", "param", "source", "track", "wbr"})
-_UNDRAWN = frozenset({"script", "style", "template", "noscript"})
-
-
-class _Node:
-    __slots__ = ("tag", "attrs", "children", "parent")
-
-    def __init__(self, tag: str, attrs: dict[str, Optional[str]], parent: Optional["_Node"]):
-        self.tag = tag
-        self.attrs = attrs
-        self.children: list[Any] = []
-        self.parent = parent
-
-
-class _Tree(HTMLParser):
-    """The document as nested nodes; drawn text kept as ``str`` children."""
-
-    def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
-        self.root = _Node("#root", {}, None)
-        self._cur = self.root
-        self._undrawn = 0
-
-    def handle_starttag(self, tag, attrs):
-        node = _Node(tag, dict(attrs), self._cur)
-        self._cur.children.append(node)
-        if tag in _UNDRAWN:
-            self._undrawn += 1
-        if tag not in _VOID:
-            self._cur = node
-
-    def handle_startendtag(self, tag, attrs):
-        self._cur.children.append(_Node(tag, dict(attrs), self._cur))
-
-    def handle_endtag(self, tag):
-        walker = self._cur
-        while walker is not None and walker.tag != tag:
-            walker = walker.parent
-        if walker is None or walker.parent is None:
-            return
-        if tag in _UNDRAWN:
-            self._undrawn = max(0, self._undrawn - 1)
-        self._cur = walker.parent
-
-    def handle_data(self, data):
-        if not self._undrawn and data.strip():
-            self._cur.children.append(data)
-
-
-def _parse(markup: Any) -> _Node:
-    tree = _Tree()
-    try:
-        tree.feed(markup if isinstance(markup, str) else "")
-        tree.close()
-    except Exception:  # noqa: BLE001 - a document that will not parse reads as empty
-        return _Node("#root", {}, None)
-    return tree.root
-
-
-def _walk(node: _Node) -> Iterable[_Node]:
-    stack = [node]
-    while stack:
-        current = stack.pop()
-        yield current
-        stack.extend(child for child in reversed(current.children) if isinstance(child, _Node))
-
-
-def _classes(node: _Node) -> list[str]:
-    return str(node.attrs.get("class") or "").split()
-
-
-def _text(node: _Node) -> str:
-    out: list[str] = []
-    stack: list[Any] = [node]
-    while stack:
-        current = stack.pop()
-        if isinstance(current, str):
-            out.append(current)
-        else:
-            stack.extend(reversed(current.children))
-    return " ".join(" ".join(out).split())
+# The one parser the pure readers share (lane build32): ``markup_tree``.
 
 
 def suggested_groups(markup: Any) -> dict[str, Any]:

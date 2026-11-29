@@ -1406,7 +1406,8 @@ PINNED = {
     #: 289 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 288).
     #: 290 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 289).
     #: 292 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 290).
-    "adjudicated": 292,
+    #: 293 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 292).
+    "adjudicated": 293,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1570,7 +1571,8 @@ PINNED = {
     #: 211 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 210).
     #: 212 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 211).
     #: 214 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 212).
-    "delivered_broad": 214,
+    #: 215 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 214).
+    "delivered_broad": 215,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1763,7 +1765,8 @@ PINNED = {
     #: 496 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 497).
     #: 495 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 496).
     #: 493 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 495).
-    "gap": 493,
+    #: 492 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 493).
+    "gap": 492,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1942,7 +1945,8 @@ PINNED = {
     #: 114 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 113).
     #: 115 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 114).
     #: 117 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 115).
-    "unfired": 117,
+    #: 118 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 117).
+    "unfired": 118,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2017,7 +2021,8 @@ PINNED = {
     #: 58 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 59).
     #: 57 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 58).
     #: 55 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 57).
-    "gap_read": 55,
+    #: 54 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 55).
+    "gap_read": 54,
     #: 151, not the 152 published by `_audit/2026-09-21-the-write-ceiling.md`.
     #: That document scoped itself to `profile.md`, `network.md` and
     #: `messaging-and-content.md`; measured at HEAD those three carry W 151 and
@@ -2285,7 +2290,8 @@ PINNED = {
     #: 40 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 41).
     #: 39 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 40).
     #: 37 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 39).
-    "b3_admitted": 37,
+    #: 36 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 37).
+    "b3_admitted": 36,
     #: 38 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 40 ON LANE L5'S ORDER OF 2026-09-28 12:32, MEASURED: `N 30`, `N 31`, `N 65`
@@ -2654,7 +2660,8 @@ PINNED = {
     #: 84 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 83).
     #: 85 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 84).
     #: 87 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 85).
-    "b1_no_ruling": 87,
+    #: 88 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 87).
+    "b1_no_ruling": 88,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -3329,6 +3336,12 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: never fired. Reads: NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES returns the
         #: titles at runtime, and no ruling holds them.
         "N 162", "N 180",
+        #: `N 57` entered on lane build32 (2026-11-29): which newsletters are on his
+        #: list, each a title and the root of its drawn link (`linkedin_newsletter_titles`),
+        #: over the tracked copy of the 2026-09-20 raw; never fired. A read:
+        #: NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES returns the titles at runtime, and
+        #: no ruling holds it.
+        "N 57",
     ),
 }
 

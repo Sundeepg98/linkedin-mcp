@@ -176,6 +176,11 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     "linkedin_my_profile": ("details", "include_skills"),
     "linkedin_new_messages": (),
     "linkedin_newsletter_subscriptions": (),
+    # 2026-11-29, lane build32: census N 57, BANKED IN THE SAME COMMIT
+    # (GAP -> COVERED-UNFIRED) -- which newsletters he subscribes to, a title
+    # and a drawn link each, over the 2026-09-20 capture of the list
+    # (NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES).
+    "linkedin_newsletter_titles": (),
     "linkedin_notifications": ("limit",),
     "linkedin_notify_cost_precondition": (),
     "linkedin_open_messaging": ("allow_unread", "include_names", "message_filter"),
@@ -957,7 +962,12 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE SAME COMMIT:
 #: `N 162` and `N 180` GAP -> COVERED-UNFIRED, built and never fired. See
 #: `_audit/2026-11-29-build32.md`.
-PINNED_TOOL_COUNT = 124
+#: **125 TOOLS AND 181 PARAMETERS, LATER ON LANE BUILD32 (2026-11-29)** -- one
+#: READ that takes no parameter, `linkedin_newsletter_titles()`, which
+#: newsletters he subscribes to, counted off `mcp.list_tools()`, never summed.
+#: THE CENSUS DECISION, IN THE SAME COMMIT: `N 57` GAP -> COVERED-UNFIRED,
+#: built and never fired.
+PINNED_TOOL_COUNT = 125
 PINNED_PARAMETER_COUNT = 181
 
 

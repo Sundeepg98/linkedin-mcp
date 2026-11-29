@@ -9,6 +9,7 @@ PAGE, and the source is never written anywhere.
 
     python scripts/_build_rc_skeletons.py groups_root --source <session 15's keyed skeleton of /groups/>
     python scripts/_build_rc_skeletons.py events_home --source <the 2026-09-20 raw capture of /events/>
+    python scripts/_build_rc_skeletons.py newsletter_subscriptions --source <the 2026-09-20 raw of the list>
 
 The sources are gitignored -- raw captures and the live lane's keyed
 skeletons never ship -- so their paths are ARGUMENTS and no workspace path is
@@ -18,7 +19,7 @@ it read.
 IT CHECKS ITS OWN OUTPUT BEFORE WRITING (:func:`verify`), as a positive
 alphabet: every text node must be ``x`` or a furniture word, every attribute
 value an href's path words and ``x``, and no keyed shape may remain. An
-unlisted value cannot pass. ``tests/test_rc_skeletons.py`` shows it refusing
+unlisted value cannot pass. ``tests/test_suggested_groups.py`` shows it refusing
 planted values.
 """
 from __future__ import annotations
@@ -37,17 +38,30 @@ import _probe_live_lane_session_2 as s2  # noqa: E402  the live harness's own re
 
 OUT_DIR = ROOT / "tests" / "fixtures" / "rc"
 
-#: name -> (the kind of source, its provenance as written into the copy).
-SPEC: dict[str, tuple[str, str]] = {
+#: name -> (the kind of source, its provenance as written into the copy, and
+#: any of LinkedIn's own path words the copy keeps beyond the harness's).
+SPEC: dict[str, tuple[str, str, frozenset[str]]] = {
     "groups_root": (
         "keyed",
         "session 15, load 10 (capture queue C-GROUPS-ROOT-1, 2026-11-29): the live lane's keyed "
         "skeleton of the Groups page, served exact, nothing pressed",
+        frozenset(),
     ),
     "events_home": (
         "raw",
         "the 2026-09-20 raw capture of the events home (the capture inventory's events raw), "
         "reduced here by the live harness's skeleton_of under a key generated and discarded",
+        frozenset(),
+    ),
+    # Lane build32, census N 57. ``newsletters`` is LinkedIn's own product word
+    # in a newsletter's address, not anybody's: kept so a reader keyed on it can
+    # be tested; the slug after it is still ``x``.
+    "newsletter_subscriptions": (
+        "raw",
+        "the 2026-09-20 raw capture of his newsletter subscriptions list (the capture inventory's "
+        "newsletters raw), reduced here by the live harness's skeleton_of under a key generated "
+        "and discarded",
+        frozenset({"newsletters"}),
     ),
 }
 
@@ -55,13 +69,22 @@ _KEYED = re.compile(r"\{L\d{1,7}D\d{1,7}n\d{1,7}:[0-9a-f]{8}\}")
 _ID_TOKEN = re.compile(r"^k[0-9a-f]{8}$")
 
 
-def reduce(kind: str, source: str) -> str:
-    """The tracked copy of one source. PURE but for the discarded key."""
-    if kind == "keyed":
-        return s2.tracked_copy(source)
-    if kind == "raw":
-        return s2.tracked_copy(s2.skeleton_of(source, os.urandom(32)))
-    raise ValueError("unknown source kind")
+def reduce(kind: str, source: str, path_words: frozenset[str] = frozenset()) -> str:
+    """The tracked copy of one source. PURE but for the discarded key.
+
+    ``path_words`` join the harness's own for this one reduction and are
+    restored after it, so no other caller of the harness ever sees them.
+    """
+    saved = s2.PATH_WORDS
+    s2.PATH_WORDS = saved | path_words
+    try:
+        if kind == "keyed":
+            return s2.tracked_copy(source)
+        if kind == "raw":
+            return s2.tracked_copy(s2.skeleton_of(source, os.urandom(32)))
+        raise ValueError("unknown source kind")
+    finally:
+        s2.PATH_WORDS = saved
 
 
 class _Values(HTMLParser):
@@ -81,7 +104,7 @@ class _Values(HTMLParser):
             self.texts.append(text)
 
 
-def verify(copy: str) -> list[str]:
+def verify(copy: str, path_words: frozenset[str] = frozenset()) -> list[str]:
     """Every way ``copy`` holds a value the reduction should not have left.
 
     A text must be ``x`` or a furniture word. An attribute value must be a
@@ -116,7 +139,7 @@ def verify(copy: str) -> list[str]:
         if name in s2.ADDRESS_ATTRIBUTES:
             base = value.split("?")[0].split("#")[0]
             segments = [seg for seg in base.split("/") if seg]
-            if all(seg in s2.PATH_WORDS or seg == "x" for seg in segments):
+            if all(seg in s2.PATH_WORDS or seg in path_words or seg == "x" for seg in segments):
                 continue
         problems.append("an attribute value outside the alphabet: " + name)
     return problems
@@ -132,9 +155,9 @@ def provenance(name: str) -> str:
 
 
 def build(name: str, source: str) -> str:
-    kind = SPEC[name][0]
-    copy = reduce(kind, source)
-    problems = verify(copy)
+    kind, _provenance, path_words = SPEC[name]
+    copy = reduce(kind, source, path_words)
+    problems = verify(copy, path_words)
     if problems:
         raise SystemExit("refused: " + "; ".join(sorted(set(problems))))
     head, sep, rest = copy.partition("\n")

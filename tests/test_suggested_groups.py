@@ -191,7 +191,7 @@ def test_the_committed_copies_pass_the_builders_alphabet():
     builder = _builder()
     for name in builder.SPEC:
         copy = (REPO / "tests" / "fixtures" / "rc" / (name + ".html")).read_text(encoding="ascii")
-        assert builder.verify(copy) == [], name
+        assert builder.verify(copy, builder.SPEC[name][2]) == [], name
 
 
 @pytest.mark.parametrize(

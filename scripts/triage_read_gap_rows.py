@@ -263,9 +263,9 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER for N 175), with the evidence
     # in each cell and _audit/2026-11-29-rejudge29.md section 2. Not RETURNED:
     # that class is lane R's, and its marker says so.
-    "N 57": ("BUILDABLE", "", "a title-returning read of the admitted "
-                             "subscriptions list; its synthetic build moves no row "
-                             "until a real capture backs it"),
+    # `N 57` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
+    # on linkedin_newsletter_titles, over the tracked copy of the 2026-09-20
+    # raw its cell names, so its line goes, as a line whose row left GAP must.
     # `N 162` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
     # on linkedin_suggested_groups, over the tracked copy of session 15's
     # capture, so its line goes, as a line whose row left GAP must.

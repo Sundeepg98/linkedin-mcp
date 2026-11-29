@@ -14342,11 +14342,12 @@ record is `_audit/2026-11-29-build32.md`.
 | `tests/test_ai_search_suggested_filters.py` (12), holding `job_search_route._suggested_filters` and the search's `suggested_filters` on `tests/fixtures/ai_search/jobs_search_ai.html` | 12 failed on the base; then 7 of 7 mutants caught by a FAILED test (scratch `mutants_j16.py`): the dropdown exclusion, the label cross-check, `Under 10 applicants` off the fixed list, the bar scoping, `applied`, the two copies read as two, the trim |
 | `tests/test_group_page_member_view.py` (42), holding `group_page.member_view_links` and the `member_view` branch over the three tracked group captures, the id planted | 40 failed on the base; then 7 of 7 mutants caught by a FAILED test (scratch `mutants_n175.py`): containment for whole segments, the digit check, the leading-slash rule, the query kept, the branch off, the link withheld, the tool passing 0. The full matrix's py3.10 cell found a stdlib function imported by name in the module (record section 4.6); the reader now uses no URL parser |
 | `tests/test_suggested_groups.py` (26) and `tests/test_recommended_events.py` (18), holding `recommendation_cards` and its two tools on `tests/fixtures/rc/` | each reader removed fails its file; 13 of 13 mutants caught by a FAILED test (scratch `mutants_recs.py`), after two tests were added for the two that first SURVIVED (a section's scoping, the events one-title rule) |
-| `scripts/_build_rc_skeletons.py`, writing the tracked copies through `skeleton_of` and `tracked_copy` | its `verify` refuses four planted values (a name in a text, a slug in a link, a keyed shape, an unlisted attribute) and passes both committed copies (`test_suggested_groups.py`) |
+| `tests/test_newsletter_titles.py` (23), holding `newsletters.subscription_titles`, `people_data.NewsletterResult` and `linkedin_newsletter_titles` on `tests/fixtures/rc/newsletter_subscriptions.html` | the reader removed fails its file; 9 of 9 mutants caught by a FAILED test (scratch `mutants_n57.py`): the admitted shape, the no-paragraph skip, the cap, the heading control, the record's root, the record's text fields, the tool's two badge refusals |
+| `scripts/_build_rc_skeletons.py`, writing the tracked copies through `skeleton_of` and `tracked_copy`, a copy's own path words kept for that reduction alone | its `verify` refuses four planted values (a name in a text, a slug in a link, a keyed shape, an unlisted attribute) and passes all three committed copies (`test_suggested_groups.py`) |
 
 ### 133.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/build32/`, gitignored): `probe_shapes.py`,
-`probe_filters.py` and `probe_tree.py` (structure and keyed-shape readings; no word printed), the three
+`probe_filters.py` and `probe_tree.py` (structure and keyed-shape readings; no word printed), the four
 mutant runners above (each restoring its target byte for byte), and the banking helpers `bank32_lib.py`,
-`bank32_j16.py`, `bank32_n175.py`, `bank32_recs.py` and `pins32.py`.
+`bank32_j16.py`, `bank32_n175.py`, `bank32_recs.py`, `bank32_n57.py` and `pins32.py`.

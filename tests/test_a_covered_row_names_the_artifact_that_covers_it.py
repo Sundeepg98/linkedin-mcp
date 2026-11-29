@@ -968,6 +968,9 @@ _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         "recommendation_cards.suggested_groups", (("network.md", "162"),)),
     "linkedin_recommended_events": (
         "recommendation_cards.recommended_events", (("network.md", "180"),)),
+    # ``N 57``: which newsletters he subscribes to.
+    "linkedin_newsletter_titles": (
+        "newsletters.subscription_titles", (("network.md", "57"),)),
 }
 
 

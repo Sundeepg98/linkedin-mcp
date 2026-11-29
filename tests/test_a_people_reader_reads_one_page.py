@@ -182,7 +182,7 @@ PACKAGE = ROOT / "linkedin_server"
 #: :data:`PREVIEW_BUILDERS`.
 RECORD_CLASSES = frozenset(
     {"Person", "Group", "Event", "Post", "Organisation", "OrganisationProse", "Category",
-     "OrganisationResult", "GeneratedText"}
+     "OrganisationResult", "GeneratedText", "NewsletterResult"}
 )
 
 

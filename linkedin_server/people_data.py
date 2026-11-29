@@ -149,6 +149,11 @@ _ORGANISATION_PATH = re.compile(r"/company/([0-9]{1,25})(?:/|$)")
 #: underscores. No dot and no percent, so neither a literal nor an encoded
 #: traversal can be one; a member address is never one.
 _DRAWN_ORGANISATION_PATH = re.compile(r"/company/([A-Za-z0-9][A-Za-z0-9_-]{0,149})(?:/|$)")
+#: A newsletter's DRAWN address (lane build32, census ``N 57``): the slug and
+#: its nineteen-digit id, exactly the shape the read boundary admits for one
+#: newsletter's own page (NAME-BEARING-ADDRESS-REDACTION-SCOPE); a sub-page, a
+#: query and a fragment are dropped.
+_DRAWN_NEWSLETTER_PATH = re.compile(r"/newsletters/([a-z0-9][a-z0-9-]{0,99}-[0-9]{19})(?:/|$)")
 _LINKEDIN_HOSTS = ("linkedin.com", "www.linkedin.com")
 
 
@@ -281,6 +286,25 @@ def canonical_drawn_organisation_link(value: Any) -> Optional[str]:
     path = _linkedin_path(value)
     found = _DRAWN_ORGANISATION_PATH.match(path or "")
     return f"https://www.linkedin.com/company/{found.group(1)}/" if found else None
+
+
+def canonical_drawn_newsletter_link(value: Any) -> Optional[str]:
+    """``https://www.linkedin.com/newsletters/<slug>-<id>/``, the ROOT of the
+    link LinkedIn drew for one newsletter on his subscriptions list, or ``None``.
+
+    NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES (the orchestrator, 2026-11-28)
+    returns each newsletter's title "with its drawn link" at runtime, the link
+    coupled to ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK. The slug is the
+    newsletter's own words and routinely its author's name, so it is UNTRUSTED
+    THIRD-PARTY TEXT: returned at runtime inside a :class:`NewsletterResult`
+    and never assembled, stored, logged or navigated by this package
+    (NAME-BEARING-ADDRESS-REDACTION-SCOPE keeps it out of every tracked or
+    printed record). A sub-page, a query and a fragment are dropped; any shape
+    but the boundary's own -- the slug and its nineteen-digit id -- is ``None``.
+    """
+    path = _linkedin_path(value)
+    found = _DRAWN_NEWSLETTER_PATH.match(path or "")
+    return f"https://www.linkedin.com/newsletters/{found.group(1)}/" if found else None
 
 
 def canonical_post_link(value: Any) -> Optional[str]:
@@ -516,6 +540,46 @@ class OrganisationResult:
     def envelope(self) -> dict[str, Any]:
         return {
             "organisation": self.name, "drawn_link": self.drawn_link,
+            UNTRUSTED_KEY: UNTRUSTED_NOTE,
+        }
+
+
+@dataclass(frozen=True, slots=True)
+class NewsletterResult:
+    """One newsletter on his SUBSCRIPTIONS LIST: its title and the link drawn for it.
+
+    DECLARED 2026-11-29 (lane build32, census ``N 57``) on
+    NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES: "newsletter ... titles, with
+    their drawn links, return at runtime under PEOPLE-DATA-MITIGATIONS and are
+    never stored". A record of its OWN SHAPE, as :class:`OrganisationResult`
+    is: ``newsletter`` and ``drawn_link`` are a key set no other record
+    carries, so no other reader can hand back a newsletter's slug link in
+    another record's shape. Both fields are the page's words: ``title``
+    sanitised and capped at the title's room, ``drawn_link``
+    :func:`canonical_drawn_newsletter_link`'s root.
+    """
+
+    title: str
+    drawn_link: str
+
+    def __post_init__(self) -> None:
+        _require(isinstance(self.title, str) and self.title != "", "a newsletter has a title")
+        _require(self.title == sanitise(self.title, cap=CAPS["title"]), "title is not sanitised")
+        _require(
+            isinstance(self.drawn_link, str)
+            and canonical_drawn_newsletter_link(self.drawn_link) == self.drawn_link,
+            "drawn_link is not a canonical drawn newsletter link",
+        )
+
+    @classmethod
+    def from_page(cls, *, title: Any, href: Any) -> Optional["NewsletterResult"]:
+        clean = sanitise(title, cap=CAPS["title"])
+        link = canonical_drawn_newsletter_link(href)
+        return cls(title=clean, drawn_link=link) if clean and link else None
+
+    def envelope(self) -> dict[str, Any]:
+        return {
+            "newsletter": self.title, "drawn_link": self.drawn_link,
             UNTRUSTED_KEY: UNTRUSTED_NOTE,
         }
 
@@ -906,6 +970,10 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
         # 2026-11-29 (lane build32, census N 180): his events home, one load,
         # each event LinkedIn recommends an Event record, by its section.
         "linkedin_recommended_events",
+        # 2026-11-29 (lane build32, census N 57): which newsletters he
+        # subscribes to, each a NewsletterResult -- its title and the root of
+        # the link LinkedIn drew for it.
+        "linkedin_newsletter_titles",
     }
 )
 
@@ -916,7 +984,7 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
 RECORD_TYPES = (
     Person, Group, Event, Post,
     Organisation, OrganisationProse, Category, OrganisationResult,
-    GeneratedText,
+    GeneratedText, NewsletterResult,
 )
 PERSON_SHAPE = frozenset({"name", "headline", "link", "degree", UNTRUSTED_KEY})
 TITLE_SHAPE = frozenset({"title", "link", UNTRUSTED_KEY})
@@ -925,6 +993,9 @@ ORGANISATION_SHAPE = frozenset({"organisation", "link", UNTRUSTED_KEY})
 #: A companies-search result's key set: ``drawn_link``, a key no other record
 #: carries, so its slug link is never read as an organisation's numeric one.
 SEARCH_ORGANISATION_SHAPE = frozenset({"organisation", "drawn_link", UNTRUSTED_KEY})
+#: A subscribed newsletter's key set (lane build32): ``newsletter`` and
+#: ``drawn_link``, a pair no other record carries.
+NEWSLETTER_SHAPE = frozenset({"newsletter", "drawn_link", UNTRUSTED_KEY})
 #: A post's envelope: its ``author`` is a whole PERSON_SHAPE envelope, so the
 #: author's words are a person record's, and the post's own are ``text``.
 POST_SHAPE = frozenset({"author", "link", "text", UNTRUSTED_KEY})
@@ -947,6 +1018,8 @@ TEXT_FIELDS: dict[frozenset[str], frozenset[str]] = {
     # BOTH fields: the drawn link's segment is the page's own word too, which
     # the ruling returns as untrusted third-party text.
     SEARCH_ORGANISATION_SHAPE: frozenset({"organisation", "drawn_link"}),
+    # BOTH fields, for the same reason: the slug is the newsletter's own words.
+    NEWSLETTER_SHAPE: frozenset({"newsletter", "drawn_link"}),
     PROSE_SHAPE: frozenset({"text"}),
     CATEGORY_SHAPE: frozenset({"label"}),
     GENERATED_SHAPE: frozenset({"text"}),
@@ -992,6 +1065,8 @@ def as_record(value: Any) -> Optional[Any]:
             return Organisation(name=value["organisation"], link=value["link"])
         if keys == SEARCH_ORGANISATION_SHAPE:
             return OrganisationResult(name=value["organisation"], drawn_link=value["drawn_link"])
+        if keys == NEWSLETTER_SHAPE:
+            return NewsletterResult(title=value["newsletter"], drawn_link=value["drawn_link"])
         if keys == PROSE_SHAPE:
             return OrganisationProse(
                 text=value["text"], truncated=value["truncated"],
@@ -1022,6 +1097,8 @@ def text_fields(value: Any) -> frozenset[str]:
         return TEXT_FIELDS[ORGANISATION_SHAPE]
     if isinstance(record, OrganisationResult):
         return TEXT_FIELDS[SEARCH_ORGANISATION_SHAPE]
+    if isinstance(record, NewsletterResult):
+        return TEXT_FIELDS[NEWSLETTER_SHAPE]
     if isinstance(record, OrganisationProse):
         return TEXT_FIELDS[PROSE_SHAPE]
     if isinstance(record, Category):

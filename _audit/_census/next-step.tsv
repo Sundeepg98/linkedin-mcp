@@ -228,7 +228,6 @@ N 50b	N	W	R1	TARGET:a school Page he names	NAMED	_audit/_census/network.md::no s
 N 51	N	W	R3	CAPTURE:feed-item-permalink-menu	MEASURED	_audit/2026-11-27-msg7.md::class B are author-directed ; tests/fixtures/live12/permalink_page_post_menu-open.html ; RULING:HIS-OWN-CURATION-NOT-OUTWARD
 N 55	N	W	R3	CAPTURE:admit-newsletters-id	NAMED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/newsletters/1234567890/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 N 56	N	W	R3	CAPTURE:admit-newsletters-id	INFERRED	_audit/2026-10-10-lane-b2-network-build.md::The list draws no control to press
-N 57	N	R	-	BUILD:tests/fixtures/synthetic/newsletter_subscriptions.html	MEASURED	tests/fixtures/synthetic/newsletter_subscriptions.html ; RULING:NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
 N 58	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 59	N	W	R1	ADMIT:https://www.linkedin.com/feed/hashtag/placeholder/	MEASURED	_audit/2026-11-27-msg7.md::A HASHTAG'S RESULTS DRAW NO FOLLOW CONTROL AND NO HASHTAG FEED ; tests/fixtures/live12/search_content.html ; RULING:READ-PAST-AN-ACT-SUBSTRING
 N 60	N	W	R1	ADMIT:https://www.linkedin.com/feed/hashtag/placeholder/	MEASURED	_audit/2026-11-27-msg7.md::A HASHTAG'S RESULTS DRAW NO FOLLOW CONTROL AND NO HASHTAG FEED ; N 59
