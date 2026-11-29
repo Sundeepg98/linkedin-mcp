@@ -1759,7 +1759,19 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # b7ef8ab795d32162, minus build-net2's two to build-msg2's
     # eafe00fa647db768, and minus all six to the base c51296e034af63eb.
     # No refusal moved; every other pinned digest is untouched by the merge.
-    "SANCTIONED_MUTATIONS": "a6f158bd7b033419",
+    # RE-FROZEN 2026-11-28 (lane build28, census J 72 / P M4): ONE digest
+    # moved, SANCTIONED_MUTATIONS a6f158bd7b033419 -> 627b696518ff64e1,
+    # 22 -> 24 -- resume_files._press's click (the named card's options
+    # trigger, then its one Download item) and its one Escape, a READ declared
+    # on RESUME-MENU-DOWNLOAD-SANCTIONED (the orchestrator, 2026-11-28) and
+    # D4-NO-OWN-BROWSER-CONTEXT, with its argument beside the entries in
+    # readonly.py; the ruling's citation there is a comment, which moves no
+    # digest (ast_digest reads values and function bodies). ATTRIBUTION, with
+    # this file's ast_digest: readonly.py minus exactly those two entry lines
+    # hashes to a6f158bd7b033419 on this key and to the pin on every other.
+    # Control: dropping scheduled_posts' entry instead lands on
+    # a5f2ca68ca373dcc. A PERMISSION was declared; no refusal moved.
+    "SANCTIONED_MUTATIONS": "627b696518ff64e1",
     # PINNED FROM 2026-09-24, lane G's merge of master: the replacement scan's
     # four tables (unchanged since lane G built them; pinned late, see PINNED)
     # and the scanner's sanctioned list, born with ONE entry -- the live
@@ -2120,7 +2132,41 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # on the merged readonly.py. ATTRIBUTION: the merged list minus net7's
     # two entries hashes to 18413e5f8838d54c (merge 4's value above), and
     # minus the other lanes' six to net7's edacedfed37feca9.
-    "_ALLOWED_URL_PATTERNS": "311b43fe823f84e5",
+    #
+    # 311b43fe823f84e5 until lane admit29's first admission (2026-11-29): one
+    # anchored line, his Visibility category page,
+    # /mypreferences/d/categories/profile-visibility/, a named settings page
+    # in its own commit, paired with one exemption below. ATTRIBUTION, with
+    # this file's ast_digest: readonly.py at the lane's previous commit hashes
+    # to the prior pins on every key, and only this key and the
+    # pattern-exemption key moved (16 of 18 byte-identical; 110 entries).
+    # a8e1289970b6a175 until its second (2026-11-29): one anchored line, the
+    # first ads setting page of P P10, /mypreferences/m/settings/ads-connections/,
+    # paired with one exemption below; the same attribution (111 entries).
+    # ce62e03eb1b5db07 until lane admit29's next admission (2026-11-29): one anchored line, P P11's first ads
+    # setting page, /mypreferences/m/settings/ads-inferred-location/, paired with one
+    # exemption below; the same attribution (112 entries).
+    # 39b86eaba0598dbe until lane admit29's next admission (2026-11-29): one anchored line, P P12's first ads
+    # setting page, /mypreferences/m/settings/ads-beyond-linkedin/, paired with one
+    # exemption below; the same attribution (113 entries).
+    # 5b62d072f84e0a29 until lane admit29's next admission (2026-11-29): one anchored line, P P13's first ads
+    # setting page, /mypreferences/m/settings/ads-personalization/, paired with one
+    # exemption below; the same attribution (114 entries).
+    # 69e70b3451bb62ff until lane admit29's next admission (2026-11-29): one anchored line, P P14's first ads
+    # setting page, /mypreferences/m/settings/ads-by-age/, paired with one
+    # exemption below; the same attribution (115 entries).
+    # b24262046d276687 until lane admit29's seventh admission (2026-11-29): one
+    # anchored line, his data-and-activity page,
+    # /mypreferences/m/manage-data-and-activity/, allowlist silence alone and
+    # no exemption, so ONLY this key moved (17 of 18 byte-identical; HEAD
+    # hashing to the prior pins on every key; 116 entries).
+    # d9e83ac57d68f8ba until lane admit29's eighth admission (2026-11-29): one
+    # anchored line, his purchase history,
+    # /manage/purchases-payments/purchases/, on P-N22-SPLITS, allowlist
+    # silence alone and no exemption, so ONLY this key moved (17 of 18
+    # byte-identical; HEAD hashing to the prior pins on every key; 117
+    # entries).
+    "_ALLOWED_URL_PATTERNS": "c91b0d8c81fd1885",
     "_FORBIDDEN_SUBSTRING_EXEMPTIONS": "43e2bf7f3db0dbed",
     # 419e64a3cd92ec7e until the same REVIEW: commit: a third entry, excusing
     # exactly {"/follow"} for exactly the anchored follower-list address.
@@ -2163,7 +2209,27 @@ READONLY_AST_AT_LAST_REFREEZE = {
     # {"invitation"} beside the base's 17. ATTRIBUTION: minus net7's entry it
     # hashes to settings7's 59a59624d142d203, minus settings7's to net7's
     # 5cd3168ae01326f1; the forbidden tuple is unchanged at 33.
-    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "3fdfb5719f05d4b5",
+    # 3fdfb5719f05d4b5 until lane admit29's first admission (2026-11-29): one
+    # more (20 entries), excusing exactly {"/mypreferences/d/categories/",
+    # "visibility"} -- the two substrings the address trips, measured -- for
+    # exactly his Visibility category page; the forbidden tuple is unchanged
+    # at 33.
+    # fe3c2a76bca58c69 until its second (2026-11-29): one more (21 entries),
+    # excusing exactly {"/settings/", "settings"} for exactly P P10's first ads
+    # setting page, /mypreferences/m/settings/ads-connections/.
+    # dc6e4dc6c0066fe8 until lane admit29's next admission (2026-11-29): one more (22 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P11's first ads setting
+    # page, /mypreferences/m/settings/ads-inferred-location/.
+    # f7d03152ffc33c71 until lane admit29's next admission (2026-11-29): one more (23 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P12's first ads setting
+    # page, /mypreferences/m/settings/ads-beyond-linkedin/.
+    # 7b84ee317535e6e2 until lane admit29's next admission (2026-11-29): one more (24 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P13's first ads setting
+    # page, /mypreferences/m/settings/ads-personalization/.
+    # 1c94a7c54f97ed01 until lane admit29's next admission (2026-11-29): one more (25 entries), excusing
+    # exactly {"/settings/", "settings"} for exactly P P14's first ads setting
+    # page, /mypreferences/m/settings/ads-by-age/.
+    "_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS": "7ffd78873c583479",
     "_FORBIDDEN_URL_SUBSTRINGS": "b0291a66ec9bd51e",
     # 23aece1483afdee9 until 2026-09-19. See the re-freeze note above: eleven
     # detector classes added, zero removed, and the direction is pinned by

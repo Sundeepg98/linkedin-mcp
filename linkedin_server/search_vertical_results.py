@@ -1,4 +1,9 @@
-"""Read the GROUPS and the EVENTS a groups or events search results page draws, as records.
+"""Read the GROUPS, the EVENTS and the COMPANIES a vertical search results page draws, as records.
+
+The COMPANIES reader (lane build30, 2026-11-29, census ``N 104``) is the
+section of the same name at the end of this module, with its own ruling,
+capture and record type; everything below until then is the groups and
+events readers' account.
 
 ## WHAT DECIDED IT
 
@@ -245,12 +250,14 @@ async def _read_cards(
     failed: dict[str, int],
     read_card: Callable[[Any], Awaitable[Any]],
     reasons: tuple[str, ...],
+    key: Callable[[Any], str] = lambda record: record.link,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """The records the cards hold, and the counts of what was not read.
 
     Takes the cards ALREADY RESOLVED to handles, and the failures met
     resolving them. Never raises: each card's failure is counted by its
-    exception's TYPE NAME."""
+    exception's TYPE NAME. ``key`` names the record's link, by which a
+    result is returned once."""
     skipped = {reason: 0 for reason in reasons}
     records: list[dict[str, Any]] = []
     returned: set[str] = set()
@@ -265,10 +272,10 @@ async def _read_cards(
         if isinstance(verdict, str):
             skipped[verdict] += 1
             continue
-        if verdict.link in returned:
+        if key(verdict) in returned:
             skipped["already_returned"] += 1
             continue
-        returned.add(verdict.link)
+        returned.add(key(verdict))
         records.append(verdict.envelope())
     denominators = {
         "result_cards_seen": len(cards),
@@ -319,3 +326,159 @@ async def read_event_results(page: Any) -> dict[str, Any]:
         cards, failed, _read_event_card, EVENT_SKIP_REASONS
     )
     return {"events": events, "events_denominators": denominators}
+
+
+# ---------------------------------------------------------------------------
+# COMPANIES (lane build30, 2026-11-29, census N 104)
+# ---------------------------------------------------------------------------
+#
+# WHAT DECIDED IT. ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (the orchestrator,
+# 2026-11-28), which amends ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for search
+# results only: each result returns at runtime the organisation's name and the
+# /company/<segment>/ link LinkedIn drew, in a declared organisation record
+# (people_data.OrganisationResult), as untrusted third-party text --
+# sanitised, canonicalised to the Page root, never assembled, stored, logged
+# or navigated, a member address refused. Every other organisation record
+# keeps the numeric-only link.
+#
+# THE CAPTURE. The live lane's session 2 (2026-09-28) loaded one companies
+# search; its tracked copy is tests/fixtures/live2/n104.html (every text one
+# x, every address segment that was a value one x). Read OFFLINE, in its
+# SOURCE nesting (scripts/_build_named_profile_skeleton.py's parser, which
+# keeps a link inside a link as written), it draws TEN list items in ONE
+# list in main:
+#
+#   NINE company results, each a /company/<segment>/ link that WRAPS a block
+#   holding a second company link (the list item's aria-labelledby target)
+#   and the [role=listitem] itself, whose FIRST company link inside a
+#   paragraph is the NAME (one text node, no child element, on all nine);
+#   then two detail lines and one button (Follow), never read.
+#
+#   ONE card whose wrapping link is NOT a company link, holding two company
+#   links (a logo and a name in a span): another kind of result naming an
+#   organisation inside it. Its own link is not a company link, so it is not
+#   a company result here: it is counted, as list_items_outside_a_company_result,
+#   and never read.
+#
+# THE SAME DISCIPLINE AS THE GROUPS AND EVENTS: every card resolved ONCE to a
+# handle before any text is read; the links read AGAIN after the text; one
+# record per drawn Page link; visible only; at most MAX_RESULTS_READ cards;
+# failures counted by exception type; every skip a closed literal; nothing
+# loaded, pressed, logged or stored. The only attribute read is href.
+
+_COMPANY_HREFS = 'a[href^="/company/"], a[href^="https://www.linkedin.com/company/"]'
+_MEMBER_HREFS = 'a[href^="/in/"], a[href^="https://www.linkedin.com/in/"]'
+
+#: A COMPANY RESULT: a company link that HOLDS a list item. On the capture
+#: that selects exactly the nine results.
+COMPANY_RESULT_CARD = (
+    ':is(a[href^="/company/"], a[href^="https://www.linkedin.com/company/"])'
+    ':has([role="listitem"])'
+)
+
+#: A company's NAME LINK: the first company link inside a paragraph of the
+#: card's list item, in document order.
+COMPANY_NAME_LINK = (
+    '[role="listitem"] p a[href^="/company/"], '
+    '[role="listitem"] p a[href^="https://www.linkedin.com/company/"]'
+)
+
+#: A company link ENCLOSING a card: a card nested in another result is not one.
+COMPANY_ENCLOSING_RESULT = (
+    "xpath=ancestor::a[starts-with(@href, '/company/') "
+    "or starts-with(@href, 'https://www.linkedin.com/company/')]"
+)
+
+#: Every list item main draws, and those a company result holds: the
+#: difference is counted, so a result of another kind is never silent.
+LIST_ITEMS = 'main [role="listitem"]'
+LIST_ITEMS_IN_A_COMPANY_RESULT = (
+    'main :is(a[href^="/company/"], a[href^="https://www.linkedin.com/company/"]) '
+    '[role="listitem"]'
+)
+
+#: The closed reasons a company card is not returned, in the order they are
+#: checked.
+COMPANY_SKIP_REASONS: tuple[str, ...] = (
+    "no_company_link",
+    "inside_another_result",
+    "not_visible",
+    "member_address_in_card",
+    "no_name_link",
+    "name_is_another_organisation",
+    "name_has_nested_text",
+    "changed_while_read",
+    "no_name",
+    "already_returned",
+)
+
+
+async def _read_company_card(card: Any) -> Any:
+    """One company card: a :class:`people_data.OrganisationResult`, or the
+    COMPANY_SKIP_REASONS entry that stopped it."""
+    link = people_data.canonical_drawn_organisation_link(await card.get_attribute("href"))
+    if link is None:
+        return "no_company_link"
+    if await card.query_selector(COMPANY_ENCLOSING_RESULT) is not None:
+        return "inside_another_result"
+    if not await card.is_visible():
+        return "not_visible"
+    # A MEMBER ADDRESS IS REFUSED, the ruling's own words: a card drawing one
+    # is not read at all, so no person's link can ride an organisation record.
+    if await card.query_selector(_MEMBER_HREFS) is not None:
+        return "member_address_in_card"
+    name = await card.query_selector(COMPANY_NAME_LINK)
+    if name is None:
+        return "no_name_link"
+    if people_data.canonical_drawn_organisation_link(await name.get_attribute("href")) != link:
+        return "name_is_another_organisation"
+    if not await name.is_visible():
+        return "not_visible"
+    if await _nested_text(name):
+        return "name_has_nested_text"
+    text = await name.inner_text()
+    # BOTH LINKS AGAIN, AFTER THE TEXT READ.
+    if (
+        people_data.canonical_drawn_organisation_link(await card.get_attribute("href")) != link
+        or people_data.canonical_drawn_organisation_link(await name.get_attribute("href")) != link
+    ):
+        return "changed_while_read"
+    organisation = people_data.OrganisationResult.from_page(name=text, href=link)
+    if organisation is None:
+        return "no_name"
+    return organisation
+
+
+async def read_company_results(page: Any) -> dict[str, Any]:
+    """The organisations a companies-search results page draws, as records.
+
+    Returns ``{"organisations": [<envelope>, ...], "organisations_denominators":
+    {...}}``. Every string in ``organisations`` sits inside a
+    :class:`people_data.OrganisationResult` envelope -- the name and the Page
+    link LinkedIn drew, canonicalised to the Page root, both untrusted
+    third-party text, never opened by this package. The denominators hold
+    integers, closed literals and exception TYPE names only, on the terms of
+    :func:`read_group_results`, plus ``list_items_outside_a_company_result``:
+    the list items main draws that no company result holds. Reads the page it
+    is handed; loads nothing, presses nothing, scrolls nothing, never raises.
+    """
+    failed: dict[str, int] = {}
+    try:
+        cards = list(await page.locator(COMPANY_RESULT_CARD).element_handles())
+    except Exception as exc:  # noqa: BLE001 -- counted by TYPE, never quoted
+        failed[type(exc).__name__] = 1
+        cards = []
+    organisations, denominators = await _read_cards(
+        cards, failed, _read_company_card, COMPANY_SKIP_REASONS,
+        key=lambda record: record.drawn_link,
+    )
+    try:
+        outside = (
+            await page.locator(LIST_ITEMS).count()
+            - await page.locator(LIST_ITEMS_IN_A_COMPANY_RESULT).count()
+        )
+    except Exception as exc:  # noqa: BLE001 -- counted by TYPE, never quoted
+        failed[type(exc).__name__] = failed.get(type(exc).__name__, 0) + 1
+        outside = 0
+    denominators["list_items_outside_a_company_result"] = outside
+    return {"organisations": organisations, "organisations_denominators": denominators}

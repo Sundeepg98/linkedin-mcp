@@ -2993,6 +2993,129 @@ _ALLOWED_URL_PATTERNS: tuple[re.Pattern[str], ...] = (
     # imported-contacts manager (`/mynetwork/import-contacts/...`, never
     # drawn) stay refused. Its switches are writes the press gate refuses.
     re.compile(r"^https://www\.linkedin\.com/mynetwork/settings/manage-syncing/?$"),
+    # ======================================================================
+    # LANE ADMIT29 (2026-11-29) -- LANE ADMIT-PREP28'S ADMISSIONS, AS THE
+    # ORCHESTRATOR RULED ON ITS PLAN (2026-11-28 20:5x): named settings pages
+    # of his own, each BY NAME, in its own commit, under ONE-NAMED-SETTINGS-
+    # PAGE-AT-A-TIME as NAMED-SETTINGS-PAGES-RATIFIED reads it, with
+    # HIS-OWN-SETTINGS-NOT-OUTWARD. Record: `_audit/2026-11-29-admit29.md`;
+    # each line pinned, every sibling shown refused, in
+    # `tests/test_admit29_admissions.py` (lane admit26's harness, as lane
+    # settings7 applied it). THE SPELLINGS ARE MEASURED: each is a link a
+    # tracked words skeleton draws, counted. Each page is READ-ONLY here: its
+    # controls are writes with their own rows and specs, and the press gate
+    # refuses every one (no `press.SENSITIVITY_BASES` entry reaches it).
+    #
+    # His Visibility category page (census N 143, P O22; its capture locates
+    # 22 more rows, lane S's C-VISIBILITY), drawn in the settings category
+    # nav as 'Visibility', twice on each of three tracked words skeletons
+    # (`tests/fixtures/live12/privacy_words.html`, session 12 load 10;
+    # `tests/fixtures/live11/sessions_surface_words.html`, session 11 load 8;
+    # `tests/fixtures/synthetic/live11_ads_words.html`, session 11 load 10).
+    # THIS LINE IS HALF OF A TWO-GATE ADMISSION: the address trips
+    # "/mypreferences/d/categories/" and "visibility", measured with the
+    # shipped tuple, and the paired LANE ADMIT29 entry in
+    # `_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS` excuses exactly those two for
+    # exactly this anchored address; NEITHER HALF ALONE ADMITS ANYTHING.
+    #
+    # THE RULING BASIS, EACH SUBSTRING STATED:
+    #   * "/mypreferences/d/categories/": READ-PAST-AN-ACT-SUBSTRING. Its
+    #     recorded ground (42e90e3, 2026-08-30) is that "the category pages
+    #     carry the toggles" -- a write; reading the page presses none of
+    #     them, the reading lane A gave the advertising-data category and
+    #     lane admit26 the Data privacy category.
+    #   * "visibility": A DERIVED READING OF THE SAME RULING, STATED HERE AS
+    #     THE ORCHESTRATOR ORDERED ("state it explicitly, in the admission's
+    #     ruling basis and in the lane's record; never leave it implied").
+    #     READ-PAST-AN-ACT-SUBSTRING gives its act substrings as examples, not
+    #     a closed list. "visibility" entered the 2026-09-03 block as "a
+    #     second gate on the account's own cookie and visibility settings":
+    #     what it fences is CHANGING a visibility setting, an act, and loading
+    #     the index of those settings changes none of them. It is not a
+    #     credential, recovery, session or security surface -- the one class
+    #     the ruling never reaches -- and no operator ruling rests on it. So
+    #     the ruling reaches it, for this one page only. Every visibility
+    #     setting page, the blocked list among them, stays refused by its own
+    #     address and by the word, which keeps its full reach everywhere else
+    #     (`/mypreferences/d/profile-visibility`, its class siblings, the /m/
+    #     spelling, a query, a sub-path). Changing any of them is a write
+    #     HIS-OWN-SETTINGS-NOT-OUTWARD governs.
+    # The Sign in & security category beside it STAYS REFUSED: the ruling
+    # excludes a security surface by name, and the orchestrator declined its
+    # admission as a locator (2026-11-28). No other person is expected on the
+    # index; its first capture counts member links, and if it draws any it is
+    # people-gated, skeleton only.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/d/categories/profile-visibility/?$"),
+    # ----------------------------------------------------------------------
+    # His advertising-data setting pages, THE FIRST OF EACH ROW (census P P10
+    # to P P14), each BY NAME in its own commit; the orchestrator ruled the
+    # other eleven LATER, after these five's captures show which control the
+    # template draws (2026-11-28). Each is drawn once on session 11's capture
+    # of his Advertising data page (load 10;
+    # `tests/fixtures/synthetic/live11_ads_words.html`, the path word by keyed
+    # shape, the label reduced) as a setting link, one of the sixteen words
+    # `advertising_data.SECTION_OF` holds. EACH LINE IS HALF OF A TWO-GATE
+    # ADMISSION: the address trips "/settings/" and "settings", the
+    # 2026-09-03 second gate over the toggle-bearing settings family -- an
+    # act's ground, so READ-PAST-AN-ACT-SUBSTRING reads past it (the "Sharing
+    # profile edits" and contact-syncing precedents) -- and its paired LANE
+    # ADMIT29 entry in `_FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS` excuses
+    # exactly those two for exactly that anchored address; NEITHER HALF ALONE
+    # ADMITS ANYTHING. Every other page under /mypreferences/m/settings/, the
+    # /d/ tree's spelling, the /settings/-less spelling, a query, a sub-path
+    # and the settings root stay refused. Each setting's switch is a write
+    # (HIS-OWN-SETTINGS-NOT-OUTWARD), built only from its own capture into
+    # `settings_writer.ADMITTED_PAGES`; the press gate refuses it here.
+    #
+    # P P10, the Profile data section: `ads-connections`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-connections/?$"),
+    # P P11, the Activity and inferred data section: `ads-inferred-location`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-inferred-location/?$"),
+    # P P12, the third section: `ads-beyond-linkedin`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-beyond-linkedin/?$"),
+    # P P13, the Profile data section: `ads-personalization`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-personalization/?$"),
+    # P P14, the Activity and inferred data section: `ads-by-age`.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-by-age/?$"),
+    # ----------------------------------------------------------------------
+    # His data-and-activity page (census J 87, "Delete the expressed-interest
+    # activity record"), drawn on session 12's capture of his Data privacy
+    # category page (load 10; `tests/fixtures/live12/privacy_words.html`, its
+    # path words by keyed shape, its label not measured), beside the search
+    # history and data-download pages lane settings7 admitted the same way.
+    # It trips no forbidden substring: refused by allowlist silence alone
+    # until now (READ-PAST-AN-ACT-SUBSTRING's second clause), so no
+    # exemption. Whether the page draws the expressed-interest record is the
+    # capture's to say; deleting it is a write of the destruction class
+    # (OUTWARD-CLASSES-BUILT-BEHIND-GRANTS), a WriteSpec of its own behind
+    # the grant, and the press gate refuses every control here. The `/d/`
+    # spelling, the settings tree's, a query, a sub-path and its sensitive
+    # neighbour `/mypreferences/m/demographic-info/` stay refused.
+    re.compile(r"^https://www\.linkedin\.com/mypreferences/m/manage-data-and-activity/?$"),
+    # ----------------------------------------------------------------------
+    # His purchase history (census P N32, the payments half of P N22: renewal
+    # and billing dates, price, payment method). Ruling P-N22-SPLITS (the
+    # orchestrator, 2026-11-27): the payments half's step is "ADMIT of a
+    # static named purchases address, never the page-drawn id", with
+    # NAMED-SETTINGS-PAGES-RATIFIED. The spelling is RECORDED, not drawn on
+    # a tracked skeleton: LinkedIn's app route table
+    # (`completeness-annotations.tsv`) and P N22's cell, 'View purchase
+    # history' at this static address (captured 2026-09-23, raw,
+    # gitignored); session 12's Manage Premium account page draws only the
+    # per-purchase form. It trips no forbidden substring: allowlist silence
+    # alone (READ-PAST-AN-ACT-SUBSTRING's second clause), so no exemption.
+    # ONE exact line, both slash forms: each purchase's own page
+    # (`/purchases/<id>`), a query, a sub-path and every other payments page
+    # stay refused. THE LANDING IS UNMEASURED: LinkedIn may redirect an
+    # account with one purchase to that purchase's own page, and
+    # `BROWSER.goto` never re-checks a landing, so the capture's landing check
+    # refuses any landing but this address; a password prompt on the load is
+    # a sign-in challenge that stops the read (SIGN-IN-CHALLENGES-ARE-HIS).
+    # No purchase act is ever built (PURCHASES-STAY-MANUAL), and the press
+    # gate refuses every control here. Whether a reader may return a payment
+    # method's closed kind word is the orchestrator's call before any reader;
+    # a card's brand, digits and expiry never may.
+    re.compile(r"^https://www\.linkedin\.com/manage/purchases-payments/purchases/?$"),
 )
 
 #: Substrings that must never appear in a navigation target, checked before
@@ -3535,6 +3658,43 @@ _FORBIDDEN_SUBSTRING_PATTERN_EXEMPTIONS: tuple[
     # nothing else.
     (
         re.compile(r"^https://www\.linkedin\.com/mynetwork/settings/manage-syncing/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    # LANE ADMIT29 (2026-11-29) -- the second gate of each pair whose first
+    # gate is the matching LANE ADMIT29 line in `_ALLOWED_URL_PATTERNS`; the
+    # argument and the ruling basis are written there. Each entry excuses
+    # exactly the substrings its address trips, measured with the shipped
+    # tuple; the tuple itself is unchanged.
+    #
+    # His Visibility category page, tripping "/mypreferences/d/categories/"
+    # and "visibility" and nothing else.
+    (
+        re.compile(
+            r"^https://www\.linkedin\.com/mypreferences/d/categories/"
+            r"profile-visibility/?$"
+        ),
+        frozenset({"/mypreferences/d/categories/", "visibility"}),
+    ),
+    # His advertising-data setting pages, the first of each row, each tripping
+    # "/settings/" and "settings" and nothing else.
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-connections/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-inferred-location/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-beyond-linkedin/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-personalization/?$"),
+        frozenset({"/settings/", "settings"}),
+    ),
+    (
+        re.compile(r"^https://www\.linkedin\.com/mypreferences/m/settings/ads-by-age/?$"),
         frozenset({"/settings/", "settings"}),
     ),
 )
@@ -4550,6 +4710,44 @@ SANCTIONED_MUTATIONS: tuple[tuple[str, str, str], ...] = (
     # where a kept draft would show. ``tests/test_scheduled_posts.py`` pins
     # the module's one pressing call site and its two callers.
     ("linkedin_server/scheduled_posts.py", "_press", "click"),
+    # THE TWENTY-THIRD AND TWENTY-FOURTH, 2026-11-28 (lane build28, census
+    # J 72 / P M4): ONE STORED RESUME HE NAMES, DOWNLOADED, on the ruling
+    # RESUME-MENU-DOWNLOAD-SANCTIONED (the orchestrator, 2026-11-28 19:35,
+    # registered in _audit/2026-11-28-build28.md): "A tool or capture may open
+    # his own stored resume's card menu and press its Download item. It
+    # fetches his own file through P C8's transport (D4-NO-OWN-BROWSER-CONTEXT)
+    # and changes nothing on his account. Any sign that the item does more
+    # than download (a dialog, a share sheet, a state change) stops the act
+    # and is recorded." D4-NO-OWN-BROWSER-CONTEXT scopes the transport to his
+    # attached browser. ``resume_files._press``, the one drain point:
+    #
+    #   click   resume_files._press -- step ``open``, the ONE
+    #           ``button[aria-expanded]`` on the ONE card whose name reads
+    #           the name he gave, pressed only while it reads closed with no
+    #           item drawn and no other card's menu open; and step
+    #           ``download``, the menu's ONE item whose whole word is
+    #           ``Download``, among exactly the two words session 12 measured
+    #           (``Delete`` is never pressed);
+    #   press   resume_files._press -- step ``close``, the one Escape on that
+    #           trigger, only when the menu still reads open after the
+    #           download.
+    #
+    # WHY IT IS ARGUABLE RATHER THAN A WIDENING. It is a READ: a download asks
+    # LinkedIn for a file HE uploaded and sends nothing outward -- no member
+    # is notified, no setting moves, nothing is stored on LinkedIn. The page
+    # is admitted (NAMED-SETTINGS-PAGES-RATIFIED) and the press never extends
+    # reach (``press.check_address`` first); the target is chosen by the name
+    # the list tool returned, matched exactly, never by position; the
+    # download press runs only inside ``cdp_download.capture_download``, off
+    # unless LINKEDIN_ENABLE_CDP_DOWNLOADS turns it on; and after the
+    # download press, any sign of more than a download -- a moved address, a
+    # dialog, a new tab, a card or a switch changed -- stops the act before
+    # any further press, the closing Escape included, and is returned as the
+    # ruling's record (``signs``). ``tests/test_resume_files.py`` pins that
+    # ``_press`` is the module's only pressing site, refuses any step but its
+    # three, and stops on each sign (RESUME-MENU-DOWNLOAD-SANCTIONED).
+    ("linkedin_server/resume_files.py", "_press", "click"),
+    ("linkedin_server/resume_files.py", "_press", "press"),
 )
 
 

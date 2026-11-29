@@ -246,10 +246,17 @@ def test_the_split_is_the_one_the_lane_report_quotes():
     `N 50b`, the school half, enters GAP with an R1 line of its own (act follow,
     queued:SCHOOL-PAGE-SURFACE). The same lane's `N 3` kept its R2 line as
     `built:send_invitation`, which moves no class. 365 + 1 = 366 = 17 R1 + 33 R2
-    + 316 R3."""
+    + 316 R3.
+
+    369 ON LANE REJUDGE29 (2026-11-29), MEASURED
+    (`_audit/2026-11-29-rejudge29.md`, section 2): `P A2`, `P A4` and `P A6`
+    COVERED-CANNOT-DELIVER -> GAP on the orchestrator's
+    BLOCK-TITLE-AIMS-A-TYPED-FILL, W GAP rows again, so their three R3 lines
+    (profile-edit, queued:BLOCK-TITLE-TYPED-FILL) enter the table. 366 + 3 =
+    369 = 17 R1 + 33 R2 + 319 R3."""
     rows, _ = cwc.load()
     split = cwc.split(rows)
-    assert (split["R1"], split["R2"], split["R3"]) == (17, 33, 316)
+    assert (split["R1"], split["R2"], split["R3"]) == (17, 33, 319)
     assert split["R1:built"] + split["R1:queued"] == split["R1"]
 
 

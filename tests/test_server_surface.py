@@ -1,4 +1,19 @@
-"""The tool surface: one hundred and eleven tools, seventy-one of which do not write.
+"""The tool surface: one hundred and eighteen tools, seventy-six of which do not write.
+
+**IT READ "one hundred and seventeen tools, seventy-five of which do not write"
+UNTIL LANE BUILD30 (2026-11-29)**: one READ, ``linkedin_search_companies``
+(census ``N 104``). Measured off this branch's registry, not summed.
+
+**IT READ "one hundred and fifteen tools, seventy-five of which do not write"
+UNTIL LANE BUILD28'S TWO REFUSING WRITES (2026-11-28)**:
+``linkedin_set_resume_deleted`` and ``linkedin_set_resume_uploaded`` (census
+``P M3``, ``P M1``), sanctioned and refusing, so the non-write count holds.
+
+**IT READ "one hundred and eleven tools, seventy-one of which do not write"
+UNTIL LANE BUILD28 (2026-11-28)**: four READS -- ``linkedin_download_resume``
+(census ``J 72`` / ``P M4``) and the three Learning reads (``J 152``,
+``J 154``, ``J 156``) -- so seventy-five do not write. Measured off this
+branch's registry, not summed; the integrator re-derives it on the merged tree.
 
 **IT READ "one hundred and ten tools, seventy of which do not write" UNTIL
 INTEGRATION 7 MERGED LANE NET7 (2026-11-27)**, its one READ beside the
@@ -370,6 +385,9 @@ SANCTIONED_WRITE_TOOLS = frozenset(SANCTIONED_WRITES) & {
     "linkedin_withdraw_endorsement",
     # 2026-11-26 (lane build-jobs2): sanctioned and REFUSING (census J 19).
     "linkedin_set_recent_job_searches_cleared",
+    # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
+    "linkedin_set_resume_deleted",
+    "linkedin_set_resume_uploaded",
     # 2026-11-26 (lane build-net2, census N 15, N 16, N 10): one pending
     # invitation he names, accepted, ignored or withdrawn. Their NAMES announce
     # the write ("accept" beside "connect"; "connect"; "withdraw") and their
@@ -461,6 +479,12 @@ EXPECTED_TOOLS = {
     # presses; the groups page's Join control is never read.
     "linkedin_search_groups",
     "linkedin_search_events",
+    # THE HUNDRED-AND-EIGHTEENTH, 2026-11-29 (lane build30, census N 104,
+    # ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK): a READ of one companies
+    # search page composed from a keyword alone, its results returned as
+    # organisation records. It neither writes nor presses: the Follow
+    # control each result draws is never read.
+    "linkedin_search_companies",
     # THE EIGHTY-FOURTH, 2026-11-26 (lane readers-msg26, ruling
     # CONTENT-VERTICAL-NOT-ALL-RESULTS): a READ of one content search results
     # page composed from a keyword alone, its cards read as people_data.Post
@@ -529,6 +553,14 @@ EXPECTED_TOOLS = {
     # one READ of one admitted page with no press -- his Premium networking
     # matches, each member a people record beside a job id (census N 199).
     "linkedin_premium_matches",
+    # 2026-11-28, lane build28 (the census wave's lane B), four READS: one
+    # stored resume he names, downloaded through its own card's menu by the
+    # download transport (census J 72 / P M4), and LinkedIn Learning's home,
+    # his in-progress tab and his career goal (J 152, J 154, J 156).
+    "linkedin_download_resume",
+    "linkedin_learning_home",
+    "linkedin_learning_in_progress",
+    "linkedin_learning_career_goal",
     # THE THIRTY-EIGHTH, 2026-09-05: linkedin_events_home, a READ. No
     # write was added. It is the only tool here whose whole answer can be
     # ZERO, and its reader returns that integer only when four
@@ -875,6 +907,9 @@ EXPECTED_TOOLS = {
     "linkedin_withdraw_endorsement",
     # 2026-11-26 (lane build-jobs2): a WRITE that refuses (census J 19).
     "linkedin_set_recent_job_searches_cleared",
+    # 2026-11-28 (lane build28): two WRITES that refuse (census P M3, P M1).
+    "linkedin_set_resume_deleted",
+    "linkedin_set_resume_uploaded",
     # 2026-11-26 (lane build-jobs2): a READ -- his job alerts off LinkedIn's
     # alert manager on the jobs home (census J 37, the list half).
     "linkedin_job_alerts",
@@ -971,8 +1006,20 @@ async def tools():
     return {t.name: t for t in await mcp.list_tools()}
 
 
-async def test_the_surface_is_exactly_the_one_hundred_and_eleven_tools(tools):
-    """RENAMED AGAIN AT INTEGRATION 7 (2026-11-27), merge 5, to
+async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
+    """RENAMED AGAIN ON LANE BUILD30 (2026-11-29), to
+    ``..._one_hundred_and_eighteen_tools``: one READ, ``linkedin_search_companies``
+    (census N 104), beside the one hundred and seventeen. MEASURED off this
+    branch's registry; the name moved with the pin.
+
+    RENAMED AGAIN ON LANE BUILD28 (2026-11-28), to
+    ``..._one_hundred_and_seventeen_tools``: its two refusing writes (census
+    P M3, P M1) beside its four reads. And first to
+    ``..._one_hundred_and_fifteen_tools``: four READS (census J 72 / P M4,
+    J 152, J 154, J 156) beside the one hundred and eleven. MEASURED off this
+    branch's registry; the name moved with the pin.
+
+    RENAMED AGAIN AT INTEGRATION 7 (2026-11-27), merge 5, to
     ``..._one_hundred_and_eleven_tools``: lane net7's read (census N 199)
     beside the one hundred and ten, measured off the merged registry.
 
@@ -1642,7 +1689,13 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eleven_tools(tools):
     # linkedin_premium_matches. MEASURED off mcp.list_tools(), not summed.
     # ONE HUNDRED AND ELEVEN AT INTEGRATION 7, MERGE 5 (2026-11-27): every lane's tools, MEASURED off
     # mcp.list_tools() on the merged tree, not summed.
-    assert len(tools) == 111
+    # ONE HUNDRED AND FIFTEEN ON LANE BUILD28 (2026-11-28): four READS, so the
+    # split moves on its read side. MEASURED off mcp.list_tools(), not summed.
+    # ONE HUNDRED AND SEVENTEEN ON THE SAME LANE: two WRITES that refuse
+    # (census P M3, P M1), so the split moves on its write side.
+    # ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29): one READ, the
+    # companies search (census N 104). MEASURED off mcp.list_tools().
+    assert len(tools) == 118
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -1705,6 +1758,9 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eleven_tools(tools):
         "linkedin_withdraw_endorsement",
         # 2026-11-26 (lane build-jobs2): sanctioned and REFUSING (census J 19).
         "linkedin_set_recent_job_searches_cleared",
+        # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
+        "linkedin_set_resume_deleted",
+        "linkedin_set_resume_uploaded",
         # 2026-11-26 (lane build-net2): the three invitation answers.
         "linkedin_accept_invitation_to_connect",
         "linkedin_ignore_invitation_to_connect",
@@ -1959,8 +2015,14 @@ async def test_the_surface_is_exactly_the_one_hundred_and_eleven_tools(tools):
     # linkedin_premium_matches. MEASURED.
     # SEVENTY-ONE AND ONE HUNDRED AND ELEVEN AT INTEGRATION 7, MERGE 5 (2026-11-27): net7's read
     # beside the others in one registry, MEASURED.
-    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 71
-    assert len(tools) == 111
+    # SEVENTY-FIVE AND ONE HUNDRED AND FIFTEEN ON LANE BUILD28 (2026-11-28):
+    # its four READS, MEASURED.
+    # SEVENTY-FIVE AND ONE HUNDRED AND SEVENTEEN ON THE SAME LANE: its two
+    # refusing writes hold the non-write count. MEASURED.
+    # SEVENTY-SIX AND ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29):
+    # its one READ, the companies search. MEASURED.
+    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 76
+    assert len(tools) == 118
 
 
 def test_the_read_that_was_nearly_named_a_write():
@@ -2099,6 +2161,9 @@ async def test_the_exemption_covers_only_the_names_on_it(tools):
         "linkedin_withdraw_endorsement",
         # 2026-11-26 (lane build-jobs2): sanctioned and REFUSING (census J 19).
         "linkedin_set_recent_job_searches_cleared",
+        # 2026-11-28 (lane build28): sanctioned and REFUSING (census P M3, P M1).
+        "linkedin_set_resume_deleted",
+        "linkedin_set_resume_uploaded",
         # 2026-11-26 (lane build-net2): the three invitation answers.
         "linkedin_accept_invitation_to_connect",
         "linkedin_ignore_invitation_to_connect",
@@ -2813,9 +2878,13 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
     # refusing for want of a capture of the control it would press.
     # set_recent_job_searches_cleared JOINED 2026-11-26 (lane build-jobs2,
     # census J 19): refusing until the dialog its press opens is captured.
+    # set_resume_deleted AND set_resume_uploaded JOINED 2026-11-28 (lane
+    # build28, census P M3, P M1): refusing until what the Delete item opens,
+    # and what the page does with a file, are captured -- the delete first.
     assert set(not_performed) == {
         "set_open_to_work", "set_tracker_stage", "endorse_skill",
         "withdraw_endorsement", "set_recent_job_searches_cleared",
+        "set_resume_deleted", "set_resume_uploaded",
     }
     assert "update_setting" not in set(not_performed)
     # update_profile_field LEFT THIS FIELD ON 2026-09-02 by shipping, which is
@@ -3243,9 +3312,12 @@ async def test_the_server_instructions_name_every_write_that_ships():
     # send_message, looked at and named in the instructions.
     # AND ONE MORE 2026-11-26 (lane build-jobs2, census J 19), looked at and
     # named in the instructions beside the three.
+    # AND TWO MORE 2026-11-28 (lane build28, census P M3, P M1), looked at and
+    # named in the instructions beside the four.
     assert examined == {
         "set_tracker_stage", "endorse_skill", "withdraw_endorsement",
         "set_recent_job_searches_cleared",
+        "set_resume_deleted", "set_resume_uploaded",
     }, examined
     # AND THE CLAIM THAT NAMED THEM AS REFUSING HAD TO BE CORRECTED. It said
     # "none of them can act" of a set that is now empty, and a sentence

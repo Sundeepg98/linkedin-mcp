@@ -191,13 +191,16 @@ from __future__ import annotations
 
 import argparse
 import ast
+import functools
 import io
 import json
 import re
 import subprocess
 import sys
+import threading
 import time
 import tokenize
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -238,12 +241,6 @@ _GLOBAL_TRIGGERS = (
 #: avoid.
 _FULL_SUITE_AT_FRACTION = 0.45
 
-#: Plans at or above this many files run under xdist. Taken from the boundary
-#: gate's MEASURED threshold rather than re-guessed: xdist pays a fixed
-#: per-worker startup that loses on small plans (31.74s at ``-n 8`` against
-#: 26.10s serial on one 29-test file, 2026-09-19).
-_PARALLEL_FILE_THRESHOLD = 5
-
 #: Where the suite-size denominator is cached, with the commit it was taken at
 #: so a reader can tell whether it still means anything.
 _SUITE_SIZE_CACHE = Path(__file__).resolve().parent / "impact_gate_suite_size.json"
@@ -253,6 +250,82 @@ _SUITE_SIZE_CACHE = Path(__file__).resolve().parent / "impact_gate_suite_size.js
 #: suite run. It answers the one question no parser can: what a test reads
 #: through a directory walk, a composed name, or a child process.
 _READ_MAP_CACHE = Path(__file__).resolve().parent / "impact_gate_read_map.json"
+
+
+# --------------------------------------------------------------------------
+# Progress: the gate is never silent.
+# --------------------------------------------------------------------------
+
+#: At most this many seconds pass with no line from the gate while it works.
+#: The heartbeat checks four times as often, so the longest gap is under 10 s.
+PROGRESS_SECONDS = 8.0
+
+
+class Progress:
+    """A line at least every :data:`PROGRESS_SECONDS`, naming the phase.
+
+    WHY (lane hygiene31, 2026-11-29). On 2026-11-28 ``--plan-only`` printed
+    NOTHING in 115 s, twice, on a busy box, and the lane chose its tests by hand:
+    nobody can tell a slow gate from a hung one when both are silent. Every line
+    the gate prints while this runs goes through :meth:`say`, under one lock, so
+    a heartbeat never splits a line. The heartbeat is a daemon thread: it wakes
+    every quarter interval and, when the gate has been quiet a whole interval,
+    prints the phase it is in, what it is doing in that phase, and the seconds
+    since the start.
+    """
+
+    def __init__(self, interval: float | None = None, stream=None) -> None:
+        # Read at construction, not bound at definition, so a test can shrink it.
+        self.interval = PROGRESS_SECONDS if interval is None else interval
+        self.stream = stream
+        self.started = time.monotonic()
+        self.last = self.started
+        self.name = "starting"
+        self.detail = ""
+        self._lock = threading.Lock()
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    def say(self, text: str) -> None:
+        with self._lock:
+            print(f"impact-gate: {text}", file=self.stream or sys.stderr, flush=True)
+            self.last = time.monotonic()
+
+    def phase(self, name: str, detail: str = "") -> None:
+        self.name, self.detail = name, detail
+
+    def __enter__(self) -> "Progress":
+        global _PROGRESS
+        _PROGRESS = self
+        self._thread = threading.Thread(target=self._beat, name="impact-gate-progress",
+                                        daemon=True)
+        self._thread.start()
+        return self
+
+    def __exit__(self, *exc: object) -> None:
+        global _PROGRESS
+        self._stop.set()
+        if self._thread is not None:
+            self._thread.join()
+        _PROGRESS = None
+
+    def _beat(self) -> None:
+        while not self._stop.wait(self.interval / 4):
+            now = time.monotonic()
+            if now - self.last >= self.interval:
+                detail = f": {self.detail}" if self.detail else ""
+                self.say(f"still {self.name}{detail} ({now - self.started:.0f}s so far)")
+
+
+#: The running :class:`Progress`, or None: the analysis names its phases here
+#: through :func:`_phase`, which costs nothing when no one is listening (as in a
+#: test that calls :func:`impact_set` directly).
+_PROGRESS: Progress | None = None
+
+
+def _phase(name: str, detail: str = "") -> None:
+    if _PROGRESS is not None:
+        _PROGRESS.phase(name, detail)
 
 
 # --------------------------------------------------------------------------
@@ -316,12 +389,61 @@ def code_text(path: Path) -> str | None:
         src = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return None
+    return code_text_of(src)
+
+
+def code_text_of(src: str) -> str:
+    """:func:`code_text` on source already read, so :class:`Corpus` reads each
+    file once (lane hygiene31, 2026-11-29: a plan opened every candidate about
+    three times, and a first read costs about 20 ms a file on this box's disk)."""
     kept = _kept_tokens(src)
     if kept is None:
         return src
     # One token per line, so nothing is glued into a match that the source
     # does not actually contain.
     return "\n".join(tok.string for tok in kept)
+
+
+#: Where statements live. An ``Import``, an ``ImportFrom`` and an ``Expr`` (the
+#: statement that holds a docstring) are always STATEMENTS, and statements sit
+#: only in these lists: a module's, a definition's, a loop's, a branch's, a
+#: ``with``'s and a ``try``'s, an ``except`` handler's (inside ``handlers``) and a
+#: ``match`` case's (inside ``cases``). No expression can hold a statement, not
+#: even a lambda or a comprehension.
+_STATEMENT_LISTS = ("body", "orelse", "finalbody", "handlers", "cases")
+
+
+def _statements(tree: ast.AST):
+    """Every statement of a parsed module (and each handler and match case
+    holding a body), never an expression.
+
+    WHY (lane hygiene31, 2026-11-29). ``ast.walk`` visited every node of every
+    candidate file, expressions included, to find imports and docstrings, which
+    can only be statements: two million visits for one plan, the largest
+    Python-level cost the profile showed. Following only
+    :data:`_STATEMENT_LISTS` reaches every statement a full walk reaches.
+    ``tests/test_impact_gate_plans_fast_and_aloud.py`` compares the two
+    readings on every python file in the repository.
+    """
+    stack: list[ast.AST] = list(getattr(tree, "body", None) or [])
+    while stack:
+        node = stack.pop()
+        yield node
+        for field_name in _STATEMENT_LISTS:
+            held = getattr(node, field_name, None)
+            if held:
+                stack.extend(held)
+
+
+@functools.lru_cache(maxsize=16)
+def _module_tree(src: str) -> ast.Module:
+    """``ast.parse(src)``, kept for the next few calls on the same text.
+
+    The docstring pass, the import pass and the composed-name pass each parse
+    the same file, one after another. Nothing here changes a tree, so they can
+    share one. A failed parse raises every time: an error is never cached.
+    """
+    return ast.parse(src)
 
 
 def _kept_tokens(
@@ -338,14 +460,14 @@ def _kept_tokens(
     prose: set[tuple[int, int]] = set()
     if docstrings:
         try:
-            tree = ast.parse(src)
+            tree = _module_tree(src)
         except (SyntaxError, ValueError):
             return None
         # An expression statement whose whole value is a string literal is a
         # string that is evaluated and thrown away -- which is precisely what
         # a docstring is, including the ``#:``-style attribute docstrings used
         # throughout this repo.
-        for node in ast.walk(tree):
+        for node in _statements(tree):
             if (isinstance(node, ast.Expr)
                     and isinstance(node.value, ast.Constant)
                     and isinstance(node.value.value, str)):
@@ -412,6 +534,7 @@ def _source_between(
             + lines[row1 - 1][:col1])
 
 
+@functools.lru_cache(maxsize=None)
 def _piece_verdict(piece: str) -> tuple[bool, list[str]] | None:
     """``(is it a sentence, the expressions it holds)`` for ONE string literal.
 
@@ -559,6 +682,40 @@ _SWEEP_VERBS = re.compile(
 )
 
 
+#: THE LITERAL EVERY DATA PATTERN NEEDS (lane hygiene31, 2026-11-29), keyed by
+#: the compiled pattern's source and flags. Every pattern :func:`data_tokens`
+#: and ``dynamic_loaders_of`` build is ``<guard> + re.escape(LITERAL) + <guard>``,
+#: so a text without LITERAL cannot match it, and ``LITERAL in text`` (a plain
+#: substring search, many times faster than ``re``) rules it out first.
+#: :func:`_found` checks it, then the pattern itself, so every verdict is
+#: unchanged: the literal is a NECESSARY condition, never a sufficient one. A
+#: pattern with no entry here is simply searched. Measured before this: in an
+#: impact set for twenty staged paths, ``re.search`` was 318,157 calls and
+#: about half of the gate's CPU, nearly all of them failing scans of whole files.
+_LITERAL_OF: dict[tuple[str, int], str] = {}
+
+
+def _literal_pattern(prefix: str, literal: str, suffix: str) -> re.Pattern[str]:
+    """``re.compile(prefix + re.escape(literal) + suffix)``, its literal recorded."""
+    pattern = re.compile(prefix + re.escape(literal) + suffix)
+    _LITERAL_OF[(pattern.pattern, pattern.flags)] = literal
+    return pattern
+
+
+def _found(pattern: re.Pattern[str], text: str) -> bool:
+    """``pattern.search(text)``, after the cheap test its literal allows."""
+    literal = _LITERAL_OF.get((pattern.pattern, pattern.flags))
+    if literal is not None and literal not in text:
+        return False
+    return pattern.search(text) is not None
+
+
+def _with_literals(patterns: list[re.Pattern[str]]) -> list[tuple[str | None, re.Pattern[str]]]:
+    """Each pattern with its literal (None if it has none), looked up ONCE, so a
+    loop over every candidate file pays a substring test and no lookup."""
+    return [(_LITERAL_OF.get((p.pattern, p.flags)), p) for p in patterns]
+
+
 def data_tokens(rel_path: str) -> tuple[list[re.Pattern[str]], list[re.Pattern[str]]]:
     """``(file_patterns, directory_patterns)`` matching a CODE reference.
 
@@ -603,12 +760,12 @@ def data_tokens(rel_path: str) -> tuple[list[re.Pattern[str]], list[re.Pattern[s
     parts = rel_path.split("/")
     base = parts[-1]
     files = [
-        re.compile(re.escape(rel_path)),
-        re.compile(re.escape(rel_path.replace("/", "\\"))),
+        _literal_pattern("", rel_path, ""),
+        _literal_pattern("", rel_path.replace("/", "\\"), ""),
     ]
     if base and base != rel_path:
         files.append(
-            re.compile(r"(?<![A-Za-z0-9_.-])" + re.escape(base) + r"(?![A-Za-z0-9])")
+            _literal_pattern(r"(?<![A-Za-z0-9_.-])", base, r"(?![A-Za-z0-9])")
         )
     # Each ancestor directory, as a QUOTED segment. Quoted, because after the
     # prose strip a bare identifier is a variable and a quoted one is a path
@@ -619,10 +776,10 @@ def data_tokens(rel_path: str) -> tuple[list[re.Pattern[str]], list[re.Pattern[s
         segment = parts[depth - 1]
         if not segment:
             continue
-        dirs.append(re.compile(r"[\"']" + re.escape(segment) + r"[\"']"))
+        dirs.append(_literal_pattern(r"[\"']", segment, r"[\"']"))
         if depth > 1:
             joined = "/".join(parts[:depth])
-            dirs.append(re.compile(r"[\"']" + re.escape(joined) + r"[\"']"))
+            dirs.append(_literal_pattern(r"[\"']", joined, r"[\"']"))
     return files, dirs
 
 
@@ -730,7 +887,7 @@ def composed_name_patterns(source: str) -> Composed | None:
     None as it does everywhere else in this module.
     """
     try:
-        tree = ast.parse(source)
+        tree = _module_tree(source)
     except (SyntaxError, ValueError):
         return None
     # DOCSTRINGS ARE EXCLUDED FROM THE LITERAL SET, and the reason is that the
@@ -952,11 +1109,29 @@ def _imports_of(path: Path) -> set[str] | None:
     error quietly drop a candidate out of the plan. The caller widens on None.
     """
     try:
-        tree = ast.parse(path.read_text(encoding="utf-8", errors="replace"))
-    except (OSError, SyntaxError, ValueError):
+        src = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return _imports_in(src)
+
+
+def _imports_in(src: str) -> set[str] | None:
+    """:func:`_imports_of` on source text. None if it does not parse.
+
+    WALKS STATEMENTS ONLY (lane hygiene31, 2026-11-29). ``ast.walk`` visited every
+    node of every candidate file, expressions included, to find the few that can
+    be imports: 2.1 million visits for one plan, the largest Python-level cost the
+    profile showed. Following only :data:`_STATEMENT_LISTS` reaches every import a
+    full walk reaches, because an import can only be a statement.
+    ``tests/test_impact_gate_plans_fast_and_aloud.py`` compares the two readings on
+    every python file in the repository.
+    """
+    try:
+        tree = _module_tree(src)
+    except (SyntaxError, ValueError):
         return None
     names: set[str] = set()
-    for node in ast.walk(tree):
+    for node in _statements(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
                 names.add(alias.name)
@@ -1030,9 +1205,32 @@ class Corpus:
                 self._raw[rel] = None
         return self._raw[rel]
 
+    def prefetch(self) -> None:
+        """Read every candidate file now, on a few threads.
+
+        Every candidate's raw text is read anyway: the data rule's raw-text test
+        reads each of them for each staged path. On this box's disk a cold first
+        read costs about 20 ms a file, so reading them one after another made a
+        cold plan wait out several hundred seeks in a row. Several reads in flight
+        let the disk order them. The text kept is exactly what :meth:`raw` keeps,
+        a failed read included (None).
+        """
+        todo = [rel for rel in self.files if rel not in self._raw]
+
+        def read(rel: str) -> tuple[str, str | None]:
+            try:
+                return rel, (REPO / rel).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                return rel, None
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            for rel, text in pool.map(read, todo):
+                self._raw[rel] = text
+
     def code(self, rel: str) -> str | None:
         if rel not in self._code:
-            self._code[rel] = code_text(REPO / rel)
+            raw = self.raw(rel)
+            self._code[rel] = None if raw is None else code_text_of(raw)
         return self._code[rel]
 
     def data(self, rel: str) -> str | None:
@@ -1057,7 +1255,8 @@ class Corpus:
 
     def imports(self, rel: str) -> set[str] | None:
         if rel not in self._imports:
-            self._imports[rel] = _imports_of(REPO / rel)
+            raw = self.raw(rel)
+            self._imports[rel] = None if raw is None else _imports_in(raw)
         return self._imports[rel]
 
     def composed(self, rel: str) -> "Composed | None":
@@ -1476,6 +1675,8 @@ def impact_set(
             )
 
     corpus = Corpus()
+    _phase("reading the python files", f"{len(corpus.files)} candidates")
+    corpus.prefetch()
     candidates = corpus.files
 
     found: set[str] = set()
@@ -1519,9 +1720,12 @@ def impact_set(
     # the comment on the loop below for why that asymmetry is the whole
     # difference between a selector and a rubber stamp in the other
     # direction.
-    for source in paths:
+    for index, source in enumerate(paths, 1):
+        _phase("matching each staged path against every file",
+               f"path {index} of {len(paths)}: {source}")
         if data_coupling:
             file_pats, dir_pats = data_tokens(source)
+            every = _with_literals(file_pats + dir_pats)
             targets = composed_targets(source)
             for rel in candidates:
                 if rel == source or rel in found:
@@ -1542,7 +1746,8 @@ def impact_set(
                     reached(source, rel, "UNREADABLE, coupled defensively",
                             frontier)
                     continue
-                if not any(pat.search(raw) for pat in file_pats + dir_pats):
+                if not any((lit is None or lit in raw) and pat.search(raw) is not None
+                           for lit, pat in every):
                     continue
                 # A SENTENCE IN THE PACKAGE IS A CITATION (without_sentences):
                 # there the data read is matched on the code with its
@@ -1558,13 +1763,13 @@ def impact_set(
                 if code is None:
                     reached(source, rel, "UNREADABLE, coupled defensively",
                             frontier)
-                elif any(pat.search(code) for pat in file_pats):
+                elif any(_found(pat, code) for pat in file_pats):
                     reached(source, rel, "names the path" + whole, frontier)
                 elif (_SWEEP_VERBS.search(code)
-                        and any(pat.search(code) for pat in dir_pats)):
+                        and any(_found(pat, code) for pat in dir_pats)):
                     reached(source, rel, "sweeps the directory" + whole,
                             frontier)
-                elif composed_coupling and any(pat.search(code)
+                elif composed_coupling and any(_found(pat, code)
                                                for pat in dir_pats):
                     # THE FILE ADDRESSES THE DIRECTORY BUT NAMES NO FILE IN
                     # IT, and does not sweep. That is the shape of a reader
@@ -1639,25 +1844,30 @@ def impact_set(
         # edges.
         if not source.startswith("scripts/") or not source.endswith(".py"):
             return
-        pats = [re.compile(re.escape(source)),
-                re.compile(re.escape(source.replace("/", "\\")))]
+        pats = [_literal_pattern("", source, ""),
+                _literal_pattern("", source.replace("/", "\\"), "")]
+        paired = _with_literals(pats)
         for rel in candidates:
             if rel == source or rel in found:
                 continue
             raw = corpus.raw(rel)
-            if raw is None or not any(p.search(raw) for p in pats):
+            if raw is None or not any((lit is None or lit in raw)
+                                      and p.search(raw) is not None
+                                      for lit, p in paired):
                 continue
             code = corpus.code(rel)
             if code is None:
                 reached(source, rel, "UNREADABLE, coupled defensively", nxt)
-            elif any(p.search(code) for p in pats):
+            elif any(_found(p, code) for p in pats):
                 reached(source, rel, "loads it by path", nxt)
 
     if import_coupling:
-        for _ in range(max_hops):
+        for hop in range(max_hops):
             if not frontier:
                 break
             nxt: list[str] = []
+            _phase("following imports and path loaders",
+                   f"hop {hop + 1} of {max_hops}, {len(frontier)} file(s) to follow")
             for source in frontier:
                 importers_of(source, nxt)
                 dynamic_loaders_of(source, nxt)
@@ -1665,6 +1875,7 @@ def impact_set(
 
 
     # --- THE STAGED TESTS THEMSELVES, and the shipped constant rule --------
+    _phase("staged tests and the constants they share")
     staged_tests = [p for p in paths if p.startswith("tests/") and p.endswith(".py")]
     for rel in staged_tests:
         if is_test_target(rel) and (REPO / rel).exists():
@@ -1713,6 +1924,7 @@ def impact_set(
     #
     # ADDITIVE ONLY. A test written since the recording is absent from it, so
     # absence proves nothing and may never narrow a plan.
+    _phase("reading the observed read map")
     if observed_coupling:
         seen_reading, stamp = observed_readers(paths)
         impact.read_map_stamp = stamp
@@ -1728,6 +1940,7 @@ def impact_set(
 
     # THE FLOOR, added LAST and kept in its own field. It is not a selection
     # and must never be counted as one.
+    _phase("deriving the corpus-wide floor")
     if always_run:
         for rel, why in always_run_files(corpus):
             if (REPO / rel).exists():
@@ -1843,30 +2056,19 @@ def run_plan(
     skips: list[str] = []
     for node in (deselect or ()):
         skips += ["--deselect", node]
-    parallel: list[str] = []
-    if full or len(plan) >= _PARALLEL_FILE_THRESHOLD:
-        # ``--dist loadfile`` KEEPS EACH FILE ON ONE WORKER. These files carry
-        # module-level state and frozen captures; splitting one across workers
-        # is an isolation change, and an isolation change that alters a verdict
-        # is reporting on the isolation rather than on the code.
-        parallel = ["-n", "auto", "--dist", "loadfile"]
+    # SERIAL, ONCE (lane hygiene30, 2026-11-29). This asked for ``-n auto --dist
+    # loadfile`` from five files, and retried serially on a failed start. Local
+    # runs are serial by the standing rules, and tests/local_run_guard.py refuses
+    # every local -n with exit 4, so the parallel attempt could only be refused
+    # and then retried, after a message blaming a missing plugin. The full suite
+    # and every parallel run belong on lane CI. Held by
+    # tests/test_the_local_gates_run_serially.py.
     started = time.monotonic()
     proc = subprocess.run(
         [str(PYTHON), "-m", "pytest", *targets, "-q", "-p", "no:randomly",
-         "--tb=line", *skips, *parallel],
+         "--tb=line", *skips],
         cwd=REPO, capture_output=True, text=True, encoding="utf-8",
     )
-    if parallel and proc.returncode not in (0, 1):
-        # A MISSING PLUGIN MUST NOT BECOME A REFUSAL, and it must not become a
-        # silent one either.
-        print("impact-gate: parallel run failed to start "
-              f"(exit {proc.returncode}); RETRYING SERIALLY.", file=sys.stderr)
-        started = time.monotonic()
-        proc = subprocess.run(
-            [str(PYTHON), "-m", "pytest", *targets, "-q", "-p", "no:randomly",
-             "--tb=line", *skips],
-            cwd=REPO, capture_output=True, text=True, encoding="utf-8",
-        )
     return proc.returncode, proc.stdout, time.monotonic() - started
 
 
@@ -1983,61 +2185,69 @@ def main(argv: list[str] | None = None) -> int:
               "still apply -- run them yourself.", file=sys.stderr)
         return 0
 
-    impact = impact_set(changed)
-    plan = impact.test_files
-    all_files = test_files_on_disk()
+    # NEVER SILENT (lane hygiene31): a line at least every PROGRESS_SECONDS while the
+    # analysis runs, naming its phase; stopped before the plan prints, so no line splits.
+    with Progress() as progress:
+        progress.say(f"planning {len(changed)} changed path(s); a line at least every "
+                     f"{PROGRESS_SECONDS:.0f}s until the plan prints.")
+        impact = impact_set(changed)
+        plan = impact.test_files
+        progress.phase("listing the test files")
+        all_files = test_files_on_disk()
 
-    # --- THE ESCAPE HATCH. Three ways to widen, each one spoken aloud. -----
-    full = False
-    why_full = ""
-    if impact.triggers:
-        full = True
-        names = ", ".join(f"{p} ({why})" for p, why in impact.triggers)
-        why_full = ("a staged path this analyser has NO MODEL OF: " + names +
-                    ". Scoping would be a guess, so it does not scope.")
-    elif not impact.selected:
-        # **ON `selected`, NOT ON `plan`.** The corpus-wide floor is never
-        # empty, so testing the union here would have made this branch
-        # unreachable forever -- the loud-empty law quietly satisfied by a
-        # guarantee that says nothing about whether the analyser worked. That
-        # is the same "check that cannot fail" this gate was built to avoid,
-        # and adding the floor is exactly the change that would have
-        # introduced it.
-        full = True
-        why_full = (
-            f"the selector returned an EMPTY impact set for {len(changed)} "
-            "changed path(s). An empty selection is indistinguishable from a "
-            "broken selector from the outside, so this is never a pass. (The "
-            f"{len(impact.always_run)} corpus-wide guards would have run "
-            "either way; they are a floor, not a finding.)"
-        )
-    elif all_files and len(plan) / len(all_files) >= _FULL_SUITE_AT_FRACTION:
-        full = True
-        why_full = (
-            f"the impact set is {len(plan)} of {len(all_files)} test files "
-            f"({100.0 * len(plan) / len(all_files):.0f}%), at or above the "
-            f"{_FULL_SUITE_AT_FRACTION:.0%} line where running everything "
-            "costs about the same and answers more."
-        )
+        # --- THE ESCAPE HATCH. Three ways to widen, each one spoken aloud. -----
+        full = False
+        why_full = ""
+        if impact.triggers:
+            full = True
+            names = ", ".join(f"{p} ({why})" for p, why in impact.triggers)
+            why_full = ("a staged path this analyser has NO MODEL OF: " + names +
+                        ". Scoping would be a guess, so it does not scope.")
+        elif not impact.selected:
+            # **ON `selected`, NOT ON `plan`.** The corpus-wide floor is never
+            # empty, so testing the union here would have made this branch
+            # unreachable forever -- the loud-empty law quietly satisfied by a
+            # guarantee that says nothing about whether the analyser worked. That
+            # is the same "check that cannot fail" this gate was built to avoid,
+            # and adding the floor is exactly the change that would have
+            # introduced it.
+            full = True
+            why_full = (
+                f"the selector returned an EMPTY impact set for {len(changed)} "
+                "changed path(s). An empty selection is indistinguishable from a "
+                "broken selector from the outside, so this is never a pass. (The "
+                f"{len(impact.always_run)} corpus-wide guards would have run "
+                "either way; they are a floor, not a finding.)"
+            )
+        elif all_files and len(plan) / len(all_files) >= _FULL_SUITE_AT_FRACTION:
+            full = True
+            why_full = (
+                f"the impact set is {len(plan)} of {len(all_files)} test files "
+                f"({100.0 * len(plan) / len(all_files):.0f}%), at or above the "
+                f"{_FULL_SUITE_AT_FRACTION:.0%} line where running everything "
+                "costs about the same and answers more."
+            )
 
-    # --- PAIRED GUARDS. The floor's own O(suite) term, answered on the change.
-    #
-    # DELIBERATELY NOT DONE WHEN WIDENING: a full-suite run already contains
-    # every whole-tree form, so substituting there would buy nothing and would
-    # remove the certifier from the one run that was asked to be exhaustive.
-    candidates = [] if full else pairings_for(impact.always_run)
-    answered: list[Pairing] = []
-    sibling_seconds = 0.0
-    sibling_refusals: list[tuple[Pairing, str]] = []
-    if candidates and not args.plan_only:
-        sibling_refusals, answered, _fell_back, sibling_seconds = run_siblings(
-            candidates)
-    elif candidates:
-        # --plan-only does not RUN anything, so it reports what WOULD be
-        # substituted rather than what was. Saying "answered" about a script
-        # that never ran is the kind of claim this gate exists to refuse.
-        answered = []
-    deselect = [pair.node for pair in answered]
+        # --- PAIRED GUARDS. The floor's own O(suite) term, answered on the change.
+        #
+        # DELIBERATELY NOT DONE WHEN WIDENING: a full-suite run already contains
+        # every whole-tree form, so substituting there would buy nothing and would
+        # remove the certifier from the one run that was asked to be exhaustive.
+        progress.phase("pairing the corpus-wide guards")
+        candidates = [] if full else pairings_for(impact.always_run)
+        answered: list[Pairing] = []
+        sibling_seconds = 0.0
+        sibling_refusals: list[tuple[Pairing, str]] = []
+        if candidates and not args.plan_only:
+            progress.phase("running the paired guards' fast halves")
+            sibling_refusals, answered, _fell_back, sibling_seconds = run_siblings(
+                candidates)
+        elif candidates:
+            # --plan-only does not RUN anything, so it reports what WOULD be
+            # substituted rather than what was. Saying "answered" about a script
+            # that never ran is the kind of claim this gate exists to refuse.
+            answered = []
+        deselect = [pair.node for pair in answered]
 
     print(f"impact-gate: {len(changed)} changed path(s) -> "
           f"{len(impact.selected)} SELECTED + {len(impact.always_run)} "
@@ -2147,7 +2357,12 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
         return 1
 
-    code, stdout, seconds = run_plan(plan, full, deselect)
+    with Progress() as progress:
+        scope = "the full suite" if full else f"{len(plan)} test file(s)"
+        progress.say(f"running {scope}; a line at least every "
+                     f"{PROGRESS_SECONDS:.0f}s until it reports.")
+        progress.phase("running the plan", scope)
+        code, stdout, seconds = run_plan(plan, full, deselect)
     ran = tests_run(stdout)
 
     if code not in (0, 1):

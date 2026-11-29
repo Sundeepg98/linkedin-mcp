@@ -20,13 +20,24 @@ keeps them honest as the census moves:
   BUILD path is a tracked fixture or a PLANNED skeleton in the lane record; a
   RULING id is a question heading in the lane record; a SIBLING is a lane or a
   census row; an ADMIT address is one the read boundary refuses TODAY.
+* AN ANSWERED QUESTION IS NOT AN OPEN RULING (ANSWERED-QUESTION-IS-NOT-AN-OPEN-
+  RULING, the orchestrator, 2026-11-28). A RULING row whose question a
+  registered ruling answers must cite that ruling in its source. "Answers" is
+  the register's own word: the question is one of that ruling's aliases in
+  `build_rulings_index.REGISTER`, never a list kept here. The answered rows
+  that pass are the held ones, whose reopener no step can schedule: they keep
+  their question as their step and cite its answer. NOT SEEN: whether an
+  answered, cited row's reopener IS schedulable, the ruling's second clause.
+  Nothing in the register says which answers are holds.
 * THE QUEUE AGREES: every queue row is a census row; every capture-bound row
   sits on a queue line whose gate matches its step; every address verdict is
   re-driven through `readonly.is_read_url`.
 
 Shown failing before it was trusted: `scripts/_check_next_step_can_fail.py`
 plants a missing row, a duplicate, a dangling source, a CAPTURE id with no
-queue line and a queue row that is no census row, and each is caught by name.
+queue line, a queue row that is no census row, a BUILD path nothing provides,
+a held row that drops its answer's citation and a constructed RULING row on an
+answered question, and each is caught by name.
 
     python scripts/check_next_step.py
     python scripts/check_next_step.py --table COPY.tsv --queue COPY.tsv
@@ -76,6 +87,56 @@ FIXTURE = re.compile(r"^tests/fixtures/[A-Za-z0-9_./\-]+\.(?:html|txt)$")
 PLANNED = re.compile(r"^\s+PLANNED (tests/fixtures/\S+) <- (.+)$", re.M)
 #: The lane record's question headings.
 QUESTION = re.compile(r"^### (Q-[A-Z0-9-]+)\b", re.M)
+#: A ledger question's id, as a register alias spells it.
+QUESTION_ID = re.compile(r"^Q-[A-Z0-9][A-Z0-9-]*$")
+
+
+def answered_questions() -> dict[str, tuple[str, ...]]:
+    """{ledger question: the registered rulings that answer it}, from the register.
+
+    A ruling answers a question when the register lists the question among its
+    aliases: `build_rulings_index.REGISTER` is the hand-authored register that
+    `_audit/RULINGS.md` is derived from, and its alias table is the only place
+    an answer is recorded against a question. So the map is the register's own
+    word, never a list kept here. Every status counts: an AMENDED ruling still
+    answers, and a row citing a SUPERSEDED one is already refused by the
+    source resolver. Imported on first use, since the register module is large
+    and no other check in this file needs it.
+    """
+    import build_rulings_index as bri  # noqa: PLC0415
+
+    out: dict[str, list[str]] = {}
+    for ruling in bri.REGISTER:
+        for alias in ruling.aliases:
+            if QUESTION_ID.match(alias):
+                out.setdefault(alias, []).append(ruling.id)
+    return {question: tuple(ids) for question, ids in out.items()}
+
+
+def cited_rulings(source: str) -> set[str]:
+    """The ruling ids a next-step source cites as `RULING:<id>`."""
+    return {p.strip()[len("RULING:"):] for p in source.split(" ; ")
+            if p.strip().startswith("RULING:")}
+
+
+def ruling_split(rows: list[dict], answered: dict[str, tuple[str, ...]]
+                 ) -> tuple[list[str], list[str]]:
+    """(open, held) RULING rows: no registered answer, or the answer cited.
+
+    An answered row whose source cites none of its answers is in neither list;
+    `check` reports it.
+    """
+    open_rows, held = [], []
+    for r in rows:
+        kind, _, question = r["next"].partition(":")
+        if kind != "RULING":
+            continue
+        answers = answered.get(question, ())
+        if not answers:
+            open_rows.append(r["row"])
+        elif cited_rulings(r["source"]).intersection(answers):
+            held.append(r["row"])
+    return open_rows, held
 
 
 def _tsv(path: pathlib.Path, columns: tuple) -> tuple[list[dict], list[str]]:
@@ -148,6 +209,7 @@ def check(table: pathlib.Path = TABLE, queue: pathlib.Path = QUEUE,
     record_text = record.read_text(encoding="utf-8") if record.is_file() else ""
     planned = {path for path, _source in PLANNED.findall(record_text)}
     questions = set(QUESTION.findall(record_text))
+    answered = answered_questions()
     if not record_text:
         problems.append(f"{record.name}: the lane record does not exist")
 
@@ -228,6 +290,13 @@ def check(table: pathlib.Path = TABLE, queue: pathlib.Path = QUEUE,
         elif kind == "RULING":
             if payload not in questions:
                 problems.append(f"{key}: RULING:{payload} has no '### {payload}' question in {record.name}")
+            answers = answered.get(payload, ())
+            if answers and not cited_rulings(r["source"]).intersection(answers):
+                problems.append(
+                    f"{key}: RULING:{payload} is answered by {', '.join(answers)}, which its "
+                    f"source does not cite -- ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING: cite the "
+                    f"answer, and take the step its reopener names unless the row is a hold "
+                    f"no step can schedule")
         elif kind == "SIBLING":
             if payload not in LANES and payload not in index:
                 problems.append(f"{key}: SIBLING:{payload} is neither {LANES} nor a census row")
@@ -303,6 +372,9 @@ def main(argv: list[str] | None = None) -> int:
     rows, qrows, problems, not_checked = check(args.table, args.queue, args.record)
     for line in summary(rows):
         print(line)
+    open_rows, held = ruling_split(rows, answered_questions())
+    print(f"    RULING open {len(open_rows)} (no registered answer: {', '.join(open_rows) or '-'}), "
+          f"held {len(held)} (the answer cited: {', '.join(held) or '-'})")
     print(f"queue lines {len(qrows)}")
     for line in not_checked:
         print(f"NOT CHECKED: {line}")

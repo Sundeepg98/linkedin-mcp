@@ -104,9 +104,10 @@ PINNED_EXEMPTIONS: dict[str, str] = {
     # the InMail allowance -- until 2026-09-27, when the retirement of
     # `linkedin_send_message` returned it to GAP: lane L5, the orchestrator's
     # order of 23:36. The pin self-retired, as this table's rule requires.)
-    "N 57": "COVERED-CANNOT-DELIVER, outside this wave's row-set. Its "
-            "contingent fact is what the account subscribes to, which changes "
-            "the day he subscribes to anything.",
+    # (`N 57` was pinned here -- COVERED-CANNOT-DELIVER, its contingent fact
+    # what the account subscribes to -- until 2026-11-29, when lane
+    # rejudge29 moved it to GAP on NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES.
+    # The pin self-retired, as this table's rule requires.)
 }
 
 

@@ -252,6 +252,11 @@ jobs:
     # nothing missing.
     name: shard plan
     runs-on: ubuntu-latest
+    # At most 0.08 minutes over 40 full-matrix runs (lane hygiene29, 2026-11-29).
+    # Twice that is under a minute, inside a runner's own start-up noise, so 5
+    # bounds a hang without squeezing a slow start. The shard job's comment has
+    # the measurement.
+    timeout-minutes: 5
     outputs:
       cells: ${{ steps.plan.outputs.cells }}
       shards: ${{ steps.plan.outputs.shards }}
@@ -378,6 +383,23 @@ jobs:
     name: pytest (${{ matrix.cell.os }}, py${{ matrix.cell['python-version'] }}, shard ${{ matrix.shard }})
     needs: plan
     runs-on: ${{ matrix.cell.os }}
+
+    # A BOUND ON EVERY SHARD (lane hygiene29, 2026-11-29). Unset, a job may hold a
+    # runner for GitHub's default of 360 minutes. In run 46159946074 (attempt 1) a
+    # Windows shard held one for 31.33 minutes, until it was cancelled by hand: its
+    # Chromium download took 14.98 minutes and its test step was still going at 9.82.
+    # Measured by run id as completedAt - startedAt, the time a job holds a runner,
+    # which is all this bounds (queue time is not counted):
+    #   the last five full-matrix runs (46178148500, 46176755925, 46175065408,
+    #   46170709637, 46169157987): slowest shard 9.73 (Windows), ubuntu at most 5.45;
+    #   all 40 full-matrix runs since 2026-11-27 06:05Z: slowest green shard 13.57;
+    #   the lane fast path's four shards (its last five green runs): at most 6.97;
+    #   the read-map recording's shards: at most 5.43.
+    # 20 is about twice the last five's slowest shard, and 1.47 times the slowest
+    # green shard of all 40. A shard cut at 20 fails its run, and the totals job
+    # names the shard that never reported. tests/test_every_ci_job_has_a_timeout.py
+    # holds this to at least twice 9.73, and every job to an hour at most.
+    timeout-minutes: 20
 
     env:
       # Inside the workspace, so ONE cache path works on both platforms --
@@ -531,6 +553,14 @@ jobs:
         # `--with-deps` still installs the SYSTEM libraries, which are not in
         # the cache and would otherwise be missing on exactly the runs that
         # restored one.
+        #
+        # ITS OWN BOUND (lane hygiene30, 2026-11-29). Its worst healthy time over
+        # every green shard of 49 runs read by id is 4.23 minutes (run
+        # 46030101439, Windows shard 4; ubuntu at most 0.80). The hung shard of run
+        # 46159946074 (attempt 1) spent 14.98 minutes here, so 9, about twice the
+        # worst healthy time, fails a stuck download at this step and well inside
+        # the shard's own 20. tests/test_every_ci_job_has_a_timeout.py holds it.
+        timeout-minutes: 9
         run: python -m playwright install --with-deps chromium
 
       - name: The server imports and registers its tools
@@ -710,6 +740,9 @@ jobs:
     needs: [plan, test]
     if: always()
     runs-on: ubuntu-latest
+    # At most 0.27 minutes over 40 full-matrix runs, with a full-history checkout
+    # and every shard's report to download (lane hygiene29, 2026-11-29), so 10.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -760,6 +793,9 @@ jobs:
     needs: [plan, test, totals]
     if: always() && inputs.record_read_map && needs.totals.result == 'success'
     runs-on: ubuntu-latest
+    # 0.12 and 0.13 minutes on the two recordings, 46067022556 and 46065815443
+    # (lane hygiene29, 2026-11-29); it downloads, merges and uploads, so 10.
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 

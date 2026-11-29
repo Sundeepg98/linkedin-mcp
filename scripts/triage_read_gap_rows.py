@@ -242,9 +242,10 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # N-102-MOVES-WITH-J-108 of 2026-11-25 moved it with its sibling `J 108`
     # to COVERED-UNFIRED on linkedin_company_people_insights, so its line
     # goes, as a line whose row left GAP must.
-    "N 104": ("RULING", "", "the non-search half SHIPPED 2026-09-20; the "
-                            "'by searching' half needs the companies vertical, "
-                            "which the admission deliberately left out"),
+    # `N 104` LEFT THE READ-GAP SET 2026-11-29 (lane build30): COVERED-UNFIRED
+    # on linkedin_search_companies, over live session 2's capture of the
+    # companies search, so its line goes, as a line whose row left GAP must --
+    # and its DECIDED_SINCE_TRIAGE entry with it.
     # N 133 LEFT 2026-10-10 (lane B2): discharged under D6, COVERED-PROVEN on
     # N 134's live view-switch fire, which filtered his viewer data and
     # restored it; _audit/2026-10-10-lane-b2-network-build.md section 4.
@@ -256,6 +257,21 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # COVERED-UNFIRED; _audit/2026-10-10-lane-b2-network-build.md.
     # N 172 LEFT 2026-09-27 with N 79: the connections of a member named by
     # token, returned as people records (COVERED-UNFIRED).
+    # N 57, N 162, N 175 AND N 180 ENTERED 2026-11-29 (lane rejudge29), each
+    # from COVERED-CANNOT-DELIVER on the orchestrator's rulings of 2026-11-28
+    # (NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES for the three titles rows,
+    # BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER for N 175), with the evidence
+    # in each cell and _audit/2026-11-29-rejudge29.md section 2. Not RETURNED:
+    # that class is lane R's, and its marker says so.
+    "N 57": ("BUILDABLE", "", "a title-returning read of the admitted "
+                             "subscriptions list; its synthetic build moves no row "
+                             "until a real capture backs it"),
+    "N 162": ("BUILDABLE", "", "a title-returning read of the groups root's "
+                              "suggestion side, after a capture keeps that side"),
+    "N 175": ("BUILDABLE", "", "a positive branch on the member-view structure "
+                              "the tracked group skeletons draw"),
+    "N 180": ("BUILDABLE", "", "the recommendation sections read as Event "
+                              "records, on a skeleton of the 2026-09-20 raw"),
     "N 174": ("RULING", "", "the surface is unobservable until a pending "
                             "request exists, and creating one is a WRITE at a "
                             "real group"),
@@ -320,7 +336,10 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # `P M2` LEFT THE READ-GAP SET 2026-11-26 (lane readers-jobs26):
     # COVERED-UNFIRED on linkedin_application_settings over session 11's
     # capture of his application settings page.
-    "P M4": ("RETURNED", "", "returned by lane R 2026-09-23 from EXCLUDED-RULED; its blocker is named in its own cell and its address is measured in read-addresses.tsv"),
+    # `P M4` LEFT THE READ-GAP SET 2026-11-28 (lane build28): COVERED-UNFIRED
+    # on linkedin_download_resume over live session 12's capture of the resume
+    # card's open menu, so its line goes, as a line whose row left GAP must --
+    # see LEFT THE READ-GAP SET below.
     "P M5": ("RETURNED", "", "returned by lane R 2026-09-23 from EXCLUDED-RULED; its blocker is named in its own cell and its address is measured in read-addresses.tsv"),
     "P N9": ("RETURNED", "", "returned by lane R 2026-09-23 from EXCLUDED-RULED; its blocker is named in its own cell and its address is measured in read-addresses.tsv"),
     # `P N13` LEFT GAP 2026-10-10: EXCLUDED-RULED on SIGN-IN-CHALLENGES-ARE-HIS
@@ -343,7 +362,9 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
 #:     N 53   COVERED-PROVEN           (was SERVED)
 #:     N 54   COVERED-CANNOT-DELIVER   (was BUILDABLE)
 #:     N 83   COVERED-PROVEN           (was BUILDABLE)
-#:     N 175  COVERED-CANNOT-DELIVER   (was BUILDABLE)
+#:     N 175  COVERED-CANNOT-DELIVER   (was BUILDABLE) -- RE-ENTERED 2026-11-29
+#:            (lane rejudge29) at BUILDABLE; see its TRIAGE line. N 33 moved on
+#:            the same day to COVERED-UNFIRED, still not a read-GAP row.
 #:
 #: and on 2026-09-24, lane D, under D6-CAPABILITY-OVER-AFFORDANCE:
 #:
@@ -449,6 +470,14 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
 #:     N 61   MEASURED-ABSENT  (was ADDRESS) -- the network manager's nav draws
 #:            no followed-hashtags entry, and a hashtag's results draw no
 #:            follow control and no hashtag feed
+#:
+#: LEFT THE READ-GAP SET 2026-11-28, on lane build28's download (the
+#: orchestrator's ruling RESUME-MENU-DOWNLOAD-SANCTIONED): built offline over
+#: live session 12's capture of the resume card's open menu and never fired.
+#:
+#:     P M4   COVERED-UNFIRED  (was RETURNED) -- one stored resume he names,
+#:            downloaded through its own card's Download item by the C8
+#:            transport (resume_files.download_resume)
 
 #: THREE SINCE 2026-11-28: `N 61` left the read-GAP set (MEASURED-ABSENT, lane
 #: census-calls28), and its entry left with it, as a TRIAGE key must.
@@ -466,6 +495,12 @@ MEASURED_PAST_BY_BUCKET3: dict[str, str] = {
     "P L4": "waits on a LIVE READ of which address serves newsletter "
             "analytics (bucket-3 NEEDS-SESSION), not on a refused address "
             "anybody has seen served",
+    # FOUR SINCE 2026-11-29: `P N32`'s ADDRESS verdict (2026-11-27) is measured
+    # past the same way. Lane admit29 admitted its static purchases address
+    # by name, on P-N22-SPLITS, and bucket 3 now reads it ADMITTED.
+    "P N32": "its static /manage/purchases-payments/purchases/ is ADMITTED by "
+             "name since 2026-11-29 (lane admit29); bucket-3 gate MEASURE "
+             "(never loaded), not ADDRESS/ABSENT",
 }
 
 #: RULING verdicts whose decision a REGISTERED ruling has since made -- the
@@ -496,10 +531,15 @@ DECIDED_SINCE_TRIAGE: dict[str, str] = {
              "MEASURE (the foundation landed 2026-09-27; the cell names the capture it waits on)",
     # "N 102" LEFT 2026-11-26 (integration 3), with its TRIAGE entry: moved
     # with `J 108` to COVERED-UNFIRED by N-102-MOVES-WITH-J-108.
-    "N 104": "D2-SEARCH-VERTICALS-WIDENED: the companies vertical is "
-             "admitted in principle, and on the boundary since lane S's "
-             "follow-up (2026-09-24, bucket-3 gate MEASURE); it needs a "
-             "capture and a reader",
+    # "N 104" LEFT 2026-11-29 (lane build30), with its TRIAGE entry:
+    # COVERED-UNFIRED on linkedin_search_companies.
+    # N 174 ADDED 2026-11-29 (lane rejudge29): ANSWERED-QUESTION-IS-NOT-AN-
+    # OPEN-RULING applied to its bucket-3 gate, on the orchestrator's note of
+    # 2026-11-28 that it showed the same answered-but-RULING pattern.
+    "N 174": "EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS: the join request is "
+             "built behind the grant and fired only at a group he names, so "
+             "the pending list is observable once he names one; bucket-3 "
+             "gate MEASURE since 2026-11-29 (lane rejudge29)",
     # N 132 WAS HERE ON MASTER AND IS NOT: lane D applied D6 on 2026-09-24
     # and moved the row GAP -> COVERED-UNFIRED, so it left TRIAGE (see the
     # LEFT GAP list above) and CONTROL 8 would refuse a decided entry for it.

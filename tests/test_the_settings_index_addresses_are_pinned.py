@@ -82,11 +82,11 @@ _MEASURED_VERDICTS: tuple[tuple[str, bool, str], ...] = (
     # commit, READ-PAST-AN-ACT-SUBSTRING): its own line plus an exemption
     # excusing "/mypreferences/d/categories/" for this address alone.
     ("/mypreferences/d/categories/privacy", True, "allowlist match"),
-    (
-        "/mypreferences/d/categories/profile-visibility",
-        False,
-        "FORBIDDEN SUBSTRING '/mypreferences/d/categories/'",
-    ),
+    # ADMITTED 2026-11-29 (lane admit29, a named settings page in its own
+    # commit, READ-PAST-AN-ACT-SUBSTRING): its own line plus an exemption
+    # excusing "/mypreferences/d/categories/" and "visibility" for this
+    # address alone.
+    ("/mypreferences/d/categories/profile-visibility", True, "allowlist match"),
     (
         "/mypreferences/d/categories/sign-in-and-security",
         False,
@@ -334,8 +334,9 @@ def test_the_denylisted_addresses_survive_the_widened_allowlist(monkeypatch):
     refused by a NAMED forbidden substring must stay refused: close-accounts,
     hibernate-account, connected-microsoft-accounts (via '/connect'), and
     every categories/ and settings/ path no name admits. (unfollowed stood in
-    this list until 2026-10-10 and verifications until 2026-11-26; each is
-    admitted since by its own name, with its own exemption.)
+    this list until 2026-10-10, verifications until 2026-11-26 and
+    categories/profile-visibility until 2026-11-29; each is admitted since by
+    its own name, with its own exemption.)
 
     THIS IS THE CONTRAST THE WHOLE FILE EXISTS TO MAKE VISIBLE: a name-based
     refusal survives a widened allowlist because the forbidden-substring gate
@@ -350,16 +351,18 @@ def test_the_denylisted_addresses_survive_the_widened_allowlist(monkeypatch):
         for path, is_read, gate in _MEASURED_VERDICTS
         if not is_read and gate != "NO PATTERN MATCHES"
     ]
-    # Sanity on the fixture itself: this must be the 12 FORBIDDEN SUBSTRING
-    # rows (14 refused rows total, minus the 2 NO-PATTERN-MATCHES rows that
+    # Sanity on the fixture itself: this must be the 11 FORBIDDEN SUBSTRING
+    # rows (13 refused rows total, minus the 2 NO-PATTERN-MATCHES rows that
     # test 6 shows falling; 3 until lane admit26 admitted the Premium account
     # page by name). A file that silently lost a row here would make
     # the loop below assert nothing about it. 16 of 19 until 2026-10-10, when
     # lane A admitted categories/ads and unfollowed by name; 14 until
     # 2026-11-25, when lane admit26 admitted categories/privacy by name; 13
-    # until 2026-11-26, when lane admit5-26 admitted verifications by name.
-    assert len(still_named_refused) == 12, (
-        f"expected 12 forbidden-substring-refused addresses in "
+    # until 2026-11-26, when lane admit5-26 admitted verifications by name;
+    # 12 until 2026-11-29, when lane admit29 admitted
+    # categories/profile-visibility by name.
+    assert len(still_named_refused) == 11, (
+        f"expected 11 forbidden-substring-refused addresses in "
         f"_MEASURED_VERDICTS, found {len(still_named_refused)}: "
         f"{sorted(still_named_refused)!r} -- a row's gate classification "
         "changed; fix _MEASURED_VERDICTS rather than this count"

@@ -1381,6 +1381,20 @@ WHAT_WOULD_DRIVE_IT: dict[str, str] = {
         "reads one card, one button, one list and six searches. Its answers "
         "are counts and one boolean, so a drive would come back clean."
     ),
+    # LANE BUILD28, 2026-11-28 (census J 72 / P M4): one stored resume he
+    # names, downloaded through its card's own menu.
+    "resume_files:download_resume": (
+        "ACTION: two presses on his application settings page -- the named "
+        "card's options trigger, then its one Download item inside the C8 "
+        "transport's capture -- and the harness's landing is not that page, "
+        "so it refuses before any read. Its success path runs in a headless "
+        "browser over tests/fixtures/live12/c_rj26_3_resume_menu-open_words.html "
+        "in tests/test_resume_files.py: "
+        "test_the_named_resume_is_downloaded_through_its_own_cards_menu opens "
+        "the second card's menu and presses its Download once, the transport "
+        "doubled. Its answers are counts, closed words and the transport's "
+        "verdict, so a drive would come back clean."
+    ),
     "writes:_read_recent_searches_clear": (
         "WORDS: a thin wrapper over recent_searches_clear.read_clear_control "
         "and its verdict, so it misses its success path on the planted page "
@@ -2129,6 +2143,9 @@ DRIVEN_TO["recruiter_views:read_recruiter_views"] = RETURNS_RECORDS
 # return group and event records, so the plant comes back inside a record.
 DRIVEN_TO["search_vertical_results:read_group_results"] = RETURNS_RECORDS
 DRIVEN_TO["search_vertical_results:read_event_results"] = RETURNS_RECORDS
+# LANE BUILD30 (2026-11-29, N 104): the companies search returns organisation
+# results, so the plant comes back inside a record.
+DRIVEN_TO["search_vertical_results:read_company_results"] = RETURNS_RECORDS
 # LANE B4'S PAGE-PROSE READER (2026-10-10, J 110, THIRD-PARTY-TEXT-AT-RUNTIME):
 # its success path returns an organisation's description inside an
 # OrganisationProse record, so the plant comes back inside a record.
@@ -2274,6 +2291,11 @@ FIXTURE_BREAKS: dict[str, dict[str, str]] = {
         "fixture": "synthetic/search_events_live.html",
         "needle": '<p><a href="/events/1000000000000000001/">',
         "into": '<p><span href="/events/1000000000000000001/">',
+    },
+    # 2026-11-29 (lane build30): the companies capture's result list items.
+    "search_vertical_results:read_company_results": {
+        "fixture": "live2/n104.html",
+        "needle": 'role="listitem"', "into": 'role="row"',
     },
     # 2026-10-10 (lane B4): a measured card heading of the People tab capture.
     "company_people_insights:read_people_insights": {

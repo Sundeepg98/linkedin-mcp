@@ -14058,3 +14058,115 @@ trigger is closed by the ONE close word it draws (D2). 14c's All filters panel m
 - **Kept for the next sitting, not entered:** `cpu_sampler.ps1` (the lane's scratch), the box's CPU load
   once a second for a bounded time, to run beside the next live sitting (the record, 14.16 item 8). It
   has only been tried, for 3 s; it has not yet been shown to catch the thing it is for.
+
+## 126. A LOCAL RUN IS SERIAL AND YIELDS TO A LIVE SESSION BY CONSTRUCTION, AND EVERY CI JOB IS BOUNDED BY ITS MEASURED TIME ON A RUNNER (hygiene29, 2026-11-29)
+
+Lane hygiene29 was a hygiene lane. It made pytest itself refuse a distributed local run and any local
+run while the main checkout's live-session flag is up, and it gave every `ci.yml` job a
+`timeout-minutes` set from durations read by run id. The record is `_audit/2026-11-29-hygiene29.md`.
+
+    A RULE THAT LIVES IN EACH LANE'S COMMAND HOLDS ONLY WHERE THAT LANE
+    REMEMBERS IT; ONE THAT LIVES IN THE TEST RUNNER HOLDS FOR EVERY RUN. A
+    BOUND IS READ FROM THE TIME A JOB HELD ITS RUNNER, BY RUN ID AND BY
+    ATTEMPT, NEVER FROM THE LATEST ATTEMPT ALONE.
+
+### 126.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/local_run_guard.py`, registered in `tests/conftest.py`, with `tests/test_local_run_guard.py` (20 tests on a real temp repository: a main checkout with a worktree nested inside it, the guard copied in, and a probe module that marks its own import) | the two violations of 2026-11-28 (a local `-n 4`, one of them during live session 14c-bis); against an empty guard, 12 failed; eleven mutants, one per rule, each killed by FAILED |
+| `.github/workflows/ci.yml`, `timeout-minutes` on all four jobs, with `tests/test_every_ci_job_has_a_timeout.py` (6 tests) | run 46159946074's attempt 1, where a Windows shard held its runner for 31.33 minutes until it was cancelled by hand; on master's `ci.yml`, 5 failed |
+
+### 126.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene29/`): `job_durations.py` (each job's time on its
+runner, by run id, every run's jobs saved once and read from disk) and `mutants_guard.py` (the eleven
+mutants, the guard restored by sha256 after every run). The attempt-1 read of run 46159946074 was one
+`gh api` call, and its output is kept in the same folder.
+
+## 127. AN EXEMPTION NAMES THE RUNNER, NOT A VARIABLE ANYONE CAN SET; A SKIP MESSAGE NEVER TEACHES THE WAY AROUND A GUARD; A STEP HAS ITS OWN BOUND (hygiene30, 2026-11-29)
+
+Lane hygiene30 narrowed the local run guard's exemption to a real GitHub runner, gave the navigation
+complement its own opt-in, made the two local gates serial, and bounded the Chromium install step. The
+record is `_audit/2026-11-29-hygiene30.md`.
+
+    AN EXEMPTION THAT A HABIT CAN SET IS NOT AN EXEMPTION, IT IS A BYPASS;
+    AND A MESSAGE THAT TELLS LANES TO SET IT TEACHES THE BYPASS. A BRANCH
+    THAT A GUARD MAKES UNREACHABLE IS REMOVED, NOT LEFT TO RETRY.
+
+### 127.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/local_run_guard.py`'s exemption, `on_a_github_runner` (`GITHUB_ACTIONS=true` with `RUNNER_OS` set), with the new cases in `tests/test_local_run_guard.py` (23) | against the old exemption, 4 failed (`CI=true`, `CI=1`, `GITHUB_ACTIONS` alone, `CI=1` through a live session); six mutants on the changed code, each killed by FAILED |
+| `tests/test_the_nav_complement_has_its_own_opt_in.py` (3, end to end on the real node with `--setup-only`), holding `complement_runs` and the skip message in `tests/test_navigation_is_never_derived.py` | against master's gate, 3 failed; three mutants (the opt-in ignored, the runner ignored, the `CI=1` message back), each killed by FAILED |
+| `tests/test_the_local_gates_run_serially.py` (4), holding `scripts/impact_gate.py` and `scripts/pre_commit_boundary_gate.py` to one serial pytest call | on master's gates, 3 failed: each made two calls, the `-n` attempt and the retry |
+| `tests/test_every_ci_job_has_a_timeout.py::test_the_chromium_install_step_names_its_own_timeout` | on master's `ci.yml`, failed: the step had no bound |
+
+### 127.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene30/`): `mutants_guard.py` (hygiene29's runner, with the
+exemption mutants N1 to N4 added) and `mutants_nav_gate.py` (the gate's three mutants), each restoring its
+target by sha256 after every run.
+## 128. A GATE THAT CANNOT BE TOLD FROM A HUNG ONE GETS ROUTED AROUND; A SPEED-UP IS AN EQUIVALENCE, HELD ON EVERY FILE; A COLD CACHE IS MADE, NOT FOUND (hygiene31, 2026-11-29)
+
+Lane hygiene31 made `scripts/impact_gate.py --plan-only` name its phase at least every 8 s and plan 27-46%
+faster, with the same plan, after it printed nothing in 115 s, twice, on a busy box. The record is
+`_audit/2026-11-29-hygiene31.md`.
+
+    A SILENT GATE IS ROUTED AROUND, AND THE HAND-PICKED SET IT LEAVES IS THE
+    NAME-COUPLING TRAP. A SPEED-UP THAT MAY NOT CHANGE A VERDICT SHIPS WITH
+    THE OLD READING BESIDE THE NEW ONE, COMPARED ON EVERY FILE AND ON A
+    PLANTED CASE OF EVERY SHAPE THE CORPUS LACKS.
+
+### 128.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_impact_gate_plans_fast_and_aloud.py` (11), holding `_statements` and `_STATEMENT_LISTS` against a full `ast.walk` reading (every python file, and a planted module nesting imports and docstrings in every kind of statement body), every `data_tokens` pattern's literal inside every match it makes, with `_found` answering as `search` does, and `Progress`: it names the phase while the gate is quiet, waits for a quiet interval, and a whole plan opens with a line | against master's gate, 11 failed (0 errors); ten mutants (each statement list dropped, a wrong literal, the literal test inverted, the heartbeat never beating, beating while the gate talks, naming no phase, no opening line), each killed by FAILED. Three of the four walk mutants are caught only by the planted module |
+
+### 128.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/hygiene31/`):
+
+- `measure_plan.py`: a plan in process, with wall and CPU seconds, the box's busy share, every open and
+  every subprocess, and an optional profile or open-dump.
+- `ab.sh`: master's gate and this one, back to back, with the plans compared.
+- `make_cold.py` and `cold_ab.sh`: cold runs without admin. Reading a file past the cache
+  (`FILE_FLAG_NO_BUFFERING`) drops its cached pages. Control: 932 files read in 0.10 s before, 10.19 s after,
+  0.09 s once more.
+- `cold_reads.py` and `buffered_read.py`: the cold-read floor, serial and on 8 threads.
+- `mutants_gate.py` (ten mutants) and `red_on_master.py`: each restores the gate by sha256.
+- `ident31.py`: the scoped identity test.
+- `chunks31.py`: a long test file in capped slices.
+- `apply_round2.py`: this lane's edits, each asserted on its anchor.
+
+## 129. A SEARCH RESULT LEAVES AS A RECORD WITH THE LINK IT DREW; A GENERATION'S ADDRESS IS COMPOSED, NEVER COPIED; HIS PROFILE READ WAITS FOR THE REWRITE (build30, 2026-11-29)
+
+Lane build30 built the companies search reader (`N 104`), the AI-generation module's ADDRESS half and its
+first fire's MEASUREMENT (R2 and AI-GENERATION-FIRST-FIRE-IS-MEASURED; the gate, grant, tool and
+boundary change held), and the bounded rewrite wait in
+`linkedin_my_profile` (`P D4`, `P D10`), with the offline check of its experience reader over the two
+tracked skeletons. The record is `_audit/2026-11-29-build30.md`.
+
+    A PAGE MAY VETO, NEVER SUPPLY: THE RESULT'S LINK IS THE ONE IT DREW,
+    REDUCED TO ITS ROOT; THE GENERATION'S ADDRESS IS LINKEDIN'S OWN WORDS
+    AND THE TOOL'S DIGITS; THE MOVED-TO ADDRESS IS READ AND REPORTED,
+    NEVER NAVIGATED TO.
+
+### 129.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_company_search_results.py` (41), holding `search_vertical_results.read_company_results`, `people_data.OrganisationResult` and `linkedin_search_companies` | 9 of 9 mutants of the reader's rules (scratch `mutants_n104.py`); the card-visibility mutant first SURVIVED, and the test now hides the card and shows its name; and through HTML's parser the reader finds no card, which is why the test loads the capture as XHTML |
+| `tests/test_ai_generation_addresses.py` (with the orphan guard, 62), holding `ai_generation.compose_posting_generation` and `compose_profile_enhance` | 6 of 6 mutants (scratch `mutants_ai.py`): a page-minted key written, the job-id check dropped, a label off the posting's words, the urn's kind changed, the enhance overlay in the slug form, an unknown feature accepted; its control plants an allowlist line and the read door then admits a composed address |
+| `tests/test_my_profile_waits_for_the_rewrite.py` (11), holding the wait in `linkedin_my_profile` | on the unfixed tool, 9 failed on assertions (its 2 controls hold before and after); then 6 of 6 mutants (scratch `mutants_rw.py`): the wait removed, the address not read again, the signed-out check not run again, the page read before the wait, the wait's word not reported, a sleep of its own in place of the shared wait |
+| `tests/test_my_experience_entries_on_the_tracked_skeletons.py` (14), holding `dom.read_profile_detail_entries` on `tests/fixtures/live11/in_me_experience.html` and `live12`, with the section word, one synthetic form id per entry and a synthetic role planted | 3 of 3 mutants of the shipped reader (scratch `mutants_d4.py`): the entry pattern off by one word, the entry named by its last line, the count taken from the readable names; as tracked, the reader counts 0, and the count follows the plant (2 planted, 2 counted; another section's word, 0) |
+| `tests/test_ai_generation_first_fire_is_measured.py` (13), holding `ai_generation_change`: the change, the skeleton, the bounded wait and the page-side quota rule, on a constructed pair from `tests/fixtures/job_detail_hydrated.html` with synthetic text planted | 8 of 8 mutants caught by a FAILED test (scratch `mutants_gen.py`): the diff twice (every segment new; a set, not a multiset), the bound, the stability window, the skeleton keeping the text, the skeleton keeping every attribute value, the text bound, the shown-limit refusal; the wait runs on a fake clock whose read refuses to run past a cap, so a bound-less wait fails rather than hangs |
+
+### 129.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build30/`): `probe_n104.py` and `probe_n104_tree.py`
+(the capture's structure, by shape), `probe_d4.py` and `probe_d4_text.py` (the experience reader on the
+skeletons, counts only), `counts_n104.py`, `bank30_n104.py`, `pins30.py`, and the five
+mutant runners above, each restoring its target byte for byte after every run.

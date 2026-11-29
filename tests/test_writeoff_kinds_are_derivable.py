@@ -671,6 +671,17 @@ def test_backreference_inheritance_actually_runs(census):
     set. The failure mode is the one this whole wave is about: a result that
     looks like a finding about the census (`UNCLEAR`) and is a fact about the
     instrument.
+
+    THE WRITE-OFF PAIR IS PLANTED, NOT FOUND, SINCE 2026-11-29. Until then the
+    last assertion read the committed corpus and needed one write-off row
+    there that inherits a non-empty kind set through a `same`. The last such
+    row was `P A6` (COVERED-CANNOT-DELIVER, "same measurement", inheriting
+    US-RULING from `P A4`), and lane rejudge29 moved both to GAP on the
+    orchestrator's rulings of 2026-11-28. A census move turned the control
+    red with the inheritance step unchanged, which is a control built on
+    ambient state measuring the corpus instead of the instrument. So the
+    sandbox carries its own donor and dependent: if inheritance stops
+    running, the planted dependent comes out with no kind and this goes red.
     """
     assert "backref_donor" in cw.Row.__slots__, (
         "Row carries no `backref_donor` slot, so the donor can only be "
@@ -678,6 +689,24 @@ def test_backreference_inheritance_actually_runs(census):
         "`.resolution`. That parse was MEASURED WRONG: every row key holds a "
         "space, `\\S+` stops at the slice letter, and the inheritance step "
         "silently never ran.")
+    path = census / "profile.md"
+    original = _read(path)
+    lines = original.splitlines(keepends=True)
+    donor = ("| D14x | Planted donor | W | EXCLUDED-RULED | a planted reason: "
+             "the allowlist refuses its page, written long enough to clear "
+             "the substantive threshold |")
+    dependent = "| D14y | Planted dependent | W | EXCLUDED-RULED | same |"
+    for i, line in enumerate(lines):
+        raw = _raw_cells(line)
+        if raw and len(raw) >= 3 and raw[0].strip() == "D14":
+            tail = line[len(line.rstrip("\r\n")):] or "\n"
+            lines[i + 1:i + 1] = [donor + tail, dependent + tail]
+            break
+    else:
+        pytest.fail("P D14 not found in profile.md")
+    _write(path, "".join(lines))
+    _landed(original, _read(path), "profile.md")
+
     rows, wo, _dialects, _stated, _rulings, _problems, _adj = cw.build(None)
     donors = [r for r in rows if r.backref_donor]
     assert donors, "no row resolved a backreference at all -- check the corpus"
@@ -689,12 +718,25 @@ def test_backreference_inheritance_actually_runs(census):
         f"{unresolved[:10]}. The donor is being derived from a string the "
         f"row keys do not match.")
 
+    planted_donor, planted = by_key.get("P D14x"), by_key.get("P D14y")
+    assert planted_donor is not None and planted is not None, (
+        "the planted pair was not parsed as census rows, so the assertion "
+        "below would be about nothing")
+    assert planted_donor.kinds, (
+        "the planted donor classified to no kind: the PLANT is broken, not "
+        "the instrument -- give its reason a signal the classifier reads")
+    assert planted.backref_donor == "P D14x", (
+        f"the planted `same` row resolved to {planted.backref_donor!r}, not "
+        f"to the row planted directly above it")
+
     inherited = [r for r in wo
                  if r.source == "inherit-backref" and r.kinds]
-    assert inherited, (
-        "not one write-off row inherited a kind through a backreference. "
-        "Either every donor has an empty kind set, or the inheritance step "
-        "is not running.")
+    assert planted in inherited and planted.kinds == planted_donor.kinds, (
+        "not one write-off row inherited a kind through a backreference: the "
+        "planted `same` row came out with "
+        f"{sorted(planted.kinds)!r} where its donor carries "
+        f"{sorted(planted_donor.kinds)!r}. The inheritance step is not "
+        "running.")
 
 
 def test_a_row_inserted_above_a_backreference_repoints_it(census):

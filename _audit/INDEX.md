@@ -27,25 +27,25 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 322 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 282 |
-| distinct dates | 24 |
+| audit documents git tracks under `_audit` | 331 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 291 |
+| distinct dates | 25 |
 | documents with no level-1 heading | 2 |
-| `CORRECTS:` marker lines | 134 |
-| `CORRECTED BY:` marker lines | 134 |
-| distinct declared correction edges | 119 |
-| documents something later corrects | 58 |
-| documents that correct something | 82 |
-| documents at either end of a cross-document edge | 116 |
+| `CORRECTS:` marker lines | 135 |
+| `CORRECTED BY:` marker lines | 135 |
+| distinct declared correction edges | 120 |
+| documents something later corrects | 59 |
+| documents that correct something | 83 |
+| documents at either end of a cross-document edge | 118 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 204 |
+| documents no correction marker touches at all | 211 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
 | marker lines rejected as malformed | 0 |
 | marker-shaped lines inside a fenced code block | 0 |
-| reasons that continue past their own line (printed whole below) | 19 |
+| reasons that continue past their own line (printed whole below) | 20 |
 | tightest margin over the 20-character admission floor, in characters | 0 |
 | titles carrying a non-ASCII character | 5 |
 | quoted strings whose backticked citation had to be defused | 6 |
@@ -598,6 +598,14 @@ document is dead; it says one thing in it was overtaken and names what.
 - CORRECTED BY [2026-11-27-ci8.md](2026-11-27-ci8.md)
 
   > "search appearances (5 links)" measured 4: the 2026-09-20 search-appearances capture writes `industry` on 4 people-search URLs, all one address, and 2 of the 4 are `href` links, the wave-7 verifier's 4. The key, its bare 3-digit shape and the `schoolFilter` and `activelyHiring` rows were measured again and stand; the other rows were not re-measured.
+
+### [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md)
+
+2026-11-28 &middot; Lane hygiene28: the reachable row's pattern count, a resolver that edits only the tree it runs in, and the facet-key cites
+
+- CORRECTED BY [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md)
+
+  > done since 2026-11-28: `merge_wave.py` (line 63) runs the tracked `scripts/resolve_instruments_order.py --main-checkout`, and the old copy is retired as `resolve_instruments_order.py.retired-2026-11-28`. 2. **For the orchestrator: one standing-rules line describes a capability the tool does not have.** The rules say: "the integrator renumbers any collisions with resolve_instruments_order". The tool has never renumbered, and it still does not. It now refuses a collision and names the next free number. A suggested wording: "renumbers a collision inside the conflict, to the number resolve_instruments_order names, and runs it again". 3. **Question: should a file the main checkout's git ignores be exempt?** A lane's scratch sits inside the main checkout's directory, so a scratch copy is refused without `--main-checkout` (section 2.7's simulation hit it). An exemption would need its own guard against a hardlink from the ignored area to a tracked file, so it was not built. Ground: the brief's "Refuse the main checkout's file unless --main-checkout is passed". 4. **The count is now stated in two rows.** The count row and the reachable row both state the allowlist's size, and both are held to it. So every admission now re-derives two figures. The guard's failure names the row and says how. Merging this lane with any lane that admits a pattern turns `test_the_reachable_rows_pattern_count_is_the_boundarys` red until that is done. The alternative was to drop the number from the reachable row. It was not taken, because the brief says "Derive the figure from the allowlist in code". 5. **A merge hazard: the reachable row is one long line.** Any lane that edits section 4's reachable row conflicts with this lane's one-line change at the merge. 6. **INSTRUMENTS 124** may collide with a lane that appends later (section 4). The resolver now refuses a collision and names the next free number.
 
 ### [INSTRUMENTS.md](INSTRUMENTS.md)
 
@@ -1681,6 +1689,14 @@ reach is visible. The quoted reason here is the CORRECTOR's own
 
   > section 6.2 placed the newsletter's CREATION (`M C50`, `M C81`, `P L3`) behind the article composer's author toggle, DERIVED from the toggle drawn closed. Opened in session 12, the toggle draws no create control, and `Create newsletter` is in `Manage` (section 2 here).
 
+### [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md)
+
+2026-11-29 &middot; Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install
+
+- CORRECTS [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md)
+
+  > its section 9 item 1 says `merge_wave.py` calls the `_state` copy of the resolver and that the copy still carries the hazard; since 2026-11-28 `merge_wave.py` runs the tracked tool with `--main-checkout`, and that copy is retired.
+
 ## 5. Every document, by date
 
 `CORRECTED` means at least one later document declares a correction of
@@ -2011,9 +2027,18 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-27 | [2026-11-27-prof7.md](2026-11-27-prof7.md) | Lane prof7 -- the self-profile loader waits for the rewrite, then session 12's profile cells |  |
 | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md) | Orchestrator rulings of 2026-11-27 (12:35 to 17:50 IST), registered at integration 7 |  |
 | 2026-11-27 | [2026-11-27-settings7.md](2026-11-27-settings7.md) | Lane settings7, 2026-11-27: his four settings pages session 12 captured -- what each drew, measured by keyed shape, and what each row's bar lets move |  |
+| 2026-11-28 | [2026-11-28-build28.md](2026-11-28-build28.md) | Lane build28, 2026-11-28: the stored resume downloaded by its own card's menu, LinkedIn Learning read, the resume delete and upload built refusing |  |
 | 2026-11-28 | [2026-11-28-census-calls.md](2026-11-28-census-calls.md) | Lane census-calls28 (lane A): the census calls, no code |  |
-| 2026-11-28 | [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md) | Lane hygiene28: the reachable row's pattern count, a resolver that edits only the tree it runs in, and the facet-key cites |  |
+| 2026-11-28 | [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md) | Lane hygiene28: the reachable row's pattern count, a resolver that edits only the tree it runs in, and the facet-key cites | **CORRECTED x1** |
 | 2026-11-28 | [2026-11-28-live-runner-checks-on-ci.md](2026-11-28-live-runner-checks-on-ci.md) | Live-runner checks on CI (lane ci-checks28, 2026-11-28) |  |
+| 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md) | Rulings of 2026-11-28 on the census re-judge, registered by lane rejudge29 |  |
+| 2026-11-29 | [2026-11-29-admit29.md](2026-11-29-admit29.md) | Lane admit29, 2026-11-29: lane admit-prep28's admissions as ruled -- the Visibility category, five ads pages, his data-and-activity page and his purchase history; the hashtag page held by a test |  |
+| 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md) | Lane build30, 2026-11-29: the companies search reader (N 104), the AI-generation module's address half, and the rewrite wait in his own profile read |  |
+| 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
+| 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
+| 2026-11-29 | [2026-11-29-hygiene31.md](2026-11-29-hygiene31.md) | Lane hygiene31: the impact gate names its phase every 8 s and plans 27-46% faster, the same plan |  |
+| 2026-11-29 | [2026-11-29-r1check30.md](2026-11-29-r1check30.md) | Lane r1check30: R1's red-first check, and the two rulings of Q2 |  |
+| 2026-11-29 | [2026-11-29-rejudge29.md](2026-11-29-rejudge29.md) | Lane rejudge29: two sets the orchestrator ruled, applied to the census |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
 
@@ -2050,6 +2075,7 @@ against the same line, so a missing continuation satisfies it.
 - REASON PAST ITS LINE [2026-11-25-admit26.md](2026-11-25-admit26.md) line 15 -- a line-scoped reader sees 26 of 482 characters.
 - REASON PAST ITS LINE [2026-11-26-readers-msg26.md](2026-11-26-readers-msg26.md) line 458 -- a line-scoped reader sees 32 of 357 characters.
 - REASON PAST ITS LINE [2026-11-27-msg7.md](2026-11-27-msg7.md) line 14 -- a line-scoped reader sees 22 of 269 characters.
+- REASON PAST ITS LINE [2026-11-28-hygiene28.md](2026-11-28-hygiene28.md) line 380 -- a line-scoped reader sees 203 of 1904 characters.
 - REASON PAST ITS LINE [_census/jobs.md](_census/jobs.md) line 496 -- a line-scoped reader sees 825 of 1189 characters.
 
 - TIGHTEST ADMISSION MARGIN [2026-09-03-linkedin-gap-blockers.md](2026-09-03-linkedin-gap-blockers.md) line 272 clears the 20-character floor by 0. The floor is applied to the marker's OWN LINE, so a reason of 723 characters is admitted on the strength of 20. Reflow that paragraph by one word and a guard rejects it saying it *carries no reason after the citation*, which would not be true. Reported every regeneration rather than counted, because a count of rejections reads zero until the day it does not.

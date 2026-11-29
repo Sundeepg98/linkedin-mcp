@@ -52,6 +52,31 @@ _PKG = _ROOT / "linkedin_server"
 #: missing one. That discipline is copied from
 #: ``test_a_correction_is_findable_from_the_claim.NOT_A_CORRECTION``.
 DELIBERATELY_UNWIRED: dict[str, str] = {
+    "ai_generation": (
+        "THE ADDRESS HALF OF A WRITE, ITS WRITE HALF NOT YET BUILT -- ruled by "
+        "its author 2026-11-29 (lane build30), on AI-GENERATION-BUILT-AS-A-WRITE. "
+        "It composes each AI generation's address from a tool's arguments and "
+        "a closed table of LinkedIn's own query strings, and touches no page. "
+        "The write that opens those addresses -- one WriteSpec per feature, the "
+        "gate, a preview and a single-use target-bound grant -- is the next "
+        "build, and it lands with its own red-first tests; wiring the composer "
+        "before then would put a generation address one call from the write "
+        "door with no gate in front of it. Reached by "
+        "tests/test_ai_generation_addresses.py, which is the intended shape "
+        "until the write half imports it and this entry is deleted."
+    ),
+    "ai_generation_change": (
+        "THE FIRST FIRE'S MEASUREMENT OF A WRITE, ITS GATE AND TOOL NOT YET "
+        "BUILT -- ruled by its author 2026-11-29 (lane build30), on "
+        "AI-GENERATION-FIRST-FIRE-IS-MEASURED under R2. It reads the change an "
+        "AI generation causes in the overlay (a closed tree before and after, "
+        "the smallest changed subtree, a text-free skeleton, the bounded wait, "
+        "the page-side quota rule) and touches no page itself. The tool that "
+        "runs it after the write door opens a composed address is the next "
+        "build, behind the boundary change and its own red-first tests. "
+        "Reached by tests/test_ai_generation_first_fire_is_measured.py until "
+        "the write half imports it and this entry is deleted."
+    ),
     "menus": (
         "AN INSTRUMENT, NOT A CAPABILITY -- ruled by its author 2026-09-19. It "
         "classifies menu labels INSIDE the page on a surface where a label is "

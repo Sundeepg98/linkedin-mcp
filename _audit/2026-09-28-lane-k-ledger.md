@@ -624,6 +624,16 @@ prose returned at runtime), let a search return each organisation it found as
 its name and its Page link, held to the ruling `PEOPLE-DATA-MITIGATIONS` --
 or does the row wait on a page that draws numeric ids?
 
+**Answered 2026-10-10 by the orchestrator** (19:22; registered at integration 3 as
+ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC, whose alias is this question): an organisation's name may
+return at runtime as third-party text, and its link only when the link is numeric, so `N 104`
+stayed GAP on its own bar. **Amended 2026-11-28 by the orchestrator**
+(ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK, registered by lane rejudge29): for a companies-search
+result only, the organisation's name and the `/company/<segment>/` link LinkedIn drew return at
+runtime in a declared organisation record -- sanitised, canonicalised to the Page root, never
+assembled, stored, logged or navigated, a member address refused. Row `N 104`: next step a
+build on `tests/fixtures/live2/n104.html`, its read-address gate READER.
+
 ### Q-EDITOR-TYPEAHEAD -- typing into his own editor's autocomplete field, saving nothing
 
 Added 2026-11-25 by lane build-p26 (`_audit/2026-11-25-build-p26.md`, section
@@ -788,6 +798,16 @@ server's own, which already log no address? If only the server's, the
 newsletter page can be admitted on its drawn shape now, and the article page
 after a capture spells it.
 
+**Answered 2026-11-25 by the orchestrator** (registered as NAME-BEARING-ADDRESS-REDACTION-SCOPE,
+whose alias is this question): the redaction of a name-bearing address reaches every tracked or
+CI- or console-printed record, while gitignored raw state may hold the address; the newsletter
+page is admitted on its drawn slug shape, and the article page after a capture spells it. The
+newsletter rows took the admission's capture line. **Re-routed 2026-11-28 by the orchestrator**
+(ARTICLE-FOLLOW-ROUTES-UNDER-D6, registered by lane rejudge29): rows `M C79`, `N 41` and `N 42`
+wait on no article page -- the follow takes `N 34`'s route and the unfollow his following list
+(`N 37`'s), held to the condition that the payload is the same follow, of the article's
+author -- and queue rank 38 (`admit-pulse-article`) left with them.
+
 ### Q-AI-GENERATING-LOADS -- a load that starts a generation in LinkedIn's AI
 
 Added 2026-11-25 by lane admit26 (record, section 5). Rows: `J 116` to
@@ -806,6 +826,17 @@ is a load that starts a generation in LinkedIn's AI products, on his own
 account and toward no person, a GET that changes state (refused), or a passive
 cost of a read (admitted, the generation recorded on the row)? And does the
 answer reach the enhance overlay on its unmeasured first render?
+
+**Answered 2026-11-25 by the orchestrator** (registered as AI-GENERATION-IS-A-NON-OUTWARD-WRITE,
+whose alias is this question): a load that starts an AI generation on his own account, toward
+no person, is a non-outward write, allowed behind the grant, one capture per feature, its quota
+effect recorded on the row. **Its route named 2026-11-28 by the orchestrator**
+(AI-GENERATION-BUILT-AS-A-WRITE, registered by lane rejudge29): each generation is built as a
+write in the standing shape, its address composed from tool arguments and LinkedIn's own query
+strings, never a page-minted id; its first fire is its capture; generated text returns at
+runtime only; neither overlay gets a read admission. Rows `J 78`, `J 116` to `J 120` and
+`J 126`: next step a build on `tests/fixtures/job_detail_hydrated.html`. Row `P S2`: a build on
+`tests/fixtures/live14/in_me_profile.html`. Queue ranks 29, 70, 86 and 87 left with them.
 
 ### Q-AI-COACH-QUESTION -- a typed question to an AI product
 
@@ -862,6 +893,16 @@ recorded if it appears. The question: does its reasoning extend to the resume
 builder, so that once a capture finds where LinkedIn draws it (the
 application-settings page, admitted, is the likeliest), one load of it may be
 taken -- or does it stay refused as a surface that may autosave?
+
+**Answered 2026-11-25 by the orchestrator** (registered as
+RESUME-BUILDER-UNDER-ARTICLE-COMPOSER-CAPTURE, whose alias is this question): yes, the reasoning
+extends -- one load, nothing typed, once a capture finds where LinkedIn draws it. **Its trigger
+amended 2026-11-28 by the orchestrator** (RESUME-BUILDER-LANDING-FIRST, registered by lane
+rejudge29): no capture draws the builder, so the capture that finds it is one load of the
+inferred `/resume-builder/` address, admitted by one exact pattern through admit-prep28's
+admission path, nothing typed or pressed; a landing that is not a builder makes `P M11`
+MEASURED-ABSENT. Row `P M11`: next step the ADMIT of that address, queue rank 91, the next live
+session.
 
 ### Q-SELF-PROFILE-QUERY-VARIANT -- whether his own profile's self-profile spelling is a read address
 
@@ -1127,6 +1168,12 @@ can return an ad's urn to him WITHOUT pressing ads he did not name. Option
 (b) is declined: it presses the menus of ads he did not name, for a low-value
 row. Row `N 200`: next step this question, held, until the reopener is met.
 
+**Cited 2026-11-29** (lane rejudge29, on ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING): row `N 200`'s
+source names AD-HIDE-AIM-HELD, the answer above, and its step stays this question -- a hold
+whose reopener no step can schedule. Re-measured offline on session 12's feed skeleton, no
+promoted-item marker survives there, so the reopener stays unmet (lane rejudge29's record,
+section 4).
+
 ### Q-VERIFICATION-DELETE -- a Delete drawn by name whose confirmation nobody has seen
 
 Added 2026-11-27 by lane settings7 (`_audit/2026-11-27-settings7.md`,
@@ -1155,6 +1202,10 @@ does not: the button carries `class`, `id` and `type` only, with 0
 ancestor up to `main`, and the page draws no dialog (lane settings7's record,
 section 7). So, by the answer, the row stays at RULING and only he can open
 it. Row `P K7`: next step this question, held.
+
+**Cited 2026-11-29** (lane rejudge29, on ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING): row `P K7`'s
+source names VERIFICATION-DELETE-HELD, the answer above, and its step stays this question; the
+row is his, in his census ask, item 9.
 
 ### Q-P-N22-SPLITS -- a compound row whose page draws its subscription half and not its payments half
 
@@ -1210,6 +1261,12 @@ any click" order.
 after a press; `M C3`, `M C4`, `M C6` and `M C7` stay GAP and cite the
 ruling. Reopener: an audience the server can read. Rows `M C3` and `M C4`:
 next step this question, held, until the reopener is met.
+
+**Re-routed 2026-11-28 by the orchestrator** (ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING, registered
+by lane rejudge29): an answered question is not an open ruling, so rows `M C3` and `M C4` take
+the step the reopener names, a sibling of `M C2`, whose capability is the audience read the
+reopener asks for. That does not deliver them when `M C2` does: no upload after a press still
+holds, so the drain question returns as a ruling at `M C2`'s landing.
 
 ### Q-SELF-ROOT-FORM-LINKS -- a form his own profile root reaches only by a link
 
@@ -1456,6 +1513,20 @@ surfaces measured -- the content search's All filters (session 12, load 13), no
 group facet; session 11's member-group page, no group-scoped search control.
 Reopener: a capture that draws a group facet or a group-scoped search control.
 Row `M C70`: MEASURED-ABSENT, so it leaves the next-step table.
+
+### Q-SECURITY-CATEGORY-HIS-WORD -- the Sign in & security category, admitted only on his word
+
+Added 2026-11-29 by lane rejudge29, on the orchestrator's note of 02:2x IST. Row: `P N9`
+(the active-sessions list), whose page would be located through his Sign in & security
+category. The orchestrator's decision on lane admit-prep28's plan (2026-11-28 20:5x, quoted in
+`_audit/2026-11-29-admit29.md`) keeps that category EXCLUDED: READ-PAST-AN-ACT-SUBSTRING excludes
+security surfaces by name, and those pages carry his email addresses, phone, active sessions and
+two-step verification. Its reopener is his explicit word only, never asked proactively. The
+question is his alone: may the server admit the Sign in & security category, by name, for a read?
+It is not put to him. Until he gives that word the row holds here, and no wave proposes the
+admission again. Row `P N9`: next step this question, held. The five write rows the same category
+would locate (`P N4`, `P N6`, `P N7`, `P N8`, `P N11`) read `SIBLING:lane-S` on disk, not an
+admission, so they are not re-pointed here.
 
 ## 8. Preconditions and purposes
 
@@ -1906,3 +1977,19 @@ first capture of that markup. So the composer's footer controls it recorded
 and say nothing of a thread's footer. `M M20`, `M M40` and `M M51` stay
 CAPTURE on the thread footer, behind the receipt guard at 0 unread, on a
 named thread that reads READ.
+
+## 13. Skeletons planned by lane rejudge29 (2026-11-29)
+
+Lane rejudge29 applied the orchestrator's rulings of 2026-11-28 to the census
+(`_audit/2026-11-29-rejudge29.md`, section 2). Two of the rows it moved from
+COVERED-CANNOT-DELIVER to GAP build on skeletons nobody has written yet. Each
+line below is a PLANNED tracked skeleton, written by its builder from the raw
+named, every title, name and author replaced by a placeholder:
+
+    PLANNED tests/fixtures/live1/feed_words.html <- live-lane _state/live1/badge.html (M C74; the home feed of 2026-09-24, item words kept as placeholders)
+    PLANNED tests/fixtures/rc/events_home.html <- _state/cap-rc-events.html (N 180; the events home of 2026-09-20, each recommendation section's cards kept)
+
+Both are skeletons of REAL captures. NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
+rules that synthetic markup moves no row, so a builder who invents the markup
+instead leaves the row GAP. Neither raw is tracked, and neither was opened by
+this lane.

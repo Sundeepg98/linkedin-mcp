@@ -143,6 +143,12 @@ _VANITY_POST_PATH = re.compile(
     rf"/posts/[^/]+-({_POST_KINDS})-([0-9]{{1,25}})(?:-[A-Za-z0-9_-]*)?/?$"
 )
 _ORGANISATION_PATH = re.compile(r"/company/([0-9]{1,25})(?:/|$)")
+#: A Page link a COMPANIES SEARCH RESULT DREW (ORG-SEARCH-RESULT-CARRIES-ITS-
+#: DRAWN-LINK, 2026-11-28): ``/company/<segment>/``, the segment the Page's
+#: own address word -- a letter or digit, then letters, digits, hyphens and
+#: underscores. No dot and no percent, so neither a literal nor an encoded
+#: traversal can be one; a member address is never one.
+_DRAWN_ORGANISATION_PATH = re.compile(r"/company/([A-Za-z0-9][A-Za-z0-9_-]{0,149})(?:/|$)")
 _LINKEDIN_HOSTS = ("linkedin.com", "www.linkedin.com")
 
 
@@ -254,6 +260,26 @@ def canonical_organisation_link(value: Any) -> Optional[str]:
     """
     path = _linkedin_path(value)
     found = _ORGANISATION_PATH.match(path or "")
+    return f"https://www.linkedin.com/company/{found.group(1)}/" if found else None
+
+
+def canonical_drawn_organisation_link(value: Any) -> Optional[str]:
+    """``https://www.linkedin.com/company/<segment>/``, the Page ROOT of a link
+    a companies-search result drew, or ``None``.
+
+    FOR SEARCH RESULTS ONLY: ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (the
+    orchestrator, 2026-11-28) amends ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for
+    them, and every other organisation record keeps
+    :func:`canonical_organisation_link`'s numeric-only link. The segment is
+    the one LinkedIn drew, which may be a name, so it is UNTRUSTED
+    THIRD-PARTY TEXT: returned at runtime inside an
+    :class:`OrganisationResult` and never assembled from anything else,
+    stored, logged or navigated by this package. A sub-page, a query and a
+    fragment are dropped; a member address, another host, a dot or a percent
+    in the segment is ``None``.
+    """
+    path = _linkedin_path(value)
+    found = _DRAWN_ORGANISATION_PATH.match(path or "")
     return f"https://www.linkedin.com/company/{found.group(1)}/" if found else None
 
 
@@ -449,6 +475,52 @@ class Organisation:
 
 
 @dataclass(frozen=True, slots=True)
+class OrganisationResult:
+    """One organisation a COMPANIES SEARCH drew: its name and the Page link it drew.
+
+    DECLARED 2026-11-29 (lane build30, census ``N 104``) on
+    ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (the orchestrator, 2026-11-28):
+    "A companies-search result returns at runtime each organisation's name and
+    the /company/<segment>/ link LinkedIn drew, in a declared organisation
+    record, as untrusted third-party text: sanitised, canonicalised to the Page
+    root, never assembled, stored, logged or navigated, a member address
+    refused; every other organisation record keeps the numeric-only link."
+
+    So this is a record of its OWN SHAPE, not an :class:`Organisation` with a
+    looser link: ``drawn_link`` is a key no other record carries, and
+    :func:`as_record` reads it only here. A reader that is not the companies
+    search cannot hand back a slug link in the organisation shape, because
+    :class:`Organisation` still refuses one. Both fields are the page's:
+    ``name`` sanitised and capped at the title's room, ``drawn_link``
+    :func:`canonical_drawn_organisation_link`'s Page root.
+    """
+
+    name: str
+    drawn_link: str
+
+    def __post_init__(self) -> None:
+        _require(isinstance(self.name, str) and self.name != "", "an organisation has a name")
+        _require(self.name == sanitise(self.name, cap=CAPS["title"]), "name is not sanitised")
+        _require(
+            isinstance(self.drawn_link, str)
+            and canonical_drawn_organisation_link(self.drawn_link) == self.drawn_link,
+            "drawn_link is not a canonical drawn organisation link",
+        )
+
+    @classmethod
+    def from_page(cls, *, name: Any, href: Any) -> Optional["OrganisationResult"]:
+        clean = sanitise(name, cap=CAPS["title"])
+        link = canonical_drawn_organisation_link(href)
+        return cls(name=clean, drawn_link=link) if clean and link else None
+
+    def envelope(self) -> dict[str, Any]:
+        return {
+            "organisation": self.name, "drawn_link": self.drawn_link,
+            UNTRUSTED_KEY: UNTRUSTED_NOTE,
+        }
+
+
+@dataclass(frozen=True, slots=True)
 class Post:
     """One post, as LinkedIn showed it: who wrote it, where it lives, its words.
 
@@ -544,6 +616,12 @@ PROSE_SOURCES = (
     # Products tab -- its name, and the category LinkedIn files it under.
     "product_name",
     "product_category",
+    # 2026-11-28 (lane build28, census ``J 152`` and ``J 154``): one course's
+    # title on LinkedIn Learning -- its home's cards and his in-progress tab's.
+    # A course is LinkedIn Learning's own catalogue entry, so its title is
+    # that organisation's words, read under NAMES-AT-RUNTIME like a product's
+    # name: no member author, which is why it is not a post record.
+    "learning_course_title",
 )
 
 #: The cap on an organisation's prose, in characters after normalisation.
@@ -740,6 +818,15 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
         # 2026-11-27 (lane net7, census N 199): his Premium networking matches,
         # one page, each member a person record beside a job id.
         "linkedin_premium_matches",
+        # 2026-11-28 (lane build28, census J 152 and J 154): the courses the
+        # Learning home lists and those on his in-progress tab, one page each,
+        # each course's title an OrganisationProse record (NAMES-AT-RUNTIME).
+        "linkedin_learning_home",
+        "linkedin_learning_in_progress",
+        # 2026-11-29 (lane build30, census N 104): one companies search page,
+        # each result an OrganisationResult -- its name and the Page link
+        # LinkedIn drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK).
+        "linkedin_search_companies",
     }
 )
 
@@ -749,12 +836,15 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
 #: text field of one of these shapes, and nowhere else.
 RECORD_TYPES = (
     Person, Group, Event, Post,
-    Organisation, OrganisationProse, Category,
+    Organisation, OrganisationProse, Category, OrganisationResult,
 )
 PERSON_SHAPE = frozenset({"name", "headline", "link", "degree", UNTRUSTED_KEY})
 TITLE_SHAPE = frozenset({"title", "link", UNTRUSTED_KEY})
 #: An organisation's own key set, so it is never read as a group or an event.
 ORGANISATION_SHAPE = frozenset({"organisation", "link", UNTRUSTED_KEY})
+#: A companies-search result's key set: ``drawn_link``, a key no other record
+#: carries, so its slug link is never read as an organisation's numeric one.
+SEARCH_ORGANISATION_SHAPE = frozenset({"organisation", "drawn_link", UNTRUSTED_KEY})
 #: A post's envelope: its ``author`` is a whole PERSON_SHAPE envelope, so the
 #: author's words are a person record's, and the post's own are ``text``.
 POST_SHAPE = frozenset({"author", "link", "text", UNTRUSTED_KEY})
@@ -770,6 +860,9 @@ TEXT_FIELDS: dict[frozenset[str], frozenset[str]] = {
     TITLE_SHAPE: frozenset({"title"}),
     POST_SHAPE: frozenset({"text"}),
     ORGANISATION_SHAPE: frozenset({"organisation"}),
+    # BOTH fields: the drawn link's segment is the page's own word too, which
+    # the ruling returns as untrusted third-party text.
+    SEARCH_ORGANISATION_SHAPE: frozenset({"organisation", "drawn_link"}),
     PROSE_SHAPE: frozenset({"text"}),
     CATEGORY_SHAPE: frozenset({"label"}),
 }
@@ -812,6 +905,8 @@ def as_record(value: Any) -> Optional[Any]:
             return Post(author=as_record(author), link=value["link"], text=value["text"])
         if keys == ORGANISATION_SHAPE:
             return Organisation(name=value["organisation"], link=value["link"])
+        if keys == SEARCH_ORGANISATION_SHAPE:
+            return OrganisationResult(name=value["organisation"], drawn_link=value["drawn_link"])
         if keys == PROSE_SHAPE:
             return OrganisationProse(
                 text=value["text"], truncated=value["truncated"],
@@ -835,6 +930,8 @@ def text_fields(value: Any) -> frozenset[str]:
         return TEXT_FIELDS[POST_SHAPE]
     if isinstance(record, Organisation):
         return TEXT_FIELDS[ORGANISATION_SHAPE]
+    if isinstance(record, OrganisationResult):
+        return TEXT_FIELDS[SEARCH_ORGANISATION_SHAPE]
     if isinstance(record, OrganisationProse):
         return TEXT_FIELDS[PROSE_SHAPE]
     if isinstance(record, Category):

@@ -310,7 +310,9 @@ def test_compose_takes_a_vertical_and_a_keyword_and_nothing_else():
 # tests/test_search_vertical_results.py), and deleted the orphan ruling then.
 # So the condition is held by PRESENCE now: the one importer is the server,
 # the server imports the reader too, and the verticals it opens are exactly
-# the two whose reader exists. The companies word is still opened by nothing.
+# the two whose reader exists. The companies word was opened by nothing until
+# 2026-11-29, when lane build30 landed its reader, read_company_results, with
+# linkedin_search_companies in the same commit (census N 104).
 # ---------------------------------------------------------------------------
 
 def _imports_of(path: pathlib.Path) -> set[str]:
@@ -375,14 +377,14 @@ def _composed_verticals(source: str) -> list[str]:
 def test_every_search_address_the_server_opens_is_composed_and_has_its_reader():
     """Every search-results address the server can open is composed: the
     people vertical by ``people_search.compose``, whose base is the people
-    vertical, and the two verticals whose reader landed -- groups and events --
-    by ``search_verticals.compose`` with a literal word. No address is
-    spelled in the server, and the companies word is opened by nothing."""
+    vertical, and the three verticals whose reader landed -- groups and events,
+    and since 2026-11-29 companies -- by ``search_verticals.compose`` with a
+    literal word. No address is spelled in the server."""
     assert people_search.BASE_URL == f"{BASE}/search/results/people/"
     source = SERVER.read_text(encoding="utf-8")
     for word in ("companies", "groups", "events"):
         assert f"/search/results/{word}" not in source, word
-    assert sorted(_composed_verticals(source)) == ["events", "groups"]
+    assert sorted(_composed_verticals(source)) == ["companies", "events", "groups"]
 
 
 def test_control_the_composed_vertical_walk_sees_a_planted_call():

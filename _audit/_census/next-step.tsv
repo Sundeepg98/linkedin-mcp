@@ -38,9 +38,8 @@ J 68	J	W	-	TARGET:a job with a multi-step Easy Apply he names to apply to	NAMED	
 J 69	J	W	-	TARGET:a draft application of his he names to discard	INFERRED	RULING:OPERATOR-NAMES-THE-TARGET ; J 69
 J 70	J	W	-	SIBLING:lane-U	NAMED	_audit/2026-09-28-rulings-build-classes.md::`FILE-UPLOAD-UNSANCTIONED` is therefore a stale label.
 J 71	J	R+W	-	SIBLING:P M3	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:OUTWARD-CLASSES-BUILT-BEHIND-GRANTS
-J 72	J	R	-	BUILD:tests/fixtures/live12/c_rj26_3_resume_menu-open_words.html	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
 J 73	J	R	-	TARGET:a job he applied to, and its poster	MEASURED	_audit/2026-11-26-readers-jobs26.md::THE PAGE TIES NO RESUME TO AN APPLICATION. ; RULING:OPERATOR-NAMES-THE-TARGET
-J 78	J	W	-	RULING:Q-AI-GENERATING-LOADS	INFERRED	_audit/_census/jobs-directions.tsv::Create cover letter ; RULING:READ-PAST-AN-ACT-SUBSTRING
+J 78	J	W	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::Create cover letter ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 J 79	J	W	-	TARGET:a job he names to mark Top Choice (one of three monthly marks, not refunded)	INFERRED	RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS ; J 79
 J 80	J	W	-	SIBLING:J 79	INFERRED	J 79
 J 81	J	W	-	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
@@ -48,7 +47,7 @@ J 82	J	R	-	PRECONDITION:his Easy Apply daily limit reached (observable only then
 J 83	J	W	-	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 J 84	J	W	-	TARGET:a job in a search of his he names to hide	MEASURED	_audit/2026-11-25-build-jmn26.md::on 7 of 7 cards its aria-label is that card's own title ; RULING:HIS-OWN-CURATION-NOT-OUTWARD
 J 85	J	W	-	SIBLING:J 84	NAMED	_audit/2026-09-28-rulings-build-classes.md::the act is proven only through that undo
-J 87	J	W	-	ADMIT:https://www.linkedin.com/mypreferences/m/manage-data-and-activity/	INFERRED	tests/fixtures/live12/privacy_words.html ; _audit/_census/jobs.md::NO MEASURED LABEL ON THE CATEGORY PAGE NAMES AN EXPRESSED-INTEREST RECORD ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+J 87	J	W	-	CAPTURE:admit-mypreferences-m-manage-data-and-activity	MEASURED	tests/fixtures/live12/privacy_words.html ; _audit/_census/jobs.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 J 89	J	W	-	SIBLING:P I2	INFERRED	P I2
 J 90	J	W	-	SIBLING:P I3	INFERRED	P I3
 J 91	J	W	-	SIBLING:P I11	INFERRED	P I11
@@ -71,12 +70,12 @@ J 173	J	R	-	CAPTURE:C-J173-1	MEASURED	_audit/2026-11-27-jobs7.md::the AI job sea
 J 175	J	R	-	CAPTURE:C-LRN-3	MEASURED	_audit/2026-11-27-jobs7.md::saved list is the tab beside it ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 176	J	R	-	CAPTURE:C-J111-1	MEASURED	_audit/2026-11-27-integration-7.md::J111-SPLITS-PRODUCTS-FROM-SERVICES ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 115	J	R+W	-	CAPTURE:C-JMN-3	MEASURED	_audit/2026-11-25-build-jmn26.md::NEITHER CAPTURED POSTING DRAWS ONE ; RULING:OPERATOR-NAMES-THE-TARGET
-J 116	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:READ-PAST-AN-ACT-SUBSTRING
-J 117	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:READ-PAST-AN-ACT-SUBSTRING
-J 118	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:READ-PAST-AN-ACT-SUBSTRING
-J 119	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:READ-PAST-AN-ACT-SUBSTRING
-J 120	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:READ-PAST-AN-ACT-SUBSTRING
-J 126	J	R	-	RULING:Q-AI-GENERATING-LOADS	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Help+me+stand+out ; RULING:READ-PAST-AN-ACT-SUBSTRING
+J 116	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
+J 117	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
+J 118	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
+J 119	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
+J 120	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Show+match+details ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
+J 126	J	R	-	BUILD:tests/fixtures/job_detail_hydrated.html	MEASURED	tests/fixtures/job_detail_hydrated.html ; _audit/_census/jobs-directions.tsv::https://www.linkedin.com/preload/guideOverlay/?interop=guideOverlay&query=Help+me+stand+out ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 J 129	J	W	-	TARGET:a job he applied to, and its poster	INFERRED	RULING:OPERATOR-NAMES-THE-TARGET ; J 129
 J 131	J	R	-	TARGET:a non-connection he names (the C-P5 capture: whether the composer names a credit)	NAMED	RULING:CALLER-COMPOSITION-UNDER-D6 ; _audit/2026-09-24-lane-l5-messaging.md::| C-P5 | the composer a NON-connection gets
 J 132	J	W	-	PRECONDITION:the AI role-play feature turned on for his account	NAMED	_audit/_census/jobs-directions.tsv::the leading explanation is the role-play experiment flag
@@ -95,16 +94,13 @@ J 147	J	R	-	SIBLING:lane-U	NAMED	_audit/2026-09-28-rulings-build-classes.md::`FI
 J 148	J	R+W	-	SIBLING:lane-U	NAMED	_audit/2026-09-28-rulings-build-classes.md::`FILE-UPLOAD-UNSANCTIONED` is therefore a stale label.
 J 149	J	R+W	-	SIBLING:lane-U	NAMED	_audit/2026-09-28-rulings-build-classes.md::`FILE-UPLOAD-UNSANCTIONED` is therefore a stale label.
 J 150	J	W	-	PRECONDITION:US Premium (the feature reaches select US subscribers)	NAMED	_audit/_census/jobs.md::select LinkedIn Premium subscribers in the United States
-J 152	J	R	-	BUILD:tests/fixtures/live12/learning.html	MEASURED	_audit/2026-11-27-jobs7.md::the home is the landing page's own sections of courses ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
-J 154	J	R	-	BUILD:tests/fixtures/live12/learning_library.html	MEASURED	_audit/2026-11-27-jobs7.md::keeps the in-progress list and builds on load 25's capture ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
-J 156	J	R	-	BUILD:tests/fixtures/live12/learning_journey.html	MEASURED	_audit/2026-11-27-jobs7.md::seeing his goal is a read of his own page ; RULING:COMPOUND-ROW-SPLITS-ONLY-ON-STATE
 J 157	J	W	-	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-J 160	J	R	-	BUILD:tests/fixtures/live11/career_insights.html	MEASURED	_audit/2026-11-26-readers-jobs26.md::the people and the companies the ; RULING:NAMES-AT-RUNTIME
+J 160	J	R	-	CAPTURE:C-CAREER-INSIGHTS-1	MEASURED	_audit/2026-11-28-build28.md::the next step becomes CAPTURE and the row stays GAP ; RULING:PEOPLE-DATA-MITIGATIONS
 J 166	J	R	-	CAPTURE:admit-products-product	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/products/placeholder-product/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 J 167	J	R	-	CAPTURE:admit-showcase-showcase	MEASURED	_audit/_census/jobs-directions.tsv::https://www.linkedin.com/showcase/placeholder-showcase/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 M C2	M	W	R3	SIBLING:M C12	NAMED	_audit/_census/messaging-and-content.md::which is why the two rows close together or not at all
-M C3	M	W	R3	RULING:Q-MEDIA-POST-AUDIENCE	MEASURED	_audit/2026-11-26-build-msg2.md::THE AUDIENCE IS UNREAD ON THIS COMPOSER ; RULING:MEDIA-POST-SAME-REFUSAL
-M C4	M	W	R3	RULING:Q-MEDIA-POST-AUDIENCE	MEASURED	_audit/2026-11-26-build-msg2.md::THE AUDIENCE IS UNREAD ON THIS COMPOSER ; RULING:MEDIA-POST-SAME-REFUSAL
+M C3	M	W	R3	SIBLING:M C2	MEASURED	_audit/2026-11-26-build-msg2.md::THE AUDIENCE IS UNREAD ON THIS COMPOSER ; RULING:MEDIA-POST-SAME-REFUSAL ; RULING:ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING
+M C4	M	W	R3	SIBLING:M C2	MEASURED	_audit/2026-11-26-build-msg2.md::THE AUDIENCE IS UNREAD ON THIS COMPOSER ; RULING:MEDIA-POST-SAME-REFUSAL ; RULING:ANSWERED-QUESTION-IS-NOT-AN-OPEN-RULING
 M C5	M	W	R3	CAPTURE:U-POST-DOCUMENT	MEASURED	_audit/2026-11-26-readers-msg26.md::the document control sits behind `More` ; RULING:L1-D3-MEDIA-CHOOSER-INTERCEPTED
 M C6	M	W	R3	SIBLING:M C5	NAMED	M C6 ; M C5
 M C7	M	W	R3	SIBLING:M C3	NAMED	M C7 ; M C3
@@ -157,10 +153,11 @@ M C67	M	W	R3	TARGET:a group post or comment of his he names	INFERRED	RULING:EVER
 M C68	M	W	R3	TARGET:a group he names that holds posts for admin approval	INFERRED	RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS ; M C68
 M C69	M	W	R3	CAPTURE:C-B5-3	NAMED	_audit/2026-10-10-lane-b5-groups-build.md::| C-B5-3 | N 168, M C69 | ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
 M C73	M	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
+M C74	M	R	-	BUILD:tests/fixtures/live1/feed_words.html	MEASURED	_audit/_census/capture-inventory.tsv::live-lane:_state/live1/badge.html ; tests/fixtures/live12/feed_s12.html ; RULING:THIRD-PARTY-TEXT-AT-RUNTIME ; RULING:NAMES-AT-RUNTIME
 M C76	M	W	R3	PRECONDITION:an invitation to contribute to a collaborative article	INFERRED	M C76
 M C77	M	W	R3	PRECONDITION:an article he has published	INFERRED	M C49 ; M C77
 M C78	M	W	R3	CAPTURE:C-MSG7-1	INFERRED	_audit/2026-11-27-msg7.md::publish settings stay the likeliest place ; M C44 ; RULING:ARTICLE-COMPOSER-CAPTURE
-M C79	M	W	R1	RULING:Q-NAME-BEARING-ADDRESS-REDACTION	INFERRED	_audit/_census/messaging-and-content.md::`/pulse/` stays refused ; RULING:READ-PAST-AN-ACT-SUBSTRING
+M C79	M	W	R1	SIBLING:N 34	INFERRED	RULING:ARTICLE-FOLLOW-ROUTES-UNDER-D6 ; RULING:D6-CAPABILITY-OVER-AFFORDANCE ; N 34
 M C80	M	W	R3	CAPTURE:admit-newsletters-id	NAMED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/newsletters/1234567890/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 M C81	M	W	R3	CAPTURE:C-MSG7-2	INFERRED	_audit/2026-11-27-msg7.md::Whether its form offers a Page as the publisher ; M C50 ; RULING:ARTICLE-COMPOSER-ONE-CAPTURE
 M C82	M	W	R3	CAPTURE:admit-newsletters-id	NAMED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/newsletters/1234567890/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
@@ -231,14 +228,15 @@ N 34	N	W	R1	TARGET:a member he names to follow or unfollow	INFERRED	RULING:NAMED
 N 36	N	W	R1	TARGET:a member he names to follow or unfollow	INFERRED	RULING:NAMED-PROFILE-READ-BEHIND-A-GRANT ; _audit/_census/write-classes.tsv::queued:THIRD-PARTY-PROFILE-FORBIDDEN
 N 37	N	W	R1	CAPTURE:following-list-unfollow	MEASURED	_audit/2026-11-27-msg7.md::THE PERMALINK, WHERE HIS URN IS THE ADDRESS, DRAWS NO UNFOLLOW ; tests/fixtures/live11/following.html ; RULING:AD-HIDE-AIM-HELD ; RULING:D6-CAPABILITY-OVER-AFFORDANCE
 N 40	N	W	R1	SIBLING:N 34	MEASURED	tests/fixtures/live11/unfollowed.html ; N 34
-N 41	N	W	R1	RULING:Q-NAME-BEARING-ADDRESS-REDACTION	INFERRED	_audit/_census/messaging-and-content.md::`/pulse/` stays refused ; RULING:READ-PAST-AN-ACT-SUBSTRING
-N 42	N	W	R1	RULING:Q-NAME-BEARING-ADDRESS-REDACTION	INFERRED	_audit/_census/messaging-and-content.md::`/pulse/` stays refused ; RULING:READ-PAST-AN-ACT-SUBSTRING
+N 41	N	W	R1	SIBLING:N 34	INFERRED	RULING:ARTICLE-FOLLOW-ROUTES-UNDER-D6 ; RULING:D6-CAPABILITY-OVER-AFFORDANCE ; N 34
+N 42	N	W	R1	CAPTURE:following-list-unfollow	INFERRED	RULING:ARTICLE-FOLLOW-ROUTES-UNDER-D6 ; RULING:FEED-UNFOLLOW-ROUTES-UNDER-D6 ; N 37
 N 43	N	W	R3	CAPTURE:feed-item-permalink-menu	MEASURED	_audit/2026-11-27-msg7.md::THE AUTHOR-DIRECTED ENTRY FITS A 14-CHARACTER PREFIX ; tests/fixtures/live12/permalink_member_post_menu-open.html ; RULING:HIS-OWN-CURATION-NOT-OUTWARD
-N 49	N	W	R1	TARGET:a skills Page he names	INFERRED	RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS ; N 49
+N 49	N	W	R1	CAPTURE:C-SKILLS-PAGE-1	INFERRED	RULING:SKILLS-PAGE-FOLLOW-IS-HIS-CURATION ; RULING:HIS-OWN-CURATION-NOT-OUTWARD ; N 49
 N 50b	N	W	R1	TARGET:a school Page he names	NAMED	_audit/_census/network.md::no shipped write acts on a school ; RULING:OPERATOR-NAMES-THE-TARGET
 N 51	N	W	R3	CAPTURE:feed-item-permalink-menu	MEASURED	_audit/2026-11-27-msg7.md::class B are author-directed ; tests/fixtures/live12/permalink_page_post_menu-open.html ; RULING:HIS-OWN-CURATION-NOT-OUTWARD
 N 55	N	W	R3	CAPTURE:admit-newsletters-id	NAMED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/newsletters/1234567890/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 N 56	N	W	R3	CAPTURE:admit-newsletters-id	INFERRED	_audit/2026-10-10-lane-b2-network-build.md::The list draws no control to press
+N 57	N	R	-	BUILD:tests/fixtures/synthetic/newsletter_subscriptions.html	MEASURED	tests/fixtures/synthetic/newsletter_subscriptions.html ; RULING:NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
 N 58	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 59	N	W	R1	ADMIT:https://www.linkedin.com/feed/hashtag/placeholder/	MEASURED	_audit/2026-11-27-msg7.md::A HASHTAG'S RESULTS DRAW NO FOLLOW CONTROL AND NO HASHTAG FEED ; tests/fixtures/live12/search_content.html ; RULING:READ-PAST-AN-ACT-SUBSTRING
 N 60	N	W	R1	ADMIT:https://www.linkedin.com/feed/hashtag/placeholder/	MEASURED	_audit/2026-11-27-msg7.md::A HASHTAG'S RESULTS DRAW NO FOLLOW CONTROL AND NO HASHTAG FEED ; N 59
@@ -266,7 +264,6 @@ N 98	N	W	R3	CAPTURE:admit-mynetwork-discovery-see-all	NAMED	_audit/_census/compl
 N 99	N	R	-	TARGET:a school Page he names	NAMED	_audit/_census/read-addresses.tsv::UNDER THE WHO/WHICH RULE, EXTENDED ; RULING:OPERATOR-NAMES-THE-TARGET
 N 100	N	R	-	TARGET:a school Page he names	NAMED	_audit/_census/read-addresses.tsv::UNDER THE WHO/WHICH RULE, EXTENDED ; RULING:OPERATOR-NAMES-THE-TARGET
 N 103	N	R	-	SIBLING:lane-NP	MEASURED	_audit/2026-10-10-lane-b2-network-build.md::A third first render without the section
-N 104	N	R	-	RULING:Q-ORG-IDENTITY	MEASURED	_audit/2026-10-10-lane-b2-network-build.md::every segment carries letters
 N 110	N	W	R3	CAPTURE:admit-mynetwork-settings-manage-syncing	MEASURED	tests/fixtures/live11/sessions_surface.html ; _audit/2026-09-28-lane-s-settings.md::A-SYNCING
 N 111	N	W	R3	TARGET:a 1st-degree connection he names, whose skill he endorses	NAMED	_audit/2026-09-24-lane-l8-outward-classes.md::| C3 | `endorse_skill` ; RULING:OPERATOR-NAMES-THE-TARGET
 N 112	N	W	R3	TARGET:a 1st-degree connection he names, whose skill he endorses	NAMED	_audit/2026-09-24-lane-l8-outward-classes.md::| C3 | `endorse_skill` ; RULING:OPERATOR-NAMES-THE-TARGET
@@ -291,7 +288,7 @@ N 139	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 140	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 141	N	W	R3	TARGET:a member he names to block	NAMED	_audit/2026-09-24-lane-l8-outward-classes.md::`N 141`: the block control on the named member's profile ; RULING:RELATION-REMOVALS-BUILT-BEHIND-GRANTS
 N 142	N	W	R3	TARGET:a member he has blocked and names to unblock	NAMED	_audit/_census/network.md::the member can reach him again ; RULING:RELATION-REMOVALS-BUILT-BEHIND-GRANTS
-N 143	N	R	-	ADMIT:https://www.linkedin.com/mypreferences/d/categories/profile-visibility/	INFERRED	tests/fixtures/live12/privacy_words.html ; _audit/_census/network.md::THE DATA PRIVACY CATEGORY DRAWS NO BLOCKED LIST ; RULING:READ-PAST-AN-ACT-SUBSTRING
+N 143	N	R	-	CAPTURE:admit-mypreferences-d-categories-profile-visibility	MEASURED	tests/fixtures/live12/privacy_words.html ; _audit/_census/network.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 N 148	N	W	R3	TARGET:a real post or comment he names to report	NAMED	_audit/2026-09-28-rulings-build-classes.md::a report is never fired for a proof unless he names a real item to report
 N 149	N	W	R3	SIBLING:M M38	NAMED	N 149 ; M M38
 N 150	N	W	R3	TARGET:a conversation thread he names to report	NAMED	_audit/_census/network.md::THE QUEUED RE-FILE MUST NOT BE EXECUTED ON THIS ROW
@@ -301,6 +298,7 @@ N 156	N	W	R2	TARGET:a non-connection he names (the act stops at the composer)	NA
 N 158	N	W	R2	TARGET:a non-connection he names (the act stops at the composer)	NAMED	_audit/2026-09-24-lane-l5-messaging.md::| C-P5 | the composer a NON-connection gets ; RULING:OPERATOR-NAMES-THE-TARGET
 N 159	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 160	N	W	R2	SIBLING:M M6	NAMED	N 160 ; M M6
+N 162	N	R	-	CAPTURE:C-GROUPS-ROOT-1	MEASURED	_audit/2026-09-05-groups-wire.md::OTHERS rows 6, groups 5 ; RULING:NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
 N 163	N	W	R3	CAPTURE:C-B5-2	NAMED	_audit/2026-10-10-lane-b5-groups-build.md::| C-B5-2 | N 163 (then M C62) | ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
 N 164	N	W	R3	PRECONDITION:a pending invitation to a group	INFERRED	N 164
 N 166	N	W	R2	TARGET:a fellow group member he names	NAMED	_audit/_census/write-classes.tsv::queued:BLOCKED-GROUP-MEMBERS-ADDRESS ; RULING:OPERATOR-NAMES-THE-TARGET
@@ -309,8 +307,10 @@ N 168	N	W	R3	CAPTURE:C-B5-3	NAMED	_audit/2026-10-10-lane-b5-groups-build.md::| C
 N 169	N	W	R3	SIBLING:N 168	INFERRED	N 168
 N 170	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 174	N	R	-	TARGET:a group he names to request to join (the pending list is observable only then)	NAMED	_audit/_census/read-addresses.tsv::Observable only once a pending request exists ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
+N 175	N	R	-	BUILD:tests/fixtures/live11/group_member.html	MEASURED	tests/fixtures/live11/group_member.html ; tests/fixtures/live2/group_home.html ; tests/fixtures/live11/group_candidate_a.html ; RULING:BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER
 N 176	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 178	N	R	-	SIBLING:lane-NP	NAMED	_audit/2026-10-10-rulings-ledger-questions.md::Already answered by NAMED-PROFILE-DETAIL-PAGES (lane NP)
+N 180	N	R	-	BUILD:tests/fixtures/rc/events_home.html	MEASURED	_audit/_census/capture-inventory.tsv::_state/cap-rc-events.html ; RULING:NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES
 N 182	N	W	R3	PRECONDITION:a pending invitation to an event	INFERRED	N 182
 N 183	N	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 N 184	N	R	-	TARGET:an event he names	NAMED	_audit/_census/read-addresses.tsv::ADMITTED 2026-09-23 BY A REVIEW: COMMIT (lane L1): one event by its NUMERIC id ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
@@ -324,7 +324,7 @@ N 191	N	W	R2	TARGET:an event he names	NAMED	_audit/_census/read-addresses.tsv::A
 N 192	N	W	R2	TARGET:an event he names	NAMED	_audit/_census/read-addresses.tsv::ADMITTED 2026-09-23 BY A REVIEW: COMMIT (lane L1): one event by its NUMERIC id ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
 N 193	N	W	R3	TARGET:an event he names	NAMED	_audit/_census/read-addresses.tsv::ADMITTED 2026-09-23 BY A REVIEW: COMMIT (lane L1): one event by its NUMERIC id ; RULING:EVERY-OUTWARD-CLASS-BUILT-BEHIND-GRANTS
 N 196	N	W	R3	TARGET:an organisation Page he names to report	NAMED	_audit/2026-09-28-rulings-build-classes.md::a report is never fired for a proof unless he names a real item to report
-N 200	N	W	R3	RULING:Q-AD-HIDE-AIM	MEASURED	tests/fixtures/live11/feed_ad_control_open.html ; RULING:HIS-OWN-CURATION-NOT-OUTWARD ; RULING:AD-HIDE-AT-HIS-NAMED-AD
+N 200	N	W	R3	RULING:Q-AD-HIDE-AIM	MEASURED	tests/fixtures/live11/feed_ad_control_open.html ; RULING:HIS-OWN-CURATION-NOT-OUTWARD ; RULING:AD-HIDE-AT-HIS-NAMED-AD ; RULING:AD-HIDE-AIM-HELD
 N A1	N	W	R3	PRECONDITION:admin rights on a Company Page	NAMED	_audit/_census/blocker-map.tsv::ADMIN-RIGHTS-NOT-HELD
 N A2	N	W	R3	PRECONDITION:admin rights on a Company Page	NAMED	_audit/_census/blocker-map.tsv::ADMIN-RIGHTS-NOT-HELD
 N A3	N	R	-	PRECONDITION:admin rights on a Company Page	NAMED	_audit/_census/blocker-map.tsv::ADMIN-RIGHTS-NOT-HELD
@@ -339,6 +339,9 @@ N A12	N	W	R2	PRECONDITION:owner or manager of a group	NAMED	_audit/_census/block
 N A13	N	W	R2	PRECONDITION:an event he organises	NAMED	_audit/_census/write-classes.tsv::queued:EVENT-ORGANIZER-PRECONDITION
 N A14	N	W	R3	PRECONDITION:an event he organises	NAMED	_audit/_census/write-classes.tsv::queued:EVENT-ORGANIZER-PRECONDITION
 N A15	N	W	R3	PRECONDITION:an event he organises	NAMED	_audit/_census/write-classes.tsv::queued:EVENT-ORGANIZER-PRECONDITION
+P A2	P	W	R3	BUILD:tests/fixtures/live7/editor.html	MEASURED	tests/fixtures/live7/editor.html ; RULING:BLOCK-TITLE-AIMS-A-TYPED-FILL ; RULING:BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER
+P A4	P	W	R3	BUILD:tests/fixtures/live7/editor.html	MEASURED	tests/fixtures/live7/editor.html ; RULING:BLOCK-TITLE-AIMS-A-TYPED-FILL ; RULING:BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER
+P A6	P	W	R3	BUILD:tests/fixtures/live7/editor.html	MEASURED	tests/fixtures/live7/editor.html ; RULING:BLOCK-TITLE-AIMS-A-TYPED-FILL ; RULING:BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER
 P A11	P	W	R3	CAPTURE:C-B1a	NAMED	_audit/_census/write-classes.tsv::queued:AUTOCOMPLETE-ENTRY-PICK ; tests/fixtures/live7/editor.html ; _audit/2026-10-10-lane-b1-profile-build.md::NEEDS A SANCTION ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
 P A13	P	W	R3	CAPTURE:C-B1a	NAMED	_audit/_census/write-classes.tsv::queued:AUTOCOMPLETE-ENTRY-PICK ; tests/fixtures/live7/editor.html ; _audit/2026-10-10-lane-b1-profile-build.md::NEEDS A SANCTION ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
 P A17	P	W	R3	CAPTURE:C-B1a	NAMED	_audit/_census/write-classes.tsv::queued:AUTOCOMPLETE-ENTRY-PICK ; tests/fixtures/live7/editor.html ; _audit/2026-10-10-lane-b1-profile-build.md::NEEDS A SANCTION ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
@@ -437,25 +440,24 @@ P K3	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P K4	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P K5	P	W	R3	PRECONDITION:a company LinkedIn Learning licence	NAMED	_audit/_census/profile.md::needs a company LinkedIn Learning licence
 P K6	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-P K7	P	W	R3	RULING:Q-VERIFICATION-DELETE	MEASURED	tests/fixtures/live12/verifications_words.html ; _audit/2026-09-28-lane-k-ledger.md::Q-VERIFICATION-DELETE
+P K7	P	W	R3	RULING:Q-VERIFICATION-DELETE	MEASURED	tests/fixtures/live12/verifications_words.html ; _audit/2026-09-28-lane-k-ledger.md::Q-VERIFICATION-DELETE ; RULING:VERIFICATION-DELETE-HELD
 P K8	P	R	-	PRECONDITION:a Top Voice badge awarded to his account	NAMED	tests/fixtures/live8/in_me.html ; _audit/2026-10-10-lane-b1-profile-build.md::MEASURED-ABSENT FOR
 P K9	P	W	R3	PRECONDITION:a Top Voice badge	NAMED	_audit/_census/write-classes.tsv::queued:NO-TOP-VOICE-BADGE
 P L3	P	W	R3	CAPTURE:C-MSG7-2	MEASURED	_audit/2026-11-27-msg7.md::second radiogroup is empty ; tests/fixtures/live12/article_author_toggle-open.html ; RULING:ARTICLE-COMPOSER-ONE-CAPTURE
 P L4	P	R	-	PRECONDITION:a newsletter he authors	INFERRED	_audit/_census/read-addresses.tsv::the page listing his newsletters links no analytics address
 P L7	P	R	-	CAPTURE:creator-hub-on-the-dashboard	MEASURED	tests/fixtures/live12/dashboard.html ; _audit/2026-11-27-prof7.md::CREATOR-IDEAS-NOT-ABSENT-ON-ONE-SURFACE
-P M1	P	W	R3	BUILD:tests/fixtures/live12/c_rj26_3_resume_menu-open_words.html	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
-P M3	P	W	R3	BUILD:tests/fixtures/live12/c_rj26_3_resume_menu-open_words.html	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:OUTWARD-CLASSES-BUILT-BEHIND-GRANTS
-P M4	P	R	-	BUILD:tests/fixtures/live12/c_rj26_3_resume_menu-open_words.html	MEASURED	_audit/2026-11-27-jobs7.md::the menu is drawn, the builds are next ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
+P M1	P	W	R3	TARGET:the file he names, uploaded and read back, then deleted by P M3 in the same session, the inverse proven first	MEASURED	_audit/2026-11-28-build28.md::a round trip inside one session ; RULING:OPERATOR-NAMES-THE-TARGET
+P M3	P	W	R3	TARGET:the file he names, deleted after P M1's upload of it in one session's round trip, Delete's dialog captured inside the act	MEASURED	_audit/2026-11-28-build28.md::delete the same copy (the inverse) ; RULING:OPERATOR-NAMES-THE-TARGET
 P M5	P	R	-	TARGET:a job he applied to, and its poster	MEASURED	_audit/2026-11-26-readers-jobs26.md::THE PAGE TIES NO RESUME TO AN APPLICATION. ; RULING:OPERATOR-NAMES-THE-TARGET
 P M10	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-P M11	P	R+W	-	RULING:Q-RESUME-BUILDER	MEASURED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/resume-builder/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
+P M11	P	R+W	-	ADMIT:https://www.linkedin.com/resume-builder/	INFERRED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/resume-builder/ ; RULING:RESUME-BUILDER-LANDING-FIRST
 P M12	P	R	-	SIBLING:J 147	MEASURED	_audit/2026-11-26-readers-jobs26.md::that is row `J 147`'s capability
 P N4	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N5	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N6	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N7	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N8	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
-P N9	P	R	-	ADMIT:https://www.linkedin.com/mypreferences/d/categories/sign-in-and-security/	MEASURED	tests/fixtures/live11/sessions_surface.html ; RULING:SESSION-SURFACE
+P N9	P	R	-	RULING:Q-SECURITY-CATEGORY-HIS-WORD	MEASURED	tests/fixtures/live11/sessions_surface.html ; _audit/2026-11-29-admit29.md::The Sign in & security category stays EXCLUDED ; RULING:SESSION-SURFACE ; RULING:READ-PAST-AN-ACT-SUBSTRING
 P N11	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N12	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P N15	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
@@ -468,11 +470,11 @@ P N23	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N24	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N25	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P N26	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-P N32	P	R	-	ADMIT:https://www.linkedin.com/manage/purchases-payments/purchases/	NAMED	_audit/_census/profile.md::'View purchase history' at `/manage/purchases-payments/purchases/` ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P N32	P	R	-	CAPTURE:admit-manage-purchases-payments-purchases	NAMED	_audit/_census/profile.md::'View purchase history' at `/manage/purchases-payments/purchases/` ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:P-N22-SPLITS ; RULING:PAYMENT-READS-KIND-ONLY
 P O4	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P O5	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD ; RULING:CREDENTIAL-SETTINGS-NEED-THE-OPERATOR
 P O21	P	W	R3	TARGET:a member he names to block	NAMED	_audit/2026-09-24-lane-l8-outward-classes.md::`N 141`: the block control on the named member's profile ; RULING:RELATION-REMOVALS-BUILT-BEHIND-GRANTS
-P O22	P	R	-	ADMIT:https://www.linkedin.com/mypreferences/d/categories/profile-visibility/	INFERRED	tests/fixtures/live12/privacy_words.html ; _audit/_census/profile.md::THE DATA PRIVACY CATEGORY DRAWS NO BLOCKED LIST ; RULING:READ-PAST-AN-ACT-SUBSTRING
+P O22	P	R	-	CAPTURE:admit-mypreferences-d-categories-profile-visibility	MEASURED	tests/fixtures/live12/privacy_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
 P O23	P	R	-	PRECONDITION:a second account to watch the network from	NAMED	_audit/_census/read-addresses.tsv::Measurable only by firing a profile write and watching another account
 P O6-O20	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P3	P	R	-	CAPTURE:admit-mypreferences-m-download-my-data	MEASURED	tests/fixtures/live12/privacy_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-27 BY LANE SETTINGS7 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
@@ -482,11 +484,11 @@ P P6	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P7	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P8	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P9	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
-P P10	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-connections/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
-P P11	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-inferred-location/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
-P P12	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-beyond-linkedin/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
-P P13	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-personalization/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
-P P14	P	W	R3	ADMIT:https://www.linkedin.com/mypreferences/m/settings/ads-by-age/	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; RULING:ONE-NAMED-SETTINGS-PAGE-AT-A-TIME
+P P10	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-connections	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P P11	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-inferred-location	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P P12	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-beyond-linkedin	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P P13	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-personalization	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED
+P P14	P	W	R3	CAPTURE:admit-mypreferences-m-settings-ads-by-age	MEASURED	tests/fixtures/synthetic/live11_ads_words.html ; _audit/_census/profile.md::ADDRESS ADMITTED 2026-11-29 BY LANE ADMIT29 ; RULING:NAMED-SETTINGS-PAGES-RATIFIED ; RULING:INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY
 P P16	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P17	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P18	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
@@ -496,7 +498,7 @@ P P21	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P22	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P P23	P	W	R3	SIBLING:lane-S	NAMED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD
 P S1	P	R	-	CAPTURE:admit-in-me-details-featured	MEASURED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/in/me/details/featured/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
-P S2	P	W	R3	RULING:Q-AI-GENERATING-LOADS	NAMED	_audit/_census/profile.md::the overlay is refused (no pattern, measured) ; RULING:READ-PAST-AN-ACT-SUBSTRING
+P S2	P	W	R3	BUILD:tests/fixtures/live14/in_me_profile.html	MEASURED	tests/fixtures/live14/in_me_profile.html ; _audit/_census/profile.md::the overlay is refused (no pattern, measured) ; RULING:AI-GENERATION-IS-A-NON-OUTWARD-WRITE ; RULING:AI-GENERATION-BUILT-AS-A-WRITE
 P S3	P	R	-	CAPTURE:admit-in-me-skill-insights-skill	MEASURED	_audit/_census/read-addresses.tsv::https://www.linkedin.com/in/me/skill-insights/2/ ; RULING:READ-PAST-AN-ACT-SUBSTRING
 P S4	P	W	R3	CAPTURE:in-me-profile	NAMED	RULING:NO-INDEX-PINNED-JUDGEMENTS ; RULING:CAPTURE-PRESS-UNDER-PROBE-RULE
 P S6	P	W	R3	SIBLING:lane-S	INFERRED	RULING:HIS-OWN-SETTINGS-NOT-OUTWARD

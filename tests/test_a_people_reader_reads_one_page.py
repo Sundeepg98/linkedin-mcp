@@ -173,8 +173,12 @@ PACKAGE = ROOT / "linkedin_server"
 #: ``Category`` joined 2026-10-10 (lane B4, census row J 108): the label of one
 #: category of an insight card's aggregate. A reader building one is held to
 #: every rule here exactly as a reader building a person is.
+#: ``OrganisationResult`` joined 2026-11-29 (lane build30, census row N 104):
+#: one organisation a companies search drew, its name and the Page link it
+#: drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK). Held to every rule here.
 RECORD_CLASSES = frozenset(
-    {"Person", "Group", "Event", "Post", "Organisation", "OrganisationProse", "Category"}
+    {"Person", "Group", "Event", "Post", "Organisation", "OrganisationProse", "Category",
+     "OrganisationResult"}
 )
 
 

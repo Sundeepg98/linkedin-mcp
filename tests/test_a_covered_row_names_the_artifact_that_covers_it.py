@@ -122,9 +122,17 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
     # them straight back to PROVEN, and an empty table notices nothing. A pin
     # that tracks a row down and then up is worth more than one that lets go
     # the moment the news is bad.
+    #: `N 33` AND `N 175` MOVED AGAIN 2026-11-29 (lane rejudge29, on the
+    #: orchestrator's rulings of 2026-11-28): `N 33` UP to COVERED-UNFIRED on a
+    #: second built route, `J 108`'s People-tab reader, and `N 175` to GAP, its
+    #: positive branch buildable over the tracked group skeletons
+    #: (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER). The pins move with them, as
+    #: this table asks, and are not removed.
     ("network.md", "33"): (
-        "COVERED-CANNOT-DELIVER",
-        "connections at an organization: FIRED 2026-09-21 against six Pages, "
+        "COVERED-UNFIRED",
+        "connections at an organization, under D6 on "
+        "linkedin_company_people_insights' 1st row (J 108's reader), never "
+        "fired for this row; before that, the root reader FIRED 2026-09-21 against six Pages, "
         "count_read on 2 -- and both published 3 where the page says four, "
         "because the shipped phrase matches only the TAIL of LinkedIn's line "
         "and the digit run beside it counts the connections OTHER than the "
@@ -139,8 +147,9 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
         "Page that was opened",
     ),
     ("network.md", "175"): (
-        "COVERED-CANNOT-DELIVER",
-        "the direct link to a group: FIRED 2026-09-21 against three groups "
+        "GAP",
+        "returned to GAP 2026-11-29 on a buildable positive branch; before "
+        "that, the direct link to a group: FIRED 2026-09-21 against three groups "
         "this account belongs to, ambiguous on all three -- feed_drawn is "
         "gated on the /feed/update/ route and a census of the captures finds "
         "that route zero times, so the positive branch cannot fire at all",
@@ -861,3 +870,75 @@ def test_control_the_application_settings_chain_convicts_a_dropped_page() -> Non
     thinned = dataclasses.replace(
         page, controls=(page.controls[0], dataclasses.replace(page.controls[1], rows=())))
     assert _settings_rows((pages[0], thinned)) != _APPLICATION_SETTINGS_ROWS
+
+
+#: LANE BUILD28 (2026-11-28): each tool -> the reader it calls, and the census
+#: rows that claim COVERED-UNFIRED on it.
+_BUILD28_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
+    "linkedin_download_resume": (
+        "resume_files.download_resume", (("jobs.md", "72"), ("profile.md", "M4"))),
+    "linkedin_learning_home": ("learning.read_learning_home", (("jobs.md", "152"),)),
+    "linkedin_learning_in_progress": ("learning.read_in_progress", (("jobs.md", "154"),)),
+    "linkedin_learning_career_goal": ("learning.read_career_goal", (("jobs.md", "156"),)),
+}
+
+
+#: LANE BUILD30 (2026-11-29): the companies search tool -> its reader, and the
+#: census row that claims COVERED-UNFIRED on it.
+_BUILD30_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
+    "linkedin_search_companies": (
+        "search_vertical_results.read_company_results", (("network.md", "104"),)),
+}
+
+
+def _tool_calls(source: str, tool: str) -> set[str]:
+    tree = ast.parse(source)
+    return {
+        ast.unparse(inner.func)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.AsyncFunctionDef) and node.name == tool
+        for inner in ast.walk(node)
+        if isinstance(inner, ast.Call)
+    }
+
+
+def test_the_build28_chains_are_still_whole() -> None:
+    """``J 72`` / ``P M4``, ``J 152``, ``J 154``, ``J 156`` (lane build28,
+    2026-11-28): each tool still calls its reader, and each row still claims
+    COVERED-UNFIRED on it."""
+    source = _source("server.py")
+    for tool, (reader, rows) in _BUILD28_CHAINS.items():
+        assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
+        for slice_name, row in rows:
+            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+
+
+def test_control_the_build28_chain_convicts_a_dropped_reader() -> None:
+    """SHOWN FAILING against a MUTATED SOURCE: the download tool's reader renamed."""
+    source = _source("server.py")
+    start = source.index("async def linkedin_download_resume(")
+    mutated = source[:start] + source[start:].replace(
+        "resume_files.download_resume(", "resume_files.download_gone(", 1)
+    assert "resume_files.download_resume" in _tool_calls(source, "linkedin_download_resume")
+    assert "resume_files.download_resume" not in _tool_calls(mutated, "linkedin_download_resume")
+
+
+def test_the_build30_chain_is_still_whole() -> None:
+    """``N 104`` (lane build30, 2026-11-29): the companies search tool still
+    calls its reader, and the row still claims COVERED-UNFIRED on it."""
+    source = _source("server.py")
+    for tool, (reader, rows) in _BUILD30_CHAINS.items():
+        assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
+        for slice_name, row in rows:
+            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+
+
+def test_control_the_build30_chain_convicts_a_dropped_reader() -> None:
+    """SHOWN FAILING against a MUTATED SOURCE: the companies tool's reader renamed."""
+    source = _source("server.py")
+    start = source.index("async def linkedin_search_companies(")
+    mutated = source[:start] + source[start:].replace(
+        "search_vertical_results.read_company_results(", "search_vertical_results.read_gone(", 1)
+    reader = "search_vertical_results.read_company_results"
+    assert reader in _tool_calls(source, "linkedin_search_companies")
+    assert reader not in _tool_calls(mutated, "linkedin_search_companies")
