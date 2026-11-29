@@ -266,13 +266,15 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     "N 57": ("BUILDABLE", "", "a title-returning read of the admitted "
                              "subscriptions list; its synthetic build moves no row "
                              "until a real capture backs it"),
-    "N 162": ("BUILDABLE", "", "a title-returning read of the groups root's "
-                              "suggestion side, after a capture keeps that side"),
+    # `N 162` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
+    # on linkedin_suggested_groups, over the tracked copy of session 15's
+    # capture, so its line goes, as a line whose row left GAP must.
     # `N 175` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
     # on linkedin_group_page's member view, over the three tracked group
     # captures, so its line goes, as a line whose row left GAP must.
-    "N 180": ("BUILDABLE", "", "the recommendation sections read as Event "
-                              "records, on a skeleton of the 2026-09-20 raw"),
+    # `N 180` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
+    # on linkedin_recommended_events, over the tracked copy of the 2026-09-20
+    # capture, so its line goes, as a line whose row left GAP must.
     "N 174": ("RULING", "", "the surface is unobservable until a pending "
                             "request exists, and creating one is a WRITE at a "
                             "real group"),

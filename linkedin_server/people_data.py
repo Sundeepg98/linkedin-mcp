@@ -899,6 +899,13 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
         # each result an OrganisationResult -- its name and the Page link
         # LinkedIn drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK).
         "linkedin_search_companies",
+        # 2026-11-29 (lane build32, census N 162): his Groups page, one load,
+        # each group LinkedIn suggests a Group record -- its title and its
+        # canonical link (NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES).
+        "linkedin_suggested_groups",
+        # 2026-11-29 (lane build32, census N 180): his events home, one load,
+        # each event LinkedIn recommends an Event record, by its section.
+        "linkedin_recommended_events",
     }
 )
 

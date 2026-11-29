@@ -963,6 +963,11 @@ _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     "_read_job_search": ("job_search_route.read_ai_search", (("jobs.md", "16"),)),
     # ``N 175``: the group page's member view, its positive branch.
     "linkedin_group_page": ("group_page.member_view_links", (("network.md", "175"),)),
+    # ``N 162`` and ``N 180``: the groups and events LinkedIn recommends.
+    "linkedin_suggested_groups": (
+        "recommendation_cards.suggested_groups", (("network.md", "162"),)),
+    "linkedin_recommended_events": (
+        "recommendation_cards.recommended_events", (("network.md", "180"),)),
 }
 
 

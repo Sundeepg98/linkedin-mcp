@@ -1405,7 +1405,8 @@ PINNED = {
     #: 288 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 280).
     #: 289 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 288).
     #: 290 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 289).
-    "adjudicated": 290,
+    #: 292 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 290).
+    "adjudicated": 292,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1568,7 +1569,8 @@ PINNED = {
     #: 210 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 202).
     #: 211 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 210).
     #: 212 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 211).
-    "delivered_broad": 212,
+    #: 214 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 212).
+    "delivered_broad": 214,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1760,7 +1762,8 @@ PINNED = {
     #: 497 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 505).
     #: 496 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 497).
     #: 495 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 496).
-    "gap": 495,
+    #: 493 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 495).
+    "gap": 493,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1938,7 +1941,8 @@ PINNED = {
     #: 113 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 105).
     #: 114 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 113).
     #: 115 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 114).
-    "unfired": 115,
+    #: 117 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 115).
+    "unfired": 117,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2012,7 +2016,8 @@ PINNED = {
     #: 59 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 54).
     #: 58 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 59).
     #: 57 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 58).
-    "gap_read": 57,
+    #: 55 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 57).
+    "gap_read": 55,
     #: 151, not the 152 published by `_audit/2026-09-21-the-write-ceiling.md`.
     #: That document scoped itself to `profile.md`, `network.md` and
     #: `messaging-and-content.md`; measured at HEAD those three carry W 151 and
@@ -2279,7 +2284,8 @@ PINNED = {
     #: 41 AT LANE REJUDGE29'S MERGE OF MASTER 587c0bc6 (admit29), MEASURED by --check on the merged tree, never summed: this lane's five new ADMITTED bucket-3 lines (`M C74`, `N 57`, `N 162`, `N 175`, `N 180`) beside admit29's re-aims and admissions, both sides having pinned 36 from 31 (`_audit/2026-11-29-rejudge29.md` section 5) (was 36).
     #: 40 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 41).
     #: 39 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 40).
-    "b3_admitted": 39,
+    #: 37 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 39).
+    "b3_admitted": 37,
     #: 38 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 40 ON LANE L5'S ORDER OF 2026-09-28 12:32, MEASURED: `N 30`, `N 31`, `N 65`
@@ -2647,7 +2653,8 @@ PINNED = {
     #: 83 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 75).
     #: 84 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `J 16` GAP -> COVERED-UNFIRED on `linkedin_search_jobs`'s `suggested_filters`, the filters the AI job search suggested for the query, read off its own filter bar over live session 11's capture (`tests/fixtures/ai_search/jobs_search_ai.html`; `_audit/2026-11-29-build32.md` section 3); a read, bucket 1 under no ruling (was 83).
     #: 85 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 84).
-    "b1_no_ruling": 85,
+    #: 87 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 85).
+    "b1_no_ruling": 87,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -3315,6 +3322,13 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: link to the group's own member list over the three tracked group captures;
         #: never fired. A read, and no ruling holds it.
         "N 175",
+        #: `N 162` and `N 180` entered on lane build32 (2026-11-29): the groups his
+        #: Groups page suggests and the events his events home recommends, each a title
+        #: and a canonical link (`linkedin_suggested_groups`,
+        #: `linkedin_recommended_events`), over the tracked copies of real captures;
+        #: never fired. Reads: NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES returns the
+        #: titles at runtime, and no ruling holds them.
+        "N 162", "N 180",
     ),
 }
 
