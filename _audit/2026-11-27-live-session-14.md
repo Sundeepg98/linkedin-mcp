@@ -4888,6 +4888,135 @@ pin. The runner and its kit are gitignored. After it:
 
 The ids are in the READY message. **HOLD** for the cold review and the GO.
 
+### 20.8 r7: Person A's read (built, red first, PARKED by the GO; not run in session 16)
+
+**THE ORDER:** `_TEAM_LEAD_PERSON_A_CONNECTIONS.md` (16:47), read whole,
+copied to the notes folder, and deleted as the ack (16:57, by the folder's
+time). It replaces the search of 20.4 with the shipped
+`linkedin_connections`. No search and no keyword go to LinkedIn, so the
+keyword veto is not involved. Nothing about item 1 fires: this is a read
+and a local match only.
+
+**r7** is r6 plus ONE read line, kept as `runner_s14c_r7.py`, sha256
+`a070011f499ef7a8`. **It is PARKED and was NOT run:** review16 ended at 17:10,
+before this delta's note existed, so the session-16 GO put r6 back as
+`runner_s14c.py` before the sitting (21, FIRST; C8). It was installed from
+17:16:36 to 17:25 only, for the re-certification below. It is built from r6 by
+`patch_s14c_r7.py` (`a59d160d651d3e44`), 4 anchored edits, each occurring
+once.
+- **Its reach, by AST** (`ast_delta_s14c.py`, r6 to r7): 3 definitions
+  changed, the module docstring, `PHASES` and `RUNNERS` (one entry each);
+  12 added; 0 removed. Every r6 function is byte for byte the same.
+- **S1 holds:** one typing site, no file-setting site, one `BROWSER.goto`
+  site.
+
+**`connections_read`**, step by step:
+1. It reads the identity key's `operator_named_live_targets` entries whose
+   sha256 begins with one of the two prefixes pinned in r7. These are the
+   two entries added at 20:42 on 11-28, measured against the key's own
+   backups. A key without both is refused before any load.
+2. It fires the shipped `linkedin_connections`, at the tool's own maximum
+   row count (100) and with no other argument.
+3. It matches the rows LOCALLY:
+   - **exact**: the name equals the full form, after case, diacritics and
+     spacing are folded;
+   - **fuzzy** (a speech-transcribed spelling, a middle word, a suffix):
+     the name's ratio against the full form is at least 0.85, or every
+     word of the full form has a word of the name at 0.8 or more;
+   - the one-word entry, alone, matches only a one-word name, and only
+     fuzzily. Alone it is one word of a name, which strangers share.
+4. It writes every row (name, headline, link, and each row's mark) to
+   live17's gitignored `person_a_rows.json`, and nowhere else.
+5. The record keeps counts, closed words, the verdict and the link's
+   sha256 prefix: 12 hex over the canonical form
+   `https://www.linkedin.com/in/<slug>/`.
+
+**The verdict, by the lead's `_TEAM_LEAD_PERSON_A_CONFIRM.md`:**
+- **CONFIRMED** only when EXACTLY ONE row matches, and either:
+  - it is exact, and her link, where one is on record, equals the row's;
+  - or it is fuzzy, and her link IS on record and equals the row's.
+- **NOT CONFIRMED** otherwise, with its reason: absent from page 1, more
+  than one candidate, a fuzzy-only match with no (b), or the link on record
+  differs.
+- A refusal by the tool, or rows not read on the admitted address, read
+  NOT CONFIRMED, and no row is written.
+
+**Two named differences from the order:**
+- **2 loads, not 1.** The tool reads the invitation badge off his feed
+  first, then loads the connections page and reads the badge again off its
+  own nav (its code: `FEED_URL`, then `CONNECTIONS_URL`; `pages_loaded` 2).
+  That is still within the first note's "at most 2 loads".
+- **The row count is the tool's maximum**, so "absent from page 1" means
+  the whole first render of the one page. On 2026-10-10 the same page drew
+  9 rows, his newest connections (the live lane's session 7).
+
+**(b), measured (DERIVED):** no record of HER link exists.
+- The 2026-10-10 approved connection is the endorse-and-withdraw target the
+  operator approved at 16:03 that day (session 10, its item 4). The ask
+  offered that connection for item 1, and Person A is another person: her
+  entries are new in the key at 20:42 on 11-28, while that target's
+  spelling sits among the older entries (session 7 searched it at key
+  position 6).
+- The key's backups show that no class changed between 2026-09-28 and
+  11-28 20:42 except her two entries, so the key holds no link of hers. No
+  ledger records one.
+- So (b) reads `not_on_record`. Only an exact single match can CONFIRM, and
+  a fuzzy-only match reads NOT CONFIRMED.
+- If the orchestrator holds her link, it goes into live17's gitignored
+  `person_a_known_link.json` (`{"link": ...}`), and (b) is then checked.
+
+**Red first** (VERIFIED, check mode, slice r7, kept as `gate_checks_s14c_r7.py`,
+`deedcbf53bcafb81`; the installed gate is r6's again). Every name, headline, link and id is synthetic, and
+the gate points the runner's key path at its own file.
+
+| check | what it asks | r6 | r7 |
+|---|---|---|---|
+| R7l | control: the shipped tool's rows come back under `results`, each with a name and a `profile` link, from the shipped `shape` code itself | pass | pass |
+| R7a | the line: 2 loads, 0 searches, no items, the tool's maximum row count | **red** | pass |
+| R7b | the key reader picks exactly the pinned entries, in the key's order | **red** | pass |
+| R7c | names folded for case, diacritics and spacing | **red** | pass |
+| R7d | the match rules, 10 names: exact, fuzzy, and a shared word alone none | **red** | pass |
+| R7e | the CONFIRM rule over 9 cases | **red** | pass |
+| R7f | end to end: only `limit=100` passed, 2 page loads, 0 searches, 3 rows to the gitignored file, CONFIRMED, and no name, headline or link in the record or the printed lines | **red** | pass |
+| R7g | a refusal (the badge moved): NOT CONFIRMED, `badge_moved`, no row written | **red** | pass |
+| R7h | rows not read on the admitted address: NOT CONFIRMED, no row written | **red** | pass |
+| R7i | a key without both entries: refused before any load, the tool never called | **red** | pass |
+| R7j | a fuzzy-only match with her link on record: CONFIRMED; another link: NOT | **red** | pass |
+
+- r6 passes 1 of 11, the control. r7 passes 11 of 11.
+- **Five mutants, each caught** (`s16/mutants_r7.py`, disposable):
+
+  | mutant | turned red |
+  |---|---|
+  | the one-word entry matches as a whole word | R7d, R7e, R7f |
+  | the rows read from `rows`, the refusal's key, not `results` | R7f, R7j |
+  | the record carries the first row's name | R7f |
+  | a fuzzy match confirms without (b) | R7e |
+  | a keyword goes to the tool | R7f |
+
+**Every check set, re-certified on the INSTALLED r7** (check mode, 17:17 to
+17:24, in waves of at most four):
+
+| set | r7 |
+|---|---|
+| the gate, slices r7, r6, r5 | 11 of 11; 14 of 14; 34 of 34 |
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29 | 30 of 30; 13 of 13 |
+| the close set | 31 of 31 (red class 24 of 24, controls 7 of 7) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1, and K9's code 6 of 6 |
+| the tabs checks | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the same 3 as 20.3 read the E5 veto by `s16/entry_e5_s16.py` |
+
+live17's ledger, proof, tallies and last press are identical by sha256 to
+their preserved copy, so no refusal made or changed any of them.
+
+**Not run in session 16 (C8).** The GO keeps r7 for session 17's ONE r7
+delta and its own cold review, after route (a), with the no-skeleton P N32
+and P P14 lines and review16's findings B, C, F and G. The delta note is
+the runner's `s16/notes/delta-r7-2026-11-29.md`. As a step it would cost at
+most 2 loads and 0 searches.
+
 ## 21. Live session 16, the run (2026-11-29, unattended, on a quiet box)
 
 **Run by `live14b`**, on r6 and the live17 pins of 16:31:51 (head
@@ -5108,12 +5237,927 @@ from this record:
 - **Master:** `beacd979`, already this branch's base, so there is nothing to
   merge. It is read again before the push.
 - **The first commit** is this record.
-- **THE HEAD** is the commit after it. It holds the six queue cells (21.6)
-  and INSTRUMENTS 133.
+- **The second** holds the six queue cells (21.6) and INSTRUMENTS 133.
+- **THE HEAD** is the third. Lane CI on the second read one NEW unresolvable
+  citation: 21's FIRST cited the READY head in an at-slot, and master holds
+  that commit only after the merge. THE HEAD rewords that one sentence.
 
 The derived views reach a fixed point, and `census_completion --check`
-holds every pin. Lane CI runs on THE HEAD and is read by sha, the full
-matrix too.
+holds every pin. Lane CI on THE HEAD is green by sha: the push run, and the
+full matrix of 3 cells by 6 shards, 21 jobs. This paragraph was corrected
+after the FINAL, in the next prep's commit.
+
+## 22. Session 17, PHASE A (offline): route (a), the one r7 delta, and Person A's rule
+
+Everything here is offline: nothing loaded, 9224 untouched, the flag never
+raised. Every command ran in this worktree, and every script the consent hook
+judges was run by its literal path.
+
+**THE ORDERS**, each read whole, copied to the runner's gitignored notes
+folder (`s17/notes/`), and deleted as the ack:
+
+- `_TEAM_LEAD_SESSION17_PREP.md` (18:46, acked 18:47:35). No sitting is
+  ordered. The steps:
+  1. commit the record's WIP first;
+  2. route (a) first, under the P2 hook (live since 18:38);
+  3. ONE r7 delta, items a to h, each red first;
+  4. Person A's rule checked by machine;
+  5. merge master once, after build31b and build32 land, then pin;
+  6. READY, with a delta note.
+- `_TEAM_LEAD_RULING_CLOSE.md` (19:04, acked 19:15:00):
+  - RULED YES: the close takes the dedicated profile from the runner's own
+    constant, never from argv, built red first;
+  - the launcher gap (22.2) is recorded for lane 0, and every path is named
+    literally;
+  - route (a) is ACCEPTED as proven.
+- `_TEAM_LEAD_CONFIRM_AMENDED.md` (19:21, acked 19:28:47):
+  - item 4's finding is accepted;
+  - the CONFIRM rule is AMENDED: exactly one exact match after
+    normalization, and nothing looser counts;
+  - rule (b) is vacuous.
+
+**The first commit** of this prep is the record's WIP: 20.8 parked, lesson
+38, and 21.8's three commits.
+
+**The account:** 44 in the trailing 12 h, and 0 after about 05:32 on 11-30.
+The 60 raise was ONE sitting's, and it is SPENT; session 17 runs at 40.
+
+### 22.1 The P2 consent hook, as met (VERIFIED, by its own verdicts)
+
+**The DENY on a write (R9, 18:55, reported at once).** I wrote a read-only
+pre-check that transcribed the hook's own pattern tables. Its content named
+the profile folder and a store word, so the hook refused the Write. It was not
+written again in any other form. Route (a) used read-only greps instead.
+
+**Two deliberate red-side denies, reported with their exact commands:**
+- r6, run directly with an entry refusal's arguments. R9: its content names
+  the profile and "a whole-tree glob(".
+- The old close, with the profile on its command line. R8: the command names
+  the main checkout's session-store folder.
+
+**What the hook judges** (DERIVED, from its source and its verdicts):
+- A shell command that runs a script by its literal path. The script is
+  judged by its content, as its Write would be.
+- In a file that names the profile, any of these is refused: a folder listing
+  or walk, a move it cannot prove lies outside the profile, a store's name, a
+  storage API, a link made by code, a wildcard into it, or a write on a line
+  that names it. The live lane's files under `_state/live-runner/` may name
+  the profile, to launch or close Chrome.
+- A command line that names the profile folder is R8, with no read
+  allowlist.
+
+**The launcher gap:** a wrapper script, a `$PY` variable or an env prefix
+hides the runner from the hook. The lead recorded it for lane 0, in the
+accepted residual family. Every proof here names its paths literally.
+
+### 22.2 Route (a) (VERIFIED)
+
+- **`lane_fs_s14c.py`** (`7dfd772879cf4bcc`) is a module that names no
+  profile.
+  - `session_ledgers` lists every other session folder's ledger, for R5's
+    rolling 24 h.
+  - `keep_beside` is the tallies' per-sitting rotation. Its new name is built
+    with Path methods.
+  - The runner loads it by file location and registers it, so the import
+    closure pins it.
+- **r6a** (`e4a944066276b580`) is r6 plus those 3 edits only. By AST, it
+  changes `_rows_24h` and `flag_on`, and adds `_load_lane_fs` and `lane_fs`.
+- **The dry steps under the live hook:**
+  - r6 run directly: DENIED (22.1).
+  - r6a run directly: ALLOWED. Its entry refusal fired before any contact:
+    "REFUSED: LINKEDIN_CDP_ATTACH is not set; this attaches, it never
+    launches.", exit 2.
+  - `verify_pins_s14c_r6.py`: ALLOWED. It read ALL-MATCH False for two
+    reasons: the head moved, and the closure's `skill:jobpipe/track.py`
+    changed with the P2 install. Both are cured by the session-17 pins.
+  - `os_check`: ALLOWED, everything down.
+
+### 22.3 r7, the one delta
+
+`runner_s14c_r7.py` (`ee4f03a387d33976`) is r6 plus 30 anchored edits by
+`patch_s14c_r7.py` (`c95a61235306b0ed`): route (a)'s 3 and r7's 27. It was
+built BESIDE the kit, and installed only after the master merge, on the
+lead's ruling (22.6). The first build of the evening, before the amended rule
+(`ddf1fb601d82d41b`), is kept as `runner_s14c_r7pre.py`. The parked r7 of
+20.8 moved to `s14c/parked_r7/`.
+
+**Its reach, by AST (r6 to r7):**
+- changed, 16: the module docstring, `ITEM_SHAPES`, `PHASES`, `RUNNERS`,
+  `_account_meter`, `_in_shape`, `_rows_24h`, `account_room`, `capture`,
+  `envelope_facts`, `flag_on`, `install_counters`, `load`, `main_async`,
+  `phase_purchases` and `phase_read`;
+- added, 17: the route-(a) loader and module, the landing template, the
+  switch's state, and Person A's line;
+- removed, 6: the raise path's constants and functions.
+
+**The items:**
+- **a. `connections_read` (Person A).** The shipped `linkedin_connections` at
+  its own maximum row count. It is 2 loads, and `PHASES` carries 2.
+  - Its rows are read from the envelope's `results`, which lesson 38 found
+    and R7a0 pins.
+  - ~~Every row goes to live17's gitignored match file and nowhere else.~~
+    **CORRECTED (23.2):** false as built. r7's record ALSO kept every row,
+    as keyed shapes beside the session's shape key: review17c's I3 recovered
+    100 of 100 in every class. r7b keeps the row count only, and writes no
+    match file (23.3).
+  - The match follows the AMENDED rule:
+    - CONFIRMED only when exactly one row's name equals her key's name after
+      case, diacritic and spacing folding, and no other row is near it;
+    - NOT CONFIRMED on two or more exact, on none, or on a near match only;
+    - rule (b) is vacuous: no address on record is read.
+  - ~~The record keeps rows read, exact and near counts, the verdict and a
+    hash prefix.~~ **CORRECTED (23.2, 23.5):** r7's record also kept the
+    rows as keyed shapes (above), and its "hash prefix" was an unkeyed
+    digest of her address. r7b records the counts, closed words and the
+    verdict only, with no digest of anything.
+- **b. P N32 and P P14 write NO skeleton** (review16's finding A). P P14
+  keeps only its one switch's on/off state: never a per-option `checked`, and
+  never a `selected_index`. A row of switches is withheld whole.
+- **c. No expiry or window check reads the local clock** (finding B). The
+  only ones were the raise's. The meter's instant is aware UTC.
+- **d. The raise path is DROPPED** (finding C). `flag_on` takes no argument,
+  a window item is no item, and the cap is 40. A hand-written flag carrying
+  60 changes nothing.
+- **e. A capture records the landed and asked addresses as path templates.**
+  Route words are kept, and every other segment is written `<segment>`. So
+  "SERVED, same depth, different url" (J 175, and session 16's five `/m/`
+  pages) can be checked against the admitted family.
+- **f. `metered_goto` refuses a load while a STOP-ALL is pending** (finding
+  F). A tool that retries after a raised navigation makes no second load.
+- **g. The envelope facts withhold every dict key that is not a field
+  name** (finding G), by `reduce_envelope`'s own rule. They count what they
+  withhold.
+- **h. The runner never sets HOME or USERPROFILE.** It was verified absent
+  in r6 and r7, by AST. A mutant that sets HOME turns the check red.
+- **The close (the lead's ruling 1).** `close_chrome_s14c_r7.py`
+  (`7e76180884696e92`) has no profile argument.
+  - It reads the runner's own `DEDICATED_PROFILE` by AST, from that
+    constant's literal parts. It never imports the runner.
+  - A runner without the constant is a refusal before anything is judged.
+  - The runner's own attach judge still loads the pinned
+    `close_chrome_s14b.py`. Its `judged` is the same code.
+
+### 22.4 Red first (VERIFIED, check mode)
+
+**Item b, on review16's own `q6_capture.py`:**
+- r6: 17 of 22. N3 (the brand), N4, both A3 and A4 read red.
+- r7: 22 of 22.
+
+**Slice r7 of the r7 gate** (`gate_checks_s14c_r7.py`, `ccf2c948084ca02c`).
+Every name, headline, address and id in it is synthetic, and it uses its own
+key file.
+
+| check | what it asks | r6 | r7 |
+|---|---|---|---|
+| RA1, RA2 | the runner lists no folder and moves no file; lane_fs does both | **red** | pass |
+| R7c | no comparison reads the local clock; the meter's instant is aware | **red** | pass |
+| R7d1 to R7d4 | a window item refused before contact; a hand-written 60 is 40; the raise's names gone; no window item | **red** | pass |
+| R7e1, R7e2 | the template keeps route words only; a capture records both templates | **red** | pass |
+| R7f | after a raise inside a tool, its next load is refused | **red** | pass |
+| R7g | the facts withhold keys that are no field names | **red** | pass |
+| R7h | control: the runner never sets HOME or USERPROFILE | pass | pass |
+| R7a0 | control: the shipped rows come under `results`, each with a profile address | pass | pass |
+| R7a1 to R7a10 | Person A's line: declared, the key reader, folding, the match words, the amended rule, end to end, a refusal, not admitted, no key, rule (b) vacuous | **red** | pass |
+
+- r6 passes 2 of 23, the controls. The first r7 build passes 19 of 23: the
+  amended rule's four checks read red on it (R7a4, R7a5, R7a6, R7a10). r7
+  passes 23 of 23.
+- **The close** (`s17/close_r7_checks.py`, on throwaway Chromiums, ports
+  9339 and 9340): `close_chrome_s14b.py` passes 0 of 5, and
+  `close_chrome_s14c_r7.py` 5 of 5:
+  - K1: a profile on the command line is refused;
+  - K2: the runner's constant is present, and the same for r6 and r7;
+  - K3: the close works on a fake, by Browser.close;
+  - K4: another profile is refused, and its browser runs on;
+  - K5: a runner without the constant is refused.
+- **Thirteen mutants of r7** (`s17/mutants_r7.py`) were each caught by their
+  named check:
+  - the one-word entry as a whole word;
+  - the rows from the refusal's key;
+  - a name in the record;
+  - an exact match confirming with a near one beside it;
+  - a keyword to the tool;
+  - a load while a stop is pending;
+  - non-field keys written;
+  - HOME set;
+  - a skeleton written anyway (q6's N3, N4 and A3);
+  - every segment kept;
+  - flag_on's items taken again;
+  - a folder listed in the runner;
+  - a local-clock comparison.
+- **Named differences in the r7 gate:**
+  - slice r6's raise checks are one check that the raise is gone;
+  - R6g expects NO skeleton on r7;
+  - each case starts with no stop pending, as a new call's process does.
+    Slice r5's R5z1 and R5z2 had run several calls' loads in one case, which
+    r7's item f now refuses after the first stop (lesson 40).
+
+### 22.5 Person A: the 2026-10-10 record is NOT her (VERIFIED by hash; accepted)
+
+`s17/person_a_vs_1010.py` read the gitignored key and its two backups:
+- the class holds 10 entries now, and 8 in the state before 11-28 (that
+  backup's file time is 2026-09-28);
+- her two entries are at positions 8 and 9, and neither is in the state from
+  before 11-28;
+- position 6 is the entry session 7 searched for the 10-10 target, as its
+  record says (its digest is not recorded: a hash of a name can be
+  reversed from a list of names);
+  - it is the same entry in the state from before 11-28;
+  - it equals neither of hers;
+  - it shares 0 normalized words with her 2.
+
+So no record of the 10-10 connection can be her address. The lead amended
+rule (b) on this result (22 THE ORDERS).
+
+**The lead's ruling on the amended rule's reading** (`_TEAM_LEAD_R7_RULINGS.md`,
+19:40, acked 19:53:58): the SAFE reading stands. One exact match with a near
+one beside it is NOT CONFIRMED, since a near match is a candidate. CONFIRMED
+needs exactly one exact match and zero near ones, as r7 builds it.
+
+### 22.6 The master merge, and r7 installed
+
+**THE ORDER:** `_TEAM_LEAD_BUILD32_LANDED.md` (19:52, acked 19:53:58).
+build32 has landed, and master is `63bebf44`: build32's five read tools,
+build31b and bank15.
+
+- **The merge:** origin/master, ONCE, with a merge commit. No file of this
+  lane's work conflicted. The record's work in progress stayed in the tree
+  through it. This branch's own `RULINGS.md` regeneration was set aside
+  first, and is regenerated after it. No other merge follows for bank15's
+  rulings round.
+- **The install,** on the lead's ruling (`_TEAM_LEAD_R7_RULINGS.md`, item 2:
+  no other version is under review now):
+  - `runner_s14c.py` is r7 (`ee4f03a387d33976`), and `gate_checks_s14c.py`
+    is the r7 gate (`ccf2c948084ca02c`);
+  - r6 stays under its own names: `runner_s14c_r6.py` (`1f002649657f5f9b`)
+    and `gate_checks_s14c_r6.py` (`7405e149b09342c8`).
+
+### 22.7 Every check set, re-certified on the installed r7 and the merged tree
+
+Check mode, 19:55 to 20:00, in waves of at most four:
+
+| set | r7 |
+|---|---|
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29, r5, r6, r7 | 30 of 30; 13 of 13; 34 of 34; 10 of 10; 23 of 23 |
+| the close set | 31 of 31 (red class 24 of 24, controls 7 of 7) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1, and K9's code 6 of 6 |
+| the tabs checks | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the same 3 as 20.3 read the E5 veto by `s16/entry_e5_s16.py` |
+| review16's `q6_capture.py` | 22 of 22 |
+| the r7 close's checks | 5 of 5 |
+
+- live17's ledger, proof, tallies and last press are identical by sha256 to
+  their preserved copy, so no check changed any of them.
+- **The run-time census on the merged tree** (q6's Q8): 125 modules (120 in
+  the worktree, 2 of the runner's, 3 of the skill's). The ones not in r6's
+  pins are `lane_fs_s14c.py`, build31b's AI-generation ledger, and build32's
+  markup tree and recommendation cards. The session-17 pins take them all
+  (22.9).
+
+### 22.8 The plan for session 17 (live17 continued; at 40)
+
+**The budget.** At the GO, after about 05:32 on 11-30, the account reads 0.
+live17 holds 23 of its 40 loads, so it has 17 left. That makes the room
+min(40, 17) = 17.
+- At least 20 s apart, 3 a call. **Searches: 0.** R5's sub-caps do not bind:
+  0 /in/ loads.
+- No line needs E5.
+- **NOT in session 17,** as the lead ruled: a fire queue for build32's five
+  new tools. That is r8, with its own review.
+
+| order | phase | rows | most loads | why |
+|---|---|---|---|---|
+| 1 | `connections_read` | Person A (item 1's resolve) | 2 | the amended rule: exactly one exact match and no near one |
+| 2 | `ads_by_age` | P P14 (its capture) | 1 | no skeleton, its one switch's on/off only |
+| 3 | `learning_saved` | J 175 | 1 | ONE landing and capture, the landed address recorded as r7's template (bank15's LANDING-UNRECORDED-IS-INCONCLUSIVE) |
+| 4 | `followers_list` | N 44, P L2b | 3 | his feed, the list, his feed: the canonical-link bar read where r6's walker reads `member.link` |
+| 5 | `purchases` | P N32 (its capture) | 1 | no skeleton, the payment kind only; the likeliest stop, so late |
+| 6 to 10 | `ads_connections`, `ads_inferred_location`, `ads_beyond_linkedin`, `ads_personalization`, `data_activity` | session 16's five `/m/` captures | 5 | each landing again, now recorded as a template, to check "same depth, different url" against the admitted family |
+
+- **The total: at most 13 loads and 0 searches.** That leaves 4 of the 17
+  unused. Nothing is padded.
+- **The order:** value first, and the likeliest stop late. The landing
+  re-captures (6 to 10) are the tail, which drops if the sitting stops.
+- **No other existing phase banks a row unchanged** (DERIVED:
+  `s17/unfired_by_phase.py` crossed the census's COVERED-UNFIRED READ rows
+  with the runner's phases and read lines). Its 12 candidates fall into
+  three kinds:
+  - N 44 and P L2b, which are in the plan;
+  - rows whose text only names a tool as a gate or a sibling: N 9, N 13;
+  - rows whose last fire's own result stands until a new target or reader
+    exists, or which build32's new tools serve: N 33, N 102 and N 181 (their
+    session-15 fires), and N 162, N 165, N 175, N 177 and N 197 (the groups
+    root).
+- **Around the phases**, as session 16's, with two changes:
+  - each phase and C1's checker run by their literal paths, never through
+    a wrapper (lesson 39);
+  - the close is `close_chrome_s14c_r7.py --port 9224 --pid <pid>`, with no
+    profile on the command line.
+- **The exit rules** stand: exit 0 or 2 goes on; exit 1, 3 or 4 ends the
+  session. C1's exit 4, any `browser_unavailable` envelope, and any friction
+  signal also end it. A friction signal is STOP-ALL, and the orchestrator is
+  told at once.
+
+### 22.9 The session-17 pins
+
+The pins are written AFTER the commit that adds this section, so they name
+it. `pins_s14c_r7.py` writes them into `live17/pins.json`, and keeps r6's
+beside them. `verify_pins_s14c_r7.py` reads them. They cover:
+- the installed runner (r7);
+- the tracked files it rests on;
+- the r7 kit by file, 21 of them, `lane_fs_s14c.py` and the r7 close among
+  them;
+- the import closure, by `closure_s14c_r5.py`, the run-time calls included.
+
+Rank 71's items file is no longer pinned, as no line of session 17 uses it.
+The verifier is shown failing on a demo pins file before the READY, and its
+result is in the READY message.
+
+### 22.10 READY, and THE HEAD
+
+**THE HEAD** is the commit that adds 22.6 to 22.10, on top of the merge of
+master `63bebf44`. It holds the record and the derived views regenerated by
+their scripts. The views reach a fixed point, and `census_completion
+--check` holds every pin. The runner and its kit are gitignored. After it:
+- the pins name THE HEAD (22.9);
+- lane CI runs on it, read by sha, the full matrix too.
+
+The ids are in the READY message, with the delta note's addendum (in
+`s17/notes/`). **HOLD** for review16 and the GO.
+
+## 23. Session 17, PHASE A (offline): r7b, from both reviews
+
+Everything here is offline: nothing loaded, 9224 untouched, the flag never
+raised. Every command ran in this worktree, and every script the consent hook
+judges was run by its literal path.
+
+**THE ORDERS**, each read whole, copied to `s17/notes/`, and deleted as the
+ack:
+- `_TEAM_LEAD_R7B.md` (21:01, acked 21:03:22): ONE r7b round, from
+  review16's warm re-check (GO-ABLE ONLY WITH C1 to C7) and review17c's cold
+  review (MISSING, M1 to M3 blocking). No sitting runs on r7 as installed.
+  - Blocking: M1 (= C1), the record keeps the row count only; M2, this
+    record's line 5456 carried an unkeyed digest of a third party's name, so
+    the branch is rewritten until no commit holds it; M3, nothing deleted the
+    match file.
+  - Also C2, N1, N3, N4, N5 and N8, each red first.
+  - N2, N6 and N7 go to r8's residual list (23.10). C3 to C7 go into the GO
+    (23.11).
+- `_TEAM_LEAD_M2_PUSH.md` (21:15, acked 21:15:34): the rewrite and its proof
+  ACCEPTED. RULED (A): merge master `92f1d6cf` (bank15, landed) once, then
+  the forced push. This supersedes the build32 note's "do not merge again
+  for bank15".
+- `_TEAM_LEAD_N4_RULED.md` (21:29, acked 21:52:16):
+  - N4 is RULED in its GENERAL reading, as built (23.4);
+  - `connections_read` stays in session 17 as an informational read, counts
+    only, and it is also the shipped tool's live proof;
+  - confirmation moves to a link he gives, checked by machine in r8;
+  - the identity key is not a consent-hook target.
+
+### 23.1 M2: the branch rewritten, and no commit holds the digest (VERIFIED)
+
+- **What it was.** 22.5's first copy cited the key entry at position 6 by the
+  first 12 hex of an unkeyed sha256 of that entry, a real person's name
+  (review17c's I8: `operator_named_live_targets` 6, and `measurement_needles`
+  0). A 12-hex prefix of a name reverses from a list of names: review17c's I4
+  ran about 395,000 candidates a second on one core. It was pushed on the ci
+  ref. Master never held it.
+- **The rewrite**, with no interactive rebase:
+  1. the branch was reset softly to the merge of master `63bebf44`, the
+     commit before the one that added it;
+  2. 22.5's line was given words instead (`s17/m2_scrub.py`, which prints
+     counts only);
+  3. the READY commit was made again with the same message;
+  4. master `92f1d6cf` was merged once, on the lead's ruling (A). The one
+     conflict, the derived blocker map, was regenerated;
+  5. the ci ref was force-pushed through `lane_ci.py push`, which swept 1558
+     blobs against 236 needles with 0 hits. The remote ref was read back by
+     `gh api`.
+- **The proof**, in counts only, the token never printed:
+  - `git log -S<the token>` reads 0 commits on the branch, on master..branch
+    and on master;
+  - 0 tracked files hold it;
+  - after the push, no local ref contains the old head.
+- **review17c's I8 over the diff against master.** `s17/i8_diff.py` feeds
+  I8's digests the added lines, the whole files touched and the commit
+  messages. It prints places, classes and forms, never a token.
+  - It read RED on the head as first pushed: 4 hits, all on line 5456 (the
+    two classes, raw form).
+  - It read 0 on the rewritten head and on the merged head.
+- **As a census over all 1501 tracked files** (1,308,545 lines, 348,934 hex
+  tokens): 0.
+- **Residuals, the orchestrator's:**
+  - GitHub still serves the old head by its sha after a forced push (memory
+    `retained-objects-survive-force-push`). The repo is made private at
+    tonight's stop step, by his "ur choice".
+  - The lane's 19:2x message to the lead also carried the token. The lead
+    scrubbed it from the answers file at 21:0x.
+
+### 23.2 M1: the record keeps the row count only (VERIFIED, red first)
+
+- **The defect.** r7's `_tool_record` kept `reduce_envelope(got)`. That held
+  every row's name, headline, link and member id as a shape keyed by the
+  session's shape key, which sits in the same folder. review17c's I3
+  recovered 100 of 100 in every class. 22.3's two lines that said otherwise
+  are corrected in place.
+- **The fix.** r7b records `_counts_only(got, rows)`: `results` as the number
+  of rows read, and a refusal's `rows` list as its length.
+- **Red first:**
+  - **I3** (`q_conn_trace.py`, unchanged):
+    - on r7, the record gave up 100 of 100 in each of 4 classes, and the
+      printed lines held 1 unkeyed link;
+    - on its `mut_drop` mutant, the record gave up 0, while the match file
+      still held 100 verbatim;
+    - on r7b, it found 0 verbatim, 0 keyed and 0 unkeyed in every file and
+      the printed lines, and no match file.
+  - **Slice r7b:** R7bM1 (on r7: plain 0, keyed 12 of 13; on r7b: 0 and 0,
+    with `results` an int), and R7bM1b (a refusal's rows).
+
+### 23.3 M3: no match file, and her link to the key on CONFIRMED only (VERIFIED, red first)
+
+- **No match file is written.** The rows stay in memory, as nothing reads them
+  once the verdict is made.
+  - One left by an earlier run is deleted at the phase's start. A folder or a
+    link under that name refuses before any load.
+  - It is deleted again before the phase returns, on every path.
+- **On CONFIRMED only,** her canonical link, and nothing else, is appended to
+  the identity key's `operator_named_live_targets`. This goes through
+  `lane_fs.add_listed_value`, in route (a)'s module, which names no profile.
+  - The key is written whole and atomically, with its format kept: two-space
+    indent, non-ASCII kept, CRLF kept.
+  - The write is refused if the new text would change anything but that one
+    value.
+  - A dry run over the real key, with nothing written, went from 211 lines to
+    212, with 1 line changed.
+  - On any other verdict nothing is written.
+  - **It is dormant in session 17:** `_whole_list_proven` is False (23.4), so
+    no verdict confirms.
+- **The preservation.** `preserve_session_s14c.py <session> <name>` copies the
+  worktree's `_state/<session>` to the main checkout's
+  `_state/preserved/<name>`, through `lane_fs.preserve_session`:
+  - the match file is left out at any depth;
+  - no link or junction is followed;
+  - an existing destination is refused;
+  - each copy is checked by sha256.
+- **Red first:**
+  - R7bM3a: a planted file is gone after the phase on 5 paths, and the phase
+    makes 0 file writes, by AST. On r7, the file was present on every path.
+  - R7bM3b: the key is appended once, then reads "already present", and it
+    stays byte for byte on 6 NOT CONFIRMED paths. On r7, it was never
+    appended.
+  - R7bM3c: after a fake CONFIRMED run, the session folder holds no match
+    file, so even the r7-era whole copy lacks it.
+  - `s17/preserve_r7b_checks.py`: 0 of 5 on r7's `lane_fs`, and 5 of 5 on
+    the installed one (P4 on a real junction).
+- live17 holds no match file now, and neither preserved live17 copy does
+  (booleans only).
+
+### 23.4 N4: CONFIRMED needs her uniqueness PROVABLE (RULED, general reading; VERIFIED, red first)
+
+- **The finding** (the lane's, 21:2x): a page-1 read cannot prove she is his
+  only namesake, capped or not.
+  - `_read_connection_rows` harvests the anchors already rendered, with no
+    scroll (DERIVED: code).
+  - The page draws about 10 of his newest connections on its first render,
+    while he has more (VERIFIED: `2026-09-23-live-lane-session-1.md`, 10 rows
+    there; 9 on 10-10).
+  - So the shipped `capped` (more than 100 found) cannot fire on this page,
+    and neither can "rows equal to the limit".
+- **As built and ruled,** in this order, each in its own words:
+  1. capped (the tool's flag, or rows equal to the limit): "capped:
+     uniqueness unprovable", before anything else;
+  2. the name rules, as in r7;
+  3. then, where one exact match stands alone: unparsed rows, "unparsed rows:
+     uniqueness unprovable" (review17c's N4 names them);
+  4. then "page 1 is not shown to be his whole list: uniqueness unprovable",
+     unless `_whole_list_proven` says otherwise.
+- In r7b `_whole_list_proven` is always False, so session 17's read is
+  informational, counts only.
+- **Red first:**
+  - R7bN4, pure: on r7, the no-proof case read CONFIRMED, and the new
+    arguments raised a TypeError.
+  - R7bN4b, end to end: 100 rows with one exact match, no proof, and unparsed
+    rows, with the key unwritten.
+
+### 23.5 N5, N8, C2, N1 and N3 (VERIFIED, red first)
+
+- **N5:** the fold is case, diacritics and spacing only.
+  - It casefolds, then applies NFD (never a compatibility fold), drops
+    combining marks, and makes each run of whitespace one space.
+  - Digits, emoji, punctuation, a superscript digit and a full-width letter
+    stay, so none reads EXACT. Each reads near, which never confirms.
+  - R7bN5: on r7, all seven folded to her form and read EXACT, five of them
+    names that are not hers.
+- **N8:** no digest of anything is recorded or printed. One line prints the
+  verdict, its words and the counts. R7bN8: on r7, the record held the
+  unkeyed address digest, and no such line was printed.
+- **C2:** `my-library`, `saved`, `in-progress`, `collections` and
+  `learning-history` are route words, so J 175's four tabs give four
+  templates. R7bC2: on r7, all four read
+  `/learning/me/<segment>/<segment>/`.
+- **N1, in the close and the attach:** `close_chrome_s14c_r7b.py` refuses a
+  command line that mentions the user-data-dir switch, or the debugging-port
+  switch, more than once.
+  - A mention counts after `--`, `-` or `/`, in any case.
+  - One mention in any quoting is accepted.
+  - The runner's attach judge is that module's. r7's was
+    `close_chrome_s14b.py`'s.
+- **N3:** the close holds a handle on the PID from before the first judge to
+  the end, so the number cannot pass to another process. Before any kill it
+  reads the process again, and refuses unless:
+  - the image, the creation time and the command line are the same;
+  - the dedicated profile stands alone;
+  - the handle's own creation time is unchanged.
+- **Red first:** R7bN1 (slice r7b), and `s17/close_r7b_checks.py`: 5 of 9 on
+  the r7 close (K6, K6b, K7 and K8 red), and 9 of 9 on the r7b close.
+- **A measurement** (VERIFIED-BY-INSTRUMENT: K6, one launch of Playwright's
+  bundled Chromium, headless): with two user-data-dir switches, the FIRST
+  folder received the profile's files and the LAST none.
+  - review17c's recalled premise, that the last wins, does not hold on this
+    build.
+  - N1's refusal does not depend on which one wins.
+
+### 23.6 Mutants: 21 of 21 caught (VERIFIED)
+
+`s17/mutants_r7b.py` ran 15 mutants of the runner against slice r7b, and 6
+of the close against the close checks. Each turned its named check red.
+Among them:
+- the rows kept in the record;
+- nothing deleting the match file;
+- her link written whenever one exact row stands;
+- each N4 refusal dropped;
+- r7's fold, and a compatibility fold;
+- the digest back;
+- the route words gone;
+- the s14b attach judge;
+- a `--`-only count, and a repeated switch accepted;
+- each of the second reading's comparisons dropped;
+- the hold taken after the first read.
+
+### 23.7 r7b installed, and every check set re-certified
+
+- **The build.** `patch_s14c_r7b.py` built r7b beside the kit with 7
+  anchored edits on r7. It was then installed:
+  - `runner_s14c.py` and `runner_s14c_r7b.py` are r7b;
+  - r7 is kept as `runner_s14c_r7.py`, and its gate as
+    `gate_checks_s14c_r7.py`;
+  - `lane_fs_s14c.py` gained three functions, its two others unchanged by
+    AST, and r7's copy is kept as `lane_fs_s14c_r7.py`.
+- **The r7b gate** (`s17/make_gate_r7b.py`) adds slice r7b (11 checks) and
+  five named differences in slice r7:
+  - R7a3, the narrow fold;
+  - R7a5, the whole-list proof given, and no digest;
+  - R7a6 to R7a8, no match file.
+  - On r7: slice r7b 0 of 11, slice r7 18 of 23. On r7b: 11 of 11 and 23 of
+    23.
+- **The tabs checks needed one named difference** (`tabs_checks_s14c_r7b.py`).
+  The r7b judge reads through `read_process`, which the old file does not
+  fake.
+  - Run anyway, the old file read 11 of 18 on r7b, after a read-only OS
+    query for a synthetic PID.
+  - The new file reads 18 of 18 on r7 and on r7b.
+- **Re-certified on the installed r7b**, in check mode, 21:57 to 22:03:
+
+| set | r7b |
+|---|---|
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29, r5, r6, r7, r7b | 30 of 30; 13 of 13; 34 of 34; 10 of 10; 23 of 23; 11 of 11 |
+| the close set | 31 of 31 (red class 24 of 24, controls 7 of 7) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1 |
+| the tabs checks (r7b) | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the same 3 as 20.3 read the E5 veto by `s16/entry_e5_s16.py` (3 of 3) |
+| review16's `q6_capture.py` | 22 of 22 |
+| review17c's I3 | 0 verbatim, 0 keyed, 0 unkeyed; no match file |
+| the preservation checks | 5 of 5 |
+| the r7b close's checks | 9 of 9 |
+
+### 23.8 The pins (r7b)
+
+- **What writes and checks them.** `pins_s14c_r7b.py` writes `live17/pins.json`
+  after the commit that adds this section, and keeps r7's beside them.
+  `verify_pins_s14c_r7b.py` is the check. It also reads False on any pins
+  file that is not r7b's.
+- **What they cover:**
+  - the installed runner;
+  - the tracked files it rests on;
+  - the r7b kit by file, 27 of them, the r7b close and the preservation tool
+    among them;
+  - the import closure, 125 modules.
+- **The verifier, shown failing on a demo pins file:**
+  - ALL-MATCH True on the demo;
+  - False on a copy with one kit hash replaced, naming `lane_fs_s14c.py`;
+  - r7's verifier reads False on r7b's pins (the close);
+  - r7b's verifier reads False on r7's pins, by eight keys.
+
+### 23.9 The plan for session 17: unchanged
+
+The plan keeps 22.8's 10 lines and at most 13 loads.
+- Line 1, `connections_read`, is informational under N4's ruling: its verdict
+  cannot be CONFIRMED, and it records counts only.
+- Line 3, J 175, now names its landing (C2).
+
+### 23.10 r8's residual list, named
+
+- **N2** (latent): the close's AST reader skips a later top-level
+  reassignment it cannot evaluate, and the earlier value stands. The
+  installed runner assigns each of its three names once.
+- **N6** (latent): Indic and kana folds merge different names. Both of her
+  key forms are pure ASCII.
+- **N7** (latent): `lane_fs.session_ledgers` follows a junction named
+  `live*` out of its root. The real root holds none.
+- **N1's third copy** (latent): `os_check.ps1`'s judge still reads the first
+  user-data-dir switch. The r7b attach judge refuses a repeated one at
+  `tabs_check`, before load 1 (DERIVED).
+- **A template can print an identifier equal to a route word** (latent).
+  `path_template` keeps any segment that is a route word, wherever it stands,
+  so a member or company segment equal to one would print verbatim. Masking
+  by position would close it: after `/in/`, `/company/`, `/school/`,
+  `/showcase/` and `/groups/`.
+- **`PERSON_A_SHAS`:** unkeyed 12-hex digests of her two key forms, in
+  gitignored kit files only (review17c's N8). They never entered a tracked
+  file, and I8 in the identity gate would refuse them if they did.
+- **I8 belongs in the identity gate** (review17c's suggestion): a tracked
+  token that is a digest of a key value would be refused at commit time.
+- **The machine check of the link he gives** (the lead's 21:3x ruling): his
+  link to her profile page, checked for the 1st-degree badge and an exact
+  name equality, in 1 load of another member's profile page.
+
+### 23.11 What the GO carries (review16's C3 to C7, as the lead assigned them)
+
+- **C3:** the pin check is `verify_pins_s14c_r7b.py`, by its literal path.
+- **C4:** C1(b)'s checker runs after every call, by its literal path, with its
+  hash checked first.
+- **C5:** `connections_read` exits 2, and the plan goes on, on any of:
+  - a refusal;
+  - a moved or unreadable badge;
+  - rows read off the address.
+
+  Whether a moved badge ends the sitting is the GO's word.
+- **C6:** the account is re-read at the GO.
+- **C7:** every command runs by its literal path. The close is
+  `close_chrome_s14c_r7b.py --port 9224 --pid <pid>`, and the session folder
+  is preserved by `preserve_session_s14c.py live17 <name>`.
+
+### 23.12 READY, and THE HEAD
+
+**THE HEAD** is the commit after the one that adds 23, on top of the merge of
+master `92f1d6cf`. The commit that added 23 failed lane CI once: the identity
+test read one phrase of 23.10 as a member slug (an address segment after
+`/in/` with no space). It is reworded. The head holds the record, its two
+corrections in 22.3, and the derived views regenerated by their scripts. The
+runner and its kit are gitignored. After it:
+- the pins name THE HEAD (23.8);
+- lane CI runs on it, read by sha, the full matrix too.
+
+The ids are in the READY message, with the r7b delta note (in `s17/notes/`).
+**HOLD** for both reviewers' warm re-check and the GO.
+
+## 24. Live session 17, the run (2026-11-30, unattended, on a quiet box)
+
+**Run by `live14b`** on r7b, with the live17 pins of 22:21:20 (head
+`6264196e`), in live17, continued. Nobody was at the window. No pinned file
+was edited during the sitting, and every command ran in this worktree.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 23:57 IST, 106 lines, sha256 first 8
+`bd402f65`). It was read whole at 23:58 and copied to the runner's gitignored
+notes folder. It was untracked, so it was deleted there and then (23:58:37),
+and no commit carries its delete.
+- **The reviews:** review16 read GO-ABLE ONLY WITH C3 to C7; review17c read
+  MISSING, non-blocking only (M1 to M3 CLOSED).
+- **What bound the run:**
+  - C3: the pin check is `verify_pins_s14c_r7b.py`, its own hash checked
+    first;
+  - C4: C1(b)'s checker runs after every call;
+  - C5: a moved badge exits 2 and the plan goes on;
+  - C6: the account is re-read, and no load starts before 23:55:18;
+  - C7: literal paths throughout;
+  - review17c's N9: exactly one listener on 9224 at `tabs_check` and
+    `attach_check`, or a stop before load 1;
+  - the cap is the default 40, `flag_on` takes no argument, and the first
+    status line must read "of 40";
+  - the plan is at most 13 loads, 0 searches and 0 /in/, and the five `/m/`
+    lines are the tail.
+
+**Under the P2 hook, live** (the first sitting since it went live at 18:38 on
+11-29):
+- Every command named the interpreter and the script by their literal paths.
+- The session's environment was set by an `export` before the command, never
+  by a prefix, a wrapper or a variable.
+- The hook allowed every call: the verifier, `os_check.ps1`, the main
+  checkout's `start_chrome.ps1`, the runner, the harness's `attach_check`, the
+  r7b close, and the preservation.
+- There was no deny in the sitting.
+
+**BEFORE CHROME** (00:01 to 00:02:33, VERIFIED):
+- **The box:** CPU 6%, and no test or lane process. The python and node
+  processes were the MCP servers started that morning. No
+  `LIVE_SESSION_ON`, and no driver lock.
+- **The hashes:** the verifier read `d04863a5`, live17's pins `954812af`, and
+  the checker `a40a8f52`, each as named.
+- **00:02:11:** `verify_pins_s14c_r7b.py` read ALL-MATCH True, every key, 125
+  closure modules.
+- **00:02:22, the account:**
+  - read through the pinned runner, it held **23 of 40** in the trailing 12
+    h;
+  - this lane's own parse of the store also read 23 (105 lines, the newest
+    17:31:37; the first 12 age out from 03:27:40 to 03:32:40);
+  - live17 held 23 rows;
+  - so the room was min(40 - 23, 40 - 23) = 17.
+- **00:02:33:** `os_check` read 9224 down, 0 clients, no Chrome on the
+  profile, no lock and no flag.
+
+**THE START** (0 loads, VERIFIED):
+- **00:02:45:** the CPU sampler started, bounded at 1,500 s.
+- **00:02:45:** the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`:
+  - outcome `started`;
+  - `exit_type` Normal before and after;
+  - the startup setting absent, and 0 startup pages.
+- **00:02:58:** `os_check` read one listener, the dedicated profile's browser,
+  0 clients and no flag.
+- **00:03:09:** `flag_on`, with no argument: "the live-session flag is
+  raised".
+- **00:03:29, the runner's own reading:** "account ledger 23 of 40". This
+  lane's own count was 23, and the room was 17.
+- **00:03:42:** `tabs_check`, exit 0: 1 page, 0 on LinkedIn, 1 blank, the
+  dedicated browser, and **1 listener** (N9).
+- **00:03:57:** `attach_check --only attach_check`, PASS, `[0, 1, 0]`, 0
+  loads.
+
+### 24.1 The run log, every call
+
+The runner's folder keeps `s17/out/run_log_s17.txt`, written as each call
+ended.
+
+| start | end | call | exit | C1 |
+|---|---|---|---|---|
+| 00:02:11 | 00:02:13 | `verify_pins_s14c_r7b.py` | 0 | |
+| 00:02:31 | 00:02:33 | `os_check` | 0 | |
+| 00:02:45 | 00:02:49 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 00:02:56 | 00:02:58 | `os_check` | 0 | |
+| 00:03:07 | 00:03:09 | `flag_on` | 0 | |
+| 00:03:27 | 00:03:29 | the account after `flag_on` | 0 | |
+| 00:03:38 | 00:03:42 | `tabs_check` | 0 | |
+| 00:03:53 | 00:03:57 | `attach_check --only attach_check` | 0 | |
+| 00:04:26 | 00:05:10 | 1 `connections_read` (informational) | 0 | 0, clean |
+| 00:05:27 | 00:05:37 | 2 `ads_by_age` (P P14) | 0 | 0, clean |
+| 00:05:52 | 00:06:03 | 3 `learning_saved` (J 175) | 0 | 0, clean |
+| 00:06:24 | 00:07:41 | 4 `followers_list` (N 44, P L2b) | 0 | 0, clean |
+| 00:07:54 | 00:08:11 | 5 `purchases` (P N32) | 0 | 0, clean |
+| 00:09:09 | 00:09:19 | 6 `ads_connections` (P P10) | 0 | 0, clean |
+| 00:09:32 | 00:09:43 | 7 `ads_inferred_location` (P P11) | 0 | 0, clean |
+| 00:09:57 | 00:10:07 | 8 `ads_beyond_linkedin` (P P12) | 0 | 0, clean |
+| 00:10:20 | 00:10:31 | 9 `ads_personalization` (P P13) | 0 | 0, clean |
+| | | 10 `data_activity` (J 87): NOT RUN (24.3) | | |
+| 00:10:46 | 00:10:48 | `os_check` | 0 | |
+| 00:10:55 | 00:10:58 | `close_chrome_s14c_r7b.py --port 9224 --pid <pid>` | 0 | |
+| 00:11:09 | 00:11:11 | `flag_off` | 0 | |
+| 00:11:11 | 00:11:12 | `os_check` | 0 | |
+| 00:11:26 | 00:11:27 | `preserve_session_s14c.py live17 live17-s17-2026-11-30` | 0 | |
+
+The calls ran in the ruled order. No `browser_unavailable` envelope, no
+`navigation_raised` and no friction signal was met.
+
+### 24.2 The loads, each with its status and health
+
+| load | IST | line | surface | class | status | health |
+|---|---|---|---|---|---|---|
+| 24 | 00:04:40 | `connections_read` | feed | pages | 200 | clean |
+| 25 | 00:05:08 | `connections_read` | mynetwork | pages | 200 | clean |
+| 26 | 00:05:34 | `ads_by_age` | mypreferences | pages | 200 | clean |
+| 27 | 00:05:59 | `learning_saved` | learning | pages | 200 | clean |
+| 28 | 00:06:38 | `followers_feed_before` | feed | pages | 200 | clean |
+| 29 | 00:07:08 | `followers_list` | mynetwork | pages | 200 | clean |
+| 30 | 00:07:38 | `followers_feed_after` | feed | pages | 200 | clean |
+| 31 | 00:08:07 | `purchases` | manage | pages | 200 | clean |
+| 32 | 00:08:11 | `purchases_late_press_loaded_a_document` | press | (none) | (none) | (none: counted by hand) |
+| 33 | 00:09:16 | `ads_connections` | mypreferences | pages | 200 | clean |
+| 34 | 00:09:39 | `ads_inferred_location` | mypreferences | pages | 200 | clean |
+| 35 | 00:10:03 | `ads_beyond_linkedin` | mypreferences | pages | 200 | clean |
+| 36 | 00:10:27 | `ads_personalization` | mypreferences | pages | 200 | clean |
+
+- **The total: 13 loads, 0 searches, 0 /in/.** The account went from 23 to 36
+  of 40, and live17 from 23 to 36 of 40.
+- Each load was at least 20 s after the one before, except load 32, which no
+  call made.
+- **Load 32 is a document the purchases page loaded after its landing,** 4 s
+  later, with no press: the tallies read 0 presses.
+  - The runner counted it by hand, under its late-document key.
+  - The landing's address had gained a query (24.3).
+  - C1 read the call clean.
+- **CPU across the loads** (00:04:26 to 00:10:31, 353 one-second samples):
+  mean 15%, max 64%, 0 samples over 80.
+
+### 24.3 What each line showed (closed words, counts and templates only)
+
+- **1, `connections_read`** (informational, as ruled):
+  - **NOT CONFIRMED, "page 1 is not shown to be his whole list: uniqueness
+    unprovable"**: rows read 9, exact 1, near 0;
+  - on the admitted address, `count` 9, `page_had` 9, not capped, 0 unparsed;
+  - the badge 0 before and 0 after, so not moved;
+  - `key_write` null, `match_file` absent: no file of rows was written;
+  - the record's `results` is 9, a count, and it holds no digest;
+  - the shipped tool's live proof: 2 loads, its own badge gate, its rows from
+    `results`.
+- **2, `ads_by_age`** (P P14):
+  - asked `/mypreferences/m/settings/ads-by-age/`, landed
+    `/mypreferences/d/settings/ads-by-age` (SERVED, same depth, different
+    url);
+  - one switch, read **on**, and nothing else of the page;
+  - no skeleton written.
+- **3, `learning_saved`** (J 175):
+  - asked `/learning/me/my-library/saved/`, landed
+    `/learning/me/my-library/saved`. **The landing names its tab** (C2).
+  - The page drew his library's tabs (`collections`, `in-progress`, `saved`)
+    among its paths, 0 controls, and the words "My Library", "Course" and "Add
+    to collection".
+  - The skeleton is kept.
+- **4, `followers_list`** (N 44, P L2b): 3 loads (his feed, the list, his
+  feed).
+  - The list was readable: **19 rows, every link canonical**.
+  - The invitation badge around the list's first load was unchanged.
+  - The two feed loads' skeletons are kept, their raw withheld by the people
+    gate.
+- **5, `purchases`** (P N32):
+  - asked `/manage/purchases-payments/purchases/`, landed
+    `/manage/purchases-payments/purchases?<query>` (SERVED, same depth,
+    different url), then the late document (24.2);
+  - on the admitted address, **payment kind `other`**, and the words
+    "Purchases" and "Payment methods";
+  - no skeleton written.
+- **6 to 9, session 16's `/m/` pages again** (P P10 to P P13):
+  - each asked `/mypreferences/m/settings/<page>/` and landed
+    `/mypreferences/d/settings/<page>`, where `<page>` is `ads-connections`,
+    `ads-inferred-location`, `ads-beyond-linkedin` and
+    `ads-personalization`. That is the `/m/` to `/d/` rewrite, now recorded
+    as templates, at the same depth;
+  - one switch each, read checked, as in session 16;
+  - each skeleton is kept.
+- **10, `data_activity`** (J 87): **NOT RUN.**
+  - Line 5's late document made lines 1 to 9 13 loads, the GO's cap.
+  - The tail comes off first, and line 10 was its last line.
+
+### 24.4 The close
+
+- **00:10:48, `os_check`:** one listener, the dedicated profile's browser, 0
+  clients, the flag standing.
+- **00:10:58, `close_chrome_s14c_r7b.py --port 9224 --pid <the listener>`:**
+  - judged "the dedicated browser", the port's ONE listener is the PID;
+  - `Browser.close` was sent, and the browser exited after 0.55 s. Path
+    `cdp_browser_close`, with no kill.
+- **00:11:11, `flag_off`:** "the live-session flag is deleted".
+- **00:11:12, `os_check`:** 9224 down, 0 clients, no Chrome on the profile, no
+  lock and no flag. His own Chrome was never touched.
+- **00:11:27, `preserve_session_s14c.py live17 live17-s17-2026-11-30`:**
+  - 62 files, each identical by sha256, 0 links;
+  - 0 excluded, as live17 held no match file;
+  - the preserved copy holds no match file either.
+
+### 24.5 The ledgers, the tallies and the kept skeletons
+
+- live17's ledger is 36 rows (24.2), and its tallies read 12 pages, 0
+  presses, 0 presses loading a document, 0 searches and 0 /in/ loads.
+- **The skeletons kept this sitting, 7 of them:**
+  - `learning_saved`;
+  - `followers_feed_before` and `followers_feed_after`;
+  - `ads_connections`, `ads_inferred_location`, `ads_beyond_linkedin` and
+    `ads_personalization`.
+- None was written for `ads_by_age`, `purchases` or `connections_read`, as r7
+  and r7b rule.
+- They are preserved with the session folder, not exported to tracked
+  fixtures: no order named an export.
+- **Person A:** counts only (24.3). No row of the connections page reached a
+  file.
+
+### 24.6 Rows moved: none, by this lane
+
+The census rows each line serves are the orchestrator's and the bank lanes'
+to move, on 24.3's readings.
+
+### 24.7 What needs the orchestrator
+
+- **J 87** (`data_activity`) was not re-captured. A later sitting can re-fire
+  it at 1 load.
+- **P N32's late document.** The purchases landing gained a query and
+  loaded a second document 4 s later, with no press. A plan that counts it at
+  1 load will run 1 over. Count it at 2.
+- **Person A:** exactly one exact match on page 1, among 9 of his newest
+  connections. It is still NOT CONFIRMED (N4, the general reading).
+  Confirmation waits for the link he gives, and the machine check of it is
+  r8's.
+- **The rest, as 24.3:** P P14's switch reads on; J 175's landing names its
+  tab; N 44 and P L2b read 19 canonical links; P P10 to P P13 land at
+  `/d/` at the same depth.
+
+### 24.8 The close-out, and THE HEAD
+
+The close-out commits this record. Then master, the latest, is merged ONCE,
+the derived views are regenerated, and lane CI and `--full` run by sha.
+The FINAL names THE HEAD and the CI ids. **HOLD** for the orchestrator. r8's
+brief follows the FINAL.
 
 ## Lessons (for the orchestrator to harvest)
 
@@ -5301,4 +6345,49 @@ matrix too.
     both files byte for byte before the verifier could read True (21). Build
     a delta in its own files, and install it only once the review that
     covers it has read it.
+38. **A tool's refusal and its success can name their rows differently.**
+    `linkedin_connections` refuses with `rows: []` but answers through
+    `shape.envelope`, which puts the rows under `results`. r7's first
+    draft read `rows`, so on every success it would have read 0 rows and
+    answered "absent from page 1": a NOT CONFIRMED with no error (20.8).
+    Reading the code that builds the success caught it before any check
+    ran. R7l now pins that shape from the shipped code, and a mutant shows
+    R7f catches the old read. Read a tool's answer shape from the code that
+    builds the success, never from the shape of its refusal.
+39. **A hook that judges the script a command runs sees only a literal
+    invocation.** A wrapper script, a `$PY` variable or an env prefix hides
+    the script it runs (22.1). So a proof under such a hook names the
+    interpreter and the script by their literal paths. Otherwise it proves
+    nothing about the script, however the run ends.
+40. **A fix that makes state last the rest of a process changes every check
+    that runs several calls in one case.** r7 refuses every load once a
+    STOP-ALL is pending. Slice r5's friction checks had run six landings, and
+    a 429 and then a 999, in one case each, so every load after the first
+    stop read as refused (22.4). Each case now starts as a new call's process
+    does. When a fix adds state that lasts the process, give each check case
+    the fresh process it stands for.
+41. **A digest of a name in a tracked file is the name.** 22.5 quoted the
+    first 12 hex of an unkeyed sha256 of a key entry, copied from a probe's
+    output, and it was pushed on a public ref. A 12-hex prefix reverses from
+    a list of names in minutes. The pre-commit identity gate holds the key,
+    yet it did not refuse it; I8 does (23.1). Quote a probe's verdict and
+    counts, never its digests, and give the gate the digest check.
+42. **"Exactly one on the page" is not "exactly one".** The connections page
+    draws about 10 of his newest connections on its first render, and the
+    tool does not scroll. So a single exact match there can never prove
+    uniqueness, and the cap can never fire (23.4). Before a rule counts
+    something as unique, prove the reading saw the whole set. Otherwise the
+    rule cannot confirm.
+43. **A recalled premise can be measured in one launch.** review17c's N1
+    rested on "a repeated switch keeps its last value", which it could not
+    test. One throwaway launch showed the FIRST folder in use on this build
+    (23.5). The fix leans on neither: it refuses the repetition. When a fix
+    rests on a platform's behaviour, measure it, and prefer a rule that holds
+    either way.
+44. **A landing can load a second document with no press.** Session 17
+    planned purchases at 1 load. Its landing gained a query and loaded a
+    second document 4 s later, with 0 presses, and the runner counted it by
+    hand (24.2). The plan's sum was the GO's cap, so the tail's last line
+    came off. Count a line by what its page has been seen to load, not by
+    its one address, and put the lines a sitting can lose at the end.
 
