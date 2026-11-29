@@ -35,6 +35,7 @@ Usage:
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -81,8 +82,8 @@ def tracked() -> list[str]:
     return [line for line in proc.stdout.splitlines() if line.strip()]
 
 
-def load_wordlist() -> dict[str, set[str]]:
-    """Real values by class, each expanded into its url and slug spellings."""
+def _read_key() -> dict:
+    """The key as json. Exits, naming the path, when it is absent."""
     if not KEY_PATH.exists():
         raise SystemExit(
             f"the wordlist is missing: {KEY_PATH}\n"
@@ -92,7 +93,44 @@ def load_wordlist() -> dict[str, set[str]]:
             "shape half, tests/test_no_committed_identity.py, runs regardless\n"
             "and needs nothing."
         )
-    raw = json.loads(KEY_PATH.read_text(encoding="utf-8"))
+    return json.loads(KEY_PATH.read_text(encoding="utf-8"))
+
+
+def _value_classes(raw: dict):
+    """(class, its string values) for every VALUE class of the key.
+
+    THE ONE READING OF WHICH ENTRIES ARE VALUES, shared by both halves of
+    this guard since 2026-11-30 (lane identity-i8). A name starting with ``_``
+    is prose or configuration, and a value that is not a list is not a class;
+    each item is a string or a list of strings. The blob sweep's docstring
+    records three hand-written re-derivations of exactly this, all broken.
+    """
+    for name, values in raw.items():
+        if name.startswith("_") or not isinstance(values, list):
+            continue
+        yield name, [
+            item
+            for value in values
+            for item in (value if isinstance(value, list) else [value])
+            if isinstance(item, str)
+        ]
+
+
+def load_values() -> dict[str, list[str]]:
+    """The key's values by class AS STORED: no spellings, no length floor and
+    no ``_ignore_values``.
+
+    The DIGEST half reads these (``scripts/identity_digests.py``). The floor
+    and the ignore list exist because a short or common value matches ordinary
+    prose as a SUBSTRING; a digest prefix carries no such noise, and a digest
+    of a four-letter employer or of a common first name still names them.
+    """
+    return dict(_value_classes(_read_key()))
+
+
+def load_wordlist() -> dict[str, set[str]]:
+    """Real values by class, each expanded into its url and slug spellings."""
+    raw = _read_key()
 
     # Values too common in ordinary English, or in a Windows path, to sweep
     # for. The list lives in the KEY rather than here for the same reason the
@@ -106,22 +144,51 @@ def load_wordlist() -> dict[str, set[str]]:
     }
 
     out: dict[str, set[str]] = {}
-    for name, values in raw.items():
-        if name.startswith("_") or not isinstance(values, list):
-            continue
+    for name, items in _value_classes(raw):
         spellings: set[str] = set()
-        for value in values:
-            for item in value if isinstance(value, list) else [value]:
-                if not isinstance(item, str) or len(item) < MIN_LENGTH:
-                    continue
-                if item.casefold() in ignored:
-                    continue
-                spellings |= url_spellings(item)
+        for item in items:
+            if len(item) < MIN_LENGTH:
+                continue
+            if item.casefold() in ignored:
+                continue
+            spellings |= url_spellings(item)
         out[name] = {
             s for s in spellings
             if len(s) >= MIN_LENGTH and s.casefold() not in ignored
         }
     return out
+
+
+#: The digest half's builder, beside this file. Resolved from ``__file__``,
+#: never from ``REPO``: tests and the visibility tool retarget ``REPO`` at
+#: another repository, and the builder must stay this checkout's.
+DIGESTS_PATH = Path(__file__).resolve().parent / "identity_digests.py"
+_DIGESTS_MODULE = None
+
+
+def digests_module():
+    """``scripts/identity_digests.py``, loaded once by its path."""
+    global _DIGESTS_MODULE
+    if _DIGESTS_MODULE is None:
+        spec = importlib.util.spec_from_file_location("identity_digests", DIGESTS_PATH)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {DIGESTS_PATH}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _DIGESTS_MODULE = module
+    return _DIGESTS_MODULE
+
+
+def load_digest_index():
+    """The DIGEST half's index over ``load_values()``: every reader builds it
+    here, from the same key the exact half reads. Exits as ``load_wordlist``
+    does when the key is absent."""
+    return digests_module().build_index(load_values())
+
+
+def digest_shape(line: str, spans) -> str:
+    """A digest hit's line as its ``redact`` shape, each span shown as ``#``."""
+    return digests_module().mask(line, spans, redact)
 
 
 def decode_text(data: bytes) -> str:
