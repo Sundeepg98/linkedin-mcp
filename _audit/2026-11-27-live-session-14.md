@@ -3700,6 +3700,311 @@ of master `52aad253`. The runner and its kit are gitignored. After it:
 
 The ids are in the READY message. **HOLD** for the cold review and the GO.
 
+## 17. Live session 14c-quater, the run (2026-11-29, unattended, on a quiet box)
+
+**Run by `live14b`**, on r4 and the live16 pins written at 10:53:03 (head
+`d8585bb8`), continuing `live16`. Nobody was at the window. No pinned file
+was edited before or during the sitting (G2), and every command ran in this
+worktree (`cd` into it first, `git -C` for git), as the GO ordered.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 11:49 IST, 121 lines, sha256
+`7d2799ca2448e3dd`). It was read whole at 11:48:43 and copied to the
+runner's gitignored notes folder, and it is deleted in this sitting's first
+commit, as it asks. The cold review, review14cq, read GO-ABLE with conditions
+G1 to G6, and they bound the run:
+
+- G1: the verifier is `verify_pins_s14c_r4.py`. G2: no re-pin before the
+  sitting.
+- Loads: at most the smaller of the account's free count at the GO and
+  live16's 20, at least 20 s apart, 3 a call. Searches: 0.
+- G3, the order, one runner call per phase: `alert_state` first, then phases
+  20, 22, 23, 24 (with the named index), 25, 26 and 27, then rank 30's
+  `contact_info`, and phase 10 LAST. No code enforces it; the run log (17.1)
+  is its evidence.
+- G4: `alert_state` must exit 0. G5: `tabs_check` after the flag is a STOP
+  gate. G6: a root compare still deferred keeps 2 loads for `root_settle`.
+- Exit 0 or 2 goes on; exit 1, 3 or 4 ends the session. Any anomaly after a
+  press ends it. UNREAD-SKIPPED and K6 stand.
+- F6: a stop record is local evidence, cited by path and sha256. F7: an
+  alert pass is worded "unchanged in the compared classes".
+
+**BEFORE CHROME** (11:47 to 11:50 IST, VERIFIED):
+
+- 11:47:30 and 11:47:52: one other lane's test run (another project's, 6
+  workers, under its own 115 s timeout, started 11:47:01) was on the box.
+- 11:48:19: 0 test processes; CPU 13, 26 and 12%; no live flag; the head
+  `d8585bb8` with 0 tracked changes; `verify_pins_s14c_r4.py` ALL-MATCH
+  True, 115 closure modules.
+- 11:49:23: `verify_pins_s14c_r4.py` again, ALL-MATCH True. 11:49:36:
+  `os_check`, all down.
+- The pinned ledger: 12 in the trailing 12 h, all 14c-ter's, so 28 free.
+  live16 held 20 of its 40. So the room was **20 loads**.
+
+**THE START** (0 loads, VERIFIED):
+
+- 11:50:02: the CPU sampler started, bounded at 2,700 s.
+- 11:50:12: the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`, exit 0. 11:50:26: `os_check`, exit 0.
+- 11:50:27: the flag raised. 11:50:29: `tabs_check`, exit 0 (1 page, 0 on
+  LinkedIn, 1 blank, the dedicated listener). 11:50:33: `attach_check
+  --only attach_check`, PASS, `[0, 1, 0]`, 0 loads.
+
+### 17.1 The run log, every call (G3's evidence)
+
+The runner's folder keeps `run_log_14cq.txt`, written as each call ended.
+
+| start | end | call | exit |
+|---|---|---|---|
+| 11:49:23 | 11:49:30 | `verify_pins_s14c_r4.py` | 0 |
+| 11:49:36 | 11:49:40 | `os_check` | 0 |
+| 11:50:12 | 11:50:16 | `start_chrome.ps1 -RefuseSessionRestore` | 0 |
+| 11:50:26 | 11:50:27 | `os_check` | 0 |
+| 11:50:27 | 11:50:29 | `flag_on` | 0 |
+| 11:50:29 | 11:50:32 | `tabs_check` | 0 |
+| 11:50:33 | 11:50:37 | `attach_check --only attach_check` | 0 |
+| 11:50:47 | 11:51:06 | `alert_state` | 0 |
+| 11:51:15 | 11:51:29 | 20 `learning_saved` | 0 |
+| 11:51:37 | 11:51:51 | 22 `search_history` | 0 |
+| 11:51:59 | 11:52:13 | 23 `download_data` | 0 |
+| 11:52:22 | 11:52:46 | 24 `skill_insights`, with the named index | 0 |
+| 11:52:57 | 11:53:31 | 25 `self_press_summary` | 0 |
+| 11:53:42 | 11:54:16 | 26 `self_press_secondary_language` | 0 |
+| 11:54:26 | 11:55:02 | 27 `self_press_services` | 0 |
+| 11:55:12 | 11:56:09 | 9 `contact_info` (rank 30) | **4** |
+| 11:56:22 | 11:56:27 | `close_chrome_s14b.py` | 0 |
+| 11:56:27 | 11:56:29 | `flag_off` | 0 |
+| 11:56:37 | 11:56:39 | `os_check` | 0 |
+
+The calls ran in the ruled order. After the exit 4 no phase was called, so
+phase 10 was not.
+
+### 17.2 The loads
+
+| load | IST | phase | landing | what it read |
+|---|---|---|---|---|
+| 21 | 11:51:01 | `alert_state` | served exact | his alerts manager: 5 rows, unchanged in the compared classes |
+| 22 | 11:51:25 | 20 `learning_saved` | served, same depth, another url | the saved list, read only |
+| 23 | 11:51:47 | 22 `search_history` | served, same depth, another url | Clear search history drawn, not pressed |
+| 24 | 11:52:09 | 23 `download_data` | served, same depth, another url | 7 controls; Request archive drawn, not pressed |
+| 25 | 11:52:37 | 24 `skill_insights` | served exact | no closed word drawn |
+| 26 | 11:53:03 | 25 `self_press_summary` | his root, same depth | rank 64's press: opened, closed on the first Escape |
+| 27 | 11:53:50 | 26 `self_press_secondary_language` | his root, same depth | rank 67's press: the same |
+| 28 | 11:54:35 | 27 `self_press_services` | his root, same depth | rank 68's press: the same |
+| 29 | 11:55:20 | 9 `contact_info` | his root, same depth | the overlay and the form opened; then STOP-ALL |
+
+- Every load was recorded in the pinned ledger before it was made, 21.9 to
+  46.5 s apart. None drew a wall, a checkpoint or a challenge.
+- **No search was made.** live16 still holds 3 of the 5.
+
+### 17.3 What each phase showed
+
+- **`alert_state` (item 4a, rank 145's alert): exit 0.**
+  - The manager served exact (load 21). People gate v2 withheld the raw
+    (N1 2, R2 1).
+  - Its rows were read by the skeleton's own tokens against 14c-ter's
+    skeleton from before its press: **unchanged in the compared classes**,
+    5 rows then and now.
+  - The classes, per row: hidden or not, the title, place and status lines,
+    and the control's label. The reader ignores the count line, the title
+    link's address, the control's id and new text outside those classes
+    (F7).
+  - So the alert that 14c-ter's close left UNVERIFIED (15.7 item 2) reads
+    unchanged in those classes. Nothing was pressed.
+- **Phase 20, `learning_saved` (rank 147): exit 0.** Course 20, Add to
+  collection 15 and My Library 3 were drawn as words, with 0 controls. The
+  links' paths: 48 to `/learning/`, 6 to the library, 2 to in-progress, 1 to
+  saved and 1 to collections. People gate v2 judged keep-raw; the raw was not
+  asked for. Nothing was pressed.
+- **Phase 22, `search_history` (rank 156): exit 0.** Clear search history
+  was drawn 3 times and NOT pressed, with Back 3 and 0 controls. The raw was
+  kept (people gate v2 keep-raw, 0 other members), in gitignored state.
+- **Phase 23, `download_data` (rank 157): exit 0.** 7 controls. Request
+  archive was drawn 3 times and NOT pressed. Articles, Invitations, Profile,
+  Recommendations and Registration were drawn 2 times each, Learn more once
+  and Back 3 times. The raw was kept, as above.
+- **Phase 24, `skill_insights` (rank 71), with the named index: exit 0.**
+  The self alias's rewrite did not come within its bound (5,006 ms). The page
+  served exact and drew no closed word. The raw was kept, as above. Nothing
+  was pressed.
+- **Phases 25 to 27, the self-root presses (ranks 64, 67 and 68): exit 0
+  each.**
+  - The window gate read the tab usable at the first reading each time, over
+    CDP. No OS foreground was taken (K6).
+  - His root came through the shipped loader, and the member is the one E5
+    proved. The raws were withheld (L1 10, N1 41, R1 10, R2 10, R4 2).
+  - Each press was matched by the one matcher, landed on its target, and was
+    made once with no document. Each drew a modal:
+    - rank 64's: 5 buttons, 5 checkboxes (0 checked), 5 inputs and an
+      editor;
+    - rank 67's: 3 buttons and 2 links;
+    - rank 68's: 1 button and 1 link.
+  - Nothing inside any of them was pressed, and each closed on the first
+    Escape. His root's compare after each read no change.
+- **Rank 30, `contact_info` (phase 9): exit 4, STOP-ALL `editor_not_closed`
+  at `contact_form`, 1 load.**
+  - His root served (load 29). The raw was withheld (L1 10, N1 41, R1 10, R2
+    9, R4 1). The window gate read the tab usable at the first reading.
+  - **The presses.** The overlay's control was pressed first, then the
+    form's inside it. Each was matched, on target, and made once with no
+    document.
+    - The overlay drew a modal with 1 button and 3 links, and the address
+      moved to the overlay's.
+    - The form drew a modal with 6 buttons, 1 input, an editor and 3
+      selects. Nothing in the form was pressed, and nothing was typed.
+  - **The close** (DERIVED, from `close_opened` and the skeletons).
+    - The form's close judges it gone when two things hold: no more visible
+      modals than before the form's press (1), and the overlay's address
+      again.
+    - The skeleton kept at the stop has the size of his root's first
+      skeleton in this call (325,898 bytes each). It equals that skeleton in
+      5,870 of its 5,871 lines.
+    - The one line is a page container's inline style: 56 characters
+      before, 57 after.
+    - So both the form and the overlay had closed, and the page was back at
+      his root. The judge wanted the overlay's address and read "not closed".
+      This is 14c-bis's stop again (14.10, lesson 28).
+  - **Which close steps ran is not on disk:** the stop carries no reading
+    (the review's NIT).
+    - By the code, three Escapes were sent.
+    - The Dismiss step looks in the last visible modal, and his root showed
+      none before the first press. So no Dismiss could be found (DERIVED, not
+      VERIFIED).
+    - No further document was counted.
+  - **The stop record** (R4-2): `_state/live16/stop_contact_info.json`, 836
+    bytes, sha256 `48307a3beabdc586`.
+    - It is local evidence only (F6).
+    - It holds no root path, because its reading is empty.
+    - It names the kind and where, and one link of class and frames, ending
+      in `close_opened`.
+  - **What was changed on his account: nothing that the runner did**
+    (DERIVED). The two presses open an overlay and an editor. The only keys
+    were Escape, and nothing in the form was pressed or typed. His root's
+    compare after the closes was not reached, but the skeleton at the stop is
+    his root's first, but for that one style line.
+  - **Not contention** (VERIFIED, the CPU sampler). During the call: 57
+    samples, mean 20.1%, at most 53%. The same stop came back on a quiet box
+    with the same skeleton relation. So hypothesis A of 14.16, the structural
+    one, holds (DERIVED), and B, contention, does not explain this stop.
+
+### 17.4 The close: no load after the STOP-ALL
+
+- No compare of his root was deferred: `root_signatures.json` is absent. So
+  G6 asked for no `root_settle`, and its room check before phase 10 did not
+  arise.
+- 11:56:22: `close_chrome_s14b.py`, with the flag standing: the dedicated
+  browser, 1 listener owned by the pid. `Browser.close` was answered in
+  0.02 s, and the browser exited 2.12 s later. The path:
+  `cdp_browser_close`. Nothing was killed.
+- 11:56:27: the flag lowered. 11:56:37: `os_check`: all down, `exit_type`
+  Normal.
+- 11:57:49: no live flag, 0 listeners on 9223 and 9224, no Chrome on the
+  profile, and 0 runner or sampler processes.
+- **The CPU across the sitting** (395 samples, 11:50:04 to 11:56:48): mean
+  19.3%, 12 samples above 50%, and 1 at 98%, during Chrome's start.
+- The session folder is preserved as
+  `_state/preserved/live16-quater-2026-11-29`: 96 files and the attach
+  folder, each file identical by sha256.
+- The raws kept are this sitting's search_history, download_data and
+  skill_insights, with 14c-ter's learning_journey and 14c-bis's
+  manage_syncing. Each was kept by people gate v2 with no other member
+  drawn. No raw page showing people is kept.
+
+### 17.5 The ledgers
+
+- The session ledger (`live16`): 29 loads (14c's 3, 14c-bis's 5, 14c-ter's 12
+  and 14c-quater's 9) and 3 searches, all 14c's. 11 loads remain.
+- The pinned account ledger, read at the last call's end (11:56:08): 21 in
+  the trailing 12 h, so **19 free**. 14c-ter's 12 leave the window by 21:39:13
+  IST. This sitting's 9 leave between 23:51:01 and 23:55:20.
+
+### 17.6 What 14c-quater did not reach
+
+- **Not run because of the STOP-ALL:** phase 10, `article_drafts`. It was
+  ruled last for exactly this case (16.5's trade-off).
+- **Not called, by the GO:** phases 3, 7, 11 to 19, 21 and 28.
+
+### 17.7 Rows moved: none
+
+- Each line was a capture, and a capture moves no row by itself (10.7).
+- The capture queue's `captured_already` cells for ranks 145, 147, 156, 157,
+  71, 64, 67, 68 and 30 name this sitting's skeletons, in the preserved
+  folder. They are written in the close-out's second commit (17.10).
+- No skeleton is exported to tracked fixtures: no order named an export.
+
+### 17.8 The close-out's harvest: QR1 into slice q29 (VERIFIED, check mode)
+
+review14cq's QR1 is now check Q29h of slice q29 in `gate_checks_s14c.py`.
+
+- **The case:** `close_all` on a flipped trigger (`aria-expanded`) whose
+  Escape reloads the page. That is the shape of phase 10's Manage menu.
+- **Why it is needed:** the trigger's stale `get_attribute` error is
+  swallowed. So only the document checks before and after the read can name
+  the new document. Q29b's popup handle raises, so it reaches only the check
+  after a raise.
+
+| runner | Q29h | the slice |
+|---|---|---|
+| r3 | **red**: `escape_1`, closed over a reloaded page | 1 of 13, the control |
+| M2: r4 without the checks before and after the read | **red**: `escape_1` | 12 of 13 |
+| r4 | pass: STOP-ALL `close_loaded_a_document` | 13 of 13 |
+
+- M2 was re-made from r4's pinned bytes by the review's own edit. Its sha256
+  equals the review's (`87a6e6282aa1e6cd`). It was removed after its run.
+- The gate file is now `36a30f05598ee3c1`. The pinned bytes are kept beside
+  it as `gate_checks_s14c_pre_qr1.py` (`340d5b5a`). So the live16 pins no
+  longer match this one kit file, by design. The next sitting's re-pin takes
+  it.
+- On r4, Q29h's stop carries no close step, where r3 recorded the Escape.
+  That is the review's NIT (17.9, item 7).
+- INSTRUMENTS 131 enters slice q29 and the closure pins' verifier, both shown
+  failing, with what held live here. Lane build31 already holds 130 on its
+  branch, so this section takes the next number. At integration, the tracked
+  resolver writes the two in number order.
+
+### 17.9 What needs the orchestrator, for r5 or 14d
+
+1. **Rank 30's nested close** (lessons 28 and 31). Red first: the inner
+   close also accepts the outer one closing with it, read as his root's first
+   state with no modal. That compare must mask what the page changes by
+   itself. Here that was one inline style, so a byte-for-byte rule would
+   have read "not closed" again.
+2. **F1:** the closure misses three modules imported at run time:
+   `tests/repo_paths.py`, which the keyword veto loads, and
+   `tests/test_fixtures_hold_only_synthetic_people.py` and
+   `tests/test_a_person_name_is_never_a_literal.py`, which people gate v2's
+   slot reader loads. Add them at the next re-pin.
+3. **F3:** a self-root close whose Dismiss loads a document during its own
+   click reads `press_outcome_unread`, not `close_loaded_a_document`. It
+   fails safe: STOP-ALL either way.
+4. **F4:** a self-root press whose own document comes late reads
+   `editor_not_closed`. Q29f's rule covers the attended press only. It fails
+   safe, as a false stop that forfeits what comes after it.
+5. **F5:** three exit-4 STOP-ALLs write no stop record:
+   `ledger_count_failed`, preflight's "the flag is not this lane's", and
+   preflight's OS STOP-ALL. The run log carries each one's reason.
+6. **F6:** a self-root reading carries his root's path (`before.path`), so a
+   `close_loaded_a_document` stop in phases 25 to 27 or rank 30 would write it
+   into the stop record. Shape it there. This sitting's stop record carries
+   none, because its reading is empty.
+7. **NIT:** a close that stops records no close step (Q29h on r4). Record
+   the step before its check can raise (lesson 9).
+8. **The pins:** `gate_checks_s14c.py` moved with the harvest (17.8). The
+   next sitting's re-pin takes it, with F1's three modules.
+9. **The account:** 19 free now, 31 after 21:39:13 IST, and 40 after
+   23:55:20.
+10. **The next sitting:** phase 10, then rank 30 once 14d's close fix lands.
+    live16 has 11 loads of room.
+
+### 17.10 The close-out, and THE HEAD
+
+- **Master:** `52aad253`, already this branch's base, so there is nothing
+  to merge. It is read again before the push.
+- **The first commit** is this record, with the GO note deleted.
+- **THE HEAD** is the commit after it: the nine queue cells (17.7),
+  INSTRUMENTS 131, and the derived views regenerated. Lane CI runs on it and
+  is read by sha, the full matrix too.
+- **No re-pin** was ordered, so none was made (17.8).
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -3841,4 +4146,17 @@ The ids are in the READY message. **HOLD** for the cold review and the GO.
     runner imports, and a re-pin of the head alone would have read ALL-MATCH
     (16.4). Pin the import closure, found by importing the code, and compare
     it module by module.
+31. **"Back to its first state" is judged on what the page does not change
+    by itself.** Rank 30's stop came back on a quiet box (17.3). The skeleton
+    at the stop was his root's first in 5,870 of 5,871 lines, and the one
+    line was a container's inline style, one character longer. Lesson 28's
+    rule, applied byte for byte, would have read "not closed" again. Measure
+    what the page changes on its own, on the sitting's own pair of
+    skeletons, and mask it before the rule is written.
+32. **A guard read at three points needs a case that reaches each one.**
+    r4 checks for a new document before a close's read, after it, and when
+    it raises. Q29b's handle raised, so it reached only the third. The
+    review's mutant M2 dropped the first two and still passed the slice.
+    Q29h, a read that returns over a new document, kills it (17.8). For each
+    point a guard adds, name the case that reaches only that point.
 
