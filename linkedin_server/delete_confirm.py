@@ -4,20 +4,41 @@ Ruling ``DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM`` (the team lead, 2026-11-29, on 
 answer "b" to lane deletes33's Q1; registered in ``_audit/2026-11-29-rulings-deletes33.md``). It is
 the narrow exception to ``J-163-RECEIPT-ONLY-WRITE``, whose confirmation is reported and never
 answered: for census rows ``M C19`` (a post) and ``M C31`` (a comment) ONLY, the delete may answer
-EXACTLY ONE confirmation, and only a dialog CLASSIFIED as that delete's confirm:
+EXACTLY ONE confirmation, and only a dialog CLASSIFIED as that delete's confirm.
 
-* it opened AFTER the delete press -- no dialog was drawn before it;
-* it is the ONLY dialog on the page;
-* it holds exactly ONE destructive button, whose whole accessible name is in this module's closed
-  vocabulary for that act (:data:`DESTRUCTIVE_WORDS`), and every other button's whole name is in
-  the closed :data:`SAFE_WORDS`;
-* it names no other item and offers nothing more: no link, no checkbox or switch, no text field,
-  and no "also delete ..." option (:data:`ALSO_PHRASES`).
+AN ALLOW-LIST OF THE EXACT SHAPE, NOT A DENY-LIST OF KINDS. Rebuilt 2026-11-29 on the cold boundary
+review's F1 (review33c): the first build closed the button WORDS and enumerated the control KINDS it
+thought of, and 20 of 20 dialogs the ruling says must refuse were answered -- a label that differs
+from the face, visible prose under ``aria-hidden``, an ``<input type=submit>``, a ``<select>``, a
+combobox, a ``role=link`` span, a post's confirm met while deleting a comment. Now a dialog is
+answered only when EVERY part of it is a part this module names:
 
-ANYTHING ELSE REFUSES, BEFORE ANY PRESS: a second dialog, an unknown button word, a checkbox, a
-text field, an "also" option, a link. The refusal carries a NARROW record of the dialog -- counts,
-and words only where a word is in a closed vocabulary (review16's finding A: no unmatched word, no
-length, no hash) -- so the next round builds on real markup without having read a sentence of it.
+* it opened AFTER the delete press (no dialog was drawn before it), and it is the ONLY dialog;
+* every element in it is a structural tag (:data:`STRUCTURAL_TAGS`) carrying no role but a
+  structural one (:data:`STRUCTURAL_ROLES`, every token), no ``tabindex`` of 0 or more, no
+  ``contenteditable``, no inline handler -- or it is a ``<button>`` ELEMENT; nothing else, of any
+  kind, at any depth;
+* every button's visible face and every name it carries (``aria-label``, ``title``) are the SAME
+  closed word, and no button is named by ``aria-labelledby``. An icon-only button (no face) may
+  carry a SAFE word only;
+* exactly ONE button is destructive, its word in :data:`DESTRUCTIVE_WORDS` for this act, and every
+  other button's word is in :data:`SAFE_WORDS`;
+* it has exactly ONE heading, and the heading is this act's (:data:`HEADINGS`): the delete kind is
+  BOUND to the confirm, so a post's confirm met while deleting a comment refuses, and the other way;
+* its prose -- every drawn word outside the buttons and the heading, ``aria-hidden`` included
+  (only ``hidden`` hides), and the names and descriptions its elements carry -- uses only this
+  act's closed vocabulary (:data:`PROSE_WORDS`). No item noun but the act's own, no number, no
+  "also", "all", "every" or "and": a dialog naming another item, or offering more than the item,
+  has no words to do it with. CLOSED BY WORD, NOT BY SENTENCE, because no LinkedIn confirm has
+  ever been captured: a sentence list would be a guess at wording, and a word list guesses only at
+  vocabulary;
+* the dialog's own name (``aria-label``) is this act's heading, its ``aria-labelledby`` names only
+  its heading, and every ``aria-describedby`` in it points inside it.
+
+ANYTHING ELSE REFUSES, BEFORE ANY PRESS, and the refusal carries a NARROW record: counts, closed
+reason codes, and words only where a word is in a closed vocabulary (review16's finding A: no
+unmatched word, no length, no hash) -- so the next round builds on real markup without having read
+a sentence of it.
 
 THE RECEIPT IS UNCHANGED. Whether the item is gone is ``delete_receipts``' differential's to say.
 This module decides only whether ONE press may be made inside one dialog, and which.
@@ -26,15 +47,19 @@ NOT EXTENDED. ``M C17``, ``M C22``, ``M M12`` and the draft keep their own captu
 :data:`ACTIONS` is the two, and :func:`classify` refuses any other action outright.
 
 WHERE IT STANDS. No LinkedIn confirm dialog has ever been captured; every dialog this module has
-read is SYNTHETIC (``tests/test_delete_confirm.py``). That is why the vocabularies are closed and
-why a refusal is the default. It is wired to NO press: the two deletes are sanctioned and NOT
-performable until the cold boundary review reads this classifier and a GO names them. Their first
-fire is item 4's sitting.
+read is SYNTHETIC (``tests/test_delete_confirm.py``). That is why the shape is closed and a refusal
+is the default: a refusal ends the sitting, and he deletes the item on the website. Two known
+over-refusals are kept on purpose and stated: a ``<dialog>`` element counts as drawn whether or
+not it carries ``open``, and a second dialog hidden by CSS counts too (review33c's F9, not ruled).
+It is wired to NO press: the two deletes are sanctioned and NOT performable until the cold
+boundary review re-reads this classifier and a GO names them. Their first fire is item 4's
+sitting.
 
-PURE: the standard library's ``html.parser`` over a page's markup; no page, no browser.
+PURE: the standard library's ``html.parser`` and ``re`` over a page's markup; no page, no browser.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from typing import Any, Optional
@@ -45,8 +70,8 @@ RULING = "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM"
 #: The two acts the ruling reaches, by their writes' action names.
 ACTIONS: tuple[str, ...] = ("set_post_deleted", "set_comment_deleted")
 
-#: Each act's destructive words: "Delete" and its exact variant for that item. Whole accessible
-#: names, compared exactly after whitespace is collapsed. Closed: a word not here is unknown.
+#: Each act's destructive words: "Delete" and its exact variant for that item. Whole visible
+#: faces, compared exactly after whitespace is collapsed. Closed: a word not here is unknown.
 DESTRUCTIVE_WORDS: dict[str, frozenset[str]] = {
     "set_post_deleted": frozenset({"Delete", "Delete post"}),
     "set_comment_deleted": frozenset({"Delete", "Delete comment"}),
@@ -55,49 +80,128 @@ DESTRUCTIVE_WORDS: dict[str, frozenset[str]] = {
 #: The buttons a confirm may draw beside its destructive one, none of which deletes anything.
 SAFE_WORDS: frozenset[str] = frozenset({"Cancel", "Dismiss", "Close", "No", "Go back"})
 
-#: Text inside the dialog that offers to delete MORE than the item, in any letter case.
-ALSO_PHRASES: tuple[str, ...] = (
-    "also delete",
-    "also remove",
-    "delete all",
-    "delete everything",
-    "and its comments",
-    "and all its",
-)
+#: Each act's heading: the one heading its confirm may draw, which binds the delete KIND to the
+#: dialog. "Delete" alone names no kind, so it is no heading.
+HEADINGS: dict[str, frozenset[str]] = {
+    "set_post_deleted": frozenset({"Delete post?", "Delete post"}),
+    "set_comment_deleted": frozenset({"Delete comment?", "Delete comment"}),
+}
 
-_VOID = frozenset({
-    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param",
-    "source", "track", "wbr",
+#: The words a confirm's prose may use besides its act's own noun, casefolded. None names an item,
+#: a count, or more than one thing.
+_COMMON_PROSE: frozenset[str] = frozenset({
+    "are", "you", "sure", "want", "to", "permanently", "remove", "delete", "this", "from",
+    "linkedin", "it", "can't", "cannot", "be", "undone", "do", "will", "your",
 })
-_TEXT_INPUT_TYPES = frozenset({"", "text", "search", "email", "tel", "url", "number", "password"})
-_CHOICE_ROLES = frozenset({"checkbox", "switch", "radio"})
 
+#: The punctuation a confirm's prose may use.
+_PUNCTUATION: frozenset[str] = frozenset({"?", ".", ",", "!"})
 
-#: Every button word this module can know: both acts' destructive words and the safe ones. A drawn
-#: button whose whole name is not one of these is COUNTED, never kept -- so a reading carries no
-#: page string out (review16's finding A), whatever a dialog says.
+#: Each act's prose vocabulary: the common words, the punctuation, and its OWN noun, singular.
+PROSE_WORDS: dict[str, frozenset[str]] = {
+    "set_post_deleted": _COMMON_PROSE | _PUNCTUATION | {"post"},
+    "set_comment_deleted": _COMMON_PROSE | _PUNCTUATION | {"comment"},
+}
+
+#: Every button word this module can know. A drawn button whose words are not one of these is
+#: COUNTED, never kept -- so a reading carries no page string out (review16's finding A).
 CLOSED_WORDS: frozenset[str] = (
     DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"] | SAFE_WORDS
 )
 
+#: Every heading word this module can know; any other heading is counted, never kept.
+CLOSED_HEADINGS: frozenset[str] = HEADINGS["set_post_deleted"] | HEADINGS["set_comment_deleted"]
+
+#: Every prose token this module can know; any other is counted, never kept.
+CLOSED_PROSE: frozenset[str] = PROSE_WORDS["set_post_deleted"] | PROSE_WORDS["set_comment_deleted"]
+
+#: The tags a confirm may be built of, outside its buttons: block and phrasing structure, the
+#: inline SVG an icon is drawn with, and LinkedIn's icon element. Every other tag -- a control, a
+#: form part, embedded content, a script, an unknown custom element -- refuses.
+STRUCTURAL_TAGS: frozenset[str] = frozenset({
+    "div", "span", "p", "h1", "h2", "h3", "h4", "h5", "h6", "header", "footer", "section",
+    "strong", "b", "em", "i", "small", "br", "hr", "ul", "ol", "li", "img", "li-icon",
+    "svg", "path", "g", "use", "circle", "rect", "line", "polyline", "polygon", "ellipse",
+    "defs", "symbol", "title", "image", "dialog",
+})
+
+#: The tags a BUTTON may hold: its face's phrasing and its icon. A block, a heading or a control
+#: inside a button refuses.
+BUTTON_CONTENT_TAGS: frozenset[str] = frozenset({
+    "span", "strong", "b", "em", "i", "small", "br", "img", "li-icon",
+    "svg", "path", "g", "use", "circle", "rect", "line", "polyline", "polygon", "ellipse",
+    "defs", "symbol", "title", "image",
+})
+
+#: The roles an element in a confirm may carry: WAI-ARIA's window and document-structure roles
+#: that take no input. EVERY token of a role attribute must be one; a widget role, a composite,
+#: a landmark, a live region or an unknown token refuses.
+STRUCTURAL_ROLES: frozenset[str] = frozenset({
+    "dialog", "alertdialog", "document", "heading", "img", "presentation", "none", "group",
+    "generic", "separator",
+})
+
+_HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
+_VOID = frozenset({
+    "area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param",
+    "source", "track", "wbr",
+})
+_TOKEN = re.compile(r"[a-z]+(?:'[a-z]+)?|[^\sa-z]")
+
+#: The closed reason codes a reading or a verdict may carry, and what each means.
+REASONS: dict[str, str] = {
+    "open_before": "a dialog was already drawn before the press",
+    "dialogs": "more than one dialog is drawn after the press",
+    "element": "the dialog holds an element its shape does not allow (a control, a form part, "
+               "embedded content, or an unknown tag)",
+    "role": "an element carries a role that is not structural",
+    "focusable": "an element is made focusable (tabindex 0 or more)",
+    "editable": "an element is editable (contenteditable)",
+    "handler": "an element carries an inline event handler",
+    "button_word": "a button's word is in no closed vocabulary",
+    "button_names_disagree": "a button's visible face and its name differ",
+    "button_labelledby": "a button is named by aria-labelledby",
+    "button_role": "a button carries a role other than button",
+    "button_content": "a button holds a block, a heading or a control",
+    "button_disabled": "a button is disabled",
+    "destructive_icon": "a destructive word names a button with no visible face",
+    "destructive_count": "the dialog does not draw exactly one destructive button for this act",
+    "other_act_word": "a button carries the other act's word",
+    "heading": "the dialog does not draw exactly one heading, this act's",
+    "heading_word": "a heading's words are in no closed vocabulary",
+    "prose": "the dialog's words are not all in this act's closed vocabulary",
+    "dialog_name": "the dialog is named otherwise than this act's heading",
+    "dialog_labelledby": "the dialog's aria-labelledby names something other than its heading",
+    "described_outside": "an aria-describedby points outside the dialog",
+}
+
+
+def _collapse(text: str) -> str:
+    return " ".join(text.split())
+
 
 @dataclass(frozen=True)
 class DialogReading:
-    """What one page draws in the way of dialogs, counted.
+    """What one page draws in the way of dialogs: closed words, closed codes and counts only.
 
-    ``buttons`` are the drawn buttons inside dialogs whose whole accessible name -- an
-    ``aria-label`` when it has one, else the text, whitespace collapsed -- is one of
-    :data:`CLOSED_WORDS`; every other drawn button is only counted, in ``unmatched_buttons``.
-    A button that is ``hidden`` or ``aria-hidden`` is not drawn. Everything else is a count.
+    ``buttons`` are the closed words of buttons whose visible face and every name agree;
+    ``icon_buttons`` the closed words of buttons with no face, named by ``aria-label`` or
+    ``title``; ``headings`` and ``dialog_names`` closed heading words; ``prose`` the dialog's
+    prose tokens that are closed-vocabulary words. ``violations`` maps each act-independent
+    reason code (:data:`REASONS`) to how many times the shape broke it. Nothing else of the page
+    is kept.
     """
 
     dialogs: int
     buttons: tuple[str, ...]
-    unmatched_buttons: int
-    checkboxes: int
-    text_fields: int
-    links: int
-    also_phrases: int
+    icon_buttons: tuple[str, ...]
+    headings: tuple[str, ...]
+    dialog_names: tuple[str, ...]
+    prose: tuple[str, ...]
+    violations: tuple[tuple[str, int], ...]
+
+    def violation(self, code: str) -> int:
+        return dict(self.violations).get(code, 0)
 
 
 class _Reader(HTMLParser):
@@ -106,11 +210,19 @@ class _Reader(HTMLParser):
         self.stack: list[dict[str, Any]] = []
         self.dialogs = 0
         self.buttons: list[str] = []
-        self.unmatched = 0
-        self.checkboxes = 0
-        self.text_fields = 0
-        self.links = 0
-        self.dialog_text: list[str] = []
+        self.icon_buttons: list[str] = []
+        self.headings: list[str] = []
+        self.dialog_names: list[str] = []
+        self.prose_chunks: list[str] = []
+        self.counts: dict[str, int] = {}
+        self.inside_ids: set[str] = set()
+        self.heading_ids: set[str] = set()
+        self.described_by: list[str] = []
+        self.dialog_labelled_by: list[str] = []
+
+    # -- state -----------------------------------------------------------
+    def _count(self, code: str) -> None:
+        self.counts[code] = self.counts.get(code, 0) + 1
 
     def _in_dialog(self) -> bool:
         return any(entry["dialog"] for entry in self.stack)
@@ -118,37 +230,90 @@ class _Reader(HTMLParser):
     def _hidden(self) -> bool:
         return any(entry["hidden"] for entry in self.stack)
 
+    def _button(self) -> Optional[dict[str, Any]]:
+        for entry in reversed(self.stack):
+            if entry["button"]:
+                return entry
+        return None
+
+    def _heading(self) -> Optional[dict[str, Any]]:
+        for entry in reversed(self.stack):
+            if entry["heading"]:
+                return entry
+        return None
+
+    # -- elements --------------------------------------------------------
     def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
-        attr = {name: (value or "") for name, value in attrs}
-        role = attr.get("role", "").strip().lower()
-        hidden = "hidden" in attr or attr.get("aria-hidden", "").strip().lower() == "true"
-        is_dialog = tag == "dialog" or role in ("dialog", "alertdialog")
-        inside = self._in_dialog() or is_dialog
-        if is_dialog and not (hidden or self._hidden()):
+        attr = {name.lower(): (value or "") for name, value in attrs}
+        tokens = attr.get("role", "").lower().split()
+        hidden = "hidden" in attr
+        is_dialog = tag == "dialog" or (bool(tokens) and tokens[0] in ("dialog", "alertdialog"))
+        drawn = not (hidden or self._hidden())
+        inside = self._in_dialog()
+        if is_dialog and drawn:
             self.dialogs += 1
-        drawn = inside and not (hidden or self._hidden())
-        if drawn:
-            kind = attr.get("type", "").strip().lower()
-            if tag == "input" and kind in ("checkbox", "radio") or role in _CHOICE_ROLES:
-                self.checkboxes += 1
-            elif (tag == "input" and kind in _TEXT_INPUT_TYPES) or tag == "textarea" or role == "textbox" or (
-                attr.get("contenteditable", "false").strip().lower() in ("", "true")
-                and "contenteditable" in attr
-            ):
-                self.text_fields += 1
-            if tag == "a" and "href" in attr:
-                self.links += 1
-        is_button = drawn and (tag == "button" or role == "button")
+        entry = {"tag": tag, "dialog": is_dialog and drawn, "hidden": hidden, "button": False,
+                 "heading": False, "face": [], "label": "", "title": "", "labelledby": False,
+                 "role_ok": True, "disabled": False, "content_ok": True}
+        if drawn and (inside or is_dialog):
+            self._element(tag, attr, tokens, entry, is_dialog, inside)
         if tag in _VOID:
+            if entry["button"]:
+                self._finish_button(entry)
             return
-        self.stack.append({
-            "tag": tag,
-            "dialog": is_dialog,
-            "hidden": hidden,
-            "button": is_button,
-            "label": attr.get("aria-label", "").strip() if is_button else "",
-            "text": [] if is_button else None,
-        })
+        self.stack.append(entry)
+
+    def _element(self, tag: str, attr: dict[str, str], tokens: list[str], entry: dict[str, Any],
+                 is_dialog: bool, inside: bool) -> None:
+        element_id = attr.get("id", "").strip()
+        if element_id:
+            self.inside_ids.add(element_id)
+        self.described_by += attr.get("aria-describedby", "").split()
+        if is_dialog and not inside:
+            label = _collapse(attr.get("aria-label", ""))
+            if label:
+                if label in CLOSED_HEADINGS:
+                    self.dialog_names.append(label)
+                else:
+                    self._count("dialog_name")
+            self.dialog_labelled_by += attr.get("aria-labelledby", "").split()
+            return
+        button = self._button()
+        if button is not None and tag not in BUTTON_CONTENT_TAGS:
+            button["content_ok"] = False
+        if tag == "input" and attr.get("type", "").strip().lower() == "hidden":
+            return
+        if tag == "button":
+            entry["button"] = True
+            entry["label"] = _collapse(attr.get("aria-label", ""))
+            entry["title"] = _collapse(attr.get("title", ""))
+            entry["labelledby"] = "aria-labelledby" in attr
+            entry["role_ok"] = not tokens or tokens == ["button"]
+            entry["disabled"] = "disabled" in attr or attr.get("aria-disabled", "").strip().lower() == "true"
+            if button is not None:
+                button["content_ok"] = False
+        elif tag not in STRUCTURAL_TAGS:
+            self._count("element")
+        elif any(token not in STRUCTURAL_ROLES for token in tokens):
+            self._count("role")
+        if tag in _HEADING_TAGS or "heading" in tokens:
+            entry["heading"] = True
+            if element_id:
+                self.heading_ids.add(element_id)
+        if not entry["button"]:
+            tabindex = attr.get("tabindex", "").strip()
+            if tabindex and not tabindex.startswith("-"):
+                self._count("focusable")
+            if "contenteditable" in attr and attr["contenteditable"].strip().lower() != "false":
+                self._count("editable")
+            if tag == "img" and ("usemap" in attr or "ismap" in attr):
+                self._count("element")
+        if any(name.startswith("on") for name in attr):
+            self._count("handler")
+        if not entry["button"] and button is None:
+            for name in ("aria-label", "title", "alt", "aria-description"):
+                if attr.get(name, "").strip():
+                    self.prose_chunks.append(attr[name])
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
         self.handle_starttag(tag, attrs)
@@ -159,77 +324,131 @@ class _Reader(HTMLParser):
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index]["tag"] == tag:
                 for entry in reversed(self.stack[index:]):
-                    if entry["button"]:
-                        name = entry["label"] or " ".join("".join(entry["text"]).split())
-                        if name in CLOSED_WORDS:
-                            self.buttons.append(name)
-                        else:
-                            self.unmatched += 1
+                    self._finish(entry)
                 del self.stack[index:]
                 return
 
+    def finish(self) -> None:
+        for entry in reversed(self.stack):
+            self._finish(entry)
+        self.stack.clear()
+
+    def _finish(self, entry: dict[str, Any]) -> None:
+        if entry["button"]:
+            self._finish_button(entry)
+        elif entry["heading"]:
+            face = _collapse("".join(entry["face"]))
+            if face in CLOSED_HEADINGS:
+                self.headings.append(face)
+            else:
+                self._count("heading_word")
+
+    def _finish_button(self, entry: dict[str, Any]) -> None:
+        face = _collapse("".join(entry["face"]))
+        names = [name for name in (entry["label"], entry["title"]) if name]
+        if entry["labelledby"]:
+            self._count("button_labelledby")
+        if not entry["role_ok"]:
+            self._count("button_role")
+        if not entry["content_ok"]:
+            self._count("button_content")
+        if entry["disabled"]:
+            self._count("button_disabled")
+        if face:
+            if any(name != face for name in names):
+                self._count("button_names_disagree")
+            elif face in CLOSED_WORDS:
+                self.buttons.append(face)
+            else:
+                self._count("button_word")
+        elif names and all(name == names[0] for name in names) and names[0] in CLOSED_WORDS:
+            self.icon_buttons.append(names[0])
+        elif names and any(name != names[0] for name in names):
+            self._count("button_names_disagree")
+        else:
+            self._count("button_word")
+
+    # -- text ------------------------------------------------------------
     def handle_data(self, data: str) -> None:
-        if self._in_dialog() and not self._hidden():
-            self.dialog_text.append(data)
-            for entry in self.stack:
-                if entry["button"]:
-                    entry["text"].append(data)
+        if not self._in_dialog() or self._hidden():
+            return
+        button = self._button()
+        if button is not None:
+            button["face"].append(data)
+            return
+        heading = self._heading()
+        if heading is not None:
+            heading["face"].append(data)
+            return
+        self.prose_chunks.append(data)
 
 
 def read_dialogs(html: str) -> DialogReading:
-    """The page's dialogs and what they draw. PURE."""
+    """The page's dialogs and what they draw, as closed words and codes. PURE."""
     reader = _Reader()
     reader.feed(html or "")
     reader.close()
-    text = " ".join("".join(reader.dialog_text).split()).casefold()
-    also = sum(text.count(phrase) for phrase in ALSO_PHRASES)
+    reader.finish()
+    text = " ".join(reader.prose_chunks).casefold().replace("\u2019", "'")
+    kept: list[str] = []
+    for token in _TOKEN.findall(text):
+        if token in CLOSED_PROSE:
+            kept.append(token)
+        else:
+            reader._count("prose")
+    if any(ref not in reader.inside_ids for ref in reader.described_by):
+        reader._count("described_outside")
+    if any(ref not in reader.heading_ids for ref in reader.dialog_labelled_by):
+        reader._count("dialog_labelledby")
     return DialogReading(
         dialogs=reader.dialogs,
         buttons=tuple(reader.buttons),
-        unmatched_buttons=reader.unmatched,
-        checkboxes=reader.checkboxes,
-        text_fields=reader.text_fields,
-        links=reader.links,
-        also_phrases=also,
+        icon_buttons=tuple(reader.icon_buttons),
+        headings=tuple(reader.headings),
+        dialog_names=tuple(reader.dialog_names),
+        prose=tuple(kept),
+        violations=tuple(sorted(reader.counts.items())),
     )
 
 
 def narrow_record(reading: DialogReading) -> dict[str, Any]:
-    """The dialog as a refusal may keep it: counts, and closed words only."""
+    """The dialog as a refusal may keep it: counts, closed words, and closed reason codes. The
+    prose is reported only as closed or not -- never its words, never how many."""
     destructive = DESTRUCTIVE_WORDS["set_post_deleted"] | DESTRUCTIVE_WORDS["set_comment_deleted"]
     kept_destructive: dict[str, int] = {}
     kept_safe: dict[str, int] = {}
-    unmatched = reading.unmatched_buttons
-    for name in reading.buttons:
-        if name in destructive:
-            kept_destructive[name] = kept_destructive.get(name, 0) + 1
-        elif name in SAFE_WORDS:
-            kept_safe[name] = kept_safe.get(name, 0) + 1
-        else:
-            unmatched += 1
+    for name in reading.buttons + reading.icon_buttons:
+        bucket = kept_destructive if name in destructive else kept_safe
+        bucket[name] = bucket.get(name, 0) + 1
+    violations = dict(reading.violations)
+    prose_closed = violations.pop("prose", 0) == 0
     return {
         "dialogs": reading.dialogs,
         "buttons_destructive": kept_destructive,
         "buttons_safe": kept_safe,
-        "buttons_unmatched": unmatched,
-        "checkboxes": reading.checkboxes,
-        "text_fields": reading.text_fields,
-        "links": reading.links,
-        "also_phrases": reading.also_phrases,
+        "headings": list(reading.headings),
+        "prose_closed": prose_closed,
+        "violations": violations,
     }
 
 
-def _refused(why: str, after: DialogReading) -> dict[str, Any]:
-    return {"kind": "refused", "press": None, "presses": 0, "why": why, "ruling": RULING,
-            "narrow": narrow_record(after)}
+def _verdict(kind: str, reasons: list[str], after: DialogReading, press: Optional[str] = None) -> dict[str, Any]:
+    why = "; ".join(REASONS[code] for code in reasons) if reasons else (
+        "no dialog was drawn after the press: nothing is answered, and the differential receipt "
+        "says whether the item is gone" if kind == "no_confirm" else
+        "one dialog, opened by the press, in the exact shape this act's confirm is allowed: one "
+        "destructive button, every other button safe, this act's heading and words, and nothing else")
+    return {"kind": kind, "press": press, "presses": 1 if kind == "answer" else 0, "why": why,
+            "reasons": tuple(reasons), "ruling": RULING, "narrow": narrow_record(after)}
 
 
 def classify(action: str, before: DialogReading, after: DialogReading) -> dict[str, Any]:
     """Whether ONE press may answer the dialog the delete press drew, and which.
 
     ``kind`` is ``"answer"`` (press exactly ``press``, once), ``"no_confirm"`` (nothing was
-    drawn: nothing is pressed, and the receipt decides) or ``"refused"`` (press NOTHING; ``why``
-    says what was not classified, and ``narrow`` is the dialog's narrow record).
+    drawn: nothing is pressed, and the receipt decides) or ``"refused"`` (press NOTHING;
+    ``reasons`` holds every closed code the shape broke, ``why`` says them in words, and
+    ``narrow`` is the dialog's narrow record).
     """
     if action not in ACTIONS:
         raise ValueError(
@@ -237,36 +456,31 @@ def classify(action: str, before: DialogReading, after: DialogReading) -> dict[s
             "route and answers no confirmation" % (action, RULING)
         )
     if before.dialogs:
-        return _refused(
-            "a dialog was already open before the press, so the one drawn after it is not this "
-            "delete's confirm", after)
+        return _verdict("refused", ["open_before"], after)
     if after.dialogs == 0:
-        return {"kind": "no_confirm", "press": None, "presses": 0, "ruling": RULING,
-                "why": "no dialog was drawn after the press: nothing is answered, and the "
-                       "differential receipt says whether the item is gone",
-                "narrow": narrow_record(after)}
+        return _verdict("no_confirm", [], after)
     if after.dialogs > 1:
-        return _refused("%d dialogs are drawn after the press; only one may be" % after.dialogs, after)
-    if after.checkboxes:
-        return _refused("the dialog draws a checkbox or switch, a choice beyond the delete", after)
-    if after.text_fields:
-        return _refused("the dialog draws a text field, which no delete's confirm needs", after)
-    if after.links:
-        return _refused("the dialog names another item: it draws %d link(s)" % after.links, after)
-    if after.also_phrases:
-        return _refused("the dialog offers to delete more than the item (an 'also' option)", after)
-    destructive_words = DESTRUCTIVE_WORDS[action]
-    unknown = after.unmatched_buttons + sum(
-        1 for name in after.buttons if name not in destructive_words | SAFE_WORDS
-    )
-    if unknown:
-        return _refused("%d button(s) carry an unknown word" % unknown, after)
-    destructive = [name for name in after.buttons if name in destructive_words]
+        return _verdict("refused", ["dialogs"], after)
+    reasons = [code for code, count in after.violations if count]
+    other = next(a for a in ACTIONS if a != action)
+    if len(after.headings) != 1 or after.headings[0] not in HEADINGS[action] or (
+        after.violation("heading_word")
+    ):
+        reasons.append("heading")
+    if any(name not in HEADINGS[action] for name in after.dialog_names):
+        reasons.append("dialog_name")
+    if any(token not in PROSE_WORDS[action] for token in after.prose):
+        reasons.append("prose")
+    allowed = DESTRUCTIVE_WORDS[action] | SAFE_WORDS
+    if any(name not in allowed for name in after.buttons + after.icon_buttons):
+        reasons.append("other_act_word" if any(
+            name in DESTRUCTIVE_WORDS[other] for name in after.buttons + after.icon_buttons
+        ) else "button_word")
+    if any(name in DESTRUCTIVE_WORDS[action] for name in after.icon_buttons):
+        reasons.append("destructive_icon")
+    destructive = [name for name in after.buttons if name in DESTRUCTIVE_WORDS[action]]
     if len(destructive) != 1:
-        return _refused(
-            "the dialog draws %d destructive buttons; exactly one may be answered" % len(destructive),
-            after)
-    return {"kind": "answer", "press": destructive[0], "presses": 1, "ruling": RULING,
-            "why": "one dialog, opened by the press, its one destructive button in the closed "
-                   "vocabulary and every other button safe",
-            "narrow": narrow_record(after)}
+        reasons.append("destructive_count")
+    if reasons:
+        return _verdict("refused", sorted(set(reasons)), after)
+    return _verdict("answer", [], after, press=destructive[0])
