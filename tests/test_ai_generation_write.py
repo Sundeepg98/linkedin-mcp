@@ -81,18 +81,23 @@ PLANT_JS = """(cfg) => {
 
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
-    """No GO, no flag and an empty ledger before and after every test."""
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG):
+    """No GO, no flag, no sitting and an empty ledger before and after every test."""
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, w.SITTING_VARIABLE):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
     yield
     w.discard_ledger()
 
 
+#: The sitting every GO here is issued for (lane build31b: the cap's session).
+SITTING = "s-test"
+
+
 def _on(monkeypatch, go: str) -> None:
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
     monkeypatch.setenv(w.GO_VARIABLE, go)
+    monkeypatch.setenv(w.SITTING_VARIABLE, SITTING)
 
 
 # ---------------------------------------------------------------------------
@@ -250,7 +255,8 @@ def test_the_cap_is_two_fires_per_session(monkeypatch):
     assert w.gate_refusal("set_profile_enhancement_generated", "self")["error"] == "cap_spent"
 
 
-def test_a_ledger_line_keeps_a_digest_of_the_target_and_no_text():
+def test_a_ledger_line_keeps_a_digest_of_the_target_and_no_text(monkeypatch):
+    monkeypatch.setenv(w.SITTING_VARIABLE, SITTING)
     line = w._reserve("cover_letter", JOB)
     assert set(line) == {"n", "feature", "target_sha256_16", "at", "loads", "outcome"}
     assert line["loads"] == 1 and line["target_sha256_16"] == w.target_digest(JOB)

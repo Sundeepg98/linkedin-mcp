@@ -457,7 +457,7 @@ def generation_drive(tmp_path, monkeypatch):
     monkeypatch.setenv(writes_module.WRITES_FLAG, "1")
     monkeypatch.setenv(generation.FEATURE_FLAG, "1")
     monkeypatch.setenv(generation.GO_VARIABLE, f"match_details:{GENERATION_JOB},enhance_profile:self")
-    monkeypatch.setenv("LINKEDIN_AI_GENERATION_SITTING", "harness-drive")
+    monkeypatch.setenv(generation.SITTING_VARIABLE, "harness-drive")
     monkeypatch.setattr(harness, "BROWSER", browser_module.LinkedInBrowser())
     monkeypatch.setattr(harness, "STATE", tmp_path)
     monkeypatch.setattr(harness, "LEDGER", tmp_path / "ledger.json")

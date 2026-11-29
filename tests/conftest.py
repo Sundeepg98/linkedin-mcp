@@ -72,6 +72,25 @@ def _never_write_the_real_session_store(tmp_path, monkeypatch):
     yield sandbox
 
 
+@pytest.fixture(autouse=True)
+def _never_write_the_real_generation_ledger(tmp_path, monkeypatch):
+    """No test may write the AI generations' persistent ledger. Enforced, not asked.
+
+    Since lane build31b (2026-11-29, review31's F2) the generation cap counts
+    one file per sitting under the server's own ``_state/ai-generation/``, so
+    it outlives a restart. A test that reserved a line there would SPEND a
+    real sitting's place -- and a test's ``discard_ledger`` would hand it back.
+    The same rule as the session store above: every test's ledger directory is
+    its own temporary one, by construction. ``ai_generation_ledger.discard_all``
+    refuses the real directory as well.
+    """
+    from linkedin_server import ai_generation_ledger as ledger_module
+
+    sandbox = tmp_path / "ai-generation"
+    monkeypatch.setattr(ledger_module, "LEDGER_DIR", sandbox)
+    yield sandbox
+
+
 class FakeResponse:
     """A Playwright APIResponse stand-in."""
 

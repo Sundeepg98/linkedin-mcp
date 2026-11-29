@@ -40,7 +40,7 @@ EVERY = sorted(w.ACTIONS)
 
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG):
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, w.SITTING_VARIABLE):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
     writes.discard_all()
@@ -50,9 +50,11 @@ def _isolated(monkeypatch):
 
 
 def _on(monkeypatch, go: str) -> None:
+    """Every gate the family asks, set: both flags, the GO, and its sitting."""
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
     monkeypatch.setenv(w.GO_VARIABLE, go)
+    monkeypatch.setenv(w.SITTING_VARIABLE, "s-test")
 
 
 def _target(action: str) -> str:
@@ -207,7 +209,8 @@ def test_the_door_refuses_a_page_minted_key_riding_on_the_address(monkeypatch):
 # before the browser asks this door, so a door that asked the cap would refuse
 # every fire (``test_the_door_does_not_ask_the_cap``).
 
-_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE)
+#: And, since F2 in the same lane, the GO's sitting: ``go_refusal`` asks it, so the door does.
+_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE)
 
 
 @pytest.mark.parametrize("action", EVERY)
@@ -365,7 +368,7 @@ def test_the_generation_door_is_called_by_the_browser_and_the_fire_alone():
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE])
 async def test_the_tool_refuses_before_any_browser_session_opens(monkeypatch, missing):
     from linkedin_server import server
 
@@ -386,7 +389,7 @@ class _NoNavigator:
         raise AssertionError("a refused generation loaded a page")
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE])
 async def test_the_preview_refuses_before_it_reads_anything(monkeypatch, missing):
     action = POSTING[0]
     _on(monkeypatch, _go(action))
