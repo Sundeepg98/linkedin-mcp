@@ -14109,7 +14109,8 @@ target by sha256 after every run.
 
 Lane build30 built the companies search reader (`N 104`), the ADDRESS half of the AI-generation
 module (R2; its write half is held on three questions), and the bounded rewrite wait in
-`linkedin_my_profile` (`P D4`, `P D10`). The record is `_audit/2026-11-29-build30.md`.
+`linkedin_my_profile` (`P D4`, `P D10`), with the offline check of its experience reader over the two
+tracked skeletons. The record is `_audit/2026-11-29-build30.md`.
 
     A PAGE MAY VETO, NEVER SUPPLY: THE RESULT'S LINK IS THE ONE IT DREW,
     REDUCED TO ITS ROOT; THE GENERATION'S ADDRESS IS LINKEDIN'S OWN WORDS
@@ -14123,9 +14124,11 @@ module (R2; its write half is held on three questions), and the bounded rewrite 
 | `tests/test_company_search_results.py` (41), holding `search_vertical_results.read_company_results`, `people_data.OrganisationResult` and `linkedin_search_companies` | 9 of 9 mutants of the reader's rules (scratch `mutants_n104.py`); the card-visibility mutant first SURVIVED, and the test now hides the card and shows its name; and through HTML's parser the reader finds no card, which is why the test loads the capture as XHTML |
 | `tests/test_ai_generation_addresses.py` (with the orphan guard, 62), holding `ai_generation.compose_posting_generation` and `compose_profile_enhance` | 6 of 6 mutants (scratch `mutants_ai.py`): a page-minted key written, the job-id check dropped, a label off the posting's words, the urn's kind changed, the enhance overlay in the slug form, an unknown feature accepted; its control plants an allowlist line and the read door then admits a composed address |
 | `tests/test_my_profile_waits_for_the_rewrite.py` (11), holding the wait in `linkedin_my_profile` | on the unfixed tool, 9 failed on assertions (its 2 controls hold before and after); then 6 of 6 mutants (scratch `mutants_rw.py`): the wait removed, the address not read again, the signed-out check not run again, the page read before the wait, the wait's word not reported, a sleep of its own in place of the shared wait |
+| `tests/test_my_experience_entries_on_the_tracked_skeletons.py` (14), holding `dom.read_profile_detail_entries` on `tests/fixtures/live11/in_me_experience.html` and `live12`, with the section word, one synthetic form id per entry and a synthetic role planted | 3 of 3 mutants of the shipped reader (scratch `mutants_d4.py`): the entry pattern off by one word, the entry named by its last line, the count taken from the readable names; as tracked, the reader counts 0, and the count follows the plant (2 planted, 2 counted; another section's word, 0) |
 
 ### 128.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/build30/`): `probe_n104.py` and `probe_n104_tree.py`
-(the capture's structure, by shape), `counts_n104.py`, `bank30_n104.py`, `pins30.py`, and the three
+(the capture's structure, by shape), `probe_d4.py` and `probe_d4_text.py` (the experience reader on the
+skeletons, counts only), `counts_n104.py`, `bank30_n104.py`, `pins30.py`, and the four
 mutant runners above, each restoring its target byte for byte after every run.
