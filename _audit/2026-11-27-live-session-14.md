@@ -4335,6 +4335,270 @@ gitignored. After it:
 
 The ids are in the READY message. **HOLD** for the cold review and the GO.
 
+## 19. Live session 15, the run (2026-11-29, unattended, on a quiet box)
+
+**Run by `live14b`**, on r5 and the live17 pins of 14:31:07 (head
+`c92fc6ab`), in a fresh `live17`. Nobody was at the window. No pinned file
+was edited before or during the sitting, and every command ran in this
+worktree, as the GO ordered.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 15:24 IST, 136 lines, sha256
+`80817d70d2180cb9`). It was read whole at 15:23:46 and copied to the runner's
+gitignored notes folder. It is deleted in this sitting's first commit, as it
+asks. The cold review, review15, read GO-ABLE with C1 (option b) to C6, and
+they bound the run:
+
+- **C1.** After every call that may load: review15's `ledger_rows_check.py`
+  is copied into the kit and its sha256 checked (`a40a8f52`, as named). It
+  flags any row of the call with no health, a health other than `clean`, or
+  a status outside 200 to 399. Its exit 4, or any `browser_unavailable`
+  envelope, ends the session.
+- **C2.** The pin check is `verify_pins_s14c_r5.py`.
+- **C3.** E5 runs only if E5's 2 loads and rank 30's 3 both fit.
+- **C4.** The account is re-read in the pre-flight, and the free count is
+  stated in the first status line.
+- **C5.** The order and the exit rules, with G5 and G6.
+- **C6.** The friction instruments do not cover press-made or late
+  documents.
+- **The duplicate rule:** skip C-SKILLS-PAGE-1 if its address equals N 104's.
+- **On any friction signal:** the orchestrator is told at once.
+
+**`_TEAM_LEAD_KEEP_CSKILLS.md`** (15:26, deleted as the ack at 15:28:20)
+ruled on two points:
+- Keep C-SKILLS-PAGE-1. Its address equals N 104's only up to the space's
+  encoding ("+" against "%20"). The skip rule assumed N 104's fire leaves a
+  capture to cite, and it leaves none.
+- A ledger that does not exist yet, with 0 rows expected, makes C1 "not
+  applicable". Only an existing ledger that cannot be read is a stop.
+
+**BEFORE CHROME** (15:24 to 15:26 IST, VERIFIED):
+
+- 15:24:58: `verify_pins_s14c_r5.py`, ALL-MATCH True, 121 closure modules.
+- 15:25:00: the account read through the pinned runner: 21 in the trailing
+  12 h, so **19 free**. live17 held 0 rows.
+- 15:25:48: `os_check`: 9224 down, 0 clients, no Chrome on the profile, no
+  lock, no flag.
+- The box: CPU 3 to 14%, and 0 test or probe processes.
+
+**THE START** (0 loads, VERIFIED):
+
+- 15:26:20: the CPU sampler started, bounded at 2,700 s.
+- 15:26:29: the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`. Outcome `started`, Chrome 158, `exit_type` Normal
+  before and after, the startup setting absent, 0 startup pages. The pid was
+  kept.
+- 15:26:44: `os_check`: one listener, the dedicated profile's browser, 0
+  clients.
+- 15:26:45: the flag raised. 15:26:57: `tabs_check`, exit 0 (1 page, 0 on
+  LinkedIn, 1 blank, the dedicated listener). 15:27:09: `attach_check
+  --only attach_check`, PASS, `[0, 1, 0]`, 0 loads.
+
+### 19.1 The run log, every call
+
+The runner's folder keeps `s15/out/run_log_s15.txt`, written as each call
+ended. C1 ran after every phase call. Before load 1 there was no ledger, so
+C1 was not applicable to `flag_on`, `tabs_check` and `attach_check`. Each made
+0 loads.
+
+| start | end | call | exit | C1 |
+|---|---|---|---|---|
+| 15:24:58 | 15:25:00 | `verify_pins_s14c_r5.py` | 0 | |
+| 15:25:48 | 15:25:50 | `os_check` | 0 | |
+| 15:26:29 | 15:26:32 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 15:26:44 | 15:26:45 | `os_check` | 0 | |
+| 15:26:45 | 15:26:48 | `flag_on` | 0 | n/a, 0 loads |
+| 15:26:57 | 15:27:01 | `tabs_check` | 0 | n/a, 0 loads |
+| 15:27:09 | 15:27:14 | `attach_check --only attach_check` | 0 | n/a, 0 loads |
+| 15:27:36 | 15:28:12 | 1 `my_profile_experience` (P D4) | 0 | 0, clean |
+| 15:28:29 | 15:29:04 | 2 `my_profile_education` (P D10) | 0 | 0, clean |
+| 15:29:12 | 15:29:31 | 3 `search_companies` (N 104) | 0 | 0, clean |
+| 15:29:39 | 15:30:27 | 4 `followed_events` (N 181) | 0 | 0, clean |
+| 15:30:38 | 15:31:27 | 5 `org_connections` (N 33) | 0 | 0, clean |
+| 15:31:37 | 15:32:00 | 6 `groups_root` (C-GROUPS-ROOT-1) | 0 | 0, clean |
+| 15:32:13 | 15:32:25 | 7 `skills_search` (C-SKILLS-PAGE-1) | 0 | 0, clean |
+| 15:32:35 | 15:33:46 | 8 `followers_list` (N 44) | 0 | 0, clean |
+| 15:34:00 | 15:34:12 | 9 `self_prove` (E5) | 0 | 0, clean |
+| 15:34:21 | 15:35:16 | 10 `contact_info` (rank 30) | 0 | 0, clean |
+| 15:35:35 | 15:36:38 | 11 `article_drafts` (phase 10) | 0 | 0, clean |
+| 15:36:52 | 15:36:55 | `close_chrome_s14b.py` | 0 | |
+| 15:37:03 | 15:37:05 | `flag_off` | 0 | |
+| 15:37:05 | 15:37:07 | `os_check` | 0 | |
+
+- The calls ran in the ruled order. No `browser_unavailable` envelope was
+  met.
+- Run once more over the whole session after the close, C1 read 17 rows and
+  no finding.
+- **C3** held at E5: 5 fit in the account, and 26 in the session.
+
+### 19.2 The loads, each with its status and health (R4)
+
+| load | IST | phase | class | status | health |
+|---|---|---|---|---|---|
+| 1 | 15:27:43 | P D4 | /in/ own | 200 | clean |
+| 2 | 15:28:11 | P D4 | /in/ own | 200 | clean |
+| 3 | 15:28:35 | P D10 | /in/ own | 200 | clean |
+| 4 | 15:29:04 | P D10 | /in/ own | 200 | clean |
+| 5 | 15:29:26 | N 104 | search | 200 | clean |
+| 6 | 15:29:57 | N 181 | other | 200 | clean |
+| 7 | 15:30:27 | N 181 | other | 200 | clean |
+| 8 | 15:30:57 | N 33 | other | 200 | clean |
+| 9 | 15:31:26 | N 33 | other | 200 | clean |
+| 10 | 15:31:56 | C-GROUPS-ROOT-1 | other | 200 | clean |
+| 11 | 15:32:20 | C-SKILLS-PAGE-1 | search | 200 | clean |
+| 12 | 15:32:49 | N 44, his feed | other | 200 | clean |
+| 13 | 15:33:19 | N 44, the list | other | 200 | clean |
+| 14 | 15:33:41 | N 44, his feed | other | 200 | clean |
+| 15 | 15:34:07 | E5 | /in/ own | 200 | clean |
+| 16 | 15:34:29 | rank 30, his root | /in/ own | 200 | clean |
+| 17 | 15:35:50 | phase 10, the composer | other | 200 | clean |
+
+- Every load was recorded in the pinned ledger before it was made, 22.2 to
+  80.8 s apart. **Searches: 2**, of D1's 5.
+- **No friction signal** (VERIFIED, on 17 of 17 loads):
+  - every main-frame document response read 200;
+  - every health reading read clean, under the harness's sign-in markers
+    and 8 phrases and the six limit texts.
+- **C6, as met.** The four presses loaded no document: rank 30's two, and
+  phase 10's Manage and Drafts. So no document tonight fell outside the
+  instruments.
+
+### 19.3 What each phase showed
+
+- **P D4, `my_profile_experience`: exit 0.** Its first fire, after build30's
+  wait.
+  - The rewrite arrived after 265 ms, and the slug was resolved from the
+    landing after the wait.
+  - The details page was read: `experience_entries` 4, with 3 experience
+    records returned.
+  - No name or text was kept.
+- **P D10, `my_profile_education`: exit 0.** Its first fire and first
+  reading. The rewrite arrived after 251 ms. `education_entries` 1, with 1
+  record.
+- **N 104, `search_companies`: exit 0.** Its first fire, for "Project
+  management". It landed where it was sent, on the companies vertical. 9
+  organisations were read, and every drawn link is a Page root.
+- **N 181, `followed_events`: exit 0.** J 165's first fire.
+  - His followed list, first render: 20 Pages, all with numeric ids
+    (`complete` False, no total drawn). The first was kept, in gitignored
+    state, never printed.
+  - That Page's Events tab landed redirected. Upcoming: none planned. Past:
+    6 anchors seen, 6 events withheld by the reader, more offered. 0 events
+    were returned.
+- **N 33, `org_connections`: exit 0.** On the same Page.
+  - Its root drew no at-organisation line (`phrase_not_drawn`), though the
+    following line was read.
+  - Its People tab returned 2 of its 6 known cards, with 0 rows each. No
+    degree row and no `1st` row was drawn.
+  - The bank condition is NOT met. By the cell's own words, the route draws
+    no `1st` row on this Page.
+- **C-GROUPS-ROOT-1, `groups_root`: exit 0.** Served exact; the skeleton
+  kept, the raw withheld by people gate v2.
+  - The suggestion side is drawn: "Groups you might be interested in" 2,
+    Join 5, Requested 1, Your groups 1, Create group 2, Show all 1.
+  - Paths: `/groups/` 10, `/search/results/groups/` 1. Nothing was pressed.
+- **C-SKILLS-PAGE-1, `skills_search`: exit 0.** Run for its own capture.
+  Its address equals N 104's up to the space's encoding.
+  - Served exact; the skeleton kept, the raw withheld.
+  - Words: Follow 40, All filters 3, Next 3, Companies 1. Paths:
+    `/company/` 31, `/showcase/` 3, `/learning/` 1.
+  - **No skills-Page word was drawn.** This is one of the queue line's two
+    discovery reads.
+- **N 44, `followers_list`: exit 0.** Lane B1's 3 loads: his feed, the list,
+  his feed.
+  - The list was readable, with 9 rows in its first render (8 he follows
+    back, 1 he does not) and `refused` null.
+  - The invitation badge around the list's first load was unchanged.
+  - **The canonical-link bar is UNVERIFIED.** The runner looked for `link`
+    in the records directly inside a list. The followers carry it one level
+    down (`member.link`), so the check found 0 links. The kept envelope
+    shapes each link whole, so it cannot be judged afterwards either.
+- **E5, `self_prove`: exit 0.** Proven after 1 load, by the shipped self
+  rule.
+- **Rank 30, `contact_info`: exit 0. r5's nested close HELD LIVE.**
+  - The window gate read the tab usable at the first reading.
+  - Both presses matched, landed on target and loaded no document. The
+    overlay drew 1 button and 3 links. The form drew 6 buttons, 1 input,
+    an editor and 3 selects. Nothing in the form was pressed or typed.
+  - The first Escape closed both. The page against his root's first
+    skeleton read 1 line differing byte for byte and 0 under the mask, with
+    564 attribute values masked. That is the same one-line difference as
+    14c-quater's pair.
+  - The form read `escape_1_with_outer` and the overlay `with_the_form`.
+    His root's compare read no change.
+- **Phase 10, `article_drafts`: exit 0.** The composer served exact.
+  - Manage was pressed: a popup drawing Drafts and Help, closed on the first
+    Escape.
+  - Drafts was pressed: no document. The path stayed `article/new`, with
+    Draft drawn once, no dialog and 0 list items in main.
+  - 14c's `publishing_control` did not recur.
+
+### 19.4 The close
+
+- No compare of his root was deferred: `root_signatures.json` is absent.
+- 15:36:52: `close_chrome_s14b.py`, with the flag standing: the dedicated
+  browser, 1 listener owned by the pid. `Browser.close` was answered in
+  0.21 s, and the browser exited 1.04 s later. The path: `cdp_browser_close`.
+  Nothing was killed.
+- 15:37:03: the flag lowered. 15:37:05: `os_check`: 9224 down, 0 listeners, 0
+  clients, no Chrome on the profile, no lock, no flag.
+- 15:37:2x: the CPU sampler was stopped by its command line. 0 runner or
+  sampler processes are left, and 9223 and 9224 have 0 listeners.
+- **The CPU across the sitting** (638 samples, 15:26:22 to 15:37:19): mean
+  20.7%, at most 79%, and 39 samples above 50%.
+- The session folder is preserved as `_state/preserved/live17-2026-11-29`: 38
+  files, each identical by sha256. **No raw page was kept at all.** Every raw
+  was withheld or not asked for, and only skeletons are on disk.
+
+### 19.5 The ledgers and the tallies
+
+- The session ledger (`live17`): 17 loads and 2 searches.
+- The tallies (R4): /in/ own 6, other 9, /search/ 2, presses 4, presses that
+  loaded a document 0. No /in/ load was another member's.
+- The pinned account ledger, read at the last call's end: 38 in the trailing
+  12 h, so **2 free**.
+  - 14c-ter's 12 leave the window by 21:39:13.
+  - 14c-quater's 9 leave between 23:51:01 and 23:55:20.
+  - This sitting's 17 leave between 03:27:43 and 03:35:50 on 11-30.
+
+### 19.6 Rows moved: none, by this lane
+
+A capture or a first fire moves no row by itself (10.7). The census owners
+judge each one from this record:
+
+- **P D4, P D10 and N 104:** each made its first fire, with the readings
+  of 19.3.
+- **N 181:** J 165's reader fired. It returned 0 events and withheld 6 past
+  ones.
+- **N 33:** no `1st` row was drawn, which is the cell's fail condition on
+  this Page.
+- **N 44:** readable, 9 rows. Its canonical-link bar is unverified (19.3).
+- The capture queue's `captured_already` cells for ranks 165 (C-GROUPS-ROOT-1),
+  166 (C-SKILLS-PAGE-1), 30 and 1 name this sitting's skeletons, in the
+  preserved folder. They are written in the close-out's second commit.
+- No skeleton is exported to tracked fixtures: no order named an export.
+
+### 19.7 What needs the orchestrator
+
+1. **N 44's bar, for r6.** The bars' walker must look inside a record's own
+   fields (`member.link`), and be shown on the tool's real envelope shape
+   before it is trusted live. Lesson 35.
+2. **N 33:** the route drew no `1st` row on the first followed Page. Whether
+   the row goes to GAP on the root reader's repair is the census owner's
+   call.
+3. **N 181:** the reader withheld 6 past events. Why it withholds is the
+   reader's owner's to read.
+4. **C-SKILLS-PAGE-1:** one discovery read drew no skills Page. A second, on
+   another fixed keyword, would make the row a MEASURED-ABSENT question.
+5. **Rank 30:** the capture is complete, with a clean close. Lessons 28 and
+   31 held live (lesson 36).
+6. **The account:** 2 free now, 14 after 21:39:13, 23 after 23:55:20, and 40
+   after 03:35:50.
+7. **After the FINAL**, the P2 consent hook is installed, and it denies r5
+   (a ledger glob in a file that names the profile). Session 16's prep
+   starts with route (a): the ledger listing moves into a module that does
+   not name the profile. Until that brief, the runner is neither written
+   nor run.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -4500,4 +4764,17 @@ The ids are in the READY message. **HOLD** for the cold review and the GO.
     load it met the reads mid-way instead, and read `press_outcome_unread`
     (18.2). A rule for "something came late" covers every point where it can
     come, and is shown under load as well as alone.
+35. **A walk that looks only inside lists misses a record inside a record.**
+    N 44's bar looked for `link` in the dicts directly inside a list. The
+    follower records carry it one level down, in `member.link`, so the bar
+    read 0 links over 9 rows. Its stubs had put `link` at the top of each
+    record, so the check passed offline (19.3). A bar is shown on the tool's
+    real envelope shape, from its own tracked capture or tests, before it is
+    trusted live.
+36. **A mask built from the stops' own pairs held at the next meeting.**
+    Rank 30 false-stopped twice on a page back at his root. The mask was
+    drawn from 14c-quater's measured pair: one inline style, nothing else.
+    Session 15 met the same one-line difference live, and the close read
+    clean (19.3). Fix a false stop from the evidence of the stops
+    themselves, and keep the mask as narrow as that evidence.
 
