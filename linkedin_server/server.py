@@ -7254,6 +7254,12 @@ async def linkedin_my_profile(
     The profile itself is always the first, so exactly one details page fits
     in the second. Ask for the other sections in their own calls.
 
+    THE SELF ALIAS IS WAITED ON. LinkedIn rewrites /in/me/ to your member
+    path in the page, about a second after it loads; the tool waits for that,
+    bounded, before it reads, and self_alias_rewrite says what the wait saw
+    (not_needed, arrived, not_within_bound or unreadable), with
+    self_alias_waited_ms beside it.
+
     Args:
         include_skills: load the full skills page as the second page load,
             which is where a real skills list can be read. Reported as
@@ -7297,6 +7303,24 @@ async def linkedin_my_profile(
             requested_url = f"{BASE_URL}/in/me/"
             final_url = await BROWSER.goto(page, requested_url)
             assert_not_authwall(final_url, surface="profile")
+            # THE SELF ALIAS IS WAITED ON, NEVER FOLLOWED (lane build30,
+            # 2026-11-29, census rows P D4 and P D10). LinkedIn serves
+            # `/in/me/` as its own document and rewrites the address to his
+            # member path client-side about a second later (measured
+            # 2026-11-26, the live lane's session 12, E1). Read at the
+            # landing, the alias is no member, the slug below is None, and
+            # the details load this tool exists for is skipped. So the
+            # landing is waited on exactly as `_goto_self_profile_asserted`
+            # waits -- the one shared, bounded wait -- the address is READ
+            # again, the signed-out check runs on THAT address, and only then
+            # is the page read, where it arrived. The address is judged and
+            # reported, never navigated to: the second load below is still a
+            # literal of `PROFILE_DETAIL_URLS`.
+            rewrite = {"rewrite": self_profile.REWRITE_NOT_NEEDED, "waited_ms": 0}
+            if self_profile.awaits_rewrite(final_url):
+                rewrite = await self_profile.await_rewrite(page)
+                final_url = _landed_after_the_wait(page, final_url)
+                assert_not_authwall(final_url, surface="profile")
             fields = await dom.read_profile_fields(page)
 
             sections = [s for s in (fields.get("sections") or []) if s]
@@ -7404,6 +7428,11 @@ async def linkedin_my_profile(
                     "skills_listed": None,
                 },
                 "pages_loaded": 1,
+                # WHAT THE WAIT FOR THE REWRITE SAW, in its own closed word
+                # (one of `self_profile.REWRITE_WORDS`) and an integer: so a
+                # skipped details load can say the alias never moved.
+                "self_alias_rewrite": rewrite["rewrite"],
+                "self_alias_waited_ms": rewrite["waited_ms"],
                 # SHAPED FOR CONSISTENCY, NOT BECAUSE IT HIDES ANYTHING, and
                 # the difference matters enough to write down.
                 #

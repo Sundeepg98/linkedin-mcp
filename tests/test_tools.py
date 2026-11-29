@@ -1728,8 +1728,17 @@ def test_that_assertion_convicts_the_payload_that_actually_shipped():
     assert "alex-r" in repr(before_the_repair)
 
 
-async def test_a_profile_whose_slug_cannot_be_resolved_says_so(drive):
-    """/in/me/ that never redirects leaves no slug to build a skills url from."""
+async def test_a_profile_whose_slug_cannot_be_resolved_says_so(drive, monkeypatch):
+    """/in/me/ that never redirects leaves no slug to build a skills url from.
+
+    Since 2026-11-29 (lane build30) the tool first waits, bounded, for
+    LinkedIn's client-side rewrite of the alias; this page never rewrites, so
+    the wait runs out -- shortened here, the shipped bound is
+    ``self_profile.SELF_REWRITE_BOUND_S`` -- and the result says so. The wait
+    itself is tested in ``tests/test_my_profile_waits_for_the_rewrite.py``."""
+    from linkedin_server import self_profile
+
+    monkeypatch.setattr(self_profile, "SELF_REWRITE_BOUND_S", 0.05)
     page = ScriptedPage(evaluate_queue=[PROFILE_FIELDS])
     navigations = drive(page)
 
@@ -1740,6 +1749,7 @@ async def test_a_profile_whose_slug_cannot_be_resolved_says_so(drive):
     assert navigations == [PROFILE_ME_URL]
     assert "skills" not in result
     assert "could not resolve" in result["skills_note"]
+    assert result["self_alias_rewrite"] == self_profile.REWRITE_NOT_WITHIN_BOUND
 
 
 # ---------------------------------------------------------------------------
