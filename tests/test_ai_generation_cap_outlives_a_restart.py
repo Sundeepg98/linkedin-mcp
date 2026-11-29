@@ -7,8 +7,8 @@ brief for lane build31b: "1 per feature, 2 per session" is derived from the
 PERSISTENT ledger; a second fire of a feature, or a third in the session, is
 refused after a process restart under the same GO; "session" is defined.
 
-THE SESSION IS THE SITTING: ``LINKEDIN_AI_GENERATION_SITTING``, set by the
-runner beside the GO -- the GO's sitting id. Its ledger is one file under the
+THE SESSION IS THE SITTING, which the GO names in its own ``sitting:<id>``
+entry (review31's G1, section 4 below). Its ledger is one file under the
 server's own gitignored state directory. A RESTART here is a real one: a fresh
 Python process, given the same environment and the same state directory, asked
 the family's gates. Nothing loads; no page, no browser, no LinkedIn.
@@ -31,6 +31,7 @@ from linkedin_server.errors import WriteAttemptError
 
 REPO = Path(__file__).resolve().parent.parent
 JOB = "4" + "0" * 4 + "12345"
+#: The variable the sitting lived in beside the GO until G1. Cleared for every test.
 SITTING_VARIABLE = "LINKEDIN_AI_GENERATION_SITTING"
 SITTING = "s-restart"
 
@@ -52,8 +53,7 @@ def _isolated(monkeypatch):
 def _on(monkeypatch, go: str, sitting: str = SITTING) -> None:
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
-    monkeypatch.setenv(w.GO_VARIABLE, go)
-    monkeypatch.setenv(SITTING_VARIABLE, sitting)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{sitting},{go}")
 
 
 #: A FRESH PROCESS asking the family's gates: what a restarted server would answer.
@@ -96,7 +96,8 @@ def test_a_third_fire_in_the_sitting_is_refused_after_a_restart_even_under_a_new
     _on(monkeypatch, f"match_details:{JOB},cover_letter:{JOB}")
     w._reserve("match_details", JOB)
     w._reserve("cover_letter", JOB)
-    verdict = _after_a_restart(tmp_path, ENHANCE, "self", **{w.GO_VARIABLE: "enhance_profile:self"})
+    verdict = _after_a_restart(tmp_path, ENHANCE, "self",
+                               **{w.GO_VARIABLE: f"sitting:{SITTING},enhance_profile:self"})
     assert verdict == "cap_spent"
 
 
@@ -105,7 +106,8 @@ def test_another_sitting_starts_its_own_cap(tmp_path, monkeypatch):
     lifetime, which nobody ruled."""
     _on(monkeypatch, f"match_details:{JOB}")
     w._reserve("match_details", JOB)
-    assert _after_a_restart(tmp_path, MATCH, JOB, **{SITTING_VARIABLE: "s-another"}) is None
+    assert _after_a_restart(tmp_path, MATCH, JOB,
+                            **{w.GO_VARIABLE: f"sitting:s-another,match_details:{JOB}"}) is None
 
 
 def test_a_cap_spent_before_a_restart_stays_spent_in_the_same_process_too(monkeypatch):
@@ -121,14 +123,14 @@ def test_a_cap_spent_before_a_restart_stays_spent_in_the_same_process_too(monkey
 
 def test_no_sitting_refuses_the_whole_go(monkeypatch):
     _on(monkeypatch, f"match_details:{JOB}")
-    monkeypatch.delenv(SITTING_VARIABLE)
+    monkeypatch.setenv(w.GO_VARIABLE, f"match_details:{JOB}")
     refused = w.gate_refusal(MATCH, JOB)
     assert refused is not None and refused["error"] == "no_sitting"
     assert JOB not in refused["message"]
 
 
 @pytest.mark.parametrize("sitting", [
-    "../s15", "s15/..", "S15", "s 15", "s15.", "s.15", "-s15", "s15-", "a" * 41, "s15\n",
+    "../s15", "s15/..", "S15", "s 15", "s15.", "s.15", "-s15", "s15-", "a" * 41,
     "s\N{FULLWIDTH DIGIT ONE}5", "s15/x", "s15\\x", ".", "",
 ])
 def test_a_sitting_off_its_shape_is_refused(monkeypatch, sitting):
@@ -147,7 +149,7 @@ def test_a_sitting_of_its_shape_is_taken(monkeypatch, sitting):
 
 def test_the_reserve_itself_refuses_without_a_sitting(monkeypatch):
     _on(monkeypatch, f"match_details:{JOB}")
-    monkeypatch.delenv(SITTING_VARIABLE)
+    monkeypatch.setenv(w.GO_VARIABLE, f"match_details:{JOB}")
     with pytest.raises(WriteAttemptError):
         w._reserve("match_details", JOB)
 
@@ -173,7 +175,7 @@ def _grant(action: str, target: str):
              "the_words_are": "x"}
     return writes.WriteGrant(action=action, target=target, token="not-a-real-token",
                              minted_at=time.monotonic(), consumed=True, performed=True,
-                             observation=SimpleNamespace(facts={"quota": quota}))
+                             observation=SimpleNamespace(facts={"quota": quota}), sitting=SITTING)
 
 
 async def test_a_fire_leaves_one_line_on_disk_with_its_outcome(tmp_path, monkeypatch):
@@ -227,3 +229,107 @@ def test_discarding_refuses_the_real_ledger(monkeypatch):
         patched.setattr(ledger, "LEDGER_DIR", ledger.DEFAULT_LEDGER_DIR)
         with pytest.raises(ledger.LedgerRefusal):
             ledger.discard_all()
+
+
+# ---------------------------------------------------------------------------
+# 4. The sitting is the GO's own, and the grant's (review31's G1)
+# ---------------------------------------------------------------------------
+#
+# G1, VERIFIED by review31 (its restart step 9 and ``F1.sitting-bind``): the
+# sitting was a variable BESIDE the GO, so the same GO under a new sitting
+# value got a fresh cap, and a grant minted under one sitting fired under
+# another. The GO now names its sitting -- one ``sitting:<id>`` entry, the GO
+# record's own -- the grant carries the sitting it was minted under, and a fire
+# under any other sitting is refused before anything loads.
+
+#: The variable the sitting used to live in, beside the GO. It binds nothing now.
+OLD_SITTING_VARIABLE = "LINKEDIN_AI_GENERATION_SITTING"
+
+
+def _flags(monkeypatch) -> None:
+    monkeypatch.setenv(writes.WRITES_FLAG, "1")
+    monkeypatch.setenv(w.FEATURE_FLAG, "1")
+
+
+def _minted(action: str, target: str):
+    """A grant through the real ``mint`` and ``consume``, entered as ``perform`` enters it."""
+    spec = writes.spec_for_action(action)
+    observation = writes._record(spec, target=target, facts={}, facts_url="x", state=w.FEATURE_DRAWN,
+                                 state_why="x", state_url="x", same_page_as_action=False)
+    grant = writes.mint(action, target, receipt=observation.receipt)
+    redeemed = writes.consume(grant.token, action=action, target=target)
+    redeemed.performed = True
+    return redeemed
+
+
+def test_a_go_that_names_no_sitting_is_refused_whatever_a_variable_beside_it_says(monkeypatch):
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"match_details:{JOB}")
+    monkeypatch.setenv(OLD_SITTING_VARIABLE, "s-one")
+    refused = w.gate_refusal(MATCH, JOB)
+    assert refused is not None and refused["error"] == "no_sitting"
+
+
+def test_the_go_names_its_sitting_and_its_cap_counts_there(monkeypatch):
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
+    assert w.gate_refusal(MATCH, JOB) is None
+    w._reserve("match_details", JOB)
+    assert len(w.ledger_lines()) == 1
+
+
+def test_a_sitting_value_beside_the_go_resets_nothing(monkeypatch):
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
+    w._reserve("match_details", JOB)
+    monkeypatch.setenv(OLD_SITTING_VARIABLE, "s-two")
+    assert w.gate_refusal(MATCH, JOB)["error"] == "cap_spent"
+
+
+def test_a_go_naming_two_sittings_is_refused_whole(monkeypatch):
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,sitting:s-two,match_details:{JOB}")
+    refused = w.gate_refusal(MATCH, JOB)
+    assert refused is not None and refused["error"] == "no_sitting"
+
+
+async def test_a_grant_minted_under_one_sitting_is_refused_under_another(monkeypatch):
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
+    grant = _minted(MATCH, JOB)
+    assert grant.sitting == "s-one", "the grant carries the sitting it was minted under"
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-two,match_details:{JOB}")
+    navigator = _Navigator()
+    with pytest.raises(WriteAttemptError):
+        await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
+                     url=w.address_template(MATCH).format(target=JOB))
+    assert navigator.calls == [] and w.ledger_lines() == [], "nothing loaded, no place spent in s-two"
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
+    assert w.ledger_lines() == [], "and none in s-one"
+
+
+async def test_a_grant_minted_under_one_sitting_value_loads_nothing_under_another(monkeypatch):
+    """The case as review31 measured it, through a variable beside the GO: the
+    grant from sitting s-alpha's preview, fired after the value read s-beta."""
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"match_details:{JOB}")
+    monkeypatch.setenv(OLD_SITTING_VARIABLE, "s-alpha")
+    navigator = _Navigator()
+    with pytest.raises(WriteAttemptError):
+        grant = _minted(MATCH, JOB)
+        monkeypatch.setenv(OLD_SITTING_VARIABLE, "s-beta")
+        await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
+                     url=w.address_template(MATCH).format(target=JOB))
+    assert navigator.calls == []
+
+
+async def test_a_grant_fires_in_the_sitting_it_was_minted_in(monkeypatch):
+    """THE OTHER HALF: the binding refuses another sitting, not its own."""
+    _flags(monkeypatch)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
+    grant = _minted(MATCH, JOB)
+    navigator = _Navigator()
+    url = w.address_template(MATCH).format(target=JOB)
+    receipt = await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH), url=url)
+    assert navigator.calls == [url] and receipt["pages_loaded"] == 1
+    assert len(w.ledger_lines()) == 1

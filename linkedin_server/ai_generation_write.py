@@ -34,10 +34,12 @@ DOOR with no press.
    for his own profile. A GO that names this feature and this target lets the
    call go on; anything else -- unset, malformed, naming another target, more
    entries than the cap -- refuses the WHOLE GO. It is read at call time.
-   Beside it THE SITTING, :data:`SITTING_VARIABLE` --
-   ``LINKEDIN_AI_GENERATION_SITTING``, the GO's sitting id, set by the same
-   runner: the SESSION the cap counts in (lane build31b). Unset or off its
-   closed shape, it too refuses the whole GO.
+   And the GO NAMES ITS SITTING, in one ``sitting:<id>`` entry -- the SESSION
+   the cap counts in, the GO record's own (lane build31b; review31's G1 bound
+   it to the GO, where a variable beside the GO let one GO take a fresh cap
+   under a new value). No sitting, two, or one off its closed shape, and the
+   whole GO is refused. A grant carries the sitting it was minted under, and
+   the fire refuses it under any other.
 4. THE CAP, :data:`CAP_PER_FEATURE` and :data:`CAP_PER_SESSION` -- one fire per
    feature and two per sitting, counted on the sitting's PERSISTENT ledger
    (``ai_generation_ledger``), read at every check, so a restarted process
@@ -221,6 +223,8 @@ def parse_go(raw: Any) -> tuple[Optional[frozenset[tuple[str, str]]], str]:
     for part in text.split(","):
         feature, separator, target = part.strip().partition(":")
         feature, target = feature.strip(), target.strip()
+        if separator and feature == SITTING_KEY:
+            continue  # the GO's sitting: read, and held to its shape, by go_sitting
         if not separator or feature not in FEATURE_LABELS:
             return None, "the GO names a feature that is not one of the four, so none of it is used."
         valid = (
@@ -248,11 +252,13 @@ def parse_go(raw: Any) -> tuple[Optional[frozenset[tuple[str, str]]], str]:
     return frozenset(entries), ""
 
 
-#: THE SITTING (lane build31b, 2026-11-29: review31's F2): the SESSION the cap
-#: counts in, named by the runner beside the GO -- the GO's sitting id, for
-#: example ``s15``. Its fires are lines in its own persistent ledger
-#: (``ai_generation_ledger``), so the cap outlives a process restart.
-SITTING_VARIABLE = "LINKEDIN_AI_GENERATION_SITTING"
+#: THE SITTING (lane build31b, 2026-11-29): the SESSION the cap counts in
+#: (review31's F2), and THE GO'S OWN ENTRY, ``sitting:<id>`` -- for example
+#: ``sitting:s15,match_details:<job id>`` (review31's G1). Its fires are lines
+#: in its own persistent ledger (``ai_generation_ledger``), so the cap outlives
+#: a process restart; and because the GO names it, one GO cannot take a fresh
+#: cap under another sitting. Until G1 it was a variable beside the GO.
+SITTING_KEY = "sitting"
 
 #: A sitting's closed shape: lowercase ASCII letters, digits and inner hyphens,
 #: 1 to 40 characters. Also what keeps its ledger's file name a plain name.
@@ -260,25 +266,47 @@ _SITTING_SHAPE = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?")
 
 
 def parse_sitting(raw: Any) -> tuple[Optional[str], str]:
-    """The sitting, or ``None`` and why the WHOLE GO is refused without it.
-    A refusal never quotes the value."""
+    """A sitting VALUE held to its closed shape, or ``None`` and why the WHOLE
+    GO is refused. A refusal never quotes the value."""
     text = "" if raw is None else str(raw)
     if not text.strip():
-        return None, (
-            f"no sitting is set: {SITTING_VARIABLE} is empty in this process. The cap counts "
-            "one sitting's fires on its persistent ledger, so a GO is used only beside the "
-            "sitting it was issued for, and the session's runner sets both."
-        )
+        return None, "the GO's sitting is empty, so none of the GO is used."
     if not _SITTING_SHAPE.fullmatch(text):
         return None, (
-            "the sitting is not its shape (lowercase letters, digits and inner hyphens, at "
-            "most 40), so none of the GO is used."
+            "the GO's sitting is not its shape (lowercase letters, digits and inner hyphens, "
+            "at most 40), so none of the GO is used."
         )
     return text, ""
 
 
+def go_sitting(raw: Any) -> tuple[Optional[str], str]:
+    """The sitting the GO names in its one ``sitting:<id>`` entry, or ``None``
+    and why the WHOLE GO is refused: no such entry, two, or one off its shape.
+    A refusal never quotes the GO."""
+    text = "" if raw is None else str(raw).strip()
+    named = []
+    for part in text.split(","):
+        key, separator, value = part.strip().partition(":")
+        if separator and key.strip() == SITTING_KEY:
+            named.append(value.strip())
+    if not named:
+        return None, (
+            "the GO names no sitting. A GO carries its sitting as one 'sitting:<id>' entry -- "
+            "the session its cap counts in -- so a GO without one is not used, and nothing "
+            "beside the GO can name it."
+        )
+    if len(named) > 1:
+        return None, "the GO names more than one sitting, so none of it is used."
+    return parse_sitting(named[0])
+
+
+def current_sitting() -> Optional[str]:
+    """The sitting the GO in this process names now, or ``None``."""
+    return go_sitting(os.environ.get(GO_VARIABLE))[0]
+
+
 def _sitting() -> Optional[str]:
-    return parse_sitting(os.environ.get(SITTING_VARIABLE))[0]
+    return current_sitting()
 
 
 def ledger_lines() -> list[dict[str, Any]]:
@@ -326,7 +354,7 @@ def cap_refusal(feature: str) -> Optional[str]:
     ``None``. Counted on the sitting's PERSISTENT ledger, read now: a process
     restarted under the same sitting finds the places already spent. A ledger
     that cannot be read refuses -- a cap that cannot be counted is spent."""
-    sitting, why = parse_sitting(os.environ.get(SITTING_VARIABLE))
+    sitting, why = go_sitting(os.environ.get(GO_VARIABLE))
     if sitting is None:
         return why
     try:
@@ -343,7 +371,7 @@ def _reserve(feature: str, target: str, *, sitting: Optional[str] = None) -> dic
     ``WriteAttemptError``, with nothing written and nothing loaded, when no
     sitting is set, the cap is spent, or the ledger is held or unreadable."""
     if sitting is None:
-        sitting, why = parse_sitting(os.environ.get(SITTING_VARIABLE))
+        sitting, why = go_sitting(os.environ.get(GO_VARIABLE))
         if sitting is None:
             raise WriteAttemptError(why)
     line: dict[str, Any] = {
@@ -417,7 +445,7 @@ def go_refusal(action: str, target: Any) -> Optional[dict[str, Any]]:
             "nothing was loaded. A generation fires only at the feature and the target "
             "the live session's GO names."
         ))
-    sitting, why = parse_sitting(os.environ.get(SITTING_VARIABLE))
+    sitting, why = go_sitting(os.environ.get(GO_VARIABLE))
     if sitting is None:
         return _refusal(action, "no_sitting", why)
     return None
@@ -871,6 +899,14 @@ async def fire(navigator: Any, page: Any, grant: Any, *, spec: Any, url: str) ->
     sitting = _sitting()
     if sitting is None:
         raise WriteAttemptError("no sitting is set, and nothing was loaded.")
+    # THE GRANT'S SITTING (review31's G1): a grant fires in the sitting its
+    # preview minted it under, and in no other -- a GO re-issued for another
+    # sitting does not inherit a grant, nor hand it a fresh cap.
+    if getattr(grant, "sitting", None) != sitting:
+        raise WriteAttemptError(
+            "this grant was minted under another sitting's GO, so nothing was loaded: a "
+            "grant fires only in the sitting it was minted in."
+        )
     line = _reserve(feature, str(grant.target), sitting=sitting)
     try:
         clock = WAIT["clock"]

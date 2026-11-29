@@ -4586,6 +4586,12 @@ class WriteGrant:
     #: future :func:`perform` reads it to refuse a grant whose reading has
     #: gone stale even though the grant itself has not.
     observation: Optional["Observation"] = None
+    #: THE SITTING AN AI GENERATION'S GRANT WAS MINTED UNDER (lane build31b,
+    #: 2026-11-29: review31's G1): the one its GO named at :func:`mint`. The
+    #: fire refuses the grant under any other sitting, so a GO re-issued for
+    #: another sitting neither inherits a grant nor hands it a fresh cap.
+    #: ``None`` for every other write.
+    sitting: Optional[str] = None
 
     def age(self) -> float:
         return time.monotonic() - self.minted_at
@@ -4748,6 +4754,10 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
         token=secrets.token_urlsafe(24),
         minted_at=time.monotonic(),
         observation=observation,
+        sitting=(
+            ai_generation_write.current_sitting()
+            if action in ai_generation_write.ACTIONS else None
+        ),
     )
     _GRANTS[grant.token] = grant
     # AFTER the insert, never before: sweeping first would leave this grant

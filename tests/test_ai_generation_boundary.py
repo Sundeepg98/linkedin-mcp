@@ -40,7 +40,7 @@ EVERY = sorted(w.ACTIONS)
 
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, w.SITTING_VARIABLE):
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, "LINKEDIN_AI_GENERATION_SITTING"):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
     writes.discard_all()
@@ -50,11 +50,19 @@ def _isolated(monkeypatch):
 
 
 def _on(monkeypatch, go: str) -> None:
-    """Every gate the family asks, set: both flags, the GO, and its sitting."""
+    """Every gate the family asks, set: both flags, and the GO naming its sitting."""
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
-    monkeypatch.setenv(w.GO_VARIABLE, go)
-    monkeypatch.setenv(w.SITTING_VARIABLE, "s-test")
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},{go}")
+
+
+#: The sitting every GO here names (lane build31b: the cap's session, the GO's own).
+SITTING = "s-test"
+
+
+def _no_sitting(monkeypatch, action: str) -> None:
+    """The GO's entries alone, naming no sitting."""
+    monkeypatch.setenv(w.GO_VARIABLE, _go(action))
 
 
 def _target(action: str) -> str:
@@ -74,7 +82,7 @@ def _grant(action: str, *, consumed: bool = True, performed: bool = True, target
              "the_words_are": "x"}
     return writes.WriteGrant(action=action, target=target or _target(action), token="not-a-real-token",
                              minted_at=time.monotonic(), consumed=consumed, performed=performed,
-                             observation=SimpleNamespace(facts={"quota": quota}))
+                             observation=SimpleNamespace(facts={"quota": quota}), sitting=SITTING)
 
 
 # ---------------------------------------------------------------------------
@@ -209,16 +217,21 @@ def test_the_door_refuses_a_page_minted_key_riding_on_the_address(monkeypatch):
 # before the browser asks this door, so a door that asked the cap would refuse
 # every fire (``test_the_door_does_not_ask_the_cap``).
 
-#: And, since F2 in the same lane, the GO's sitting: ``go_refusal`` asks it, so the door does.
-_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE)
+#: And the GO's sitting entry: ``go_refusal`` asks it, so the door does (lane build31b).
+_DOOR_VARIABLES = (writes.WRITES_FLAG, w.FEATURE_FLAG, w.GO_VARIABLE)
+_NO_SITTING = "the GO's sitting entry"
 
 
 @pytest.mark.parametrize("action", EVERY)
-@pytest.mark.parametrize("missing", ("every one",) + _DOOR_VARIABLES)
+@pytest.mark.parametrize("missing", ("every one",) + _DOOR_VARIABLES + (_NO_SITTING,))
 def test_the_door_refuses_a_hand_built_grant_without_the_flags_or_the_go(monkeypatch, action, missing):
     _on(monkeypatch, _go(action))
-    for name in (_DOOR_VARIABLES if missing == "every one" else (missing,)):
+    if missing == _NO_SITTING:
+        _no_sitting(monkeypatch, action)
+    for name in (_DOOR_VARIABLES if missing == "every one" else ()):
         monkeypatch.delenv(name)
+    if missing in _DOOR_VARIABLES:
+        monkeypatch.delenv(missing)
     with pytest.raises(WriteAttemptError):
         writes.assert_generation_url(_url(action), _grant(action))
 
@@ -368,12 +381,15 @@ def test_the_generation_door_is_called_by_the_browser_and_the_fire_alone():
 # ---------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, "the GO's sitting entry"])
 async def test_the_tool_refuses_before_any_browser_session_opens(monkeypatch, missing):
     from linkedin_server import server
 
     _on(monkeypatch, _go(POSTING[0]))
-    monkeypatch.delenv(missing)
+    if missing.startswith("LINKEDIN_"):
+        monkeypatch.delenv(missing)
+    else:
+        _no_sitting(monkeypatch, POSTING[0])
 
     class _NoSession:
         def session(self):
@@ -389,11 +405,14 @@ class _NoNavigator:
         raise AssertionError("a refused generation loaded a page")
 
 
-@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, w.SITTING_VARIABLE])
+@pytest.mark.parametrize("missing", [w.FEATURE_FLAG, w.GO_VARIABLE, "the GO's sitting entry"])
 async def test_the_preview_refuses_before_it_reads_anything(monkeypatch, missing):
     action = POSTING[0]
     _on(monkeypatch, _go(action))
-    monkeypatch.delenv(missing)
+    if missing.startswith("LINKEDIN_"):
+        monkeypatch.delenv(missing)
+    else:
+        _no_sitting(monkeypatch, action)
     refused = await writes.preview(writes.spec_for_action(action), target=JOB,
                                    navigator=_NoNavigator(), page=None)
     assert refused["performed"] is False and refused["pages_loaded"] == 0

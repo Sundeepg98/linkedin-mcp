@@ -82,7 +82,7 @@ PLANT_JS = """(cfg) => {
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
     """No GO, no flag, no sitting and an empty ledger before and after every test."""
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, w.SITTING_VARIABLE):
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, "LINKEDIN_AI_GENERATION_SITTING"):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
     writes.discard_all()
@@ -98,8 +98,7 @@ SITTING = "s-test"
 def _on(monkeypatch, go: str) -> None:
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
-    monkeypatch.setenv(w.GO_VARIABLE, go)
-    monkeypatch.setenv(w.SITTING_VARIABLE, SITTING)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},{go}")
 
 
 # ---------------------------------------------------------------------------
@@ -258,7 +257,7 @@ def test_the_cap_is_two_fires_per_session(monkeypatch):
 
 
 def test_a_ledger_line_keeps_a_digest_of_the_target_and_no_text(monkeypatch):
-    monkeypatch.setenv(w.SITTING_VARIABLE, SITTING)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},cover_letter:{JOB}")
     line = w._reserve("cover_letter", JOB)
     assert set(line) == {"n", "feature", "target_sha256_16", "at", "loads", "outcome"}
     assert line["loads"] == 1 and line["target_sha256_16"] == w.target_digest(JOB)
@@ -434,7 +433,7 @@ def _grant(action: str, target: str, quota: Any = None) -> writes.WriteGrant:
     facts = {"quota": quota if quota is not None else change.quota_in_tree({"c": []})}
     return writes.WriteGrant(action=action, target=target, token="not-a-real-token",
                              minted_at=time.monotonic(), consumed=True, performed=True,
-                             observation=SimpleNamespace(facts=facts))
+                             observation=SimpleNamespace(facts=facts), sitting=SITTING)
 
 
 def _spec(action: str) -> Any:

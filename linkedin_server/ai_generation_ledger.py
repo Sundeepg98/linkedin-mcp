@@ -10,10 +10,9 @@ check, so a place spent before a restart is spent after it.
 
 ## WHAT "SESSION" MEANS: THE SITTING
 
-The cap's session is the SITTING the GO was issued for, named by the runner
-beside the GO in ``LINKEDIN_AI_GENERATION_SITTING``
-(``ai_generation_write.SITTING_VARIABLE``) -- the GO's sitting id, for example
-``s15``. Each sitting has one file, ``<sitting>.jsonl``, in :data:`LEDGER_DIR`:
+The cap's session is the SITTING the GO was issued for, which the GO names in
+its own ``sitting:<id>`` entry (``ai_generation_write.go_sitting``; review31's
+G1 bound it to the GO) -- for example ``s15``. Each sitting has one file, ``<sitting>.jsonl``, in :data:`LEDGER_DIR`:
 ``ai-generation/`` under the server's own gitignored state directory
 (``config.STATE_DIR``, the ``_state/`` beside the browser profile). A restart
 under the same sitting reads the same file; a new sitting starts its own. The
