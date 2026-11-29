@@ -5915,6 +5915,250 @@ runner and its kit are gitignored. After it:
 The ids are in the READY message, with the r7b delta note (in `s17/notes/`).
 **HOLD** for both reviewers' warm re-check and the GO.
 
+## 24. Live session 17, the run (2026-11-30, unattended, on a quiet box)
+
+**Run by `live14b`** on r7b, with the live17 pins of 22:21:20 (head
+`6264196e`), in live17, continued. Nobody was at the window. No pinned file
+was edited during the sitting, and every command ran in this worktree.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 23:57 IST, 106 lines, sha256 first 8
+`bd402f65`). It was read whole at 23:58 and copied to the runner's gitignored
+notes folder. It was untracked, so it was deleted there and then (23:58:37),
+and no commit carries its delete.
+- **The reviews:** review16 read GO-ABLE ONLY WITH C3 to C7; review17c read
+  MISSING, non-blocking only (M1 to M3 CLOSED).
+- **What bound the run:**
+  - C3: the pin check is `verify_pins_s14c_r7b.py`, its own hash checked
+    first;
+  - C4: C1(b)'s checker runs after every call;
+  - C5: a moved badge exits 2 and the plan goes on;
+  - C6: the account is re-read, and no load starts before 23:55:18;
+  - C7: literal paths throughout;
+  - review17c's N9: exactly one listener on 9224 at `tabs_check` and
+    `attach_check`, or a stop before load 1;
+  - the cap is the default 40, `flag_on` takes no argument, and the first
+    status line must read "of 40";
+  - the plan is at most 13 loads, 0 searches and 0 /in/, and the five `/m/`
+    lines are the tail.
+
+**Under the P2 hook, live** (the first sitting since it went live at 18:38 on
+11-29):
+- Every command named the interpreter and the script by their literal paths.
+- The session's environment was set by an `export` before the command, never
+  by a prefix, a wrapper or a variable.
+- The hook allowed every call: the verifier, `os_check.ps1`, the main
+  checkout's `start_chrome.ps1`, the runner, the harness's `attach_check`, the
+  r7b close, and the preservation.
+- There was no deny in the sitting.
+
+**BEFORE CHROME** (00:01 to 00:02:33, VERIFIED):
+- **The box:** CPU 6%, and no test or lane process. The python and node
+  processes were the MCP servers started that morning. No
+  `LIVE_SESSION_ON`, and no driver lock.
+- **The hashes:** the verifier read `d04863a5`, live17's pins `954812af`, and
+  the checker `a40a8f52`, each as named.
+- **00:02:11:** `verify_pins_s14c_r7b.py` read ALL-MATCH True, every key, 125
+  closure modules.
+- **00:02:22, the account:**
+  - read through the pinned runner, it held **23 of 40** in the trailing 12
+    h;
+  - this lane's own parse of the store also read 23 (105 lines, the newest
+    17:31:37; the first 12 age out from 03:27:40 to 03:32:40);
+  - live17 held 23 rows;
+  - so the room was min(40 - 23, 40 - 23) = 17.
+- **00:02:33:** `os_check` read 9224 down, 0 clients, no Chrome on the
+  profile, no lock and no flag.
+
+**THE START** (0 loads, VERIFIED):
+- **00:02:45:** the CPU sampler started, bounded at 1,500 s.
+- **00:02:45:** the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`:
+  - outcome `started`;
+  - `exit_type` Normal before and after;
+  - the startup setting absent, and 0 startup pages.
+- **00:02:58:** `os_check` read one listener, the dedicated profile's browser,
+  0 clients and no flag.
+- **00:03:09:** `flag_on`, with no argument: "the live-session flag is
+  raised".
+- **00:03:29, the runner's own reading:** "account ledger 23 of 40". This
+  lane's own count was 23, and the room was 17.
+- **00:03:42:** `tabs_check`, exit 0: 1 page, 0 on LinkedIn, 1 blank, the
+  dedicated browser, and **1 listener** (N9).
+- **00:03:57:** `attach_check --only attach_check`, PASS, `[0, 1, 0]`, 0
+  loads.
+
+### 24.1 The run log, every call
+
+The runner's folder keeps `s17/out/run_log_s17.txt`, written as each call
+ended.
+
+| start | end | call | exit | C1 |
+|---|---|---|---|---|
+| 00:02:11 | 00:02:13 | `verify_pins_s14c_r7b.py` | 0 | |
+| 00:02:31 | 00:02:33 | `os_check` | 0 | |
+| 00:02:45 | 00:02:49 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 00:02:56 | 00:02:58 | `os_check` | 0 | |
+| 00:03:07 | 00:03:09 | `flag_on` | 0 | |
+| 00:03:27 | 00:03:29 | the account after `flag_on` | 0 | |
+| 00:03:38 | 00:03:42 | `tabs_check` | 0 | |
+| 00:03:53 | 00:03:57 | `attach_check --only attach_check` | 0 | |
+| 00:04:26 | 00:05:10 | 1 `connections_read` (informational) | 0 | 0, clean |
+| 00:05:27 | 00:05:37 | 2 `ads_by_age` (P P14) | 0 | 0, clean |
+| 00:05:52 | 00:06:03 | 3 `learning_saved` (J 175) | 0 | 0, clean |
+| 00:06:24 | 00:07:41 | 4 `followers_list` (N 44, P L2b) | 0 | 0, clean |
+| 00:07:54 | 00:08:11 | 5 `purchases` (P N32) | 0 | 0, clean |
+| 00:09:09 | 00:09:19 | 6 `ads_connections` (P P10) | 0 | 0, clean |
+| 00:09:32 | 00:09:43 | 7 `ads_inferred_location` (P P11) | 0 | 0, clean |
+| 00:09:57 | 00:10:07 | 8 `ads_beyond_linkedin` (P P12) | 0 | 0, clean |
+| 00:10:20 | 00:10:31 | 9 `ads_personalization` (P P13) | 0 | 0, clean |
+| | | 10 `data_activity` (J 87): NOT RUN (24.3) | | |
+| 00:10:46 | 00:10:48 | `os_check` | 0 | |
+| 00:10:55 | 00:10:58 | `close_chrome_s14c_r7b.py --port 9224 --pid <pid>` | 0 | |
+| 00:11:09 | 00:11:11 | `flag_off` | 0 | |
+| 00:11:11 | 00:11:12 | `os_check` | 0 | |
+| 00:11:26 | 00:11:27 | `preserve_session_s14c.py live17 live17-s17-2026-11-30` | 0 | |
+
+The calls ran in the ruled order. No `browser_unavailable` envelope, no
+`navigation_raised` and no friction signal was met.
+
+### 24.2 The loads, each with its status and health
+
+| load | IST | line | surface | class | status | health |
+|---|---|---|---|---|---|---|
+| 24 | 00:04:40 | `connections_read` | feed | pages | 200 | clean |
+| 25 | 00:05:08 | `connections_read` | mynetwork | pages | 200 | clean |
+| 26 | 00:05:34 | `ads_by_age` | mypreferences | pages | 200 | clean |
+| 27 | 00:05:59 | `learning_saved` | learning | pages | 200 | clean |
+| 28 | 00:06:38 | `followers_feed_before` | feed | pages | 200 | clean |
+| 29 | 00:07:08 | `followers_list` | mynetwork | pages | 200 | clean |
+| 30 | 00:07:38 | `followers_feed_after` | feed | pages | 200 | clean |
+| 31 | 00:08:07 | `purchases` | manage | pages | 200 | clean |
+| 32 | 00:08:11 | `purchases_late_press_loaded_a_document` | press | (none) | (none) | (none: counted by hand) |
+| 33 | 00:09:16 | `ads_connections` | mypreferences | pages | 200 | clean |
+| 34 | 00:09:39 | `ads_inferred_location` | mypreferences | pages | 200 | clean |
+| 35 | 00:10:03 | `ads_beyond_linkedin` | mypreferences | pages | 200 | clean |
+| 36 | 00:10:27 | `ads_personalization` | mypreferences | pages | 200 | clean |
+
+- **The total: 13 loads, 0 searches, 0 /in/.** The account went from 23 to 36
+  of 40, and live17 from 23 to 36 of 40.
+- Each load was at least 20 s after the one before, except load 32, which no
+  call made.
+- **Load 32 is a document the purchases page loaded after its landing,** 4 s
+  later, with no press: the tallies read 0 presses.
+  - The runner counted it by hand, under its late-document key.
+  - The landing's address had gained a query (24.3).
+  - C1 read the call clean.
+- **CPU across the loads** (00:04:26 to 00:10:31, 353 one-second samples):
+  mean 15%, max 64%, 0 samples over 80.
+
+### 24.3 What each line showed (closed words, counts and templates only)
+
+- **1, `connections_read`** (informational, as ruled):
+  - **NOT CONFIRMED, "page 1 is not shown to be his whole list: uniqueness
+    unprovable"**: rows read 9, exact 1, near 0;
+  - on the admitted address, `count` 9, `page_had` 9, not capped, 0 unparsed;
+  - the badge 0 before and 0 after, so not moved;
+  - `key_write` null, `match_file` absent: no file of rows was written;
+  - the record's `results` is 9, a count, and it holds no digest;
+  - the shipped tool's live proof: 2 loads, its own badge gate, its rows from
+    `results`.
+- **2, `ads_by_age`** (P P14):
+  - asked `/mypreferences/m/settings/ads-by-age/`, landed
+    `/mypreferences/d/settings/ads-by-age` (SERVED, same depth, different
+    url);
+  - one switch, read **on**, and nothing else of the page;
+  - no skeleton written.
+- **3, `learning_saved`** (J 175):
+  - asked `/learning/me/my-library/saved/`, landed
+    `/learning/me/my-library/saved`. **The landing names its tab** (C2).
+  - The page drew his library's tabs (`collections`, `in-progress`, `saved`)
+    among its paths, 0 controls, and the words "My Library", "Course" and "Add
+    to collection".
+  - The skeleton is kept.
+- **4, `followers_list`** (N 44, P L2b): 3 loads (his feed, the list, his
+  feed).
+  - The list was readable: **19 rows, every link canonical**.
+  - The invitation badge around the list's first load was unchanged.
+  - The two feed loads' skeletons are kept, their raw withheld by the people
+    gate.
+- **5, `purchases`** (P N32):
+  - asked `/manage/purchases-payments/purchases/`, landed
+    `/manage/purchases-payments/purchases?<query>` (SERVED, same depth,
+    different url), then the late document (24.2);
+  - on the admitted address, **payment kind `other`**, and the words
+    "Purchases" and "Payment methods";
+  - no skeleton written.
+- **6 to 9, session 16's `/m/` pages again** (P P10 to P P13):
+  - each asked `/mypreferences/m/settings/<page>/` and landed
+    `/mypreferences/d/settings/<page>`, where `<page>` is `ads-connections`,
+    `ads-inferred-location`, `ads-beyond-linkedin` and
+    `ads-personalization`. That is the `/m/` to `/d/` rewrite, now recorded
+    as templates, at the same depth;
+  - one switch each, read checked, as in session 16;
+  - each skeleton is kept.
+- **10, `data_activity`** (J 87): **NOT RUN.**
+  - Line 5's late document made lines 1 to 9 13 loads, the GO's cap.
+  - The tail comes off first, and line 10 was its last line.
+
+### 24.4 The close
+
+- **00:10:48, `os_check`:** one listener, the dedicated profile's browser, 0
+  clients, the flag standing.
+- **00:10:58, `close_chrome_s14c_r7b.py --port 9224 --pid <the listener>`:**
+  - judged "the dedicated browser", the port's ONE listener is the PID;
+  - `Browser.close` was sent, and the browser exited after 0.55 s. Path
+    `cdp_browser_close`, with no kill.
+- **00:11:11, `flag_off`:** "the live-session flag is deleted".
+- **00:11:12, `os_check`:** 9224 down, 0 clients, no Chrome on the profile, no
+  lock and no flag. His own Chrome was never touched.
+- **00:11:27, `preserve_session_s14c.py live17 live17-s17-2026-11-30`:**
+  - 62 files, each identical by sha256, 0 links;
+  - 0 excluded, as live17 held no match file;
+  - the preserved copy holds no match file either.
+
+### 24.5 The ledgers, the tallies and the kept skeletons
+
+- live17's ledger is 36 rows (24.2), and its tallies read 12 pages, 0
+  presses, 0 presses loading a document, 0 searches and 0 /in/ loads.
+- **The skeletons kept this sitting, 7 of them:**
+  - `learning_saved`;
+  - `followers_feed_before` and `followers_feed_after`;
+  - `ads_connections`, `ads_inferred_location`, `ads_beyond_linkedin` and
+    `ads_personalization`.
+- None was written for `ads_by_age`, `purchases` or `connections_read`, as r7
+  and r7b rule.
+- They are preserved with the session folder, not exported to tracked
+  fixtures: no order named an export.
+- **Person A:** counts only (24.3). No row of the connections page reached a
+  file.
+
+### 24.6 Rows moved: none, by this lane
+
+The census rows each line serves are the orchestrator's and the bank lanes'
+to move, on 24.3's readings.
+
+### 24.7 What needs the orchestrator
+
+- **J 87** (`data_activity`) was not re-captured. A later sitting can re-fire
+  it at 1 load.
+- **P N32's late document.** The purchases landing gained a query and
+  loaded a second document 4 s later, with no press. A plan that counts it at
+  1 load will run 1 over. Count it at 2.
+- **Person A:** exactly one exact match on page 1, among 9 of his newest
+  connections. It is still NOT CONFIRMED (N4, the general reading).
+  Confirmation waits for the link he gives, and the machine check of it is
+  r8's.
+- **The rest, as 24.3:** P P14's switch reads on; J 175's landing names its
+  tab; N 44 and P L2b read 19 canonical links; P P10 to P P13 land at
+  `/d/` at the same depth.
+
+### 24.8 The close-out, and THE HEAD
+
+The close-out commits this record. Then master, the latest, is merged ONCE,
+the derived views are regenerated, and lane CI and `--full` run by sha.
+The FINAL names THE HEAD and the CI ids. **HOLD** for the orchestrator. r8's
+brief follows the FINAL.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -6140,4 +6384,10 @@ The ids are in the READY message, with the r7b delta note (in `s17/notes/`).
     (23.5). The fix leans on neither: it refuses the repetition. When a fix
     rests on a platform's behaviour, measure it, and prefer a rule that holds
     either way.
+44. **A landing can load a second document with no press.** Session 17
+    planned purchases at 1 load. Its landing gained a query and loaded a
+    second document 4 s later, with 0 presses, and the runner counted it by
+    hand (24.2). The plan's sum was the GO's cap, so the tail's last line
+    came off. Count a line by what its page has been seen to load, not by
+    its one address, and put the lines a sitting can lose at the end.
 
