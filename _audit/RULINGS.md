@@ -1199,12 +1199,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 165 | 350 |
+| a heading naming a ruling | 165 | 351 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |
 | the phrase standing ruling | 18 | 41 |
-| a lead or operator ruling in prose | 44 | 111 |
+| a lead or operator ruling in prose | 46 | 114 |
 
 **The ruling that caused this register to be written is in the first row and not in the scan.** `BOUNDARY-IS-NOT-A-REASON` is phrased as a quoted ledger rule under a heading that carries no marker at all. It is registered because a person read it, and nothing here would have found it.
 
