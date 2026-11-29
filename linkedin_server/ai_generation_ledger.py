@@ -32,8 +32,12 @@ held a cap. Now ONE SITTING HAS ONE LEDGER for every checkout, worktree and
 state directory of this user on this machine. It is the one piece of this
 server's state kept outside ``_state/``, and that is why. What it cannot
 join, said: another user account, or another machine -- each holds its own;
-the fires happen on his machine, as his user. No variable moves it: a root a
-variable could move is a second cap waiting to be made.
+the fires happen on his machine, as his user. No variable of this server's own
+moves it -- but the home does: ``Path.home()`` reads ``USERPROFILE`` on Windows
+and ``HOME`` elsewhere, so a process given another home keeps another cap (this
+docstring first said "no variable moves it", and review31's third pass measured
+otherwise). The runner that fires never overrides the home; the restart tests
+move it on purpose, to give each child the test's own.
 
 ## WHAT A LINE HOLDS, AND WHAT IT NEVER DOES
 

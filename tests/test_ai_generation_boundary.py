@@ -494,3 +494,34 @@ async def test_perform_refuses_a_generation_with_no_go_before_any_load(monkeypat
     with pytest.raises(WriteAttemptError):
         await writes.perform(navigator, object(), _grant(action, performed=False))
     assert navigator.calls == [] and w.ledger_lines() == []
+
+
+# ---------------------------------------------------------------------------
+# 7. The surface says what the code does about the GO and the cap (lane
+#    build31b, review31's third pass, D1)
+# ---------------------------------------------------------------------------
+
+
+def test_the_surface_says_what_the_code_does_about_the_go_and_the_cap():
+    """review31's D1: the four tools' docstring and the server's instructions
+    still described build31's GO and cap -- "TWO per process", no
+    ``sitting:<id>`` entry -- after the cap became two per SITTING on a
+    persistent ledger and the GO came to name its sitting. A GO built from
+    those words is refused (``no_sitting``): it fails closed, but the surface
+    printed a claim it cannot derive. Both now say what the code does."""
+    from linkedin_server.server import mcp
+
+    tree = ast.parse((REPO / "linkedin_server" / "server.py").read_text(encoding="utf-8"))
+    docstrings = {node.name: ast.get_docstring(node) or "" for node in ast.walk(tree)
+                  if isinstance(node, ast.AsyncFunctionDef) and node.name.startswith("linkedin_set_")
+                  and node.name.endswith("_generated")}
+    assert sorted(docstrings) == sorted(f"linkedin_{action}" for action in EVERY)
+    for where, text in (("the server's instructions", mcp.instructions or ""),
+                        ("the match-details docstring, which speaks for all four",
+                         docstrings["linkedin_set_match_details_generated"])):
+        flat = " ".join(text.split())
+        assert "per process" not in flat, where
+        assert "sitting:<id>" in flat, where
+        assert "per sitting" in flat, where
+    for name, text in docstrings.items():
+        assert "per process" not in " ".join(text.split()), name

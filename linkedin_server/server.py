@@ -1584,8 +1584,10 @@ mcp = FastMCP(
         "own profile -- by ONE load of LinkedIn's own address for the feature, "
         "composed from his argument, pressing nothing. Each is off unless "
         "LINKEDIN_ENABLE_AI_GENERATION is set and the live session's GO "
-        "(LINKEDIN_AI_GENERATION_GO) names the feature and its target, at most "
-        "one fire per feature and two per process; the text comes back once, as "
+        "(LINKEDIN_AI_GENERATION_GO) names its sitting in one sitting:<id> entry "
+        "and the feature with its target, at most one fire per feature and two "
+        "per sitting, counted on a per-user ledger that a restart does not "
+        "reset; the text comes back once, as "
         "untrusted text, and is never saved, attached or applied. Offer one only "
         "when a GO names it. "
         "THE THIRTY-SIXTH, linkedin_save_post, saves ONE feed item he names "
@@ -15648,10 +15650,12 @@ async def linkedin_set_match_details_generated(
     OFF UNLESS THREE THINGS ARE SET in the server's environment, and this
     holds for all four generation tools: ``LINKEDIN_ENABLE_WRITES=1``,
     ``LINKEDIN_ENABLE_AI_GENERATION=1``, and ``LINKEDIN_AI_GENERATION_GO``
-    naming this feature and its target, as a live session's GO does
-    (``feature:target`` entries, at most one per feature and two in all).
-    Fires are capped at ONE per feature and TWO per process; a refused call
-    loads nothing.
+    naming its sitting and this feature with its target, as a live session's
+    GO does (one ``sitting:<id>`` entry, and ``feature:target`` entries, at
+    most one per feature and two in all). Fires are capped at ONE per feature
+    and TWO per sitting, counted on a per-user ledger
+    (``~/.linkedin-mcp/ai-generation``) that a restart does not reset; a
+    refused call loads nothing.
 
     THE PREVIEW loads the posting and reads that it draws this feature's own
     control, for this posting, and the quota words in its section. It loads
