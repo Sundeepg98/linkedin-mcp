@@ -27,19 +27,19 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 334 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 294 |
+| audit documents git tracks under `_audit` | 335 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 295 |
 | distinct dates | 25 |
 | documents with no level-1 heading | 2 |
-| `CORRECTS:` marker lines | 135 |
-| `CORRECTED BY:` marker lines | 135 |
-| distinct declared correction edges | 120 |
-| documents something later corrects | 59 |
-| documents that correct something | 83 |
-| documents at either end of a cross-document edge | 118 |
+| `CORRECTS:` marker lines | 136 |
+| `CORRECTED BY:` marker lines | 136 |
+| distinct declared correction edges | 121 |
+| documents something later corrects | 60 |
+| documents that correct something | 84 |
+| documents at either end of a cross-document edge | 120 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 214 |
+| documents no correction marker touches at all | 213 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -606,6 +606,14 @@ document is dead; it says one thing in it was overtaken and names what.
 - CORRECTED BY [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md)
 
   > done since 2026-11-28: `merge_wave.py` (line 63) runs the tracked `scripts/resolve_instruments_order.py --main-checkout`, and the old copy is retired as `resolve_instruments_order.py.retired-2026-11-28`. 2. **For the orchestrator: one standing-rules line describes a capability the tool does not have.** The rules say: "the integrator renumbers any collisions with resolve_instruments_order". The tool has never renumbered, and it still does not. It now refuses a collision and names the next free number. A suggested wording: "renumbers a collision inside the conflict, to the number resolve_instruments_order names, and runs it again". 3. **Question: should a file the main checkout's git ignores be exempt?** A lane's scratch sits inside the main checkout's directory, so a scratch copy is refused without `--main-checkout` (section 2.7's simulation hit it). An exemption would need its own guard against a hardlink from the ignored area to a tracked file, so it was not built. Ground: the brief's "Refuse the main checkout's file unless --main-checkout is passed". 4. **The count is now stated in two rows.** The count row and the reachable row both state the allowlist's size, and both are held to it. So every admission now re-derives two figures. The guard's failure names the row and says how. Merging this lane with any lane that admits a pattern turns `test_the_reachable_rows_pattern_count_is_the_boundarys` red until that is done. The alternative was to drop the number from the reachable row. It was not taken, because the brief says "Derive the figure from the allowlist in code". 5. **A merge hazard: the reachable row is one long line.** Any lane that edits section 4's reachable row conflicts with this lane's one-line change at the merge. 6. **INSTRUMENTS 124** may collide with a lane that appends later (section 4). The resolver now refuses a collision and names the next free number.
+
+### [2026-11-29-build31.md](2026-11-29-build31.md)
+
+2026-11-29 &middot; Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire
+
+- CORRECTED BY [2026-11-29-build31b.md](2026-11-29-build31b.md)
+
+  > this failure analysis named two ways a wrapper fails closed (a dropped keyword refused by the read door, an unaccepted one raising); both wrappers forward the keyword and fail open, the load made uncounted (review31 F4).
 
 ### [INSTRUMENTS.md](INSTRUMENTS.md)
 
@@ -1689,6 +1697,14 @@ reach is visible. The quoted reason here is the CORRECTOR's own
 
   > section 6.2 placed the newsletter's CREATION (`M C50`, `M C81`, `P L3`) behind the article composer's author toggle, DERIVED from the toggle drawn closed. Opened in session 12, the toggle draws no create control, and `Create newsletter` is in `Manage` (section 2 here).
 
+### [2026-11-29-build31b.md](2026-11-29-build31b.md)
+
+2026-11-29 &middot; Lane build31b, 2026-11-29: the AI generation's first-fire hardening -- the meter counts it, the door asks the flags and the GO, the cap outlives a restart, the after-quota leaves the draft out
+
+- CORRECTS [2026-11-29-build31.md](2026-11-29-build31.md)
+
+  > its precondition 1 for the first fire derived two ways a goto wrapper fails closed; both wrappers forward `generation_of` and fail open, the load made uncounted (review31 F4), and the tracked harness counts it from item 1 here.
+
 ### [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md)
 
 2026-11-29 &middot; Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install
@@ -2035,7 +2051,8 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-admit29.md](2026-11-29-admit29.md) | Lane admit29, 2026-11-29: lane admit-prep28's admissions as ruled -- the Visibility category, five ads pages, his data-and-activity page and his purchase history; the hashtag page held by a test |  |
 | 2026-11-29 | [2026-11-29-bank15.md](2026-11-29-bank15.md) | Lane bank15: the live fires of 14c-ter, 14c-quater and session 15, judged against the census |  |
 | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md) | Lane build30, 2026-11-29: the companies search reader (N 104), the AI-generation module's address half, and the rewrite wait in his own profile read |  |
-| 2026-11-29 | [2026-11-29-build31.md](2026-11-29-build31.md) | Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire |  |
+| 2026-11-29 | [2026-11-29-build31.md](2026-11-29-build31.md) | Lane build31, 2026-11-29: the AI-generation write half -- the boundary change, the gates and the fire | **CORRECTED x1** |
+| 2026-11-29 | [2026-11-29-build31b.md](2026-11-29-build31b.md) | Lane build31b, 2026-11-29: the AI generation's first-fire hardening -- the meter counts it, the door asks the flags and the GO, the cap outlives a restart, the after-quota leaves the draft out | corrects x1 |
 | 2026-11-29 | [2026-11-29-hygiene29.md](2026-11-29-hygiene29.md) | Lane hygiene29: a local pytest run is serial and never competes with a live session, and every CI job has a timeout |  |
 | 2026-11-29 | [2026-11-29-hygiene30.md](2026-11-29-hygiene30.md) | Lane hygiene30: only a real GitHub runner lifts the local run guard, the nav complement's own opt-in, serial local gates, and a bound on the Chromium install | corrects x1 |
 | 2026-11-29 | [2026-11-29-hygiene31.md](2026-11-29-hygiene31.md) | Lane hygiene31: the impact gate names its phase every 8 s and plans 27-46% faster, the same plan |  |

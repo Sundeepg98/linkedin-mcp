@@ -38,7 +38,9 @@ nobody had read).
   :func:`changed_subtree`, :func:`skeleton`, :func:`new_text` and
   :func:`measure`.
 * :func:`await_stable`, the bounded wait, over an injected ``read``.
-* :func:`quota_in_tree` and :func:`quota_refusal`, the page-side quota rule.
+* :func:`quota_in_tree` and :func:`quota_refusal`, the page-side quota rule,
+  and :func:`quota_after_the_generation`, the reading after the wait with the
+  generated text left out (lane build31b).
 
 NOT HERE: the WriteSpecs, the gate, the preview, the grant, the tool, the
 ledger line, and the boundary change that lets the write door open the
@@ -260,7 +262,11 @@ MATCHED_LIMIT_STATE = "a limit-reached phrase"
 SEARCHED_IN_TREE = "the reading's whole tree"
 SEARCHED_IN_FEATURE_CARD = "the section of the page that draws the feature's control"
 SEARCHED_IN_FIRST_READING = "the overlay as first read after its page loaded"
-SEARCHED_IN_AFTER = "the overlay after the wait"
+#: Since lane build31b (2026-11-29, review31's F3) the reading after the wait
+#: LEAVES OUT the generated text -- the new segments, exactly what the receipt
+#: returns as text -- so a draft's own words are never read as a quota. Said
+#: in the reading itself, because a reading must say where it searched.
+SEARCHED_IN_AFTER = "the overlay after the wait, its generated text left out"
 SEARCHED_IN: frozenset[str] = frozenset({
     SEARCHED_IN_TREE, SEARCHED_IN_FEATURE_CARD, SEARCHED_IN_FIRST_READING, SEARCHED_IN_AFTER,
 })
@@ -279,19 +285,29 @@ def _texts(tree: Any, path: tuple[int, ...] = ()) -> list[tuple[tuple[int, ...],
     return out
 
 
-def new_segments(before: Any, after: Any) -> list[tuple[tuple[int, ...], str]]:
-    """The text segments of ``after`` that ``before`` did not hold, counted as
-    a multiset: a second copy of a segment the page already drew is new."""
+def _split_after(before: Any, after: Any) -> tuple[list[tuple[tuple[int, ...], str]],
+                                                   list[tuple[tuple[int, ...], str]]]:
+    """``after``'s text segments in document order, split into those ``before``
+    already held and the NEW ones, counted as a multiset: a second copy of a
+    segment the page already drew is new."""
     held: dict[str, int] = {}
     for _path, text in _texts(before):
         held[text] = held.get(text, 0) + 1
+    kept: list[tuple[tuple[int, ...], str]] = []
     fresh: list[tuple[tuple[int, ...], str]] = []
     for path, text in _texts(after):
         if held.get(text, 0) > 0:
             held[text] -= 1
+            kept.append((path, text))
         else:
             fresh.append((path, text))
-    return fresh
+    return kept, fresh
+
+
+def new_segments(before: Any, after: Any) -> list[tuple[tuple[int, ...], str]]:
+    """The text segments of ``after`` that ``before`` did not hold, counted as
+    a multiset: a second copy of a segment the page already drew is new."""
+    return _split_after(before, after)[1]
 
 
 def _at(tree: Any, path: tuple[int, ...]) -> Any:
@@ -361,7 +377,32 @@ def quota_in_tree(tree: Any, *, searched_in: str = SEARCHED_IN_TREE) -> dict[str
     a limit state the search did not find.
     """
     where = searched_in if searched_in in SEARCHED_IN else SEARCHED_IN_TREE
-    shown = [text for _path, text in _texts(tree) if QUOTA_INDICATOR.search(text) or LIMIT_REACHED.search(text)]
+    return _quota_over([text for _path, text in _texts(tree)], where)
+
+
+def quota_after_the_generation(before: Any, after: Any) -> dict[str, Any]:
+    """The quota reading of the overlay after the wait, LEAVING OUT the
+    generated text: ``after``'s segments that ``before`` already held, and
+    none of the new ones (lane build31b, 2026-11-29: review31's F3).
+
+    WHY. A generated draft is LinkedIn's model writing about him, and it can
+    say anything -- "you have reached your limit", "4 of 6 credits" -- so read
+    with the overlay it was a limit state or a count nobody drew. The new
+    segments are exactly the text the receipt returns, so what is left out is
+    what the receipt says was generated, and ``searched_in`` says so.
+
+    WHAT IT CANNOT TELL APART, said rather than hidden: a counter whose text
+    CHANGES during the wait is new text by this rule, and is left out with the
+    draft; the first fire's skeleton shows whether one exists. And the reading
+    BEFORE (the overlay's first reading, after its page loaded) is the baseline
+    itself: text already drawn by then cannot be told from the page's own."""
+    kept, _fresh = _split_after(before, after)
+    return _quota_over([text for _path, text in kept], SEARCHED_IN_AFTER)
+
+
+def _quota_over(texts: list[str], where: str) -> dict[str, Any]:
+    """The quota rule over a list of text segments, as :func:`quota_in_tree` reads it."""
+    shown = [text for text in texts if QUOTA_INDICATOR.search(text) or LIMIT_REACHED.search(text)]
     if not shown:
         matched = MATCHED_NOTHING
     elif any(LIMIT_REACHED.search(text) for text in shown):
@@ -438,7 +479,7 @@ def measure(before: Any, outcome: dict[str, Any], *, quota_before: dict[str, Any
     """The first fire's return block, from the reading before the act and the
     wait's outcome after it. Prints no claim it did not measure."""
     after = outcome.get("tree")
-    quota = {"before": quota_before, "after": quota_in_tree(after, searched_in=SEARCHED_IN_AFTER)}
+    quota = {"before": quota_before, "after": quota_after_the_generation(before, after)}
     block: dict[str, Any] = {"waited_ms": int(outcome.get("waited_ms") or 0),
                              "stable": bool(outcome.get("stable")), "quota": quota}
     subtree = changed_subtree(before, after) if after is not None else None

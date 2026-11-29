@@ -4586,6 +4586,12 @@ class WriteGrant:
     #: future :func:`perform` reads it to refuse a grant whose reading has
     #: gone stale even though the grant itself has not.
     observation: Optional["Observation"] = None
+    #: THE SITTING AN AI GENERATION'S GRANT WAS MINTED UNDER (lane build31b,
+    #: 2026-11-29: review31's G1): the one its GO named at :func:`mint`. The
+    #: fire refuses the grant under any other sitting, so a GO re-issued for
+    #: another sitting neither inherits a grant nor hands it a fresh cap.
+    #: ``None`` for every other write.
+    sitting: Optional[str] = None
 
     def age(self) -> float:
         return time.monotonic() - self.minted_at
@@ -4748,6 +4754,10 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
         token=secrets.token_urlsafe(24),
         minted_at=time.monotonic(),
         observation=observation,
+        sitting=(
+            ai_generation_write.current_sitting()
+            if action in ai_generation_write.ACTIONS else None
+        ),
     )
     _GRANTS[grant.token] = grant
     # AFTER the insert, never before: sweeping first would leave this grant
@@ -4930,6 +4940,11 @@ def assert_generation_url(url: str, grant: WriteGrant) -> str:
       (``ai_generation_write.ACTIONS``) -- no other write's grant opens it;
     * ``consume`` redeemed it and ``perform`` entered it -- a minted, unredeemed
       or re-presented grant opens nothing;
+    * the writes flag is on, the family's own flag is on, and the GO names this
+      grant's feature at this grant's target -- asked HERE, not trusted to the
+      grant (lane build31b: review31's F1, ruled required; a grant built by
+      hand opened this door with all three unset). Not the cap: the fire has
+      reserved its ledger line by the time the browser asks this door;
     * and then :func:`assert_write_url` in full: the address REBUILT from the
       grant and compared whole, its own anchored pattern, and the forbidden
       list unshortened (no generation spec excuses any entry).
@@ -4943,6 +4958,17 @@ def assert_generation_url(url: str, grant: WriteGrant) -> str:
         raise WriteAttemptError(
             "navigation blocked: the generation door opens only for a grant that "
             "consume() redeemed and perform() entered."
+        )
+    if not writes_enabled():
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only while writes are on."
+        )
+    refused = ai_generation_write.go_refusal(grant.action, grant.target)
+    if refused is not None:
+        raise WriteAttemptError(
+            "navigation blocked: the generation door opens only while AI generations "
+            "are on and the GO names this feature at this target ("
+            + str(refused["error"]) + ")."
         )
     return assert_write_url(url, grant)
 
@@ -8633,6 +8659,8 @@ def _render(
     observation: Observation,
     direction: dict[str, Any],
     token: Optional[str],
+    *,
+    generation_block: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
     """Build the block a human reads before confirming.
 
@@ -8826,7 +8854,12 @@ def _render(
     # load and no press, the counts the page showed, the cap, and what comes
     # back -- closed words and integers only.
     if spec.action in ai_generation_write.ACTIONS:
-        out["generation"] = ai_generation_write.preview_block(spec.action, observation.facts)
+        # BUILT BEFORE mint BY preview (lane build31b, review31's B1), and
+        # passed in; built here only for a caller that did not.
+        out["generation"] = (
+            generation_block if generation_block is not None
+            else ai_generation_write.preview_block(spec.action, observation.facts)
+        )
 
     # A CLEAR SAYS IT IS ONE (2026-10-10, census row P A8). The value printed
     # above is the empty string, and an empty value next to a field reads as
@@ -8945,11 +8978,28 @@ async def preview(
     generation_refused = generation_gate(spec, target)
     if generation_refused is not None:
         return generation_refused
+    # AND WHAT ITS BLOCK NEEDS THAT NO PAGE HOLDS, RESOLVED BEFORE THE LOAD
+    # (lane build31b, 2026-11-29: review31's B1). The block once read a
+    # deleted name and raised after the load and after mint; resolved here,
+    # anything it cannot resolve raises with nothing loaded and nothing minted.
+    generation_preflight = (
+        ai_generation_write.preview_preflight(spec.action)
+        if spec.action in ai_generation_write.ACTIONS else None
+    )
     observation = await observe(navigator, page, spec, target)
     try:
         direction = _direction(spec, observation, to_state)
         token: Optional[str] = None
         grant: Optional[WriteGrant] = None
+        # AND THE WHOLE GENERATION BLOCK BEFORE mint: its page half is a filter
+        # of what the load read, and a block that cannot be built leaves no
+        # grant behind with a token nobody was handed.
+        generation_block = (
+            ai_generation_write.preview_block(
+                spec.action, observation.facts, preflight=generation_preflight
+            )
+            if generation_preflight is not None else None
+        )
         # ASKED THE SAME WAY mint ANSWERS IT, rather than by a proxy.
         # This used to test `url_template is not None`, so an addressed
         # but unperformable action reached mint and its refusal escaped
@@ -8960,7 +9010,7 @@ async def preview(
                 spec.action, observation.target, receipt=observation.receipt
             )
             token = grant.token
-        block = _render(spec, observation, direction, token)
+        block = _render(spec, observation, direction, token, generation_block=generation_block)
         if grant is not None:
             # THE STORED BLOCK IS ASSIGNED BEFORE THE LABEL EXISTS, and the
             # order is the enforcement rather than a convention. See

@@ -254,6 +254,89 @@ def test_the_refusal_reads_the_matched_word_and_nothing_else():
 
 
 # ---------------------------------------------------------------------------
+# 1b. The after-quota leaves the generated text out (lane build31b, 2026-11-29:
+#     review31's F3)
+# ---------------------------------------------------------------------------
+#
+# review31 (``Q6.quota-after``): ``measure`` searched the WHOLE after-tree, so a
+# generated draft saying "...reached your limit..." came back as
+# ``matched: "a limit-reached phrase"`` with ``numbers`` taken from the draft's
+# own words, though no counter was drawn. The census cell is to record what
+# the first fire showed about quota, and "nothing claims a limit that was not
+# read". The reading after the wait now skips the generated segments -- the
+# new ones, counted as a multiset, exactly what the receipt returns as text.
+# Constructed trees, no page: the case is the draft, not LinkedIn.
+
+HEADING = "Synthetic guide heading"
+COUNTER = "3 of 5 credits remaining"
+DRAFT_SAYING_A_LIMIT = "Synthetic draft: you have reached your limit of what one summary can hold."
+DRAFT_WITH_NUMBERS = ("Synthetic draft: I cut usage costs by 30 percent, led 12 engineers, "
+                      "and 4 of 6 credits went to the team.")
+
+
+def _overlay(*texts: str) -> dict[str, Any]:
+    return {"t": "body", "a": [], "c": [{"t": "main", "a": [], "c": [
+        {"t": "p", "a": [], "c": [{"x": text}]} for text in texts]}]}
+
+
+def _measured_after(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    first = change.quota_in_tree(before, searched_in=change.SEARCHED_IN_FIRST_READING)
+    return change.measure(before, {"tree": after, "stable": True, "waited_ms": 5}, quota_before=first)
+
+
+def test_a_draft_saying_a_limit_was_reached_never_reads_as_a_limit_state():
+    block = _measured_after(_overlay(HEADING), _overlay(HEADING, DRAFT_SAYING_A_LIMIT))
+
+    assert block["generated"] is True and DRAFT_SAYING_A_LIMIT in block["text"], \
+        "the draft itself is still returned: only the quota reading leaves it out"
+    after = block["quota"]["after"]
+    assert after["matched"] == change.MATCHED_NOTHING, after
+    assert after["numbers"] == []
+    assert change.quota_refusal(after) is None
+
+
+def test_numbers_inside_a_draft_never_read_as_quota_figures():
+    block = _measured_after(_overlay(HEADING), _overlay(HEADING, DRAFT_WITH_NUMBERS))
+
+    after = block["quota"]["after"]
+    assert after["matched"] == change.MATCHED_NOTHING and after["numbers"] == [], after
+
+
+def test_the_after_reading_says_the_generated_text_was_left_out():
+    block = _measured_after(_overlay(HEADING), _overlay(HEADING, DRAFT_WITH_NUMBERS))
+
+    assert block["quota"]["after"]["searched_in"] == change.SEARCHED_IN_AFTER
+    assert "generated text left out" in change.SEARCHED_IN_AFTER
+    assert set(block["quota"]["after"]) == QUOTA_KEYS
+
+
+def test_a_counter_drawn_before_the_generation_is_still_read_after_it():
+    """THE OTHER HALF: leaving the draft out is not reading nothing. A counter
+    the overlay drew before the generation, still drawn after it, is read."""
+    block = _measured_after(_overlay(HEADING, COUNTER),
+                            _overlay(HEADING, COUNTER, "Synthetic generated line one."))
+
+    after = block["quota"]["after"]
+    assert after["matched"] == change.MATCHED_USAGE_WORD and after["numbers"] == [3, 5], after
+
+
+def test_a_limit_drawn_before_the_generation_is_still_read_after_it():
+    shown = "You have reached your monthly limit"
+    block = _measured_after(_overlay(HEADING, shown), _overlay(HEADING, shown, DRAFT_WITH_NUMBERS))
+
+    assert block["quota"]["after"]["matched"] == change.MATCHED_LIMIT_STATE
+    assert block["quota"]["after"]["numbers"] == []
+
+
+def test_a_draft_repeating_the_counter_is_left_out_and_the_counter_is_not():
+    """A multiset, as ``new_segments`` counts: a second copy of a segment the
+    page already drew is new, so it is the draft's, and the first is not."""
+    block = _measured_after(_overlay(HEADING, COUNTER), _overlay(HEADING, COUNTER, COUNTER))
+
+    assert block["quota"]["after"]["numbers"] == [3, 5]
+
+
+# ---------------------------------------------------------------------------
 # 2. The bounded wait, on a fake clock
 # ---------------------------------------------------------------------------
 

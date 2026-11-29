@@ -81,18 +81,24 @@ PLANT_JS = """(cfg) => {
 
 @pytest.fixture(autouse=True)
 def _isolated(monkeypatch):
-    """No GO, no flag and an empty ledger before and after every test."""
-    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG):
+    """No GO, no flag, no sitting and an empty ledger before and after every test."""
+    for name in (w.FEATURE_FLAG, w.GO_VARIABLE, writes.WRITES_FLAG, "LINKEDIN_AI_GENERATION_SITTING"):
         monkeypatch.delenv(name, raising=False)
     w.discard_ledger()
+    writes.discard_all()
     yield
     w.discard_ledger()
+    writes.discard_all()
+
+
+#: The sitting every GO here is issued for (lane build31b: the cap's session).
+SITTING = "s-test"
 
 
 def _on(monkeypatch, go: str) -> None:
     monkeypatch.setenv(writes.WRITES_FLAG, "1")
     monkeypatch.setenv(w.FEATURE_FLAG, "1")
-    monkeypatch.setenv(w.GO_VARIABLE, go)
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},{go}")
 
 
 # ---------------------------------------------------------------------------
@@ -250,7 +256,8 @@ def test_the_cap_is_two_fires_per_session(monkeypatch):
     assert w.gate_refusal("set_profile_enhancement_generated", "self")["error"] == "cap_spent"
 
 
-def test_a_ledger_line_keeps_a_digest_of_the_target_and_no_text():
+def test_a_ledger_line_keeps_a_digest_of_the_target_and_no_text(monkeypatch):
+    monkeypatch.setenv(w.GO_VARIABLE, f"sitting:{SITTING},cover_letter:{JOB}")
     line = w._reserve("cover_letter", JOB)
     assert set(line) == {"n", "feature", "target_sha256_16", "at", "loads", "outcome"}
     assert line["loads"] == 1 and line["target_sha256_16"] == w.target_digest(JOB)
@@ -426,7 +433,7 @@ def _grant(action: str, target: str, quota: Any = None) -> writes.WriteGrant:
     facts = {"quota": quota if quota is not None else change.quota_in_tree({"c": []})}
     return writes.WriteGrant(action=action, target=target, token="not-a-real-token",
                              minted_at=time.monotonic(), consumed=True, performed=True,
-                             observation=SimpleNamespace(facts=facts))
+                             observation=SimpleNamespace(facts=facts), sitting=SITTING)
 
 
 def _spec(action: str) -> Any:
@@ -708,3 +715,112 @@ def test_the_quota_wording_holds_in_every_receipt_field():
     keys = {node.value for node in ast.walk(_TREE) if isinstance(node, ast.Constant)
             and isinstance(node.value, str)}
     assert "limit_reached" not in keys and "indicator" not in keys
+
+
+# ---------------------------------------------------------------------------
+# 6. The preview's success path, for every action (lane build31b, 2026-11-29:
+#    review31's B1)
+# ---------------------------------------------------------------------------
+#
+# B1, VERIFIED by review31: ``preview_block`` still read ``_LEDGER``, which
+# 6952066a deleted, so EVERY generation preview raised NameError -- after its
+# one load and after ``mint``, a grant left in memory whose token never
+# reached the caller. CI stayed green because no test rendered a generation
+# preview's success path. These do, end to end through ``writes.preview``:
+# the real ``observe`` reading a tracked capture through the read door, the
+# real ``mint``, the real ``_render``. And the work is ordered so a failure
+# costs nothing: the generation block's page-independent half is resolved
+# BEFORE the load, and the whole block before ``mint``.
+
+
+class _ReadNavigator:
+    """The preview's ONE load, served from a tracked capture: it records the
+    address, puts the capture on the page, and lands where it was sent."""
+
+    def __init__(self, markup: str) -> None:
+        self.markup, self.calls = markup, []
+
+    async def goto(self, page: Any, url: str, **kwargs: Any) -> str:
+        self.calls.append(url)
+        await page.set_content(self.markup, wait_until="domcontentloaded")
+        return url
+
+
+PREVIEW_CASES = [(action, w.SELF_TARGET if action in w.PROFILE_ACTIONS else JOB)
+                 for action in sorted(w.ACTIONS)]
+
+
+def _capture(action: str) -> str:
+    return PROFILE.read_text(encoding="utf-8") if action in w.PROFILE_ACTIONS else POSTING_WITH_URN
+
+
+async def _preview(browser: Any, action: str, target: str) -> tuple[dict[str, Any], _ReadNavigator]:
+    context, page = await _page(browser, "<html><body></body></html>")
+    navigator = _ReadNavigator(_capture(action))
+    try:
+        block = await writes.preview(writes.spec_for_action(action), target=target,
+                                     navigator=navigator, page=page)
+    finally:
+        await context.close()
+    return block, navigator
+
+
+@IN_MODULE_LOOP
+@pytest.mark.parametrize("action, target", PREVIEW_CASES)
+async def test_the_preview_renders_its_confirm_block_for_every_action(_browser, monkeypatch, action, target):
+    """THE SUCCESS PATH B1 broke: one load, one grant, its token handed back,
+    and the generation's own block, the cap counted for this sitting."""
+    _on(monkeypatch, f"{w.ACTION_FEATURES[action]}:{target}")
+    block, navigator = await _preview(_browser, action, target)
+
+    assert len(navigator.calls) == 1, "a preview makes exactly one load"
+    token = block.get("to_confirm")
+    assert token, block.get("error") or sorted(block)
+    assert list(writes._GRANTS) == [token], "exactly one grant, and it is the one handed back"
+    generation = block["generation"]
+    assert generation["feature"] == w.ACTION_FEATURES[action]
+    assert generation["cap"] == {"per_feature": w.CAP_PER_FEATURE, "per_sitting": w.CAP_PER_SESSION,
+                                 "sitting": SITTING, "fired_in_this_sitting": 0}
+    assert generation["what_the_page_showed"], "the reading's counts reach the block he reads"
+
+
+@IN_MODULE_LOOP
+async def test_the_preview_counts_the_places_this_sitting_has_spent(_browser, monkeypatch):
+    _on(monkeypatch, f"match_details:{JOB},cover_letter:{JOB}")
+    w._reserve("match_details", JOB)
+    block, _navigator = await _preview(_browser, "set_cover_letter_generated", JOB)
+
+    assert block["generation"]["cap"]["fired_in_this_sitting"] == 1
+
+
+async def test_a_preview_whose_generation_block_cannot_resolve_loads_nothing(monkeypatch):
+    """ORDERED SO A FAILURE COSTS NO LOAD: what the block needs that no page
+    holds is resolved before the preview's one load."""
+    action = "set_cover_letter_generated"
+    _on(monkeypatch, f"cover_letter:{JOB}")
+
+    def _cannot(_action: str) -> Any:
+        raise RuntimeError("planted: the block cannot be resolved")
+
+    monkeypatch.setattr(w, "preview_preflight", _cannot)
+    navigator = _ReadNavigator(POSTING_WITH_URN)
+    with pytest.raises(RuntimeError):
+        await writes.preview(writes.spec_for_action(action), target=JOB, navigator=navigator, page=object())
+    assert navigator.calls == [] and not writes._GRANTS
+
+
+@IN_MODULE_LOOP
+async def test_a_preview_whose_generation_block_fails_after_the_load_mints_nothing(_browser, monkeypatch):
+    """AND NO GRANT BEFORE THE BLOCK IS BUILT: the page's counts can only come
+    after the load, so the load is spent -- but no grant is left behind with
+    a token nobody was handed."""
+    action = "set_cover_letter_generated"
+    _on(monkeypatch, f"cover_letter:{JOB}")
+
+    def _fails(*_args: Any, **_kwargs: Any) -> Any:
+        raise RuntimeError("planted: the block failed after the load")
+
+    monkeypatch.setattr(w, "preview_block", _fails)
+    with pytest.raises(RuntimeError):
+        await _preview(_browser, action, JOB)
+    assert not writes._GRANTS, "a grant was minted before its block could be built"
