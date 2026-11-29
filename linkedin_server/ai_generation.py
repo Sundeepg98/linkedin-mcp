@@ -63,6 +63,7 @@ refusal names the argument and a closed reason, never the value.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 from urllib.parse import urlencode
 
@@ -108,6 +109,41 @@ def _refusal(argument: str, refused: str, why: str) -> dict[str, Any]:
     return {"built": False, "argument": argument, "refused": refused, "why": why}
 
 
+#: THE ONE PLACE THE TARGET GOES (lane build31, 2026-11-29): a write spec's
+#: ``url_template`` is formatted with ``{target}``, and the posting's urn is
+#: the LAST key, so the target -- a run of ASCII digits, which percent-encoding
+#: leaves as they are -- is appended after the encoded prefix. The composer
+#: below fills this same template, so the address the write door rebuilds and
+#: the address this module composes are one string.
+TARGET_FIELD = "{target}"
+
+
+def posting_generation_template(feature: str) -> str:
+    """The guide-overlay address of one posting feature with ``{target}`` where
+    the job id goes. Raises ``KeyError`` for a feature off the closed table."""
+    spec = POSTING_FEATURES[feature]
+    query = urlencode([
+        ("interop", GUIDE_INTEROP),
+        ("query", spec["query"]),
+        ("intent", GUIDE_INTENT),
+        ("originalIntent", GUIDE_INTENT),
+        (POSTING_KEY, POSTING_URN_PREFIX),
+    ])
+    return f"{GUIDE_OVERLAY_URL}?{query}{TARGET_FIELD}"
+
+
+def posting_generation_pattern(feature: str) -> "re.Pattern[str]":
+    """The one shape a posting feature's address may take: the five keys in
+    order, LinkedIn's own words for this feature, and a job id of 1 to 20
+    ASCII digits as the last value. Anchored at both ends."""
+    prefix = posting_generation_template(feature)[: -len(TARGET_FIELD)]
+    return re.compile("^" + re.escape(prefix) + r"[0-9]{1,%d}$" % _JOB_ID_MAX)
+
+
+#: His enhance overlay's one shape: the /in/me/ form, nothing after it.
+ENHANCE_OVERLAY_PATTERN = re.compile("^" + re.escape(ENHANCE_OVERLAY_URL) + "$")
+
+
 def compose_posting_generation(feature: Any, *, job_id: Any) -> dict[str, Any]:
     """The guide-overlay address for one feature on one posting, or a refusal.
 
@@ -130,15 +166,8 @@ def compose_posting_generation(feature: Any, *, job_id: Any) -> dict[str, Any]:
         return _refusal("job_id", "job_id_not_digits",
                         "a job id is a run of ASCII digits, as the posting's own address writes it")
     spec = POSTING_FEATURES[feature]
-    query = urlencode([
-        ("interop", GUIDE_INTEROP),
-        ("query", spec["query"]),
-        ("intent", GUIDE_INTENT),
-        ("originalIntent", GUIDE_INTENT),
-        (POSTING_KEY, POSTING_URN_PREFIX + text),
-    ])
-    return {"built": True, "url": f"{GUIDE_OVERLAY_URL}?{query}", "feature": feature,
-            "rows": spec["rows"]}
+    return {"built": True, "url": posting_generation_template(feature).format(target=text),
+            "feature": feature, "rows": spec["rows"]}
 
 
 def compose_profile_enhance() -> dict[str, Any]:

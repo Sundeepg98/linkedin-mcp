@@ -2316,7 +2316,100 @@ async def recent_searches_to_the_press(page: Any) -> Any:
     return await search_typeahead.disclose_recent_searches(at, search_typeahead.PAGE_URL)
 
 
+# ---------------------------------------------------------------------------
+# ai_generation_write: the AI generations' posting reading (lane build31)
+# ---------------------------------------------------------------------------
+
+#: The job id the posting reading is handed: the harness's own synthetic
+#: digits, built at runtime (a long digit run written out is the shape the
+#: identity sweep refuses).
+_GENERATION_JOB_ID = "4" + "0" * 4 + "12345"
+
+
+def _guide_anchor_hrefs() -> list[str]:
+    """The three guide-overlay anchors' own addresses on the tracked posting,
+    in document order, with the posting's urn PLANTED BACK for the drive's
+    job id: the capture redacts it (``URN-REMOVED``), the raw capture carries
+    ``urn:li:fsd_jobPosting:`` and ten digits by shape."""
+    import html as html_module
+    from urllib.parse import quote
+
+    from linkedin_server import ai_generation
+
+    text = _drawn("job_detail_hydrated.html", "preload/guideOverlay", "query=Show+match+details")
+    urn = quote(ai_generation.POSTING_URN_PREFIX + _GENERATION_JOB_ID, safe="")
+    hrefs = re.findall(r'<a\b[^>]*\bhref="([^"]*/preload/guideOverlay/[^"]*)"', text)
+    return [html_module.unescape(href).replace(ai_generation.POSTING_KEY + "=URN-REMOVED",
+                                               ai_generation.POSTING_KEY + "=" + urn)
+            for href in hrefs]
+
+
+class _TheGuideAnchor(_Over):
+    def __init__(self, wrapped: Any, href: str) -> None:
+        super().__init__(wrapped)
+        self._href = href
+
+    async def get_attribute(self, name: str, **kwargs: Any) -> Any:
+        answer = await self._wrapped.get_attribute(name, **kwargs)  # the read, counted
+        return self._href if name == "href" else answer
+
+
+class _TheGuideAnchors(_Over):
+    def __init__(self, wrapped: Any, hrefs: list[str]) -> None:
+        super().__init__(wrapped)
+        self._hrefs = hrefs
+
+    async def count(self) -> int:
+        await self._wrapped.count()  # the read, counted
+        return len(self._hrefs)
+
+    def nth(self, index: int) -> Any:
+        return _TheGuideAnchor(self._wrapped.nth(index), self._hrefs[index])
+
+
+class _TheGuidePosting(_Over):
+    def __init__(self, wrapped: Any, hrefs: list[str]) -> None:
+        super().__init__(wrapped)
+        self._hrefs = hrefs
+
+    def locator(self, selector: Any, *args: Any, **kwargs: Any) -> Any:
+        from linkedin_server import ai_generation_write
+
+        located = self._wrapped.locator(selector, *args, **kwargs)  # the read, counted
+        if selector == ai_generation_write.GUIDE_ANCHORS_SELECTOR:
+            return _TheGuideAnchors(located, self._hrefs)
+        return located
+
+
+async def posting_control_reading_as_shipped(page: Any) -> Any:
+    """``ai_generation_write.posting_control_reading`` as ``writes.observe``
+    calls it, on the posting ``tests/fixtures/job_detail_hydrated.html``
+    captures (lane build31, 2026-11-29, R2).
+
+    THE FIXTURE: three anchors on ``/preload/guideOverlay/``, each carrying one
+    feature's own label as its ``query`` -- 'Show match details' first; the
+    posting urn planted back as :func:`_guide_anchor_hrefs` says.
+
+    THE DOUBLE answers the anchors' count and each anchor's address as that
+    capture draws them. Every other read is the planted page's own -- so the
+    section the matching anchor sits in reads as THE PLANT, which the reader
+    matches for the quota words and must not carry out. Its success path
+    returns counts and closed words, so the drive is clean only if no plant
+    leaves.
+    """
+    from linkedin_server import ai_generation_write
+
+    return await ai_generation_write.posting_control_reading(
+        _TheGuidePosting(page, _guide_anchor_hrefs()),
+        feature="match_details", job_id=_GENERATION_JOB_ID,
+    )
+
+
 DRIVES: dict[str, Callable[..., Any]] = {
+    # 2026-11-29 (lane build31, R2): the AI generations' posting reading,
+    # counts and closed words only, the plant fed to the quota words. (Its
+    # profile twin needs no drive: its signature alone drives it clean.)
+    "ai_generation_write:posting_control_reading": posting_control_reading_as_shipped,
     "dom:read_company_home": read_company_home_as_shipped,
     "dom:read_any_save_control_label": read_any_save_control_label_as_shipped,
     "named_profile:composer_holds": named_profile_composer_holds_as_shipped,

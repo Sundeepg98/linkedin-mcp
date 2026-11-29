@@ -1,7 +1,6 @@
 {
   "_comment": "Verdict per message site that interpolates an address, from scripts/_census_message_interpolations.py. Regenerate with: python -m tests.test_no_message_publishes_a_landing --write-baseline. WITHHELD and SERVER_CONSTRUCTED are MEASURED from the code; ASKED_FOR, PUBLISHED_BY_CONTRACT and NAMES_NO_ADDRESS are RULED, per function, with reasons in that file. There is no verdict meaning 'this publishes a landing' -- a baseline that could record one would become a list of permitted leaks.",
   "sites": {
-    "ai_generation.py:compose_posting_generation:GUIDE_OVERLAY_URL": "SERVER_CONSTRUCTED",
     "auth.py:_maybe_corroborate:landing.withheld(final_url)": "WITHHELD",
     "auth.py:login_via_browser:LOGIN_URL": "SERVER_CONSTRUCTED",
     "dom.py:_closed_facts:fact.get(\"href\")": "NAMES_NO_ADDRESS",

@@ -60,6 +60,7 @@ from __future__ import annotations
 import asyncio
 import re
 import time
+from html.parser import HTMLParser
 from typing import Any, Awaitable, Callable, Optional
 
 #: The page-side reading, run by the caller with ``{"selector", "nodes",
@@ -96,6 +97,99 @@ OVERLAY_TREE_JS = """(cfg) => {
 OVERLAY_ROOT_SELECTOR = "body"
 TREE_NODE_BUDGET = 20000
 TREE_DEPTH_BUDGET = 64
+
+#: Elements whose subtree neither reading walks, and the void elements an
+#: HTML serialisation writes without an end tag.
+_SKIPPED = frozenset({"script", "style", "template", "noscript"})
+_VOID = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "keygen",
+                   "link", "meta", "param", "source", "track", "wbr"})
+
+
+class _Markup(HTMLParser):
+    """A serialised document as nested ``[tag, attributes, children]`` lists."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.root: list[Any] = ["#document", [], []]
+        self._open: list[list[Any]] = [self.root]
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        node = [tag, [[name, "" if value is None else value] for name, value in attrs], []]
+        self._open[-1][2].append(node)
+        if tag not in _VOID:
+            self._open.append(node)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, Optional[str]]]) -> None:
+        self._open[-1][2].append([tag, [[name, "" if value is None else value] for name, value in attrs], []])
+
+    def handle_endtag(self, tag: str) -> None:
+        for depth in range(len(self._open) - 1, 0, -1):
+            if self._open[depth][0] == tag:
+                del self._open[depth:]
+                return
+
+    def handle_data(self, data: str) -> None:
+        self._open[-1][2].append(data)
+
+
+def _first(node: list[Any], tag: str) -> Optional[list[Any]]:
+    for child in node[2]:
+        if isinstance(child, list):
+            if child[0] == tag:
+                return child
+            found = _first(child, tag)
+            if found is not None:
+                return found
+    return None
+
+
+def tree_from_html(markup: Any, *, nodes: int = TREE_NODE_BUDGET,
+                   depth: int = TREE_DEPTH_BUDGET) -> Optional[dict[str, Any]]:
+    """THE OVERLAY'S READING FROM ITS SERIALISED DOCUMENT -- the same closed tree
+    :data:`OVERLAY_TREE_JS` returns, built in Python from ``page.content()``:
+    the body and its subtree as ``{"t", "a", "c"}``, a text child as ``{"x"}``
+    (whitespace folded, empty segments dropped), script, style, template and
+    noscript not walked, the same node and depth budgets. ``None`` without a
+    body.
+
+    WHY THIS AND NOT THE SCRIPT (lane build31, 2026-11-29). Running a script
+    in the page needs an ``evaluate`` waiver, and the package admits those in
+    ``dom.py`` alone, capped at 25 by ruling DOM-WAIVER-25-J110 ("a 26th needs
+    its own"); ``page.content()`` is Playwright's own read and needs none.
+    ``tests/test_ai_generation_write.py`` holds the two readings equal on the
+    tracked captures. ONE NAMED DIFFERENCE: the parser lowercases every
+    attribute name, so an SVG attribute such as ``viewBox`` reads
+    ``viewbox`` here; the skeleton keeps names, and a lowercased name is the
+    same shape.
+    """
+    parser = _Markup()
+    try:
+        parser.feed("" if markup is None else str(markup))
+        parser.close()
+    except Exception:  # noqa: BLE001 - a document that will not parse reads as no body
+        return None
+    body = _first(parser.root, OVERLAY_ROOT_SELECTOR)
+    if body is None:
+        return None
+    budget = [nodes]
+
+    def walk(node: list[Any], level: int) -> dict[str, Any]:
+        budget[0] -= 1
+        out: dict[str, Any] = {"t": node[0], "a": [list(pair) for pair in node[1]], "c": []}
+        if level >= depth:
+            return out
+        for child in node[2]:
+            if budget[0] <= 0:
+                break
+            if isinstance(child, str):
+                folded = re.sub(r"\s+", " ", child).strip()
+                if folded:
+                    out["c"].append({"x": folded})
+            elif child[0] not in _SKIPPED:
+                out["c"].append(walk(child, level + 1))
+        return out
+
+    return walk(body, 0)
 
 #: The bound on the wait, the stability window, and the poll. The bound is
 #: the package's choice, not a measurement: the first fire's ``waited_ms`` is.

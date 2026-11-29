@@ -1029,6 +1029,13 @@ _RECORD_PATH = {
         "_read_group_card", "_read_event_card", "_nested_text",
         "read_company_results", "_read_company_card",
     },
+    # 2026-11-29 (lane build31, R2): an AI generation's text, from the
+    # measurement that builds its GeneratedText record to the receipt that
+    # carries it. The ledger is a module-level list, written by ``_reserve``
+    # -- OFF this path -- with a line that holds no text.
+    "linkedin_server/ai_generation_write.py": {
+        "_measure_after_the_load", "_receipt",
+    },
 }
 
 

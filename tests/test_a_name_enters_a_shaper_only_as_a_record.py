@@ -131,4 +131,7 @@ def test_the_record_types_are_the_people_data_ones():
         # people_data.OrganisationResult joined 2026-11-29 (lane build30, N 104):
         # a companies-search result, its name and the Page link it drew.
         people_data.OrganisationResult,
+        # people_data.GeneratedText joined 2026-11-29 (lane build31, R2): what
+        # one AI generation drew, its one declared text field, runtime only.
+        people_data.GeneratedText,
     }

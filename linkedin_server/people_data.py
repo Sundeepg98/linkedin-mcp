@@ -737,6 +737,78 @@ class Category:
         return {"label": self.label, UNTRUSTED_KEY: UNTRUSTED_NOTE}
 
 
+#: What an AI generation's text was generated FOR, as a closed vocabulary:
+#: the four features ``ai_generation_write`` fires (lane build31, census rows
+#: ``J 116`` to ``J 120``, ``J 78``, ``J 126`` and ``P S2``).
+GENERATED_FOR = ("match_details", "cover_letter", "stand_out", "enhance_profile")
+
+#: The cap on a generation's text, in characters after normalisation: the
+#: 4000 the first fire's measurement bounds it to
+#: (``ai_generation_change.TEXT_LIMIT``, pinned equal by a test).
+GENERATED_CAP = 4000
+
+
+@dataclass(frozen=True, slots=True)
+class GeneratedText:
+    """What one of LinkedIn's AI generations drew, as the first fire measured
+    it: the new text, whether it was cut, and which feature it was for.
+
+    DECLARED 2026-11-29 (lane build31) under AI-GENERATION-BUILT-AS-A-WRITE
+    (R2): "Generated text returns at runtime only, as untrusted text, and is
+    never saved or published without a further, separately gated act." It is
+    LinkedIn's words about his own posting or profile, and a person's name can
+    sit inside them -- the posting's poster, his own -- so it leaves under
+    the same mitigations as an organisation's prose: sanitised, bounded,
+    marked, never stored. A record of its own rather than an
+    :class:`OrganisationProse` because its bound is the measurement's 4000,
+    not a Page description's 2000, and because what it is FOR is a feature,
+    not a place on a Page.
+
+    The sanitiser folds whitespace, so the line breaks between the segments
+    the overlay drew become single spaces: the text is inert in form, as every
+    record's is. ``truncated`` is ``True`` when more was drawn than survived
+    the cap.
+    """
+
+    text: str
+    truncated: bool = False
+    generated_for: str = "match_details"
+
+    def __post_init__(self) -> None:
+        _require(isinstance(self.text, str) and self.text != "", "a generation has words")
+        _require(self.text == sanitise(self.text, cap=GENERATED_CAP), "text is not sanitised")
+        _require(type(self.truncated) is bool, "truncated is a boolean")
+        _require(self.generated_for in GENERATED_FOR, "generated_for is not a known feature")
+
+    @classmethod
+    def from_page(
+        cls, *, text: Any, generated_for: Any, cut_before: bool = False
+    ) -> Optional["GeneratedText"]:
+        """A record from what the measurement read, or ``None`` if no words
+        survive. ``cut_before`` is the measurement's own knowledge that the
+        overlay drew more than it carried out."""
+        if generated_for not in GENERATED_FOR:
+            return None
+        whole = sanitise(text, cap=2 * GENERATED_CAP)
+        clean = sanitise(whole, cap=GENERATED_CAP)
+        if not clean:
+            return None
+        return cls(
+            text=clean,
+            truncated=bool(cut_before) or len(whole) > len(clean),
+            generated_for=generated_for,
+        )
+
+    def envelope(self) -> dict[str, Any]:
+        """The record as a tool returns it: the three fields and the marker."""
+        return {
+            "text": self.text,
+            "truncated": self.truncated,
+            "generated_for": self.generated_for,
+            UNTRUSTED_KEY: UNTRUSTED_NOTE,
+        }
+
+
 #: THE TOOLS THAT RETURN PEOPLE RECORDS, by name. Declared, and held equal to
 #: the tools whose code builds one by ``tests/test_a_people_reader_reads_one_page.py``,
 #: so a tool that starts returning records joins this set in the same change,
@@ -837,6 +909,7 @@ PEOPLE_TOOLS: frozenset[str] = frozenset(
 RECORD_TYPES = (
     Person, Group, Event, Post,
     Organisation, OrganisationProse, Category, OrganisationResult,
+    GeneratedText,
 )
 PERSON_SHAPE = frozenset({"name", "headline", "link", "degree", UNTRUSTED_KEY})
 TITLE_SHAPE = frozenset({"title", "link", UNTRUSTED_KEY})
@@ -852,6 +925,10 @@ POST_SHAPE = frozenset({"author", "link", "text", UNTRUSTED_KEY})
 PROSE_SHAPE = frozenset({"text", "truncated", "read_from", UNTRUSTED_KEY})
 #: A category's envelope: its label and the marker, nothing else.
 CATEGORY_SHAPE = frozenset({"label", UNTRUSTED_KEY})
+#: A generation's envelope (lane build31): its words, the cut flag, the closed
+#: feature it was for, and the marker -- ``generated_for`` is a key no other
+#: record carries, so it is never read as an organisation's prose.
+GENERATED_SHAPE = frozenset({"text", "truncated", "generated_for", UNTRUSTED_KEY})
 #: The fields that carry a third party's words, by shape; the rest are a
 #: canonical link, a closed degree vocabulary, a nested record, a boolean, a
 #: closed source vocabulary, or the marker.
@@ -865,6 +942,7 @@ TEXT_FIELDS: dict[frozenset[str], frozenset[str]] = {
     SEARCH_ORGANISATION_SHAPE: frozenset({"organisation", "drawn_link"}),
     PROSE_SHAPE: frozenset({"text"}),
     CATEGORY_SHAPE: frozenset({"label"}),
+    GENERATED_SHAPE: frozenset({"text"}),
 }
 
 
@@ -914,6 +992,11 @@ def as_record(value: Any) -> Optional[Any]:
             )
         if keys == CATEGORY_SHAPE:
             return Category(label=value["label"])
+        if keys == GENERATED_SHAPE:
+            return GeneratedText(
+                text=value["text"], truncated=value["truncated"],
+                generated_for=value["generated_for"],
+            )
     except (ValueError, TypeError):
         return None
     return None
@@ -936,4 +1019,6 @@ def text_fields(value: Any) -> frozenset[str]:
         return TEXT_FIELDS[PROSE_SHAPE]
     if isinstance(record, Category):
         return TEXT_FIELDS[CATEGORY_SHAPE]
+    if isinstance(record, GeneratedText):
+        return TEXT_FIELDS[GENERATED_SHAPE]
     return TEXT_FIELDS[TITLE_SHAPE]

@@ -2234,6 +2234,11 @@ def test_a_reader_joins_the_text_inventory_only_by_the_ruling(key: str) -> None:
 #: i.e. inside the counter reader's own ``except Exception``, which swallowed
 #: the check, and the drive went on to its click on the broken fixture.
 FIXTURE_BREAKS: dict[str, dict[str, str]] = {
+    # 2026-11-29 (lane build31, R2): the AI generations' posting reading.
+    "ai_generation_write:posting_control_reading": {
+        "fixture": "job_detail_hydrated.html",
+        "needle": "query=Show+match+details", "into": "query=Show+the+details",
+    },
     "dom:read_company_home": {
         "fixture": "live1/company_root_home_view.html",
         "needle": "<h2>Overview</h2>", "into": "<h2>Xxxxxxxx</h2>",

@@ -194,11 +194,26 @@ def test_the_module_imports_no_browser_and_takes_no_page():
             assert not isinstance(node, ast.AsyncFunctionDef), node.name
 
 
-def test_nothing_in_the_package_imports_the_address_half_yet():
-    """THE WRITE HALF LANDS WITH ITS OWN TESTS: until then no module imports
-    this one, and the orphan guard records why."""
-    package = REPO / "linkedin_server"
-    for path in sorted(package.glob("*.py")):
-        if path.name == "ai_generation.py":
-            continue
-        assert "ai_generation" not in path.read_text(encoding="utf-8"), path.name
+def _importers_of(module: str) -> set[str]:
+    """The package modules whose code imports ``linkedin_server.<module>``, by AST."""
+    found = set()
+    for path in sorted((REPO / "linkedin_server").glob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.module == "linkedin_server":
+                if any(alias.name == module for alias in node.names):
+                    found.add(path.stem)
+            elif isinstance(node, ast.ImportFrom) and node.module == f"linkedin_server.{module}":
+                found.add(path.stem)
+            elif isinstance(node, ast.Import) and any(a.name == f"linkedin_server.{module}" for a in node.names):
+                found.add(path.stem)
+    return found
+
+
+def test_only_the_write_half_imports_the_address_half():
+    """THE WRITE HALF LANDED (lane build31, 2026-11-29): the one module that
+    imports the composer is ``ai_generation_write``, whose gates stand between
+    a composed address and the write door. Until 2026-11-29 nothing imported
+    it, and this test said so."""
+    assert _importers_of("ai_generation") == {"ai_generation_write"}
+    assert _importers_of("ai_generation_change") == {"ai_generation_write"}

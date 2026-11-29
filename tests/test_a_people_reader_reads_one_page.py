@@ -176,9 +176,13 @@ PACKAGE = ROOT / "linkedin_server"
 #: ``OrganisationResult`` joined 2026-11-29 (lane build30, census row N 104):
 #: one organisation a companies search drew, its name and the Page link it
 #: drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK). Held to every rule here.
+#: ``GeneratedText`` joined 2026-11-29 (lane build31, R2): what one AI
+#: generation drew, runtime only. Its one builder is the generation's
+#: measurement, a WRITE's receipt, which no tool reaches until the boundary
+#: change wires it behind the write door.
 RECORD_CLASSES = frozenset(
     {"Person", "Group", "Event", "Post", "Organisation", "OrganisationProse", "Category",
-     "OrganisationResult"}
+     "OrganisationResult", "GeneratedText"}
 )
 
 
