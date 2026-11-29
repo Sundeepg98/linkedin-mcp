@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       241
+    rulings registered       243
     documents scanned        337
-    RULED: declarations      226 claimed, 7 triaged, 0 unclaimed
+    RULED: declarations      228 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -24,11 +24,18 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 |---|---|---|---|---|
 | `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE` | For M C17 only, one test post with item 2's default text may be scheduled 30 or more days out before its delete is built; the tool, or he as the backstop, deletes it at least 7 days before its date, and the record carries that deadline as a dated line. | the one scheduled test post | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
+### M C17
+
+| id | what was ruled | binds | when | where (document / section) |
+|---|---|---|---|---|
+| `DEADLINE-CHECK-RUNS-DAILY` | The C17 deadline check runs daily on the free runner, on master, with its alarm on, failing loudly on any overdue or near-miss line, and is shown red on a seeded overdue line before S-1 schedules a post. | the one scheduled test post's deadline | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+
 ### M C19 and M C31
 
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
 | `DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM` | For M C19 and M C31 only, the delete may answer exactly one confirmation, and only a dialog classified as its confirm: opened by the press, the only dialog, one destructive button from a closed vocabulary, naming no other item. Anything else refuses before any press, keeping a narrow record. | the post's and the comment's delete (a narrow exception to J-163-RECEIPT-ONLY-WRITE) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+| `DIALOG-COUNTS-WHEN-DRAWN` | Under DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM a dialog counts only when drawn: a <dialog open>, or a visible role=dialog or role=alertdialog element (not hidden, not aria-hidden, not under display:none or visibility:hidden as the markup states). A closed <dialog> does not count; a second open or visible dialog refuses. | which dialogs the classifier counts | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### address family
 
@@ -795,6 +802,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | request C | `CONVERSATION-OVERFLOW-BOTH-WAVES-RIGHT` |
 | request D | `PUBLISHED-SPLIT-REPORT-NOW-GATE-LATER` |
 | request E | `CREATOR-HUB-AND-POST-COMMENT-LEDGER-OVERCOUNTS` |
+| review33c F2 (b) | `DEADLINE-CHECK-RUNS-DAILY` |
+| review33c F9 | `DIALOG-COUNTS-WHEN-DRAWN` |
 | ruling (b) | `WRITE-CLASS-B` |
 | safety is a property of the code | `STANDING-SHAPE-OF-A-WRITE-RULING` |
 | SCROLL | `SCROLL-NOT-SANCTIONED` |
@@ -940,9 +949,13 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`D6-CAPABILITY-OVER-AFFORDANCE`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable. Question: _audit/2026-09-21-the-read-triage.md D6. Governs N 132 and J 107.
 
+**`DEADLINE-CHECK-RUNS-DAILY`** -- The team lead's ruling on the cold review's F2 (b), named by the lane. Held in code by the deadline-check workflow; its local controls are tests/test_the_deadline_check_runs_daily.py.
+
 **`DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM`** -- The operator's answer b to lane deletes33's Q1 (20:15), ruled by the team lead. Held in code by linkedin_server/delete_confirm.py; its first fire is item 4's sitting, after the cold review and a GO. Not extended to M C17, M C22, M M12 or the draft.
 
 **`DELETE-RECEIPTS-BY-DIFFERENTIAL`** -- The team lead's answer to lane deletes33's Q6. Held in code by linkedin_server/delete_receipts.py.
+
+**`DIALOG-COUNTS-WHEN-DRAWN`** -- The team lead's ruling on the cold review's F9, measured on his own post's new markup (two closed dialogs). Held in code by linkedin_server/delete_confirm.py.
 
 **`DOM-WAIVER-25-J110`** -- Orchestrator's call, answering integration 2's question about the budget move its J 110 fix made by commit (24 -> 25). Applies THIRD-PARTY-TEXT-AT-RUNTIME.
 
@@ -1276,7 +1289,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 168 | 355 |
+| a heading naming a ruling | 168 | 358 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 48 | 129 |

@@ -2906,7 +2906,8 @@ REGISTER: tuple = (
              "landed address.",
     ),
     # REGISTERED 2026-11-29 BY LANE DELETES33, on the team lead's rulings note
-    # on its READY-PLAN (Q2 to Q6, and Q1 on its second note; Q7 was an allocation).
+    # on its READY-PLAN (Q2 to Q6, and Q1 on its second note; Q7 was an allocation),
+    # and the two the lead ruled on the cold review's F9 and F2 (b) in a third note.
     Ruling(
         id="DRAFT-CAPTURE-RUNS-UNATTENDED",
         claim="Capture D-1, his post draft saved and deleted inside item 2's yes, "
@@ -3012,6 +3013,35 @@ REGISTER: tuple = (
              "team lead. Held in code by linkedin_server/delete_confirm.py; its "
              "first fire is item 4's sitting, after the cold review and a GO. Not "
              "extended to M C17, M C22, M M12 or the draft.",
+    ),
+    Ruling(
+        id="DIALOG-COUNTS-WHEN-DRAWN",
+        claim="Under DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM a dialog counts only "
+              "when drawn: a <dialog open>, or a visible role=dialog or "
+              "role=alertdialog element (not hidden, not aria-hidden, not under "
+              "display:none or visibility:hidden as the markup states). A closed "
+              "<dialog> does not count; a second open or visible dialog refuses.",
+        binds="M C19 and M C31 -- which dialogs the classifier counts",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) DIALOG-COUNTS-WHEN-DRAWN",
+        aliases=("review33c F9",),
+        note="The team lead's ruling on the cold review's F9, measured on his own "
+             "post's new markup (two closed dialogs). Held in code by "
+             "linkedin_server/delete_confirm.py.",
+    ),
+    Ruling(
+        id="DEADLINE-CHECK-RUNS-DAILY",
+        claim="The C17 deadline check runs daily on the free runner, on master, "
+              "with its alarm on, failing loudly on any overdue or near-miss "
+              "line, and is shown red on a seeded overdue line before S-1 "
+              "schedules a post.",
+        binds="M C17 -- the one scheduled test post's deadline",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-29) DEADLINE-CHECK-RUNS-DAILY",
+        aliases=("review33c F2 (b)",),
+        note="The team lead's ruling on the cold review's F2 (b), named by the "
+             "lane. Held in code by the deadline-check workflow; its local "
+             "controls are tests/test_the_deadline_check_runs_daily.py.",
     ),
 )
 

@@ -12,6 +12,13 @@ Q1 (what a delete does at a confirmation) went to the operator. At 20:15 he answ
 lead ruled the narrow exception it needs in a second note (`_TEAM_LEAD_Q1_RULED.md`, read and acked by
 deletion at 20:58). It is the eighth declaration below.
 
+The cold boundary review of the build (review33c) found F1 to F10. The team lead ruled two of them in
+a third note (`_TEAM_LEAD_F9_F2B.md`, written at 23:4x and read and acked by deletion on 2026-11-30
+at 00:12): F9, which dialogs the classifier counts, and F2 (b), a daily scheduled run of the
+deadline check. They are the ninth and tenth declarations below. The note named the first
+`DIALOG-COUNTS-WHEN-DRAWN`; it ruled the second "YES" without a name, and
+`DEADLINE-CHECK-RUNS-DAILY` is the lane's name for it.
+
 ## The declarations
 
 RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED -- capture D-1, the post draft saved and
@@ -59,6 +66,22 @@ first fire is item 4's sitting: publish, then the delete minutes apart, then the
 the sitting ends and he is told to delete the post on the website. It is NOT extended to M C17, M C22,
 M M12 or the draft.
 
+RULED: (orchestrator, 2026-11-29) DIALOG-COUNTS-WHEN-DRAWN -- on the cold boundary review's F9: under
+DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM a dialog counts only when it is DRAWN, that is a <dialog open>,
+or a role=dialog or role=alertdialog element that is visible -- not hidden, not aria-hidden="true",
+and not under display:none or visibility:hidden as the page's own markup states them. A CLOSED
+<dialog> is not drawn and does not count, and a second open or visible dialog still refuses. "The
+only dialog" means the only dialog SHOWN, so review33c's controls K23 (a closed dialog before the
+press) and K24 (a second dialog under display:none) answer under it. Red first: his own post's
+new-markup capture with its two closed dialogs must not refuse on them, nor must the 104 fixtures
+holding one; a second open or visible dialog must still refuse, and so must the review's 20
+must-refuse cases.
+
+RULED: (orchestrator, 2026-11-29) DEADLINE-CHECK-RUNS-DAILY -- on the cold boundary review's F2 (b): the
+C17 deadline check runs on a DAILY schedule on the free runner, without --no-overdue, failing loudly
+on any overdue or near-miss line. It must exist, and be shown red on a seeded overdue line, BEFORE
+S-1 ever schedules a post: a check that runs only on a push stays silent on a quiet day.
+
 ## Where each one binds in code
 
 - `ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE` and `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE`:
@@ -73,3 +96,7 @@ M M12 or the draft.
   `linkedin_server/outward_classes.py`.
 - `TEST-MESSAGE-ORDINAL-SUFFIX`: `outward_classes`'s `delete_sent_message` record, and
   `writes.set_message_deleted`'s wrong-state note.
+- `DIALOG-COUNTS-WHEN-DRAWN`: `linkedin_server/delete_confirm.py` (the reader's drawn rule), held by
+  `tests/test_delete_confirm.py`, section 7.
+- `DEADLINE-CHECK-RUNS-DAILY`: `.github/workflows/deadline-check.yml` (master only, daily, with a
+  seeded dispatch), held by `tests/test_the_deadline_check_runs_daily.py`.
