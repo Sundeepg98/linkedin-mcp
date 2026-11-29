@@ -474,6 +474,23 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
         "MAKE THIS ENTRY WRONG:** a profile row saying something in the lane's "
         "record does not hold while leaving the record unmarked."
     ),
+    # 2026-11-29, lane build31. TABLE-ROW PROXIMITY, read and not inferred:
+    # found by the lane's CI run 46232673325; every line citing the lane's
+    # record (its eight rows' notes, the INSTRUMENTS entry, and the record's
+    # own citations of other documents) was listed with the guard's own
+    # vocabulary and window, and the one match placed. `P S2`'s window and the
+    # record's own holds none.
+    ("jobs.md", "2026-11-29-build31.md"): (
+        "A ROW'S MOVE RECORDED, NOT A CORRECTION. Rows `78`, `116` to `120` "
+        "and `126` each gained one dated note citing lane build31's record -- "
+        "the row's move GAP -> COVERED-UNFIRED on its generation tool, built "
+        "and never fired -- and none says anything in that record does not "
+        "hold. The one matched word is older text in a neighbouring row: "
+        "`127`'s 'right about the instrument and wrong about the conclusion', "
+        "one line below `126`; the windows of the other six rows hold none. "
+        "**WHAT WOULD MAKE THIS ENTRY WRONG:** a jobs row saying something in "
+        "the lane's record does not hold while leaving the record unmarked."
+    ),
     ("profile.md", "2026-11-26-readers-jobs26.md"): (
         "A ROW'S MOVE OR NEXT STEP RECORDED, NOT A CORRECTION. Rows `M1` to "
         "`M8` and `M12` each gained one dated note citing lane readers-jobs26's "

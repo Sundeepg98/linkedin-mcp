@@ -58,6 +58,11 @@ EXPECTED_READS: set[tuple[str, str, str]] = {
     # Building the url to navigate to. All guarded with `or ""`.
     ("writes.py", "observe", "url_template"),
     ("writes.py", "perform", "url_template"),
+    # An AI generation's address, rebuilt from its grant for perform's
+    # generation path and handed straight to the write door
+    # (`assert_write_url`), which decides; a helper of its own so perform's one
+    # direct call of that door stays the press path's (lane build31).
+    ("writes.py", "_generation_address", "url_template"),
     ("writes.py", "_assert_landed_on_target", "url_template"),
     # The preview's `where.url`, and its UNMEASURED sentence when there is none.
     ("writes.py", "_render", "url_template"),
