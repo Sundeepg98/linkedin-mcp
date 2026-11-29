@@ -92,6 +92,19 @@ _LINE = re.compile(
 _NEAR_MISS_PREFIXES = ("scheduled-test-post", "scheduled test post")
 _MARKS = " \t-*>|`_"
 
+#: NEAR-MISSES BY CONTENT (the warm review's W2): the record line's words anywhere in a
+#: line, AND one of its keys holding a real date. A list of marks to strip is a deny-list,
+#: and it caught 8 of 8 old spellings and 0 of 10 new ones -- a numbered item, a + bullet,
+#: a leading no-break space, underscores, an HTML comment, strikethrough, mixed separators,
+#: Unicode hyphens, a mid-line prefix, a checkbox item. Priced on the tracked records at 0
+#: false positives: every mention of the words there is a format with placeholders.
+_DASH_CODES = (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212, 0xFE58, 0xFE63, 0xFF0D)
+_SPACE_CODES = (0x00A0, 0x2002, 0x2003, 0x2007, 0x2009, 0x200A, 0x202F)
+_FOLD = {**{code: "-" for code in _DASH_CODES}, **{code: " " for code in _SPACE_CODES}}
+_NEAR_WORDS = re.compile(r"scheduled[\W_]{0,3}test[\W_]{0,3}post", re.IGNORECASE)
+_NEAR_KEY = re.compile(r"(?<![A-Za-z_])(scheduled|fires|delete_by|deleted)\s*=\s*([0-9]{4}-[0-9]{2}-[0-9]{2})",
+                       re.IGNORECASE)
+
 
 def parse_slot(text: object) -> Optional[dt.datetime]:
     """The AWARE date-time ``text`` names, or ``None`` when it is not one strict
@@ -192,6 +205,15 @@ def _starts_like_a_line(line: str) -> bool:
     return line.lstrip(_MARKS).casefold().startswith(_NEAR_MISS_PREFIXES)
 
 
+def _carries_a_line(line: str) -> bool:
+    """The line holds the record line's words ANYWHERE, and one of its keys holds a
+    real date: it is a record line however it is dressed (W2)."""
+    folded = line.translate(_FOLD)
+    if not _NEAR_WORDS.search(folded):
+        return False
+    return any(_date(match.group(2)) is not None for match in _NEAR_KEY.finditer(folded))
+
+
 def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[str]]:
     """Every record line in ``text``, and every line that STARTS like one --
     with its markdown marks off, in any letter case -- and is not exactly one.
@@ -200,7 +222,7 @@ def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[st
     posts: list[ScheduledTestPost] = []
     malformed: list[str] = []
     for number, line in enumerate(text.splitlines(), start=1):
-        if not _starts_like_a_line(line):
+        if not (_starts_like_a_line(line) or _carries_a_line(line)):
             continue
         match = _LINE.match(line)
         dates = [_date(g) if g else None for g in match.groups()] if match else []
@@ -245,6 +267,13 @@ def post_problems(post: ScheduledTestPost) -> list[str]:
     if post.deleted is not None and post.deleted < post.scheduled:
         problems.append("%s: its deleted date is before it was scheduled" % post.where)
     return problems
+
+
+def deleted_ahead_of_time(post: ScheduledTestPost, today: dt.date) -> bool:
+    """Its deleted date is after ``today`` (UTC): written before the delete happened
+    (the warm review's W3). A deleted date is a record of a deletion, so one written
+    ahead of time would end the overdue alarm for good, deleted or not."""
+    return post.deleted is not None and post.deleted > today
 
 
 def overdue(post: ScheduledTestPost, today: dt.date) -> bool:

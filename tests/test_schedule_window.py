@@ -339,3 +339,69 @@ def test_the_tracked_records_hold_no_bad_line_and_no_overdue_post():
         capture_output=True, text=True, timeout=60,
     )
     assert run.returncode == 0, run.stdout + run.stderr
+
+
+
+# ---------------------------------------------------------------------------
+# W2 and W3, the warm re-read's two holes before S-1 (review33c's P5w)
+# ---------------------------------------------------------------------------
+
+#: review33c's TEN further spellings, each silent on the landed check (exit 0, "nothing is
+#: scheduled"). Built from ASCII escapes: a no-break space and a Unicode hyphen.
+NBSP, HYPHEN = chr(0x00A0), chr(0x2010)
+NEW_NEAR_MISSES = {
+    "numbered_list": "1. " + OVERDUE,
+    "plus_bullet": "+ " + OVERDUE,
+    "nbsp_led": NBSP + OVERDUE,
+    "underscores": OVERDUE.replace("SCHEDULED-TEST-POST", "SCHEDULED_TEST_POST", 1),
+    "html_comment": "<!-- " + OVERDUE + " -->",
+    "strikethrough": "~~" + OVERDUE + "~~",
+    "mixed_separators": OVERDUE.replace("SCHEDULED-TEST-POST", "SCHEDULED-TEST POST", 1),
+    "unicode_hyphens": OVERDUE.replace("-TEST-", HYPHEN + "TEST" + HYPHEN, 1),
+    "mid_line_prefix": "Deadline: " + OVERDUE,
+    "checkbox_item": "- [ ] " + OVERDUE,
+}
+
+
+@pytest.mark.parametrize("line", [pytest.param(v, id=k) for k, v in NEW_NEAR_MISSES.items()])
+def test_w2_each_further_near_miss_is_caught_by_its_content(line):
+    """The record line's words anywhere, and a key holding a real date: malformed."""
+    posts, malformed = sw.parse_lines("# a lane record\n\n" + line + "\n", "plant.md")
+    assert posts == [] and len(malformed) == 1, (posts, malformed)
+
+
+@pytest.mark.parametrize("name", sorted(NEW_NEAR_MISSES))
+def test_w2_the_script_refuses_each_further_near_miss(tmp_path, name):
+    (tmp_path / "2026-12-01-lane.md").write_text(
+        "# a lane record\n\n" + NEW_NEAR_MISSES[name] + "\n", encoding="utf-8")
+    run = _run(tmp_path, "2026-11-29")
+    assert run.returncode == 1, run.stdout + run.stderr
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "The record carries a SCHEDULED-TEST-POST line per post: scheduled=YYYY-MM-DD and so on.",
+        "Lines of the SCHEDULED-TEST-POST kind are read by the check.",
+        "A post scheduled=2026-12-01 is not a record line without the words.",
+    ],
+)
+def test_w2_a_mention_without_both_the_words_and_a_dated_key_is_not_read(line):
+    """The content rule needs BOTH: a format mention with placeholders, the words
+    without a dated key, and a dated key without the words are prose."""
+    assert sw.parse_lines(line + "\n", "plant.md") == ([], [])
+
+
+def test_w3_a_deleted_date_ahead_of_today_is_a_problem(tmp_path):
+    """review33c's case: deleted=2026-11-05 on a post whose delete-by is 2026-11-08,
+    read on 2026-11-01. The landed check passed it, and the alarm never rang."""
+    line = "SCHEDULED-TEST-POST scheduled=2026-10-01 fires=2026-11-15 delete_by=2026-11-08 deleted=2026-11-05"
+    (tmp_path / "2026-12-01-lane.md").write_text(line + "\n", encoding="utf-8")
+    early = _run(tmp_path, "2026-11-01")
+    assert early.returncode == 1, early.stdout + early.stderr
+    assert "after today" in early.stdout
+    on_the_day = _run(tmp_path, "2026-11-05")
+    assert on_the_day.returncode == 0, on_the_day.stdout + on_the_day.stderr
+    post = sw.parse_lines(line, "plant.md")[0][0]
+    assert sw.deleted_ahead_of_time(post, dt.date(2026, 11, 4)) is True
+    assert sw.deleted_ahead_of_time(post, dt.date(2026, 11, 5)) is False
