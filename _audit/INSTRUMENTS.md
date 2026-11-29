@@ -14266,3 +14266,61 @@ to mask what the page changes by itself (lesson 31).
   Chrome's start, a known busy moment. It is a meter with no verdict, so it is kept, not entered.
 - **The review's other instruments** stay in its folder (`_state/lane-scratch/review14cq/scratch/`), for
   the orchestrator to rule.
+
+## 132. A RETURN TO THE FIRST STATE IS JUDGED UNDER A MASK DRAWN FROM THE STOPS' OWN PAIRS; EVERY LOAD CARRIES ITS STATUS AND ITS HEALTH, AND A STOP INSIDE A TOOL STILL ENDS THE CALL (live-s13, 2026-11-29)
+
+The live lane built these for session 15's runner, r5 (the main checkout's gitignored
+`_state/live-runner/s14c/`). Each is named by its sha256 (short), so a changed copy shows. None of them loads
+LinkedIn: the gate's slices drive the runner's real code in a local headless Chromium, with every request
+aborted and every `linkedin.com` address fulfilled from a synthetic page or the kept 14c-quater pair. The
+record is `_audit/2026-11-27-live-session-14.md`, sections 18 and 19.
+
+    A RETURN TO A PAGE'S FIRST STATE IS JUDGED UNDER A MASK OF ATTRIBUTE
+    VALUES OF A CLOSED VOLATILE KIND, DRAWN FROM THE STOPS' OWN PAIRS, AND
+    SHOWN STILL CATCHING A REAL CHANGE. EVERY LOAD CARRIES ITS HTTP STATUS
+    AND A HEALTH READING ON ITS OWN LEDGER LINE, AND A STOP MET INSIDE A
+    TOOL THAT SWALLOWS EXCEPTIONS STILL ENDS THE CALL.
+
+### 132.1 THE ENTRIES
+
+| path, in `_state/live-runner/s14c/` | sha256 | what it measures | shown failing by |
+|---|---|---|---|
+| `gate_checks_s14c.py`, slice r5 (`S14B_GATE_SLICE=r5`): R5a to R5y and R5z1 to R5z6 | `1cadb1b10522f3c2` | the narrow mask on 14c-quater's real pair and on planted changes; rank 30's nested close; F3 to F6 and the NIT; the session folder; the error state; the nine new lines on stubbed tools that load through the runner's meters; tonight's addresses as read addresses; the friction instruments (six limit texts, a 429 and a 999, a challenge inside a tool, the tallies, both sub-caps) | on r4: 1 of 34, the control only (the record, 18.2) |
+| `closure_s14c_r5.py`, with `pins_s14c_r5.py` and `verify_pins_s14c_r5.py` | `58d54966e02b4064`, `1c1d47f35dab4705` and `564b9951179c45bc` | the live17 pins: the r5 kit (18 files) and the import closure with the three calls the live path makes, so F1's three run-time modules are pinned (121 modules) | on the final tree: one comment line appended to `tests/repo_paths.py` read `module changed: wt:tests/repo_paths.py`, ALL-MATCH False; restored, True (18.5) |
+
+- **The mask** covers only the values of `id`, `data-testid`, inline `style` and the id-reference attributes
+  the skeleton writer already shapes as ids. R5b shows a changed text node, an added element, a changed class
+  and a changed label still differ under it. R5b3 shows two separate loads of his root still differ (776
+  lines).
+- **The check sets' named differences for live17** (the gate's F2 and its three `main_async` calls, and the
+  close, table, tabs and entry-refusal sets choosing live17 for r5) are in their own files. The bytes before
+  are kept as `*_pre_r5.py`.
+
+### 132.2 THE LANE'S OWN CHECKS THAT ALSO HELD LIVE (session 15; the record, 19.2 and 19.3)
+
+- **The nested close (R5c): HELD LIVE at rank 30.** One Escape closed the form and the overlay. The page
+  against his root's first skeleton read 1 line differing byte for byte and 0 under the mask (564 values
+  masked), the same difference as 14c-quater's pair. Exit 0, his root unchanged.
+- **The friction instruments (R5z1 to R5z6): HELD LIVE on 17 of 17 loads.** Every load carried status 200
+  and health `clean` on its ledger line, and the tallies were kept. No limit text, 429, 999, wall or
+  challenge was met, so no friction stop fired. Neither sub-cap bound.
+- **review15's `ledger_rows_check.py`** (`a40a8f52`, copied into the kit, C1 of the GO): HELD LIVE after
+  every phase call and over the whole session, 0 findings. It is the review's instrument; its entry is the
+  orchestrator's to rule.
+- **The E5 proof for a fresh folder (R5p): HELD LIVE**, after 1 load.
+
+**Fired live, verdict UNVERIFIED** (not entered): N 44's canonical-link bar. It looked for `link` only in
+the dicts directly inside a list, and the followers carry it in `member.link`, so it read 0 links and did
+not run (lesson 35). Its stubs had put `link` at the top of each record, which is why it passed offline.
+
+### 132.3 DECLARED DISPOSABLE
+
+- **The lane's** (the main checkout's gitignored `_state/live-runner/s15/`), each run for one proof the
+  record holds:
+  - `preflight_s15.py`: the account, live17's rows and the duplicate address;
+  - `call.sh`: one phase call and C1 after it;
+  - `tally_semantics.py`: the tally's kinds and R5's sub-cap on page rows (19.5);
+  - `queue_cells_s15.py`: the four queue cells (19.6);
+  - `fix_r5_detect.py`, `gate_r5_dir.py` and `gate_friction.py`: one edit each to the check sets.
+- **Kept, not entered:** `cpu_sampler.ps1` (in `s14c_quater/`), the box's CPU load once a second. It ran
+  beside session 15 (638 samples, mean 20.7%).

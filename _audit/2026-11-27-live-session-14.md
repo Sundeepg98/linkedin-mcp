@@ -4481,9 +4481,18 @@ C1 was not applicable to `flag_on`, `tabs_check` and `attach_check`. Each made
   - His followed list, first render: 20 Pages, all with numeric ids
     (`complete` False, no total drawn). The first was kept, in gitignored
     state, never printed.
-  - That Page's Events tab landed redirected. Upcoming: none planned. Past:
-    6 anchors seen, 6 events withheld by the reader, more offered. 0 events
-    were returned.
+  - **Where the Events tab landed** (DERIVED, from the envelope and
+    `company_tabs.landed_on_tab`; the lead's close-out item 3). It landed
+    on that Page's Events tab:
+    - LinkedIn redirected the numeric address to the Page's slug address,
+      which the tool withholds;
+    - the tool's own landing judge passed (it reads the page only on
+      `/company/<page>/events/`, never the unavailable page or the root);
+    - one events heading was drawn.
+  - What the tab drew: upcoming, none planned. Past: 6 anchors seen, and all
+    6 events withheld by the reader, with more offered. 0 events were
+    returned. The runner's "no list" meant only that its facts read lists
+    two levels deep, and the events lists sit three deep.
 - **N 33, `org_connections`: exit 0.** On the same Page.
   - Its root drew no at-organisation line (`phrase_not_drawn`), though the
     following line was read.
@@ -4508,10 +4517,20 @@ C1 was not applicable to `flag_on`, `tabs_check` and `attach_check`. Each made
   - The list was readable, with 9 rows in its first render (8 he follows
     back, 1 he does not) and `refused` null.
   - The invitation badge around the list's first load was unchanged.
-  - **The canonical-link bar is UNVERIFIED.** The runner looked for `link`
-    in the records directly inside a list. The followers carry it one level
-    down (`member.link`), so the check found 0 links. The kept envelope
-    shapes each link whole, so it cannot be judged afterwards either.
+  - **The canonical-link bar is UNVERIFIED** (the lead's close-out item 2).
+    - The field, named from the kept shape: `followers[].member.link`. Each
+      follower is `{he_follows_back, member}`, and `member` is a people
+      record: `degree`, `headline`, `link`, `name` and
+      `untrusted_third_party_text`.
+    - The runner looked for `link` only in the dicts directly inside a list,
+      so it found 0 links and the check did not run.
+    - What it would have read: whether each of the 9 `member.link` values
+      is `https://www.linkedin.com/in/<segment>/`. The kept envelope shapes
+      each link as one token, so this cannot be judged afterwards.
+    - DERIVED only: the reader forms each link through
+      `people_data.canonical_profile_link`, and all 9 shapes are non-empty.
+      That makes each link canonical by construction, but no check
+      measured it.
 - **E5, `self_prove`: exit 0.** Proven after 1 load, by the shipped self
   rule.
 - **Rank 30, `contact_info`: exit 0. r5's nested close HELD LIVE.**
@@ -4553,7 +4572,22 @@ C1 was not applicable to `flag_on`, `tabs_check` and `attach_check`. Each made
 
 - The session ledger (`live17`): 17 loads and 2 searches.
 - The tallies (R4): /in/ own 6, other 9, /search/ 2, presses 4, presses that
-  loaded a document 0. No /in/ load was another member's.
+  loaded a document 0.
+- **What "other" holds** (VERIFIED from the ledger, in counts only; the lead's
+  close-out item 1). It is every load that is neither /in/ nor a search, NOT
+  another member's profile:
+  - `/company/` 3, `/mynetwork/` 2, `/feed/` 2, `/groups/` 1 and `/article/`
+    1, which make the 9;
+  - another member's profile page: **0**. The tally's own word for one is
+    `in_other`, and no load carried it.
+- **R5's sub-cap reads /in/ rows only** (VERIFIED offline, r5's own
+  `sub_cap_refusal`, `s15/tally_semantics.py`):
+  - 25 rows of class `other` in the last 24 h still allow another member's
+    load;
+  - 20 rows of class `in_other` refuse one.
+
+  So the label misleads, but the cap does not bind falsely. r6 renames the
+  label, red first (19.7).
 - The pinned account ledger, read at the last call's end: 38 in the trailing
   12 h, so **2 free**.
   - 14c-ter's 12 leave the window by 21:39:13.
@@ -4581,7 +4615,17 @@ judge each one from this record:
 
 1. **N 44's bar, for r6.** The bars' walker must look inside a record's own
    fields (`member.link`), and be shown on the tool's real envelope shape
-   before it is trusted live. Lesson 35.
+   before it is trusted live. Lesson 35. The bar stays UNVERIFIED until it
+   runs.
+1a. **The tally's label, for r6, red first.** "other" must be renamed to say
+   what it holds (pages that are neither /in/ nor a search), beside
+   `in_other` for another member's profile. Every key must be written, 0
+   included, so a reader of "other 9" cannot take it for other members. The
+   sub-cap's semantics are already right (19.5).
+1b. **The envelope facts, for r6.** They read lists two levels deep. N 181's
+   events sit three deep, inside `cards`, so the facts said "no list" over a
+   tab that drew 6 past events. The facts should follow the reader's own
+   nesting.
 2. **N 33:** the route drew no `1st` row on the first followed Page. Whether
    the row goes to GAP on the root reader's repair is the census owner's
    call.
@@ -4598,6 +4642,20 @@ judge each one from this record:
    starts with route (a): the ledger listing moves into a module that does
    not name the profile. Until that brief, the runner is neither written
    nor run.
+
+### 19.8 The close-out, and THE HEAD
+
+- **Master:** `51496152`, already this branch's base, so there is nothing to
+  merge. It is read again before the push.
+- **The first commit** is this record, with the GO note deleted.
+- **THE HEAD** is the commit after it. It holds:
+  - the lead's three close-out items, settled in 19.3 and 19.5;
+  - the four queue cells (19.6);
+  - INSTRUMENTS 132.
+
+  The derived views reach a fixed point, and `census_completion --check`
+  holds every pin. Lane CI runs on it and is read by sha, the full matrix
+  too.
 
 ## Lessons (for the orchestrator to harvest)
 
