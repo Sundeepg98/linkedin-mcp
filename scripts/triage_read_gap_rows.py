@@ -150,9 +150,9 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # (COVERED-UNFIRED), so its line goes, as a line whose row left GAP must.
     "P L4": ("ADDRESS", "ABSENT", "the newsletter analytics address is named "
                                   "in readonly.py among those NOT admitted"),
-    "P L7": ("ADDRESS", "ABSENT", "creator hub; the blocker's address is "
-                                  "DISPUTED in the corpus and unadmitted "
-                                  "either way"),
+    # "P L7" LEFT 2026-11-29 (lane bank15): MEASURED-ABSENT on the orchestrator's
+    # CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES, its feature drawn on neither surface
+    # measured; its line goes, as a line whose row left GAP must.
     # "P L8" LEFT 2026-10-10: lane B1 built its reader over the tracked skeleton
     # of session 1's capture of /dashboard/ (COVERED-UNFIRED); its line goes.
     "P M12": ("ADDRESS", "REFUSED", "the application-settings address carries "
