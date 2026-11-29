@@ -92,6 +92,10 @@ def test_an_identifier_that_is_not_digits_counts_nothing(identifier):
         ("/groups/%s/../%s/members/" % (GROUP_ID, GROUP_ID), 0),
         ("/groups/%s/%%6Dembers/" % GROUP_ID, 0),
         ("https://example.invalid/groups/%s/members/" % GROUP_ID, 0),
+        # A relative path with no leading slash resolves under the page's own
+        # path, so it is not this group's member list.
+        ("groups/%s/members/" % GROUP_ID, 0),
+        ("//www.linkedin.com/groups/%s/members/" % GROUP_ID, 0),
         ("#", 0),
         ("", 0),
     ],

@@ -150,7 +150,6 @@ from __future__ import annotations
 
 from html.parser import HTMLParser
 from typing import Any, Optional
-from urllib.parse import urlsplit
 
 from linkedin_server import anchors, coerce, groups, jobfilter
 
@@ -350,8 +349,11 @@ def group_link(
     return str(built["url"])
 
 
-#: The hosts a member-view link may name. A relative href names none.
-_MEMBER_VIEW_HOSTS: frozenset[str] = frozenset({"", _HOST, "linkedin.com"})
+#: The two prefixes a member-view link may carry before its path; a relative
+#: href carries none. NO URL PARSER is used (see the import note above): an
+#: href is reduced by these two literals, a leading single slash, and the query
+#: and fragment cut, and anything else is not a member-view link.
+_MEMBER_VIEW_PREFIXES: tuple[str, ...] = ("https://" + _HOST, "https://linkedin.com")
 
 
 class _Hrefs(HTMLParser):
@@ -397,16 +399,16 @@ def member_view_links(html: Any, identifier: Optional[str]) -> int:
     wanted = ["groups", digits, "members"]
     count = 0
     for href in parser.hrefs:
-        try:
-            parts = urlsplit(href.strip())
-        except ValueError:
+        path = href.strip()
+        for prefix in _MEMBER_VIEW_PREFIXES:
+            if path.startswith(prefix + "/"):
+                path = path[len(prefix):]
+                break
+        if not path.startswith("/") or path.startswith("//"):
             continue
-        if parts.scheme not in ("", "https") or (parts.netloc or "").lower() not in _MEMBER_VIEW_HOSTS:
-            continue
-        if parts.scheme and not parts.netloc:
-            continue
-        segments = [segment for segment in parts.path.split("/") if segment]
-        if segments == wanted and parts.path.startswith("/"):
+        path = path.split("#", 1)[0].split("?", 1)[0]
+        segments = [segment for segment in path.split("/") if segment]
+        if segments == wanted:
             count += 1
     return count
 
