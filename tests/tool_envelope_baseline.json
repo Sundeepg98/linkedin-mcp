@@ -83,6 +83,7 @@
     "linkedin_saved_jobs": "clean",
     "linkedin_scheduled_posts": "clean",
     "linkedin_search_appearances": "returns_text:the plant reached a published payload",
+    "linkedin_search_companies": "clean",
     "linkedin_search_content": "clean",
     "linkedin_search_events": "clean",
     "linkedin_search_groups": "clean",

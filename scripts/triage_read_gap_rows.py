@@ -242,9 +242,10 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # N-102-MOVES-WITH-J-108 of 2026-11-25 moved it with its sibling `J 108`
     # to COVERED-UNFIRED on linkedin_company_people_insights, so its line
     # goes, as a line whose row left GAP must.
-    "N 104": ("RULING", "", "the non-search half SHIPPED 2026-09-20; the "
-                            "'by searching' half needs the companies vertical, "
-                            "which the admission deliberately left out"),
+    # `N 104` LEFT THE READ-GAP SET 2026-11-29 (lane build30): COVERED-UNFIRED
+    # on linkedin_search_companies, over live session 2's capture of the
+    # companies search, so its line goes, as a line whose row left GAP must --
+    # and its DECIDED_SINCE_TRIAGE entry with it.
     # N 133 LEFT 2026-10-10 (lane B2): discharged under D6, COVERED-PROVEN on
     # N 134's live view-switch fire, which filtered his viewer data and
     # restored it; _audit/2026-10-10-lane-b2-network-build.md section 4.
@@ -530,13 +531,8 @@ DECIDED_SINCE_TRIAGE: dict[str, str] = {
              "MEASURE (the foundation landed 2026-09-27; the cell names the capture it waits on)",
     # "N 102" LEFT 2026-11-26 (integration 3), with its TRIAGE entry: moved
     # with `J 108` to COVERED-UNFIRED by N-102-MOVES-WITH-J-108.
-    "N 104": "D2-SEARCH-VERTICALS-WIDENED: the companies vertical is "
-             "admitted in principle, and on the boundary since lane S's "
-             "follow-up (2026-09-24, bucket-3 gate MEASURE); it needs a "
-             "capture and a reader; since 2026-11-29 (lane rejudge29) "
-             "ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK returns each "
-             "result's drawn link at runtime, the capture is tracked "
-             "(live2/n104.html) and the bucket-3 gate is READER",
+    # "N 104" LEFT 2026-11-29 (lane build30), with its TRIAGE entry:
+    # COVERED-UNFIRED on linkedin_search_companies.
     # N 174 ADDED 2026-11-29 (lane rejudge29): ANSWERED-QUESTION-IS-NOT-AN-
     # OPEN-RULING applied to its bucket-3 gate, on the orchestrator's note of
     # 2026-11-28 that it showed the same answered-but-RULING pattern.

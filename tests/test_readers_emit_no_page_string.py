@@ -2143,6 +2143,9 @@ DRIVEN_TO["recruiter_views:read_recruiter_views"] = RETURNS_RECORDS
 # return group and event records, so the plant comes back inside a record.
 DRIVEN_TO["search_vertical_results:read_group_results"] = RETURNS_RECORDS
 DRIVEN_TO["search_vertical_results:read_event_results"] = RETURNS_RECORDS
+# LANE BUILD30 (2026-11-29, N 104): the companies search returns organisation
+# results, so the plant comes back inside a record.
+DRIVEN_TO["search_vertical_results:read_company_results"] = RETURNS_RECORDS
 # LANE B4'S PAGE-PROSE READER (2026-10-10, J 110, THIRD-PARTY-TEXT-AT-RUNTIME):
 # its success path returns an organisation's description inside an
 # OrganisationProse record, so the plant comes back inside a record.
@@ -2288,6 +2291,11 @@ FIXTURE_BREAKS: dict[str, dict[str, str]] = {
         "fixture": "synthetic/search_events_live.html",
         "needle": '<p><a href="/events/1000000000000000001/">',
         "into": '<p><span href="/events/1000000000000000001/">',
+    },
+    # 2026-11-29 (lane build30): the companies capture's result list items.
+    "search_vertical_results:read_company_results": {
+        "fixture": "live2/n104.html",
+        "needle": 'role="listitem"', "into": 'role="row"',
     },
     # 2026-10-10 (lane B4): a measured card heading of the People tab capture.
     "company_people_insights:read_people_insights": {

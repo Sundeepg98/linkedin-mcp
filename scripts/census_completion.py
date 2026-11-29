@@ -1401,7 +1401,8 @@ PINNED = {
     #: 282 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 50` split under COMPOUND-ROW-SPLITS-ONLY-ON-STATE on the orchestrator's answer to Q2 (19:04 IST), the `N 26` -> `N 26b` shape: `N 50`, the company half, GAP -> COVERED-PROVEN by D6-CAPABILITY-OVER-AFFORDANCE on `linkedin_follow_company`'s session-8 fire (the fire `N 46` and `J 103` rest on), and `N 50b`, the school half, entered at GAP (`_audit/2026-11-28-census-calls.md` section 4.2) (was 281).
     #: 287 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 282).
     #: 279 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 287).
-    "adjudicated": 279,
+    #: 280 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 279).
+    "adjudicated": 280,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1560,7 +1561,8 @@ PINNED = {
     #: 190 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 50` split under COMPOUND-ROW-SPLITS-ONLY-ON-STATE on the orchestrator's answer to Q2 (19:04 IST), the `N 26` -> `N 26b` shape: `N 50`, the company half, GAP -> COVERED-PROVEN by D6-CAPABILITY-OVER-AFFORDANCE on `linkedin_follow_company`'s session-8 fire (the fire `N 46` and `J 103` rest on), and `N 50b`, the school half, entered at GAP (`_audit/2026-11-28-census-calls.md` section 4.2) (was 189).
     #: 195 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 190).
     #: 201 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 195).
-    "delivered_broad": 201,
+    #: 202 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 201).
+    "delivered_broad": 202,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1748,7 +1750,8 @@ PINNED = {
     #: 503 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 61` GAP -> MEASURED-ABSENT on the orchestrator's N61-FOLLOWED-HASHTAGS-MEASURED-ABSENT (registration owed at the next integration), under MEASURED-ABSENT-OR-PRECONDITION: no followed-hashtags view on the network manager's nav and no follow control on a hashtag's results (`_audit/2026-11-28-census-calls.md` section 5); out of scope, off bucket 3, and queue rank 83 left with it (was 504).
     #: 498 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 503).
     #: 506 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 498).
-    "gap": 506,
+    #: 505 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 506).
+    "gap": 505,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1922,7 +1925,8 @@ PINNED = {
     #: 94 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 3` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `N 1` made: his own profile's People You May Know rail (`linkedin_send_invitation`) and `N 4`'s named-profile route (`_audit/2026-11-28-census-calls.md` section 4.1); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 93).
     #: 99 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 94).
     #: 104 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 99).
-    "unfired": 104,
+    #: 105 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 104).
+    "unfired": 105,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -1994,7 +1998,8 @@ PINNED = {
     #: 55 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 61` GAP -> MEASURED-ABSENT on the orchestrator's N61-FOLLOWED-HASHTAGS-MEASURED-ABSENT (registration owed at the next integration), under MEASURED-ABSENT-OR-PRECONDITION: no followed-hashtags view on the network manager's nav and no follow control on a hashtag's results (`_audit/2026-11-28-census-calls.md` section 5); out of scope, off bucket 3, and queue rank 83 left with it (was 56).
     #: 54 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 55).
     #: 59 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 54).
-    "gap_read": 59,
+    #: 58 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 59).
+    "gap_read": 58,
     #: 151, not the 152 published by `_audit/2026-09-21-the-write-ceiling.md`.
     #: That document scoped itself to `profile.md`, `network.md` and
     #: `messaging-and-content.md`; measured at HEAD those three carry W 151 and
@@ -2256,7 +2261,8 @@ PINNED = {
     #: 36 ON LANE ADMIT29'S EIGHTH ADMISSION (2026-11-29), MEASURED by --check, never summed: `P N32`'s read-addresses line REFUSED -> ADMITTED, his purchase history admitted by name at its static address on P-N22-SPLITS, allowlist silence alone (`_audit/2026-11-29-admit29.md`, section 7) (was 35).
     #: 36 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 31).
     #: 41 AT LANE REJUDGE29'S MERGE OF MASTER 587c0bc6 (admit29), MEASURED by --check on the merged tree, never summed: this lane's five new ADMITTED bucket-3 lines (`M C74`, `N 57`, `N 162`, `N 175`, `N 180`) beside admit29's re-aims and admissions, both sides having pinned 36 from 31 (`_audit/2026-11-29-rejudge29.md` section 5) (was 36).
-    "b3_admitted": 41,
+    #: 40 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 41).
+    "b3_admitted": 40,
     #: 38 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 40 ON LANE L5'S ORDER OF 2026-09-28 12:32, MEASURED: `N 30`, `N 31`, `N 65`
@@ -2368,7 +2374,8 @@ PINNED = {
     #: bucket 3 again holds no read row blocked on nothing.
     #: 1 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 0).
     #: 2 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: `N 104`'s bucket-3 gate RULING -> READER on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK, which amends ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC for search results: a reader over its tracked search capture is the whole cost (`_audit/2026-11-29-rejudge29.md` section 3) (was 1).
-    "b3_blocked_on_nothing": 2,
+    #: 1 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 2).
+    "b3_blocked_on_nothing": 1,
     #: BUCKET 1 BY WHAT HOLDS EACH ROW, DERIVED from the census and the
     #: holds in `scripts/ruling_holds.py`, BY THE STATUS OF THE HOLD: standing,
     #: relayed, pending, or none. They sum to `unfired`, and `PINNED_B1_ROWS`
@@ -2618,7 +2625,8 @@ PINNED = {
     #: 64 AT INTEGRATION 7'S REGISTRATION (2026-11-27), MEASURED by --check, never summed: J111-SPLITS-PRODUCTS-FROM-SERVICES applied -- J 111 GAP -> COVERED-UNFIRED on its Products half (linkedin_company_page_tab, tab=products; bucket 1, no ruling), J 176 (the Services tab) entered at GAP (_audit/2026-11-27-integration-7.md section 4).
     #: 69 ON LANE BUILD28 (2026-11-28), MEASURED by --check on the tree merged with master, never summed: `J 72` and `P M4` (`linkedin_download_resume`) and `J 152`, `J 154`, `J 156` (`linkedin_learning_home`, `linkedin_learning_in_progress`, `linkedin_learning_career_goal`) GAP -> COVERED-UNFIRED, each over its session-12 capture with LinkedIn's words measured by keyed shape (`_audit/2026-11-28-build28.md`, sections 1 and 2) (was 64).
     #: 74 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 69).
-    "b1_no_ruling": 74,
+    #: 75 ON LANE BUILD30 (2026-11-29), MEASURED by --check, never summed: `N 104` GAP -> COVERED-UNFIRED on `linkedin_search_companies`, the companies search read as organisation results over live session 2's capture (`tests/fixtures/live2/n104.html`), each result's name and the Page link it drew, on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK (`_audit/2026-11-29-build30.md`, section 1) (was 74).
+    "b1_no_ruling": 75,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -3252,6 +3260,12 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: HIS-OWN-TEXT-AT-RUNTIME), each one admitted page over session 12's
         #: capture; never fired. Reads; no ruling holds them.
         "J 152", "J 154", "J 156",
+        #: `N 104` entered on lane build30 (2026-11-29): one companies search composed
+        #: from his keyword, each result an organisation's name and the Page link it
+        #: drew (`linkedin_search_companies`), over live session 2's capture; never
+        #: fired. A read: ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK returns the link at
+        #: runtime, and no ruling holds it.
+        "N 104",
     ),
 }
 

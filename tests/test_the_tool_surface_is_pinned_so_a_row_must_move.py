@@ -205,6 +205,9 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     # 2026-11-26, lane readers-msg26: census M C93, banked in the same commit
     # (GAP -> COVERED-UNFIRED) -- the content search vertical, read over live
     # session 11's capture.
+    # 2026-11-29, lane build30: census N 104, BANKED IN THE SAME COMMIT
+    # (GAP -> COVERED-UNFIRED), on ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK.
+    "linkedin_search_companies": ("keywords",),
     "linkedin_search_content": ("keywords",),
     # 2026-10-10, lane B2: census N 161 and N 179, REPORTED to the lane's lead
     # rather than banked -- the census is the lead's to move at merge.
@@ -918,8 +921,12 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: GAP -> COVERED-UNFIRED, never fired; NO ROW MOVES for `P M3` and `P M1`,
 #: built refusing (the brief: the rule is inverse-proven-first). See
 #: `_audit/2026-11-28-build28.md`.
-PINNED_TOOL_COUNT = 117
-PINNED_PARAMETER_COUNT = 173
+#: **118 TOOLS AND 174 PARAMETERS ON LANE BUILD30 (2026-11-29)** -- one READ,
+#: `linkedin_search_companies(keywords)`, beside the 117 and 173, counted off
+#: `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE SAME COMMIT:
+#: `N 104` GAP -> COVERED-UNFIRED, never fired. See `_audit/2026-11-29-build30.md`.
+PINNED_TOOL_COUNT = 118
+PINNED_PARAMETER_COUNT = 174
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

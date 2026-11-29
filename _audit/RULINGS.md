@@ -9,7 +9,7 @@
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
     rulings registered       227
-    documents scanned        327
+    documents scanned        328
     RULED: declarations      212 claimed, 7 triaged, 0 unclaimed
 
 ---
@@ -1190,7 +1190,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 162 | 343 |
+| a heading naming a ruling | 163 | 344 |
 | a bold line opening on RULING/RULED | 68 | 162 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |

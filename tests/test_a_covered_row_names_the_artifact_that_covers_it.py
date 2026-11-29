@@ -883,6 +883,14 @@ _BUILD28_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
 }
 
 
+#: LANE BUILD30 (2026-11-29): the companies search tool -> its reader, and the
+#: census row that claims COVERED-UNFIRED on it.
+_BUILD30_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
+    "linkedin_search_companies": (
+        "search_vertical_results.read_company_results", (("network.md", "104"),)),
+}
+
+
 def _tool_calls(source: str, tool: str) -> set[str]:
     tree = ast.parse(source)
     return {
@@ -913,3 +921,24 @@ def test_control_the_build28_chain_convicts_a_dropped_reader() -> None:
         "resume_files.download_resume(", "resume_files.download_gone(", 1)
     assert "resume_files.download_resume" in _tool_calls(source, "linkedin_download_resume")
     assert "resume_files.download_resume" not in _tool_calls(mutated, "linkedin_download_resume")
+
+
+def test_the_build30_chain_is_still_whole() -> None:
+    """``N 104`` (lane build30, 2026-11-29): the companies search tool still
+    calls its reader, and the row still claims COVERED-UNFIRED on it."""
+    source = _source("server.py")
+    for tool, (reader, rows) in _BUILD30_CHAINS.items():
+        assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
+        for slice_name, row in rows:
+            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+
+
+def test_control_the_build30_chain_convicts_a_dropped_reader() -> None:
+    """SHOWN FAILING against a MUTATED SOURCE: the companies tool's reader renamed."""
+    source = _source("server.py")
+    start = source.index("async def linkedin_search_companies(")
+    mutated = source[:start] + source[start:].replace(
+        "search_vertical_results.read_company_results(", "search_vertical_results.read_gone(", 1)
+    reader = "search_vertical_results.read_company_results"
+    assert reader in _tool_calls(source, "linkedin_search_companies")
+    assert reader not in _tool_calls(mutated, "linkedin_search_companies")

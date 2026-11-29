@@ -233,6 +233,7 @@
     "search_typeahead:_settle": "clean",
     "search_typeahead:_settle_group": "clean",
     "search_typeahead:disclose_recent_searches": "not_driven:navigates (locator.click)",
+    "search_vertical_results:read_company_results": "returns_records",
     "search_vertical_results:read_event_results": "returns_records",
     "search_vertical_results:read_group_results": "returns_records",
     "self_profile:await_rewrite": "not_driven:returned without reading the page",

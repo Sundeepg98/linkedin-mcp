@@ -1,4 +1,9 @@
-"""The tool surface: one hundred and seventeen tools, thirty-six of which write to LinkedIn.
+"""The tool surface: one hundred and eighteen tools, thirty-six of which write to LinkedIn.
+
+THE HUNDRED-AND-EIGHTEENTH IS A READ, 2026-11-29, on lane build30 (census
+``N 104``): ``linkedin_search_companies``, one companies search page read as
+organisation results -- each organisation's name and the Page link LinkedIn
+drew (ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK).
 
 THE HUNDRED-AND-SIXTEENTH AND HUNDRED-AND-SEVENTEENTH ARE WRITE-SHAPED AND
 REFUSE, 2026-11-28, on the same lane (census ``P M3`` and ``P M1``, the
@@ -573,9 +578,9 @@ assigned to anybody -- it waits for whoever next runs the suite, and in the
 meantime the pin goes on asserting the old number with full confidence.
 
 THE NUMBERS ABOVE ARE DERIVED NOW, and that is a statement about a test rather
-than about an intention. One hundred and seventeen is ``len(await mcp.list_tools())``,
+than about an intention. One hundred and eighteen is ``len(await mcp.list_tools())``,
 pinned in ``test_server_surface.py`` by
-``test_the_surface_is_exactly_the_one_hundred_and_seventeen_tools``; the split is pinned by
+``test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools``; the split is pinned by
 ``tests/test_prose_that_makes_a_claim.py::test_the_server_docstring_numbers_are_derived``,
 which reads THESE WORDS and fails if any of the three disagrees with the
 registry.
@@ -588,9 +593,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-FIVE read, THIRTY-SIX write, and SIX are write-shaped,
-registered, gated and unable to act. Seventy-five plus thirty-six plus six is
-one hundred and seventeen. (Seventy-five, thirty-six and four, summing to one
+needs: SEVENTY-SIX read, THIRTY-SIX write, and SIX are write-shaped,
+registered, gated and unable to act. Seventy-six plus thirty-six plus six is
+one hundred and eighteen. (Seventy-five, thirty-six and six, summing to one
+hundred and seventeen, until lane build30's read, 2026-11-29.
+Seventy-five, thirty-six and four, summing to one
 hundred and fifteen, until lane build28's two refusing writes, 2026-11-28.
 Seventy-one, thirty-six and four, summing to one
 hundred and eleven, until lane build28's four reads, 2026-11-28.
@@ -1731,7 +1738,9 @@ mcp = FastMCP(
         "linkedin_open_messaging and linkedin_people_search_shape when "
         "include_names is passed -- and the three that return what a search "
         "found, linkedin_search_groups (groups), linkedin_search_events "
-        "(events) and linkedin_search_content (posts, each inside a post "
+        "(events), linkedin_search_companies (organisations, each a name and "
+        "the Page link the result drew, untrusted and never opened) and "
+        "linkedin_search_content (posts, each inside a post "
         "record whose author is a person record), return "
         "each person as a "
         "record of four fields (name, headline, link, degree), and each group "
@@ -15459,6 +15468,86 @@ async def linkedin_set_resume_uploaded(file: str, confirm_token: str = "") -> di
 
 
 # ---- end lane B (build28) ----
+
+
+# ---- lane build30 ----
+
+
+@mcp.tool()
+async def linkedin_search_companies(keywords: str) -> dict[str, Any]:
+    """Search LinkedIn COMPANIES by name or keyword -- and WHICH organisations it found.
+
+    Census row ``N 104``, "Find an organization's Page by searching for it".
+    One companies search results page, loaded once from an address composed
+    from your keyword alone (``search_verticals.compose``, ruling
+    ``D2-SEARCH-VERTICALS-WIDENED``), and its results read by
+    ``search_vertical_results.read_company_results``: ``organisations`` holds
+    one record per result the page draws -- the organisation's NAME and the
+    Page link LinkedIn DREW, reduced to its root
+    ``https://www.linkedin.com/company/<segment>/`` -- each marked as
+    untrusted third-party text (ruling
+    ``ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK``, which amends
+    ``ORG-NAME-AT-RUNTIME-LINK-IF-NUMERIC`` for search results only).
+
+    THE DRAWN LINK IS THE PAGE'S OWN WORD, NOT THIS SERVER'S: it is returned
+    as it came, never opened, stored or logged by this server, and a result
+    card that draws a member's address is refused whole.
+    ``organisations_denominators`` says how many result cards were seen,
+    tried, returned, skipped (by a closed reason) and failed (by exception
+    type), and how many list items no company result holds. Nothing else
+    about an organisation crosses: not its industry, location or follower
+    lines.
+
+    BUILT OVER THE LIVE CAPTURE'S STRUCTURE (session 2, nine company
+    results), NOT YET FIRED LIVE BY THIS TOOL.
+
+    A KEYWORD IS REQUIRED and is never quoted back; a keyword the read
+    boundary refuses is answered before any page loads, with ``pages_loaded``
+    0. NOTHING IS PRESSED: the Follow control each result draws is never read
+    and never pressed. EACH CALL IS ONE SEARCH; a live test session makes at
+    most five (``D1-SEARCH-AS-READS``, carried to every vertical by D2).
+
+    Args:
+        keywords: free text, up to 200 characters, required. Never quoted
+            back.
+    """
+    try:
+        # THE ADDRESS IS COMPOSED FROM THIS TOOL'S OWN ARGUMENT AND NOTHING
+        # ELSE, and put to the read boundary before any session opens.
+        composed = search_verticals.compose("companies", keywords=keywords)
+        if not composed["built"]:
+            return people_search.refusal_envelope(composed)
+        boundary = people_search.boundary_verdict(composed["url"])
+        if not boundary["admitted"]:
+            return people_search.refusal_envelope(boundary)
+        async with BROWSER.session() as page:
+            landed = await BROWSER.goto(page, composed["url"])
+            assert_not_authwall(landed, surface="companies-search")
+            found = await search_vertical_results.read_company_results(page)
+            return {
+                "ok": True,
+                **found,
+                "landed_where_it_was_sent": (
+                    landed.rstrip("/") == composed["url"].rstrip("/")
+                ),
+                "landed_on_the_vertical": _settled_on_the_vertical(landed, "companies"),
+                "pages_loaded": 1,
+                "query_applied": composed["applied"],
+                "not_claimed": [
+                    "that every organisation the search matched was read; one page, as "
+                    "drawn, and a search page lazy-loads",
+                    "that a name is unique; the drawn link says which Page",
+                    "that a drawn link is the organisation's own address: it is the link "
+                    "LinkedIn drew, returned as untrusted text and never opened here",
+                    "that the reader's rules fit a page drawn differently from the "
+                    "capture; a card they cannot place is skipped and counted",
+                ],
+            }
+    except Exception as exc:
+        return _error(exc)
+
+
+# ---- end lane build30 ----
 
 
 def main() -> None:  # pragma: no cover - process entry point

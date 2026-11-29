@@ -24,9 +24,11 @@ The live lane captured a groups and an events results page (sessions 2 and
 ``server.linkedin_search_groups`` (``N 161``) and
 ``server.linkedin_search_events`` (``N 179``) -- reader and tools in ONE
 commit, as the condition below requires, with the orphan ruling deleted in it.
-The companies word is still opened by nothing: no companies page has been
-captured. What follows was written while nothing called this module, and
-still holds for that word.
+The companies word was opened by nothing until 2026-11-29: lane build30 built
+its reader, ``search_vertical_results.read_company_results``, over the live
+lane's session-2 capture, and ``server.linkedin_search_companies``
+(``N 104``) in the same commit. What follows was written while nothing called
+this module; it is kept as the account of why each word waited for its reader.
 
 ## WHY NOTHING IN THE PACKAGE CALLED THIS UNTIL THEN
 

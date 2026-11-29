@@ -1,4 +1,8 @@
-"""The tool surface: one hundred and seventeen tools, seventy-five of which do not write.
+"""The tool surface: one hundred and eighteen tools, seventy-six of which do not write.
+
+**IT READ "one hundred and seventeen tools, seventy-five of which do not write"
+UNTIL LANE BUILD30 (2026-11-29)**: one READ, ``linkedin_search_companies``
+(census ``N 104``). Measured off this branch's registry, not summed.
 
 **IT READ "one hundred and fifteen tools, seventy-five of which do not write"
 UNTIL LANE BUILD28'S TWO REFUSING WRITES (2026-11-28)**:
@@ -475,6 +479,12 @@ EXPECTED_TOOLS = {
     # presses; the groups page's Join control is never read.
     "linkedin_search_groups",
     "linkedin_search_events",
+    # THE HUNDRED-AND-EIGHTEENTH, 2026-11-29 (lane build30, census N 104,
+    # ORG-SEARCH-RESULT-CARRIES-ITS-DRAWN-LINK): a READ of one companies
+    # search page composed from a keyword alone, its results returned as
+    # organisation records. It neither writes nor presses: the Follow
+    # control each result draws is never read.
+    "linkedin_search_companies",
     # THE EIGHTY-FOURTH, 2026-11-26 (lane readers-msg26, ruling
     # CONTENT-VERTICAL-NOT-ALL-RESULTS): a READ of one content search results
     # page composed from a keyword alone, its cards read as people_data.Post
@@ -996,8 +1006,13 @@ async def tools():
     return {t.name: t for t in await mcp.list_tools()}
 
 
-async def test_the_surface_is_exactly_the_one_hundred_and_seventeen_tools(tools):
-    """RENAMED AGAIN ON LANE BUILD28 (2026-11-28), to
+async def test_the_surface_is_exactly_the_one_hundred_and_eighteen_tools(tools):
+    """RENAMED AGAIN ON LANE BUILD30 (2026-11-29), to
+    ``..._one_hundred_and_eighteen_tools``: one READ, ``linkedin_search_companies``
+    (census N 104), beside the one hundred and seventeen. MEASURED off this
+    branch's registry; the name moved with the pin.
+
+    RENAMED AGAIN ON LANE BUILD28 (2026-11-28), to
     ``..._one_hundred_and_seventeen_tools``: its two refusing writes (census
     P M3, P M1) beside its four reads. And first to
     ``..._one_hundred_and_fifteen_tools``: four READS (census J 72 / P M4,
@@ -1678,7 +1693,9 @@ async def test_the_surface_is_exactly_the_one_hundred_and_seventeen_tools(tools)
     # split moves on its read side. MEASURED off mcp.list_tools(), not summed.
     # ONE HUNDRED AND SEVENTEEN ON THE SAME LANE: two WRITES that refuse
     # (census P M3, P M1), so the split moves on its write side.
-    assert len(tools) == 117
+    # ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29): one READ, the
+    # companies search (census N 104). MEASURED off mcp.list_tools().
+    assert len(tools) == 118
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -2002,8 +2019,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_seventeen_tools(tools)
     # its four READS, MEASURED.
     # SEVENTY-FIVE AND ONE HUNDRED AND SEVENTEEN ON THE SAME LANE: its two
     # refusing writes hold the non-write count. MEASURED.
-    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 75
-    assert len(tools) == 117
+    # SEVENTY-SIX AND ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29):
+    # its one READ, the companies search. MEASURED.
+    assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 76
+    assert len(tools) == 118
 
 
 def test_the_read_that_was_nearly_named_a_write():

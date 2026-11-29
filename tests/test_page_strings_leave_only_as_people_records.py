@@ -1018,6 +1018,8 @@ _RECORD_PATH = {
         # their reader -- every function a group or event record passes
         # through, from the card to the envelope.
         "linkedin_search_groups", "linkedin_search_events",
+        # 2026-11-29 (lane build30, N 104): the companies search.
+        "linkedin_search_companies",
     },
     "linkedin_server/named_profile.py": {
         "read_the_confirmed_profile", "person_from_the_topcard", "name_the_profile_target",
@@ -1025,6 +1027,7 @@ _RECORD_PATH = {
     "linkedin_server/search_vertical_results.py": {
         "read_group_results", "read_event_results", "_read_cards",
         "_read_group_card", "_read_event_card", "_nested_text",
+        "read_company_results", "_read_company_card",
     },
 }
 

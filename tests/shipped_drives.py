@@ -686,6 +686,49 @@ async def read_event_results_as_shipped(page: Any) -> Any:
     )
 
 
+#: The companies search's FIRST result address, a DECLARED SYNTHETIC slug (the
+#: tracked capture reduces every slug to one ``x``): a constant here, so the
+#: plant -- the planted page's text -- is the organisation's NAME.
+COMPANY_CARD_LINK = "https://www.linkedin.com/company/example-organisation-1/"
+
+
+def _company_card(handle: Any) -> _Node:
+    """One company result as ``tests/fixtures/live2/n104.html`` draws each of
+    its nine: a company link wrapping a list item whose first company link in
+    a paragraph, the name, holds no element; no member link in the card."""
+    from linkedin_server import search_vertical_results as svr
+
+    card = _Node(handle, href=COMPANY_CARD_LINK)
+    name = _Node(handle.locator(svr.COMPANY_NAME_LINK), href=COMPANY_CARD_LINK)
+    card.one = {
+        svr.COMPANY_ENCLOSING_RESULT: None,
+        svr._MEMBER_HREFS: None,
+        svr.COMPANY_NAME_LINK: name,
+    }
+    name.many = {svr.NESTED: []}
+    return card
+
+
+async def read_company_results_as_shipped(page: Any) -> Any:
+    """``read_company_results`` as ``linkedin_search_companies`` calls it (lane
+    build30, 2026-11-29, census N 104) -- on the page it was handed, no
+    argument but the page -- over the planted page drawn as the companies
+    capture's result list, on the terms of
+    :func:`read_group_results_as_shipped`: the NAME is the plant, the drawn
+    link a declared synthetic constant, every visibility the planted ``True``.
+    ``tests/test_company_search_results.py`` runs the reader over the capture
+    itself, in its source nesting, and asserts nine organisations."""
+    from linkedin_server import search_vertical_results as svr
+
+    _drawn(
+        "live2/n104.html",
+        'href="https://www.linkedin.com/company/x/"', 'role="listitem"', 'aria-labelledby=',
+    )
+    return await svr.read_company_results(
+        _DrawsTheVerticalCards(page, svr.COMPANY_RESULT_CARD, _company_card)
+    )
+
+
 # ---------------------------------------------------------------------------
 # profile_editor:read_premium_badge -- the badge row, by counts
 # ---------------------------------------------------------------------------
@@ -2285,6 +2328,7 @@ DRIVES: dict[str, Callable[..., Any]] = {
     # records over its skeleton's result list.
     "search_vertical_results:read_event_results": read_event_results_as_shipped,
     "search_vertical_results:read_group_results": read_group_results_as_shipped,
+    "search_vertical_results:read_company_results": read_company_results_as_shipped,
     # 2026-10-10 (lane B4, census J 108): the People tab's insight cards over
     # the session-2 capture; its success path is category records.
     "company_people_insights:read_people_insights": read_people_insights_as_shipped,

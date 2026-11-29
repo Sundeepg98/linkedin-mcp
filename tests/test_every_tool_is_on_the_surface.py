@@ -543,4 +543,6 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # branch's registry; the integrator re-derives it on the merged tree.
     # ONE HUNDRED AND SEVENTEEN ON THE SAME LANE: two write-shaped tools that
     # refuse (census P M3, P M1), measured off the registry.
-    assert len(_tool_names()) == 117
+    # ONE HUNDRED AND EIGHTEEN ON LANE BUILD30 (2026-11-29): one READ, the
+    # companies search (census N 104), measured off this branch's registry.
+    assert len(_tool_names()) == 118
