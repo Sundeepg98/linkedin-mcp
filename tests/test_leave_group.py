@@ -420,7 +420,7 @@ async def test_the_second_use_guard_is_shown_failing_without_its_flag(writes_on,
     with pytest.raises(WriteAttemptError, match="not handed out"):
         await writes.perform(object(), browser_page, grant)
     grant.performed = True
-    writes._HANDED_OUT[grant.token] = grant  # the registry's input restored: the flag refuses
+    writes._hand_out(grant)  # the registry's input restored: the flag refuses
     with pytest.raises(WriteAttemptError, match="already been used once"):
         await writes.perform(object(), browser_page, grant)
     grant.performed = False  # the mutation: BOTH guards' inputs removed

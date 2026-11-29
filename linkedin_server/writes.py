@@ -4927,21 +4927,44 @@ class WriteGrant:
     sitting: Optional[str] = None
 
     def age(self) -> float:
-        return time.monotonic() - self.minted_at
+        return _clock() - self.minted_at
 
     def expired(self) -> bool:
         return self.age() > GRANT_TTL_SECONDS
 
 
+def _clock() -> float:
+    """THE ONE CLOCK the grant gates read (lane deletes33, W1). A seam a test may
+    move to make time pass; never a grant field, which a caller holding the
+    grant can rewrite."""
+    return time.monotonic()
+
+
 #: Live grants by token. Process-local by construction.
 _GRANTS: dict[str, WriteGrant] = {}
+
+@dataclass(frozen=True)
+class _Redeemed:
+    """What :func:`consume` handed out, FROZEN at the moment it did (lane deletes33,
+    the warm review's W1). ``WriteGrant`` is a mutable dataclass, so the RIGHT
+    object could carry a target consume never checked, a sibling action, or a
+    refreshed clock, and pass the identity check F5 added. ``perform`` compares
+    the object's fields against this snapshot, and reads the life from it."""
+
+    grant: WriteGrant
+    action: str
+    target: str
+    minted_at: float
+    redeemed_at: float
+
 
 #: Grants :func:`consume` HAS HANDED OUT and :func:`perform` has not yet spent,
 #: by token -- the OBJECT itself, so ``perform`` can tell the grant the door
 #: issued from one built by hand with ``consumed=True`` (the cold boundary
 #: review's F5, G2: before this, ``perform`` trusted that public field, and a
-#: grant nobody minted reached the load). Process-local, swept with the rest.
-_HANDED_OUT: dict[str, WriteGrant] = {}
+#: grant nobody minted reached the load), beside a FROZEN snapshot of the
+#: fields the door redeemed it for (W1). Process-local, swept with the rest.
+_HANDED_OUT: dict[str, _Redeemed] = {}
 
 #: Tokens a NEWER preview of the same action and target superseded, kept for
 #: their life only, so :func:`consume` can say why a token stopped working
@@ -4979,13 +5002,24 @@ def _sweep_expired_grants() -> int:
         _GRANTS.pop(token, None)
     # A HANDED-OUT grant past its life is dead too: ``perform`` refuses it, so
     # holding it buys a caller nothing, and holding it here buys nobody anything.
-    spent = [token for token, grant in _HANDED_OUT.items() if grant.expired()]
+    now = _clock()
+    spent = [token for token, entry in _HANDED_OUT.items()
+             if now - entry.minted_at > GRANT_TTL_SECONDS]
     for token in spent:
         _HANDED_OUT.pop(token, None)
-    now = time.monotonic()
     for token in [t for t, at in _SUPERSEDED.items() if now - at > GRANT_TTL_SECONDS]:
         _SUPERSEDED.pop(token, None)
     return len(dead) + len(spent)
+
+
+def _hand_out(grant: WriteGrant) -> None:
+    """Record ``grant`` as handed out, its redeemed fields FROZEN beside it (W1).
+    Called by :func:`consume`; the suite's seams that stand in for a redemption
+    call it too, rather than write the registry's shape themselves."""
+    _HANDED_OUT[grant.token] = _Redeemed(
+        grant=grant, action=grant.action, target=grant.target,
+        minted_at=grant.minted_at, redeemed_at=_clock(),
+    )
 
 
 def _supersede(action: str, target: str) -> int:
@@ -5000,11 +5034,16 @@ def _supersede(action: str, target: str) -> int:
     the one that confirms, and an older one is not a second permission.
     """
     gone = 0
-    for registry in (_GRANTS, _HANDED_OUT):
-        for token in [t for t, g in registry.items() if g.action == action and g.target == target]:
-            registry.pop(token, None)
-            _SUPERSEDED[token] = time.monotonic()
-            gone += 1
+    for token in [t for t, g in _GRANTS.items() if g.action == action and g.target == target]:
+        _GRANTS.pop(token, None)
+        _SUPERSEDED[token] = _clock()
+        gone += 1
+    # A handed-out grant is matched by its SNAPSHOT (W1), the fields the door
+    # redeemed it for, never by fields a holder may since have rewritten.
+    for token in [t for t, e in _HANDED_OUT.items() if e.action == action and e.target == target]:
+        _HANDED_OUT.pop(token, None)
+        _SUPERSEDED[token] = _clock()
+        gone += 1
     return gone
 
 
@@ -5135,7 +5174,7 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
         action=action,
         target=target,
         token=secrets.token_urlsafe(24),
-        minted_at=time.monotonic(),
+        minted_at=_clock(),
         observation=observation,
         sitting=(
             ai_generation_write.current_sitting()
@@ -5227,8 +5266,9 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     grant.consumed = True
     _GRANTS.pop(token, None)
     # HANDED OUT, AND RECORDED AS SUCH (F5, G2): the one registry ``perform``
-    # admits a grant from. A grant built by hand is never here.
-    _HANDED_OUT[token] = grant
+    # admits a grant from, with the fields redeemed frozen beside it (W1). A
+    # grant built by hand is never here.
+    _hand_out(grant)
     # SWEPT LAST, AND THAT PLACEMENT IS A CORRECTION. Sweeping before the
     # lookup was the obvious spot and it cost something real: an expired token
     # stopped getting "this confirm token expired after 120s -- run the
@@ -15209,7 +15249,8 @@ async def perform(
     # registry holds the OBJECT consume returned, compared by identity: a copy
     # with the same token is not it, and a grant a newer preview superseded is
     # gone from it.
-    if _HANDED_OUT.get(grant.token) is not grant:
+    redeemed = _HANDED_OUT.get(grant.token)
+    if redeemed is None or redeemed.grant is not grant:
         raise WriteAttemptError(
             "this grant was not handed out by consume(), or a newer preview of the "
             "same action and target superseded it. perform acts only on the grant "
@@ -15217,16 +15258,31 @@ async def perform(
             "one replaced by a later preview, performs nothing. Run the preview "
             "again."
         )
-    # THE 120 SECOND LIFE, AT THIS DOOR TOO (F5, G1). It was checked only by
-    # ``consume``, so a grant redeemed in time and then held for an hour still
-    # reached the load. A grant is permission to act SOON.
-    if grant.expired():
+    # THE FIELDS THE DOOR REDEEMED, COMPARED (the warm review's W1). Identity
+    # guards the object against FORGERY, not against REWRITING: the right object
+    # could carry another target, a sibling action or a refreshed clock, and it
+    # reached the load 26, 26 and 40 times of 40. A rewritten grant is spent.
+    if (grant.action, grant.target, grant.minted_at) != (
+        redeemed.action, redeemed.target, redeemed.minted_at
+    ):
+        _HANDED_OUT.pop(grant.token, None)
+        raise WriteAttemptError(
+            "this grant was REWRITTEN after consume() handed it out: its action, "
+            "its target or its clock is not the one the door redeemed it for. A "
+            "grant is permission for what was confirmed, and a changed one "
+            "performs nothing. Run the preview again."
+        )
+    # THE 120 SECOND LIFE, AT THIS DOOR TOO (F5, G1), read from the SNAPSHOT (W1).
+    # It was checked only by ``consume``, so a grant redeemed in time and then
+    # held for an hour still reached the load. A grant is permission to act SOON.
+    age = _clock() - redeemed.minted_at
+    if age > GRANT_TTL_SECONDS:
         _HANDED_OUT.pop(grant.token, None)
         raise WriteAttemptError(
             f"this grant's {GRANT_TTL_SECONDS:.0f}s life has ended: it was minted "
-            f"{grant.age():.0f}s ago. Redeeming it in time does not extend it -- a "
-            "grant is permission to act soon after a preview that looked. Run the "
-            "preview again."
+            f"{age:.0f}s ago. Redeeming it in time does not extend it -- a grant is "
+            "permission to act soon after a preview that looked. Run the preview "
+            "again."
         )
     grant.performed = True
     _HANDED_OUT.pop(grant.token, None)

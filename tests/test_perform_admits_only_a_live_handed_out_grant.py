@@ -27,6 +27,7 @@ from __future__ import annotations
 import asyncio
 import dataclasses
 import pathlib
+import re
 import sys
 import time
 
@@ -131,12 +132,28 @@ def test_control_a_grant_granted_properly_still_reaches_the_act(armed, action):
     assert _perform(_granted(action)).startswith("REACHED"), action
 
 
+def _later(monkeypatch, seconds: float) -> None:
+    """Make ``seconds`` pass on the one clock the grant gates read. Time is moved on
+    the CLOCK, never on a grant field: since the warm review's W1 a field rewritten
+    after redemption is itself refused, for being rewritten."""
+    now = writes._clock()
+    monkeypatch.setattr(writes, "_clock", lambda: now + seconds)
+
+
 @pytest.mark.parametrize("action", ACTIONS)
-def test_g1_a_grant_redeemed_in_time_then_held_past_its_life_is_refused(armed, action):
+def test_g1_a_grant_redeemed_in_time_then_held_past_its_life_is_refused(armed, action, monkeypatch):
     grant = _granted(action)
-    grant.minted_at -= writes.GRANT_TTL_SECONDS + 3600.0
+    _later(monkeypatch, writes.GRANT_TTL_SECONDS + 3600.0)
     outcome = _perform(grant)
     assert outcome.startswith("refused") and "life has ended" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g1_control_a_grant_inside_its_life_still_acts(armed, action, monkeypatch):
+    """The boundary control: 110 s after the preview, a grant still acts."""
+    grant = _granted(action)
+    _later(monkeypatch, 110.0)
+    assert _perform(grant).startswith("REACHED"), action
 
 
 @pytest.mark.parametrize("action", ACTIONS)
@@ -202,7 +219,7 @@ def test_a_delete_armed_into_performable_is_refused_by_the_door_not_by_its_ancho
         token="planted-for-the-door", minted_at=time.monotonic(), consumed=True,
         observation=_Observation("x"),
     )
-    writes._HANDED_OUT[grant.token] = grant
+    writes._hand_out(grant)
     outcome = _perform(grant)
     assert outcome.startswith("refused") and "capture has not landed" in outcome, outcome
     assert "anchor" not in outcome
@@ -226,9 +243,9 @@ def test_a_performed_grant_leaves_the_registry_and_a_second_perform_is_refused(a
     assert outcome.startswith("refused") and "already been used once" in outcome, outcome
 
 
-def test_the_sweep_drops_an_expired_handed_out_grant(armed):
+def test_the_sweep_drops_an_expired_handed_out_grant(armed, monkeypatch):
     grant = _granted("save_job")
-    grant.minted_at -= writes.GRANT_TTL_SECONDS + 1.0
+    _later(monkeypatch, writes.GRANT_TTL_SECONDS + 1.0)
     assert writes._sweep_expired_grants() >= 1
     assert grant.token not in writes._HANDED_OUT
 
@@ -240,3 +257,90 @@ def test_discard_all_drops_every_registry(armed):
     assert writes._HANDED_OUT and writes._GRANTS and writes._SUPERSEDED
     writes.discard_all()
     assert not writes._HANDED_OUT and not writes._GRANTS and not writes._SUPERSEDED
+
+
+# ---------------------------------------------------------------------------
+# W1: a handed-out grant REWRITTEN -- its target, its action or its clock (the warm review)
+# ---------------------------------------------------------------------------
+# review33c's P8 (G2d, G2e, G2f): perform admitted the RIGHT object by identity, but the object is
+# a mutable dataclass, so it could carry another valid target, a sibling action of the same target
+# kind, or a refreshed clock -- and it reached the load 26, 26 and 40 times of 40. consume now
+# freezes the fields it redeemed beside the object, and perform compares them.
+
+
+def _bump(value):
+    """Another valid spelling of a target: its last digit moved (review33c's P8)."""
+    if isinstance(value, str):
+        digits = list(re.finditer(r"[0-9]", value))
+        if not digits:
+            return None
+        i = digits[-1].start()
+        return value[:i] + str((int(value[i]) + 1) % 10) + value[i + 1:]
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            moved = _bump(inner) if isinstance(inner, str) else None
+            if moved is not None:
+                return dict(value, **{key: moved})
+    return None
+
+
+def _second_target(action: str):
+    """A second canonical target of the same action, or None where its kind has none."""
+    spec = writes.spec_for_action(action)
+    moved = _bump(_raw(action))
+    if moved is None:
+        return None
+    try:
+        first, second = writes._target_for(spec, _raw(action)), writes._target_for(spec, moved)
+    except Exception:  # noqa: BLE001 -- a kind whose second spelling is not a target
+        return None
+    return second if second != first else None
+
+
+def _sibling(action: str):
+    kind = writes.spec_for_action(action).target_kind
+    return next((b for b in ACTIONS if b != action and writes.spec_for_action(b).target_kind == kind), None)
+
+
+_TARGET_REWRITABLE = [a for a in ACTIONS if _second_target(a) is not None]
+_ACTION_REWRITABLE = [a for a in ACTIONS if _sibling(a) is not None]
+
+
+def test_w1_the_rewrite_rows_are_not_vacuous():
+    """Most performable writes have a second target and a sibling to rewrite to
+    (review33c measured 26 and 26 of 40)."""
+    assert len(_TARGET_REWRITABLE) >= 20 and len(_ACTION_REWRITABLE) >= 20, (
+        len(_TARGET_REWRITABLE), len(_ACTION_REWRITABLE))
+
+
+@pytest.mark.parametrize("action", _TARGET_REWRITABLE)
+def test_w1_a_handed_out_grant_with_its_target_rewritten_is_refused(armed, action):
+    grant = _granted(action)
+    grant.target = _second_target(action)
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+    assert grant.token not in writes._HANDED_OUT, "a rewritten grant is spent"
+
+
+@pytest.mark.parametrize("action", _ACTION_REWRITABLE)
+def test_w1_a_handed_out_grant_with_its_action_rewritten_is_refused(armed, action):
+    grant = _granted(action)
+    grant.action = _sibling(action)
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1_a_handed_out_grant_with_its_clock_rewritten_is_refused(armed, action):
+    """Held, then its clock reset to now: the snapshot keeps the minted time."""
+    grant = _granted(action)
+    grant.minted_at -= 3600.0
+    grant.minted_at = writes._clock()
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "REWRITTEN" in outcome, outcome
+
+
+def test_w1_the_snapshot_is_frozen():
+    entry = writes._Redeemed(grant=None, action="save_job", target="1", minted_at=0.0, redeemed_at=0.0)
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        entry.target = "2"
