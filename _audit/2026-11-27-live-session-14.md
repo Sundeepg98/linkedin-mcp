@@ -4933,8 +4933,8 @@ ended at 17:10, before r7's delta note existed, so r7 was unreviewed:
   script reversed its three r7 edits, and it would write only on that hash.
 - The record's work in progress (20.8 and its lesson) is copied to live17's
   gitignored `wip/`, and its sha256 checked equal before the file was
-  checked out. The tree then read 0 status lines at `3af6ebfb`. 20.8 is put
-  back after the FINAL.
+  checked out. The tree then read 0 status lines, at the READY head named
+  above. 20.8 is put back after the FINAL.
 
 **BEFORE CHROME** (17:27 to 17:28, VERIFIED):
 
