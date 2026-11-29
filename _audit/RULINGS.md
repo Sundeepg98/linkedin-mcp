@@ -9,7 +9,7 @@
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
     rulings registered       230
-    documents scanned        332
+    documents scanned        333
     RULED: declarations      215 claimed, 7 triaged, 0 unclaimed
 
 ---
@@ -1204,7 +1204,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 47 | 126 |
 | the phrase standing ruling | 18 | 41 |
-| a lead or operator ruling in prose | 46 | 114 |
+| a lead or operator ruling in prose | 47 | 115 |
 
 **The ruling that caused this register to be written is in the first row and not in the scan.** `BOUNDARY-IS-NOT-A-REASON` is phrased as a quoted ledger rule under a heading that carries no marker at all. It is registered because a person read it, and nothing here would have found it.
 

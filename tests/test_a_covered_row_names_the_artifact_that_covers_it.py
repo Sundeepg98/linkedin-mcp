@@ -892,7 +892,9 @@ _BUILD28_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
 
 
 #: LANE BUILD30 (2026-11-29): the companies search tool -> its reader, and the
-#: census row that claims COVERED-UNFIRED on it.
+#: census row that claims coverage on it -- COVERED-UNFIRED when built, and
+#: COVERED-PROVEN since lane bank15 (2026-11-29) banked its first fire, the
+#: live lane's session 15 (load 5), on its cell's bar.
 _BUILD30_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
     "linkedin_search_companies": (
         "search_vertical_results.read_company_results", (("network.md", "104"),)),
@@ -933,12 +935,15 @@ def test_control_the_build28_chain_convicts_a_dropped_reader() -> None:
 
 def test_the_build30_chain_is_still_whole() -> None:
     """``N 104`` (lane build30, 2026-11-29): the companies search tool still
-    calls its reader, and the row still claims COVERED-UNFIRED on it."""
+    calls its reader, and the row still claims coverage on it. The pin moved
+    COVERED-UNFIRED -> COVERED-PROVEN with the row (lane bank15, 2026-11-29:
+    its first fire, the live lane's session 15, banked on its cell's bar), as
+    a fire that promotes a pinned row moves its pin in the same commit."""
     source = _source("server.py")
     for tool, (reader, rows) in _BUILD30_CHAINS.items():
         assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
         for slice_name, row in rows:
-            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+            assert _states(slice_name).get(row) == "COVERED-PROVEN", (tool, slice_name, row)
 
 
 def test_control_the_build30_chain_convicts_a_dropped_reader() -> None:

@@ -4657,6 +4657,464 @@ judge each one from this record:
   holds every pin. Lane CI runs on it and is read by sha, the full matrix
   too.
 
+## 20. Session 16, PHASE A (offline): r6 and the plan
+
+Everything here is offline. Nothing loaded, 9224 was untouched, and the flag
+was never raised. Every command ran in this worktree.
+
+**THE ORDERS**, each read whole, copied to the runner's gitignored notes
+folder, and deleted as the ack:
+
+- `_TEAM_LEAD_SESSION16.md` (15:43, deleted 15:46:55):
+  - session 16 runs under the installed hook (D6f), and the P2 install moves
+    to after it;
+  - C1 is option (b) again, and r6's meter fix is built only if it costs
+    under an hour;
+  - the content is admit29's nine admitted capture rows, read only, best
+    value first;
+  - rank 71 is added only if its address is a read address and room allows;
+  - r6 fixes the "/in/ other" tally and N 44's link field.
+- `_TEAM_LEAD_SESSION16_RAISE.md` (15:50, deleted 16:14:07). The operator's
+  ruling of 15:49, "raise": for ONE sitting, session 16, the account window
+  is 60 per rolling 12 h. Every other cap stands. ANY friction signal at 60
+  is STOP-ALL. The cap is built as a BOUNDED parameter, red first. The GO
+  comes once the cold review is done.
+- `_TEAM_LEAD_PERSON_A.md` (16:18, deleted 16:24:32), and its amendment
+  `_TEAM_LEAD_PERSON_A_CONFIRM.md` (16:24, deleted 16:26:03). These offered
+  an optional read-only "resolve Person A", if cheap (20.4).
+
+### 20.1 r6
+
+`runner_s14c.py` is r6, the same bytes as `runner_s14c_r6.py`, sha256
+`1f002649657f5f9b`. It is built from r5 (`5b932fd745866e3b`, kept as
+`runner_s14c_r5.py`) by `patch_s14c_r6.py` (`26d30c83b295a927`): 26
+anchored edits, each occurring once. r6 is r5 plus:
+
+- **R6-1, the tallies say what they hold** (the lead's close-out item 1).
+  - A load that is neither /in/ nor a search is `pages`, never "other",
+    beside `in_other` for another member's profile.
+  - Every key is written, 0 included.
+  - The tallies are per sitting: a new flag keeps the last sitting's beside
+    them and starts at 0.
+  - R5's other-member sub-cap already reads /in/ rows only (19.5), and a
+    `pages` row is not one.
+- **R6-2, one walker for every bar** (lesson 35). It finds a field at any
+  depth, so N 44's `followers[].member.link` is read.
+- **R6-3, the envelope facts read three levels down**, so N 181's
+  `cards.past.events` is counted.
+- **R6-4, C1 option (a), the meter's own fix.** A navigation that RAISES is
+  noted on its own ledger line, health `navigation_raised`, with its status
+  if one was seen. It is STOP-ALL `navigation_raised`, inside a shipped tool
+  too. A 429 or 999 seen before the raise is `http_status_limit`. It took
+  well under the hour, so it is built. C1's checker (option (b)) still runs
+  after every call.
+- **R6-5, load() may refuse a landing before any capture** (`landing_only`),
+  through the one goto site.
+- **R6-6, the account window, a BOUNDED parameter** (the operator's ruling).
+  - `flag_on --item account_window=60 --item sitting=session-16` raises it.
+  - 40 is the default.
+  - 60 is allowed only for `session-16` and only until 2026-11-30 06:00. Any
+    other value, another sitting, or 60 after that time is refused before
+    any contact.
+  - While the flag carries it, the runner's account check reads 60. Its
+    meter then sets aside the pipeline's own "session budget" refusal (40)
+    and keeps the pipeline's 20 s spacing refusal.
+  - Every other cap stands: 40 a sitting, 3 a call, 5 searches and R5's
+    sub-caps. flag_off ends the raise.
+  - **For the pipeline** (DERIVED, from the installed skill's
+    `budget.call_refusal`): its own 40 is unchanged, as the skill is not
+    touched. While the store holds more than 40 LinkedIn loads in 12 h, the
+    pipeline's own LinkedIn hand-outs refuse, until the window drops.
+- **R6-7, session 16's lines** (admit29's rows), each ONE load of its
+  admitted address, read only, the skeleton only:
+  - `visibility`: his Visibility category, N 143 and P O22. Its capture
+    locates the 22 C-VISIBILITY rows.
+  - `ads_connections`, `ads_inferred_location`, `ads_beyond_linkedin`,
+    `ads_personalization` and `ads_by_age`: the five ads setting pages, P P10
+    to P P14. They are recorded by their controls' kinds and STATES only
+    (`CONTROLS_JS` reads no label), and P P14's inferred value is never read
+    (INFERRED-ATTRIBUTE-READS-ON-OFF-ONLY).
+  - `data_activity`: his data-and-activity page, J 87.
+  - `purchases`: his purchase history, P N32.
+    - A landing elsewhere is refused before any capture. That covers one
+      purchase's own page, which is not admitted, and a redirect the page
+      makes after its load.
+    - A password prompt is STOP-ALL.
+    - It records the payment KIND only: card, other or none
+      (PAYMENT-READS-KIND-ONLY).
+
+### 20.2 Red first (VERIFIED, check mode, slice r6 of `gate_checks_s14c.py`)
+
+The gate file is now `7405e149b09342c8`. Its bytes before the slice are kept
+as `gate_checks_s14c_pre_r6.py` (`1cadb1b1`). The gate also aborts a path of
+the check's choosing, so a navigation can raise.
+
+| check | what it asks | r5 | r6 |
+|---|---|---|---|
+| R6a | tallies: `pages`, every key, per sitting | **red** | pass |
+| R6b | control: the other-member sub-cap counts other members' profile pages only | pass | pass |
+| R6c | N 44's bar on the tool's real shape, `followers[].member.link`: 2 links read, both canonical | **red** (0 links) | pass |
+| R6d | the envelope facts three levels down | **red** | pass |
+| R6e | a navigation that RAISES inside a tool: noted on its line, STOP-ALL `navigation_raised` | **red** | pass |
+| R6j | control: the default window reads 40 | pass | pass |
+| R6k | 60 without the sitting, 60 for another sitting, and 61 are each refused before contact | **red** | pass |
+| R6l | 60 with the named sitting raises the flag, and the cap reads 60 | **red** | pass |
+| R6m | under the raise, 45 on record leave room and the meter records the 46th; 60 refuse | **red** | pass |
+| R6n | after its end time the raise is refused, and a flag still carrying it reads 40 | **red** | pass |
+| R6f | the seven settings lines: admitted addresses, one load each, closed words and states, skeleton only | **red** | pass |
+| R6g | the purchase history on its address: captured, the payment kind only | **red** | pass |
+| R6h | the purchase history redirected: no skeleton, nothing read, exit 2 | **red** | pass |
+| R6i | a password prompt on the purchase history is STOP-ALL | **red** | pass |
+
+- r5 passes 2 of 14, the controls. r6 passes 14 of 14.
+- **Named differences in slice r5 for r6:** R5z2 and R5z4 expect `pages` where
+  r5 wrote "other".
+
+### 20.3 Every check set, re-certified on r6, on the tree of `beacd979` (now master)
+
+Check mode, the final bytes (`1f002649`, the gate `7405e149`), 16:17 to 16:25.
+
+| set | r6 |
+|---|---|
+| the gate, slice main | 31 of 31 (89 s) |
+| the gate, slices phase, r1, r2 | 20 of 20; 16 of 16; 16 of 16 (r2 the slowest, 104 s) |
+| the gate, slices c14, q29, r5, r6 | 30 of 30; 13 of 13; 34 of 34; 14 of 14 |
+| the close set, whole, alone | 31 of 31 (red class 24 of 24, controls 7 of 7) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1, and K9's code 6 of 6 |
+| the tabs checks | 18 of 18 |
+| the entry refusals | 17 of 20 as named; the other 3 below |
+
+- **The 3 entry refusals that need E5 UNPROVEN** meet the next rule instead,
+  because live17 holds E5's proof since session 15. It carries over by
+  design, as 16.3 found in live16.
+  - `s16/entry_e5_s16.py` (disposable) makes the self block's reader answer
+    "unproven" in its own process. All 3 then read "VETOED: E5 has not
+    proven his root".
+  - live17's ledger and proof are identical by sha256 to their preserved
+    copy, so no refusal made or changed either.
+- **K2g, again under contention.** The close set run beside the table checks
+  (16:10) read 23 of 24. Alone it read 31 of 31.
+- **The one goto site holds.** The first purchases phase had its own
+  `BROWSER.goto`, and S1 caught it. The phase now goes through `load()`.
+
+### 20.4 Person A: NOT run (not cheap)
+
+The runner's keyword veto refuses any search word that shares a word with
+the identity key's identity classes, and `operator_named_live_targets` is
+one of them. So a search for her name needs three things that do not exist:
+- a new phase;
+- its own exception to the veto;
+- a writer of real names and links into a gitignored file.
+
+That is not the cheap read the note allowed. It is skipped, so there is no
+verdict. It goes into the session-17 prep, as the note directs.
+
+### 20.5 The import closure and the re-pin
+
+- `closure_s14c_r5.py` serves r6 unchanged: **121 modules** (117, 1 and 3),
+  F1's three included, Python 3.13.14, Playwright 1.63.0.
+- `pins_s14c_r6.py` (`386a9b2a`) writes live17's pins. They cover:
+  - the runner;
+  - the r6 kit by file (19), now with review15's `ledger_rows_check.py`;
+  - rank 71's items file (`live16/items_skill_index.json`);
+  - the closure.
+- `verify_pins_s14c_r6.py` (`fdf32135`) checks them all.
+- **Shown failing, on a demo pins file** (16:25, this tree):
+  1. fresh pins read ALL-MATCH True;
+  2. one comment line appended to `tests/repo_paths.py` reads `module
+     changed: wt:tests/repo_paths.py`, ALL-MATCH False;
+  3. restored by `git checkout` (sha256 back to `582aa84d`), it reads True.
+
+### 20.6 The plan for session 16 (live17 continued; the sitting `session-16`)
+
+**The budget:** at most min(60 less the account's loads in the last 12 h, the
+folder's room).
+- 38 are on record now, so 22 at a GO before 21:39:13, and more after it.
+- live17 holds 17 of its 40, so 23 are left there.
+- At least 20 s apart, 3 a call. **Searches: 0.**
+
+| order | phase | line | most loads | expected |
+|---|---|---|---|---|
+| 1 | `visibility` | N 143, P O22 (and the 22 C-VISIBILITY rows it locates) | 1 | 1 |
+| 2 | `ads_connections` | P P10 | 1 | 1 |
+| 3 | `ads_inferred_location` | P P11 | 1 | 1 |
+| 4 | `ads_beyond_linkedin` | P P12 | 1 | 1 |
+| 5 | `ads_personalization` | P P13 | 1 | 1 |
+| 6 | `ads_by_age` | P P14 (on/off state only) | 1 | 1 |
+| 7 | `data_activity` | J 87 | 1 | 1 |
+| 8 | `purchases` | P N32 (the payment kind only) | 1 | 1 |
+| 9 | `skill_insights`, `--items _state/live16/items_skill_index.json` | rank 71 | 1 | 1 |
+
+- **The order:** best census value first. The Visibility page answers two
+  rows and locates 22 more.
+  - `purchases` is the likeliest stop: a password prompt is STOP-ALL, and a
+    redirect is exit 2.
+  - Rank 71 goes last. It was LinkedIn's error state in 14c-quater (18.4),
+    and its address is a read address.
+  - Nothing is padded to fill the room. All 9 loads fit 22.
+- **Around the phases**, as session 15's:
+  - before: `verify_pins_s14c_r6.py`, os_check, `start_chrome.ps1
+    -RefuseSessionRestore`, os_check;
+  - **`flag_on --item account_window=60 --item sitting=session-16`**;
+  - tabs_check and attach_check;
+  - after: `close_chrome_s14b.py`, flag_off (which ends the raise),
+    os_check.
+- **The exit rules:**
+  - exit 0 or 2 goes on; exit 1, 3 or 4 ends the session;
+  - C1's checker runs after every phase call, and its exit 4, or any
+    `browser_unavailable` envelope, ends the session;
+  - **any friction signal at 60 is STOP-ALL**: the orchestrator is told at
+    once, and the window returns to 40.
+- **R5's sub-caps do not bind:** at most 9 loads, and 1 /in/ load (rank 71).
+
+### 20.7 READY, and THE HEAD
+
+**THE HEAD** is the commit that adds this section, on top of master
+`beacd979` (session 15's close-out, landed). It holds the record and the
+derived views regenerated by their scripts:
+- the rulings register counts one more document citing an operator ruling
+  in prose (46 to 47), this section's of 15:49;
+- the blocker map's rank-1 reason document for N 38, N 39, N 40 and N 44 moves
+  from `2026-11-26-readers-net26.md` to this record (score 10 against 6). No
+  other column moved.
+
+The views reach a fixed point, and `census_completion --check` holds every
+pin. The runner and its kit are gitignored. After it:
+- `pins_s14c_r6.py` rewrites `live17/pins.json`, naming this head, and keeps
+  session 15's pins beside it;
+- `verify_pins_s14c_r6.py` reads them;
+- lane CI runs on this head, read by sha, the full matrix too.
+
+The ids are in the READY message. **HOLD** for the cold review and the GO.
+
+## 21. Live session 16, the run (2026-11-29, unattended, on a quiet box)
+
+**Run by `live14b`**, on r6 and the live17 pins of 16:31:51 (head
+`3af6ebfb`), in live17, continued. Nobody was at the window. No pinned file
+was edited during the sitting, and every command ran in this worktree, as
+the GO ordered.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 17:22 IST, 195 lines, sha256
+`67430c64f382fd37`). It was read whole at 17:24 and copied to the runner's
+gitignored notes folder. It was untracked, so it was deleted there and then
+(17:25:18), and no commit carries its delete. The cold review, review16, read
+GO-ABLE only with C1 to C8, and the orchestrator's rulings on them bound the
+run:
+
+- **C1, option (a).** `purchases` (P N32) and `ads_by_age` (P P14) are
+  dropped, with no code change and no re-pin. Their skeletons would keep
+  fields the rows forbid.
+- **C2.** Rank 71 is dropped: live17 holds no `skill_ids.json`, so it is
+  vetoed there.
+- **C3.** The raise is made once, in a clean environment:
+  - no flag stands, and TZ is empty;
+  - the first status line quotes the runner's own "account ledger N of
+    60";
+  - nothing raises it again.
+- **C4.** The verifier is `verify_pins_s14c_r6.py`, its own hash checked
+  first.
+- **C5.** review15's checker runs after every call, its hash checked first.
+- **C6.** The order and the exits. Friction at 60 is STOP-ALL plus
+  `flag_off`.
+- **C7.** The account is re-read at the GO.
+- **C8.** The GO covers r6 only, so `connections_read` (20.8, r7) is not run
+  in this sitting.
+
+**FIRST: r7 parked and r6 put back** (17:24 to 17:25, VERIFIED). review16
+ended at 17:10, before r7's delta note existed, so r7 was unreviewed:
+
+- r7 is kept as `runner_s14c_r7.py` and `patch_s14c_r7.py`. The r7 gate is
+  copied to `gate_checks_s14c_r7.py`, and the delta note is moved into
+  `s16/notes/`, the input to r7's own review.
+- `runner_s14c.py` is copied back from `runner_s14c_r6.py`:
+  `1f002649657f5f9b`.
+- `gate_checks_s14c.py` is restored byte for byte to `7405e149b09342c8`. A
+  script reversed its three r7 edits, and it would write only on that hash.
+- The record's work in progress (20.8 and its lesson) is copied to live17's
+  gitignored `wip/`, and its sha256 checked equal before the file was
+  checked out. The tree then read 0 status lines, at the READY head named
+  above. 20.8 is put back after the FINAL.
+
+**BEFORE CHROME** (17:27 to 17:28, VERIFIED):
+
+- The verifier read `fdf32135`, live17's pins `b85a0cd3`, and the checker
+  `a40a8f52`, each as named.
+- 17:27:39: the account, read through the pinned runner, held 38 in the
+  trailing 12 h. This lane's own parse of the store also read 38 (99 lines,
+  the newest 15:35:40, the first 12 ageing out from 21:32:53 to 21:39:13).
+  live17 held 17 rows.
+- 17:27:50: `verify_pins_s14c_r6.py`, ALL-MATCH True, every key, 121
+  closure modules.
+- 17:28:04: `os_check`: 9224 down, 0 clients, no Chrome on the profile, no
+  lock, no flag.
+- The box: CPU 6%, and no test or lane process. The python processes were
+  the MCP servers started that morning.
+
+**THE START** (0 loads, VERIFIED):
+
+- 17:28:32: the CPU sampler started, bounded at 1,500 s.
+- 17:28:37: the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`. Outcome `started`, `exit_type` Normal before and
+  after, the startup setting absent, 0 startup pages.
+- 17:28:41: `os_check`: one listener, the dedicated profile's browser, 0
+  clients, no flag. TZ was empty.
+- 17:28:53: the ONE `flag_on --item account_window=60 --item
+  sitting=session-16`: "the live-session flag is raised (the account window
+  60 for session-16)".
+- Then the runner's own reading: **"account ledger 38 of 60"**. This lane's
+  own count was 38, and the room was 22 (C3).
+- 17:29:07: `tabs_check`, exit 0 (1 page, 0 on LinkedIn, 1 blank, the
+  dedicated listener).
+- 17:29:11: `attach_check --only attach_check`, PASS, `[0, 1, 0]`, 0 loads.
+
+### 21.1 The run log, every call
+
+The runner's folder keeps `s16/out/run_log_s16.txt`, written as each call
+ended.
+
+| start | end | call | exit | C1 |
+|---|---|---|---|---|
+| 17:27:50 | 17:27:55 | `verify_pins_s14c_r6.py` | 0 | |
+| 17:28:04 | 17:28:06 | `os_check` | 0 | |
+| 17:28:37 | 17:28:41 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 17:28:41 | 17:28:43 | `os_check` | 0 | |
+| 17:28:53 | 17:28:55 | `flag_on`, the window 60 for `session-16` | 0 | |
+| 17:29:07 | 17:29:11 | `tabs_check` | 0 | |
+| 17:29:11 | 17:29:16 | `attach_check --only attach_check` | 0 | |
+| 17:29:36 | 17:29:53 | 1 `visibility` (N 143, P O22) | 0 | 0, clean |
+| 17:30:00 | 17:30:15 | 2 `ads_connections` (P P10) | 0 | 0, clean |
+| 17:30:24 | 17:30:37 | 3 `ads_inferred_location` (P P11) | 0 | 0, clean |
+| 17:30:43 | 17:30:59 | 4 `ads_beyond_linkedin` (P P12) | 0 | 0, clean |
+| 17:31:05 | 17:31:21 | 5 `ads_personalization` (P P13) | 0 | 0, clean |
+| 17:31:29 | 17:31:43 | 6 `data_activity` (J 87) | 0 | 0, clean |
+| 17:32:19 | 17:32:22 | `close_chrome_s14b.py` | 0 | |
+| 17:32:30 | 17:32:32 | `flag_off` | 0 | |
+| 17:32:32 | 17:32:34 | `os_check` | 0 | |
+
+The calls ran in the ruled order. No `browser_unavailable` envelope was
+met.
+
+### 21.2 The loads, each with its status and health
+
+| load | IST | line | class | status | health |
+|---|---|---|---|---|---|
+| 18 | 17:29:49 | N 143, P O22 (rank 160) | pages | 200 | clean |
+| 19 | 17:30:11 | P P10 (rank 123) | pages | 200 | clean |
+| 20 | 17:30:33 | P P11 (rank 124) | pages | 200 | clean |
+| 21 | 17:30:55 | P P12 (rank 125) | pages | 200 | clean |
+| 22 | 17:31:17 | P P13 (rank 126) | pages | 200 | clean |
+| 23 | 17:31:39 | J 87 (rank 159) | pages | 200 | clean |
+
+- Every load was recorded in the pinned ledger before it was made, 21.6 to
+  22.5 s apart. **Searches: 0. Presses: 0.**
+- **No friction signal** (VERIFIED, on 6 of 6 loads): every main-frame
+  document response read 200, and every health reading read clean.
+- **The raise, as met** (DERIVED, from the counts and R6-6's code). The
+  account went from 38 to 44, so the loads past the pipeline's 40 were
+  admitted while the flag carried 60 for this sitting. The meter set aside
+  the pipeline's own budget refusal there and kept its spacing.
+
+### 21.3 What each line showed (closed words, and the controls' kinds and states only)
+
+- **N 143 and P O22, `visibility` (rank 160): exit 0.** Served exact on its
+  admitted address.
+  - Words: Visibility 4, "Visibility of your profile & network" 1,
+    "Visibility of your LinkedIn activity" 1, "Page visit visibility" 1,
+    "Manage active status" 1, Followers 2, On 8 and Off 6.
+  - 0 form controls: the category draws each setting as a link with its
+    value.
+  - 31 links: `/mypreferences/d/` 12, `/mypreferences/m/` 18 and
+    `/public-profile/` 1. They locate the C-VISIBILITY rows for their owners.
+- **P P10 to P P13, the four ads pages (ranks 123 to 126): each exit 0.**
+  - Each read "SERVED, same depth, different url", with one switch, named
+    and checked (On), no save button and no dialog.
+  - Each drew "Advertising data" 3, Back 3 and On 1. P P10 also drew
+    Connections 1 and Learn more 1, and P P12 Learn more 1.
+  - **What the url's difference is** (DERIVED): each was asked under
+    `/mypreferences/m/settings/` and drew its links under
+    `/mypreferences/d/`, at the same depth, while `visibility`, asked under
+    `/d/`, served exact. So the likely difference is LinkedIn's rewrite of
+    `/m/` to `/d/`. The relation names no url, so this is not VERIFIED.
+- **J 87, `data_activity` (rank 159): exit 0.** "SERVED, same depth,
+  different url", asked under `/mypreferences/m/`, so likely the same
+  rewrite.
+  - One select of 7 options, no save button, no dialog.
+  - Of its closed words only Back (3) was drawn. None of "Expressed
+    interest", "Delete", "Clear", "Search history", "Job applications" or
+    "Saved jobs" was drawn, so by those words this capture draws no
+    expressed-interest record.
+- **On all six:** the invitation badge read `unreadable`, so these settings
+  pages draw no badge the reader knows. The people gate read 0 findings,
+  and no raw was asked for: only the skeleton is kept.
+
+### 21.4 The close
+
+- 17:32:19: `close_chrome_s14b.py`, with the flag standing: the dedicated
+  browser. `Browser.close` was answered in 0.03 s, and the browser exited
+  after it. The path: `cdp_browser_close`. Nothing was killed.
+- 17:32:30: the flag lowered, which ends the raise. 17:32:32: `os_check`:
+  9224 down, 0 clients, no Chrome on the profile, no lock, no flag.
+- The runner's reading after: "account ledger 44 of 40". The store is over
+  the pipeline's 40 until the window drops, as the GO expects.
+- **The CPU during the six calls** (17:29:30 to 17:31:45, 132 samples): mean
+  16.1%, at most 60%, and 4 samples at 50% or more. The sampler reads only,
+  and it ends at its own bound (17:53).
+- The session folder is preserved as `_state/preserved/live17-s16-2026-11-29`:
+  53 files, identical by one sha256 digest over every file. **No raw page
+  was kept.**
+
+### 21.5 The ledgers and the tallies
+
+- The session ledger (`live17`): 23 loads and 2 searches. That is session
+  15's 17 and 2, and this sitting's 6 and 0.
+- **The tallies, for this sitting only** (r6): pages 6; in_own, in_other,
+  search, presses and presses that loaded a document 0 each. Session 15's
+  are kept beside them, as `tallies-before-20261129-172855.json`.
+- The pinned account ledger, read after the close: 44 in the trailing 12 h.
+  - 14c-ter's 12 leave by 21:39:13, which leaves 32.
+  - 14c-quater's 9 leave by 23:55:20.
+  - Session 15's 17 leave by 03:35:50 on 11-30.
+  - This sitting's 6 leave by 05:31:39 on 11-30.
+
+### 21.6 Rows moved: none, by this lane
+
+A capture moves no row by itself (10.7). The census owners judge each one
+from this record:
+
+- **N 143 and P O22:** the Visibility category drawn, with its 31 links.
+- **P P10 to P P13:** each a switch, On.
+- **J 87:** no expressed-interest word drawn.
+- The capture queue's `captured_already` cells for ranks 160, 123 to 126 and
+  159 name this sitting's skeletons, in the preserved folder. They are
+  written in the close-out's second commit.
+- No skeleton is exported to tracked fixtures (C8).
+
+### 21.7 What needs the orchestrator
+
+1. **P N32 and P P14** go into session 17's r7 delta, by C1(b)'s route: no
+   skeleton for the two lines, and P P14 read as the switch's state alone.
+2. **r7** (20.8, `connections_read`, 2 loads) waits for its own cold review,
+   with the GO's findings B, C, F and G, after route (a).
+3. **The relation on the `/m/` pages.** It could say "rewritten from /m/ to
+   /d/" in its own words, so a reader need not derive it (21.3).
+4. **The account:** 44 now; 32 after 21:39:13; 23 after 23:55:20; 6 after
+   03:35:50; 0 after 05:31:39.
+5. **After the FINAL**, the P2 consent hook is installed, and it denies r6.
+   The runner is neither written nor run until a note says so.
+
+### 21.8 The close-out, and THE HEAD
+
+- **Master:** `beacd979`, already this branch's base, so there is nothing to
+  merge. It is read again before the push.
+- **The first commit** is this record.
+- **THE HEAD** is the commit after it. It holds the six queue cells (21.6)
+  and INSTRUMENTS 133.
+
+The derived views reach a fixed point, and `census_completion --check`
+holds every pin. Lane CI runs on THE HEAD and is read by sha, the full
+matrix too.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -4835,4 +5293,12 @@ judge each one from this record:
     Session 15 met the same one-line difference live, and the close read
     clean (19.3). Fix a false stop from the evidence of the stops
     themselves, and keep the mask as narrow as that evidence.
+37. **A delta built while its kit is under review stays beside the kit.**
+    r7 was installed into `runner_s14c.py` (17:16:36), and its checks were
+    written into the pinned gate file (17:13:55), while review16 read r6.
+    The pins then read False (the orchestrator, 17:18:21). The review ended
+    before the delta's note existed, so the GO had to park r7 and restore
+    both files byte for byte before the verifier could read True (21). Build
+    a delta in its own files, and install it only once the review that
+    covers it has read it.
 
