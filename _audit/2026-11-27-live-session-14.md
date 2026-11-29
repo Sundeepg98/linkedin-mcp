@@ -6159,6 +6159,411 @@ the derived views are regenerated, and lane CI and `--full` run by sha.
 The FINAL names THE HEAD and the CI ids. **HOLD** for the orchestrator. r8's
 brief follows the FINAL.
 
+## 25. r8, the delta for session 18 (built beside the kit, then installed)
+
+**Built by `live14b`** from the lead's `_TEAM_LEAD_R8.md` (00:37:55), after
+session 17 LANDED at master `c3653d33`. It is ONE delta, built beside the
+kit as r7 was: each item red first, then installed, pinned, CI by sha, and
+READY. No sitting is ordered. **No write is in r8:** every new phase is a
+read, and every press is a disclosure closed on Escape.
+
+### 25.1 Item 1, first: the browser judges (N9, os_check, N13, N2)
+
+- **N9: one canonical argument.** The close's judge accepts a profile switch
+  ONLY as one whole argument, `--user-data-dir=<path>`. The runner's attach
+  judge is the close's (`_close_tool()` loads `close_chrome_s14c_r8.py`).
+  - The command line is split as the browser's own parser splits it
+    (`CommandLineToArgvW`), and the switch must come before any lone `--`.
+  - The debugging-port switch is judged the same way.
+  - A `-`, `/` or upper-case form refuses. So does a mention inside another
+    switch's quoted value, and one after a lone `--`.
+  - A repeat in any form refuses, as r7b's N1 does.
+  - The launcher passes `--user-data-dir="<path>"`. The parser splits that
+    to the canonical argument, so it is accepted (R8b's control).
+- **os_check reads every switch.** `os_check_r8.ps1` splits the command line
+  with the same API. It judges every mention by the same rule, not the
+  first one only.
+- **MEASURED, one throwaway launch each** (Playwright's Chromium, headless),
+  by whether the named folder was written:
+  - with two user-data-dir switches, the FIRST folder is in use, and the
+    last is not (as 23.5);
+  - with the only mention inside another switch's quoted value, the named
+    folder is NOT in use, yet the old os_check ACCEPTED that browser;
+  - `/user-data-dir=` alone is ignored: the named folder is not in use;
+  - with the only mention after a lone `--`, nothing listens on the port.
+- **N13: never `taskkill /T`.** The close sends Browser.close first. If the
+  browser does not exit, the close terminates ONLY the process it holds:
+  - the handle is opened before the first judge;
+  - the process is re-read and judged again, unchanged, before the kill;
+  - the kill is `TerminateProcess` on that handle.
+
+  Otherwise it refuses. No call in the tool names taskkill (K10, by AST).
+- **N2.** The close's reader of the runner's profile constant refuses on any
+  later binding it cannot follow. That covers a def of the name, a for
+  target, a global in a def, a walrus, an annotated or augmented
+  assignment, an import, an assignment inside an if, and a later
+  non-literal one. A name local to a def is not one (the control).
+- **Red first** (`s18/close_r8_checks.py`, `s18/os_check_r8_checks.py`; the
+  outputs are in `s18/out/`):
+  - the close checks read 7 of 12 on the r7b close, with K6b, K7, K9, K10 and
+    K11 red, and 12 of 12 on the r8 close;
+  - the os_check checks:
+    - O1: the r8 PowerShell judge and the r8 Python judge agree on all 22
+      lines of a corpus;
+    - O3 and O5: the old judge accepts, and r8 refuses;
+    - O2, the launcher's own form: both accept;
+    - O4: nothing listens, so both refuse;
+  - R8b in slice r8: on r7b, the four non-canonical forms were accepted.
+
+### 25.2 Item 2: `fire_queue`, driven by the queue's data
+
+- **One phase.** The GO names capture-queue ranks in the `ranks` item. Each
+  rank fires through its EXISTING path:
+  - a shipped tool, through the runner's `_fire`;
+  - a capture of an admitted address, with its skeleton kept;
+  - or the runner's own phase.
+
+  Each runs under the same meter, C1(b), friction and ledger rules.
+- **The counts are the queue's.** `fire_queue_plan` reads each named rank's
+  `loads` and `searches` from `_audit/_census/capture-queue.tsv`. It refuses
+  BEFORE ANY CONTACT on any of:
+  - a rank named twice;
+  - a rank not in the queue, or one with no r8 route;
+  - a rank not ADMITTED, or one naming a press;
+  - counts that are not numbers;
+  - a sum past one call's cap of 3.
+
+  main_async gives the preflight the plan's own sums.
+- **The routes, by the queue's surface id:**
+
+| rank | rows | route |
+|---|---|---|
+| 43 | J 16 | `linkedin_search_jobs` with the `job_kw` item as its keywords: 1 load, 1 search |
+| 159 | J 87 | the `data_activity` phase |
+| 165 | N 162 | `linkedin_suggested_groups` |
+| 167 | N 175 | `linkedin_group_page` with the `member_group` item, which must be among his kept memberships |
+| 168 | N 180 | `linkedin_recommended_events` |
+| 169 | N 57 | `linkedin_newsletter_titles`: 2 loads |
+| 170 | J 165, N 181 | the Page's events tab, its skeleton kept |
+| 171 | J 108, N 102 | the Page's people tab, its skeleton kept |
+
+- **Every rank's own condition is checked before the call's first load:**
+  the item it takes, the group among his memberships, the tool in the
+  server, the phase in the runner, and, for 170 and 171, the Page.
+- **The Page for 170 and 171** is the queue's "the Page session 15 fired on",
+  from the live lane's gitignored state. That is this session's kept file,
+  else the one sessions 15 to 17 kept in live17. It is never an item, so no
+  caller can name another Page (lesson 46).
+- **P N32 is planned at 2 loads** (lesson 44): `purchases` is `(2, 0, ())`.
+  Slice r6's R6f reads it as a named difference.
+- **Red first:** R8f (the plan, 8 cases) and R8g (end to end, 9 cases).
+
+### 25.3 Item 3: RULED MENU-PREVIEW-PRESS, and deletes33's sitting-1 reads
+
+- **`menu_preview` is the one press path.** It makes ONE press, on that
+  item's own "more actions" trigger. The trigger is named in a closed
+  vocabulary (`MENU_TRIGGERS`): a post's control menu, a comment's options,
+  a message's options, or a repost item's control menu.
+  - **Before the press,** it STOPs ALL on an unknown trigger kind or a menu
+    already open. A trigger that does not read `aria-expanded="false"` is
+    not pressed, and the record says why.
+  - **It reads the menu narrow.** Each item's whole name is counted against
+    the phase's closed word list, with an unmatched count beside. No whole
+    attribute value is kept, and no shaped low-entropy text.
+  - **After the press,** a dialog, a second menu or a moved address is
+    STOP-ALL.
+  - **It presses Escape, then re-reads that the menu has CLOSED:** no menu
+    drawn, the trigger back to `false`, and no new dialog. A menu that will
+    not close is STOP-ALL.
+  - **NO menu item is ever pressed.**
+- **The phases,** from deletes33's record, 15.1 to 15.5, read in its worktree
+  read-only:
+
+| phase | deletes33 | most loads | what it reads |
+|---|---|---|---|
+| `del_sched_read` | S1-1 | 2 | the shipped `linkedin_scheduled_posts`, its counts and booleans only; any autosave sign is STOP-ALL |
+| `del_own_activity` | S1-2: R-0 and R-2 | 1 | his all-activity list, first render, its items and repost-shaped items counted; R-2 on the first repost-shaped item's control menu |
+| `del_own_post` | S1-3: P-1 and K-1 | 3 | E1's re-proof, then the permalink; the control menu with THE OWNER VETO; K-1 if a comment there is his |
+| `del_own_comment` | S1-4: K-1 | 1 | the permalink of an item carrying a comment of his, which the caller names |
+| `del_msg_menu` | S1-5: T-1 | 2 | built, but NOT in PHASES (below) |
+
+- **Three departures from deletes33's specs, each a fork for the lead:**
+  - **R-1 is HELD.** Its trigger is the post's `Repost` control, and
+    `Repost` is a publishing word: the press path STOPs ALL on one
+    (`PUBLISH_WORDS`). It is not a more-actions trigger, so
+    MENU-PREVIEW-PRESS does not cover it (lesson 49). The phase records
+    `r1: run 0` and the count of repost controls drawn.
+  - **T-1 is NOT runnable.** It opens with the receipt guard on the inbox,
+    and UNREAD-SKIPPED keeps the inbox phases out of PHASES. Its function is
+    built, and R8n runs it on a synthetic thread with the guard faked.
+  - **`del_own_post` is planned at 3,** where deletes33 estimated 2. E1's
+    re-proof is the shipped activity reader, run once, or twice on its retry
+    (DERIVED from `phase_reproof`).
+- **Red first:** R8i covers MENU-PREVIEW-PRESS in 8 synthetic cases. One of
+  them, "closes_lying", has Escape flip `aria-expanded` back while the menu
+  stays drawn. Only the re-read catches it. R8j to R8n cover the phases.
+
+### 25.4 Item 4: `profile_confirm`, built DORMANT
+
+- **The design is the lead's:** ONE load of the link he gives, read from the
+  gitignored key, and only once it is there. The verdict is CONFIRMED only
+  if all three hold:
+  - the degree badge reads 1st;
+  - the name equals the key's name (NFD, case, diacritics, spacing);
+  - the canonical address equals the link.
+
+  The record keeps booleans and the verdict only.
+- **The ONE door.** `readonly.is_read_url` refuses every member's profile but
+  his own. A third party's profile has one door, the shipped
+  `linkedin_read_named_profile`. Its preview loads nothing and returns a
+  confirm token, and its confirm makes 1 load. The phase goes through it.
+- **It refuses before any load** while his link is absent from the key, and
+  while redeeming the token is not ruled (`PROFILE_CONFIRM_REDEEM_RULED` is
+  False).
+- **Two facts the build met, each a fork for the lead:**
+  - The named read's own rule reads "NEVER CONFIRM ON HIS BEHALF, AND NEVER
+    FOR A MEASUREMENT". Its token is his to give.
+  - The shipped read does not draw the degree line ("degree: ABSENT": no
+    capture shows a third party's degree). So today's verdict through it
+    would be NOT CONFIRMED, for that reason (lesson 50).
+- **An alternative that needs neither:** his link equal to the canonical link
+  of a row on his own connections page, with the exact name. Every row
+  there is 1st-degree, and no other member's profile loads. It needs the row
+  found by his link, and a ruling.
+- **Red first:** R8h runs through stubs of the named read:
+  - dormant twice, with 0 loads and the read never called;
+  - CONFIRMED only on a drawn 1st AND her name AND his link;
+  - NOT CONFIRMED when any one is missing;
+  - no name, slug or link in the record.
+
+### 25.5 Item 5: the residuals
+
+- **N2:** the close's reader (25.1).
+- **N6:** the name fold drops only the combining-diacritic blocks (U+0300 to
+  U+036F, U+1AB0 to U+1AFF, U+1DC0 to U+1DFF, U+20D0 to U+20FF, U+FE20 to
+  U+FE2F). A nukta, a virama and a kana voicing mark stay, so different
+  names stay different. Latin accents still fold (R8c).
+- **N7:** `lane_fs.session_ledgers` skips a session folder that is a link or
+  a junction, or that resolves out of its root (L2, on a real junction).
+- **N10:** the key write appends her BARE slug, never the link, and refuses a
+  slug under 5 characters (R8d). Slice r7b's R7bM3b reads it as a named
+  difference.
+- **N11:** the preservation leaves the match file out, whatever its case
+  (L1).
+- **N12:** a key write that cannot replace the file answers a refusal word.
+  It leaves the key unchanged and no temporary copy beside it (L3).
+- **A route word in an identifier position is shaped.** After `in`,
+  `company`, `school`, `showcase` and `groups`, a segment prints as
+  `<segment>`, except his own alias after `in` (R8e).
+- **Red first** (`s18/lane_fs_r8_checks.py`): 0 of 3 on r7b's lane_fs, and 3
+  of 3 on r8's.
+
+### 25.6 Session 18's folder: live18
+
+- **live17 holds 36 of its 40 session loads,** so session 18 cannot run
+  there.
+- **r8's main_async admits live18 beside live17,** and refuses any other
+  folder. Its refusal still starts "LIVE_LANE_SESSION_DIR must be live17"
+  (slice r5's R5n).
+- **`SESSION = 17  # r5` stays as it is.** The check sets find an
+  r5-and-later runner by that line and run it in live17.
+- **The meter's record and the flag carry the folder's own session number,**
+  so live18's read 18.
+- **Red first:** R8o, and R8g's two live17 cases. On r8 before this change
+  (`3f5a1381`), slice r8 read 13 of 15, failing exactly those two. On r7b it
+  read 0 of 15.
+  - The first such run crashed at the new constant after 6 checks. The case
+    now reads the constant with a default of its own, so the old build runs
+    every check (lesson 47).
+
+### 25.7 The mutants
+
+`s18/mutants_r8.py` ran 32 mutants, each against the check that must catch
+it, and each had to turn its named check red. **32 of 32 were caught**
+(`s18/out/mutants_r8_live18.txt`), and every mutant file was deleted after.
+- **22 runner mutants, against slice r8.** Among them:
+  - the attach judge back to r7b's close (R8b);
+  - the fold dropping every combining mark (R8c);
+  - the key getting the link, not the slug (R8d);
+  - a plan past one call's cap let through, and rank 43's search not
+    counted (R8f, R8g);
+  - the named read's token redeemed with no ruling (R8h);
+  - a second menu or a dialog not a stop, and the re-read after the close
+    looking at the trigger only (R8i);
+  - the owner veto always passing (R8l), and T-1 runnable (R8a);
+  - live18 refused, or the record or the flag carrying the constant
+    session (R8o);
+  - the capture ranks never reading live17's Page, or live17's winning
+    over this session's (R8g).
+- **5 close mutants, against the close checks:** any form accepted (K6b); a
+  lone `--` not ending the switches (K6b); the kill back to `taskkill /T`
+  (K7, K10); a later binding not refused (K11); the handle without the right
+  to terminate (K9).
+- **3 lane_fs mutants and 2 os_check mutants:** the match file compared in
+  its own case (L1); a junction followed (L2); the temporary copy left (L3);
+  only a `--` mention counted, in its own case, and a lone `--` not ending
+  the switches (O1).
+
+### 25.8 r8 installed, and every check set re-certified
+
+- **The build.** `patch_s14c_r8.py` builds r8 from r7b with 18 anchored
+  edits. Each is refused unless its anchor occurs once, and the build is LF
+  only. r8 was installed at 01:56:55:
+  - `runner_s14c.py` and `runner_s14c_r8.py` are r8, and r7b is kept as
+    `runner_s14c_r7b.py`;
+  - `gate_checks_s14c.py` is the r8 gate (`s18/make_gate_r8.py`): r7b's gate,
+    slice r8, and three named differences (R6f, R7bM3b and R7bN1). r7b's is
+    kept as `gate_checks_s14c_r7b.py`;
+  - `lane_fs_s14c.py` is r8's, and r7b's is kept as `lane_fs_s14c_r7b.py`;
+  - `os_check.ps1` is r8's, and r7b's is kept as `os_check_r7b.ps1`;
+  - the close for the GO is `close_chrome_s14c_r8.py`.
+- **Master first.** Before the install, the branch was fast-forwarded to
+  master `dbaf5b0e`, where deletes33 landed. The branch head was its
+  ancestor, so no merge commit was made. The re-certification ran on that
+  tree.
+  - Master's change to the server adds the six refusing deletes. It changes
+    none of the tools r8 fires (DERIVED, from the diff of `server.py`).
+  - deletes33's section 15 on master is byte for byte the copy read in its
+    worktree.
+- **Re-certified on the installed r8**, in check mode, 01:57 to 02:09:
+
+| set | r8 |
+|---|---|
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29, r5, r6 | 30 of 30; 13 of 13; 34 of 34; 10 of 10 |
+| the gate, slices r7, r7b, r8 | 23 of 23; 11 of 11; 15 of 15 |
+| the close set | 31 of 31 alone; 30 of 31 in a wave of four (below) |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1 |
+| the tabs checks (r7b) | 18 of 18 |
+| the entry refusals | 17 of 20 as named, its output identical to r7b's; the same 3 read the E5 veto by `s16/entry_e5_s16.py` (3 of 3) |
+| review16's `q6_capture.py` | 22 of 22 |
+| review17c's I3 | 0 verbatim, 0 keyed, 0 unkeyed, no match file; its report identical to r7b's |
+| the preservation checks | 5 of 5 |
+| the r8 close checks | 12 of 12 |
+| the os_check checks | 5 of 5, with `os_check_r7b.ps1` as the old side |
+| the lane_fs checks | 3 of 3 |
+
+- **K2g, once.** In a wave of four check sets, the close set read 30 of 31.
+  K2g, a dialog that closes 6 s after its Dismiss, did not read as closed
+  late. Run alone at 02:05, the set read 31 of 31. r8 changes nothing on
+  that path. This is lesson 21's case again: a check near its time bound
+  fails on a shared box.
+- **The os_check checks' old side had to be named.** After the install,
+  `os_check.ps1` is r8's, so the first run compared r8 with itself and read
+  3 of 5 (O3 and O5, "old False"). The old side is now `os_check_r7b.ps1`,
+  the bytes `os_check.ps1` held before.
+- **One consent-hook deny (R10, PROSE-IS-NOT-RUN), at about 02:09:40,** was
+  reported to the lead at once and not retried. A summary loop's `case`
+  pattern, which named a `.txt` file, read to the hook as a prose file run as
+  a program. Nothing ran. The summary file it would have written was not
+  made, and every number above is from the per-set outputs.
+
+### 25.9 The pins (r8), and the new verifier
+
+- **What writes them.** `pins_s14c_r8.py` writes `live18/pins.json` after the
+  commit that adds this section. Its keys are r7b's, plus:
+  - the r8 close by name;
+  - the capture queue that `fire_queue` counts from (a data file, which a
+    check coupled to code names would miss);
+  - the r8 kit by file, 36 files, with r7b's kept files among them;
+  - the r8 checks in `s18/`, 5 files;
+  - the import closure, 128 modules (125 before master's three new
+    modules).
+- **`verify_pins_s14c_r8.py` is THE pin check.** It re-hashes every pin, and
+  it has three checks of its own:
+  - `installed_is_r8`: each installed file is its r8 source byte for byte
+    (the runner, the gate, lane_fs and os_check);
+  - `runner_is_r7b_patched`: the installed runner is exactly r7b with the
+    patch's edits, rebuilt in memory;
+  - `pins_are_r8`: the pins file is r8's, so another round's reads False.
+- **The verifier, shown failing** (`s18/out/verify_demo_*.json`):
+  - on a demo pins file written at 02:11:29, every key reads True but the
+    tracked tree's, since this record was not yet committed;
+  - with one kit hash replaced, it reads False, naming `lane_fs_s14c.py`;
+  - on r7b's live17 pins, it reads False by 11 keys, `pins_are_r8` among
+    them;
+  - r7b's verifier reads False on the r8 demo pins (the close, and
+    `pins_are_r7b`);
+  - in a demo kit left at r7b, `installed_is_r8` reads False, naming all
+    four files, and `runner_is_r7b_patched` reads False.
+
+### 25.10 The plan for session 18 (live18; at most 40 loads, at most 5 searches)
+
+**The budget.** live18 is a new folder, with all 40 of its session loads.
+The account read 36 of 40 at 02:09:30, by the runner and by this lane's own
+count of the store (`s18/preflight_s18.py`, read only).
+- The plan's 18 loads fit from **03:33:39 IST**, once the oldest 14 of the
+  36 have left the trailing 12 h (DERIVED, from the store's own stamps). All
+  40 would fit from 12:10:25.
+- At least 20 s apart, at most 3 a call. **Searches: 1.**
+- **R5's sub-caps do not bind** (DERIVED, from the session ledgers at
+  02:1x). The trailing 24 h holds 14 profile loads: 6 of his own, and 8 from
+  before r5 that count as other members. The plan adds at most 5, all his
+  own, so at most 19 of 40, with other members still 8 of 20.
+
+| order | phase | rows | most loads | searches | why here |
+|---|---|---|---|---|---|
+| 1 | `fire_queue`, ranks 165, 167, 168 | N 162, N 175, N 180 | 3 | 0 | build32's tools: reads, value first |
+| 2 | `fire_queue`, ranks 169, 170 | N 57; J 165, N 181 | 3 | 0 | 170 reads the Page live17 kept |
+| 3 | `fire_queue`, ranks 171, 159, 43 | J 108, N 102; J 87; J 16 | 3 | 1 | rank 43 rides one keyword search; 159 is session 17's dropped tail |
+| 4 | `self_prove` | E5 in live18 | 2 | 0 | his own link, for lines 6 to 8 |
+| 5 | `del_sched_read` | S1-1, C14's first fire | 2 | 0 | the shipped tool's own presses; an autosave sign is STOP-ALL |
+| 6 | `del_own_activity` | S1-2: R-0, R-2 | 1 | 0 | a press, so late |
+| 7 | `del_own_post` | S1-3: P-1, K-1 (R-1 HELD) | 3 | 0 | two presses |
+| 8 | `del_own_comment` | S1-4: K-1 | 1 | 0 | only if line 7 met no comment of his; the tail |
+
+- **The total: at most 18 loads and 1 search.** Nothing is padded.
+- **The items** come from a gitignored items file in live18:
+  - `ranks` for each call;
+  - `member_group` for rank 167: one group among his kept memberships;
+  - `job_kw` for rank 43: a keyword with no word of the identity key;
+  - `activity` for lines 7 and 8: deletes33 15.3's post of his with
+    comments, and 15.4's item that carries a comment of his.
+
+  No id goes on a command line, and the Page is never an item.
+- **The order:** value first, and the likeliest stops late. The presses are
+  lines 6 to 8, and line 8 is conditional.
+- **Not in the plan:** `profile_confirm` (dormant, 25.4), T-1
+  (UNREAD-SKIPPED), any write, and AI generation's first fire.
+
+### 25.11 What the GO carries
+
+- **C3:** the pin check is `verify_pins_s14c_r8.py`, by its literal path, and
+  it must read ALL-MATCH True.
+- **C4:** C1(b)'s checker runs after every call, by its literal path, with its
+  hash checked first.
+- **C6:** the account is re-read at the GO (`s18/preflight_s18.py`).
+- **C7:** every command runs by its literal path, with
+  `LIVE_LANE_SESSION_DIR=live18` set by `export`.
+  - The close is `close_chrome_s14c_r8.py --port 9224 --pid <pid>`.
+  - The session folder is preserved by
+    `preserve_session_s14c.py live18 <name>`.
+- **N9 at the attach:** exactly one listener on 9224, judged by r8's
+  canonical rule. Otherwise the session stops before load 1.
+- **The exit rules** stand: exit 0 or 2 goes on; exit 1, 3 or 4 ends the
+  session; any STOP-ALL ends it.
+
+### 25.12 Not in r8
+
+- **I8 in the identity gate:** a separate hygiene lane.
+- **AI generation's first fire.**
+- **Any write.** deletes33's F5, the shared writes framework, must LAND
+  before any write fires.
+
+### 25.13 READY, and THE HEAD
+
+**THE HEAD** is the commit that adds this section, on master `dbaf5b0e`. It
+holds the record and the derived views regenerated by their scripts. The
+runner, its kit and its checks are gitignored. After it:
+- the pins name THE HEAD (25.9);
+- lane CI runs on it, read by sha, the full matrix too.
+
+The ids are in the READY message, with the r8 delta note (in
+`s18/notes/`). **HOLD** for the cold review of MENU-PREVIEW-PRESS,
+`fire_queue` and `profile_confirm`, for review16's and review17c's warm
+re-checks, and then for a GO.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -6390,4 +6795,42 @@ brief follows the FINAL.
     hand (24.2). The plan's sum was the GO's cap, so the tail's last line
     came off. Count a line by what its page has been seen to load, not by
     its one address, and put the lines a sitting can lose at the end.
+45. **A command line is judged by the arguments the program receives, not by
+    its text.** The old os_check found its profile switch by a pattern on the
+    command line's text. One launch put the only mention inside another
+    switch's quoted value: the browser ignored that folder, and the old
+    judge accepted it (25.1). r8 splits the line as the browser's own parser
+    does, and accepts one whole canonical argument only. Judge what the
+    program parses, with the program's own splitter, and refuse every other
+    form.
+46. **When a rule names one thing, its new source must not be a parameter.**
+    Session 18 runs in live18, where the kept Page file is absent. The first
+    fix took the Page from a caller item, which would let any Page's people
+    tab load. The queue's own words, "the Page session 15 fired on", caught
+    it before any check ran. The route now reads the kept Page only, this
+    session's or live17's (25.2). When a fix moves where a named value comes
+    from, keep it that named value.
+47. **A red-first check that crashes on the old code has not shown it red.**
+    Slice r8's first run on the build before live18 raised an AttributeError
+    at the new constant, so the slice ended after 6 of its 15 checks (25.6).
+    A crash proves only the crash: the checks after it never ran. The case
+    now reads the constant with a default of its own, and the old build runs
+    every check and fails exactly the two new ones. Make the old code RUN
+    through a red-first check.
+48. **Windows PowerShell 5.1 hands a parsed JSON array down the pipe as one
+    object.** os_check_r8's judge-file mode read one `false` for the whole
+    corpus: `@(... | ConvertFrom-Json)` wrapped the parsed array as ONE
+    element. Without the `@()`, it reads each line. In 5.1, never wrap a
+    ConvertFrom-Json array in `@()`; count what comes back.
+49. **A ruling's trigger list must be read against the guards' word lists.**
+    deletes33 named R-1's trigger as the post's `Repost` control. The press
+    path STOPs ALL on a publishing word, and `Repost` is one. The first
+    synthetic run of `del_own_post` read STOP-ALL on it (25.3). Before a
+    ruled press is built, cross its triggers with every guard that judges a
+    label. A trigger a guard refuses is outside the ruling, so hold it.
+50. **A verdict on a field needs a reader that draws the field.** The
+    profile check needs the degree badge, and the one door to another
+    member's profile does not draw it (25.4). Built as written, it could
+    never read CONFIRMED. Before a verdict is designed on a field, find the
+    shipped reader that draws it, or say that none does.
 
