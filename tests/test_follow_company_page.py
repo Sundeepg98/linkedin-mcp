@@ -470,17 +470,27 @@ async def test_control_3_it_refuses_a_second_use_of_the_same_grant(writes_on, br
 
 
 async def test_the_second_use_guard_is_shown_failing_without_its_flag(writes_on, browser_page):
-    """SHOWN FAILING. Clear the flag ``perform`` set on the first use -- the
-    state every redeemed grant was in before 2026-09-23 -- and the SAME grant
-    object walks straight back to the page and clicks again. So the flag is
-    the whole of the second-use refusal, and nothing else stood there."""
+    """SHOWN FAILING. Two guards stand at the second use since the cold boundary
+    review's F5 (2026-11-29): the flag ``perform`` sets on the first use, and the
+    handed-out registry it spends the grant from. Each alone refuses the replay.
+    Remove the inputs of BOTH -- the state every redeemed grant was in before
+    2026-09-23 -- and the SAME grant object walks straight back to the page and
+    clicks again. So the two are the whole of the second-use refusal."""
     nav = _navigator(COMPANY_PAGE_FOLLOW_MARKUP, COMPANY_PAGE_FOLLOW_ID)
     block = await preview(_SPEC, target=COMPANY_PAGE_FOLLOW_ID, navigator=nav, page=browser_page)
     grant = consume(block["to_confirm"], action=_ACTION, target=COMPANY_PAGE_FOLLOW_ID)
     await writes.perform(_navigator(COMPANY_PAGE_FOLLOW_MARKUP, COMPANY_PAGE_FOLLOW_ID), browser_page, grant)
     assert grant.performed is True
 
-    grant.performed = False  # the mutation: the guard's input, removed
+    # TWO GUARDS SINCE F5 (the cold boundary review, 2026-11-29): each alone refuses.
+    grant.performed = False  # the flag's input removed: the registry still refuses
+    with pytest.raises(WriteAttemptError, match="not handed out"):
+        await writes.perform(object(), browser_page, grant)
+    grant.performed = True
+    writes._HANDED_OUT[grant.token] = grant  # the registry's input restored: the flag refuses
+    with pytest.raises(WriteAttemptError, match="already been used once"):
+        await writes.perform(object(), browser_page, grant)
+    grant.performed = False  # the mutation: BOTH guards' inputs removed
     replay = _navigator(COMPANY_PAGE_FOLLOW_MARKUP, COMPANY_PAGE_FOLLOW_ID)
     receipt = await writes.perform(replay, browser_page, grant)
     assert replay.gotos[0] == _page_url(COMPANY_PAGE_FOLLOW_ID)

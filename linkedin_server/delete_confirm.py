@@ -13,7 +13,11 @@ from the face, visible prose under ``aria-hidden``, an ``<input type=submit>``, 
 combobox, a ``role=link`` span, a post's confirm met while deleting a comment. Now a dialog is
 answered only when EVERY part of it is a part this module names:
 
-* it opened AFTER the delete press (no dialog was drawn before it), and it is the ONLY dialog;
+* it opened AFTER the delete press (no dialog was DRAWN before it), and it is the ONLY DRAWN
+  dialog -- ruling ``DIALOG-COUNTS-WHEN-DRAWN``: a ``<dialog open>``, or a ``role=dialog`` or
+  ``role=alertdialog`` element that is visible (not ``hidden``, not ``aria-hidden="true"``, and
+  not under display:none or visibility:hidden as the page's own markup states them). A CLOSED
+  ``<dialog>`` is not drawn and does not count; a second open or visible dialog refuses;
 * every element in it is a structural tag (:data:`STRUCTURAL_TAGS`) carrying no role but a
   structural one (:data:`STRUCTURAL_ROLES`, every token), no ``tabindex`` of 0 or more, no
   ``contenteditable``, no inline handler -- or it is a ``<button>`` ELEMENT; nothing else, of any
@@ -48,9 +52,10 @@ NOT EXTENDED. ``M C17``, ``M C22``, ``M M12`` and the draft keep their own captu
 
 WHERE IT STANDS. No LinkedIn confirm dialog has ever been captured; every dialog this module has
 read is SYNTHETIC (``tests/test_delete_confirm.py``). That is why the shape is closed and a refusal
-is the default: a refusal ends the sitting, and he deletes the item on the website. Two known
-over-refusals are kept on purpose and stated: a ``<dialog>`` element counts as drawn whether or
-not it carries ``open``, and a second dialog hidden by CSS counts too (review33c's F9, not ruled).
+is the default: a refusal ends the sitting, and he deletes the item on the website. The one
+measured over-refusal is RULED away (review33c's F9, ``DIALOG-COUNTS-WHEN-DRAWN``): 104 of the
+279 tracked fixtures carry a closed ``<dialog>``, his own post's new markup carries two, and a
+closed dialog counted as drawn refused every fire there before its press.
 It is wired to NO press: the two deletes are sanctioned and NOT performable until the cold
 boundary review re-reads this classifier and a GO names them. Their first fire is item 4's
 sitting.
@@ -66,6 +71,9 @@ from typing import Any, Optional
 
 #: The ruling every verdict here rests on, by its registered id.
 RULING = "DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM"
+
+#: Which dialogs count toward "the only dialog": the drawn ones (the team lead, 2026-11-29).
+DRAWN_RULING = "DIALOG-COUNTS-WHEN-DRAWN"
 
 #: The two acts the ruling reaches, by their writes' action names.
 ACTIONS: tuple[str, ...] = ("set_post_deleted", "set_comment_deleted")
@@ -180,6 +188,22 @@ def _collapse(text: str) -> str:
     return " ".join(text.split())
 
 
+def _style(attr: dict[str, str]) -> tuple[bool, Optional[str]]:
+    """What an element's own inline ``style`` says about drawing it: whether it sets
+    display:none, and the visibility it sets (``"hidden"``, ``"visible"`` or ``None``).
+    The last declaration of each wins, as in CSS; no stylesheet is read."""
+    display_none, visibility = False, None
+    for declaration in attr.get("style", "").lower().split(";"):
+        name, _, value = declaration.partition(":")
+        name, value = name.strip(), value.strip()
+        if name == "display":
+            display_none = value.split("!")[0].strip() == "none"
+        elif name == "visibility":
+            word = value.split("!")[0].strip()
+            visibility = "visible" if word == "visible" else ("hidden" if word in ("hidden", "collapse") else None)
+    return display_none, visibility
+
+
 @dataclass(frozen=True)
 class DialogReading:
     """What one page draws in the way of dialogs: closed words, closed codes and counts only.
@@ -230,6 +254,10 @@ class _Reader(HTMLParser):
     def _hidden(self) -> bool:
         return any(entry["hidden"] for entry in self.stack)
 
+    def _undrawn(self) -> bool:
+        """Under something that draws nothing: ``hidden``, display:none, a closed <dialog>."""
+        return any(entry["undrawn"] for entry in self.stack)
+
     def _button(self) -> Optional[dict[str, Any]]:
         for entry in reversed(self.stack):
             if entry["button"]:
@@ -248,15 +276,30 @@ class _Reader(HTMLParser):
         tokens = attr.get("role", "").lower().split()
         hidden = "hidden" in attr
         is_dialog = tag == "dialog" or (bool(tokens) and tokens[0] in ("dialog", "alertdialog"))
+        # CONTENT is hidden by ``hidden`` only (review33c's F1): prose and buttons under
+        # aria-hidden or a style are still drawn as far as a refusal is concerned.
         drawn = not (hidden or self._hidden())
+        # A DIALOG counts only when it is DRAWN (DIALOG-COUNTS-WHEN-DRAWN): not a closed
+        # <dialog>, not under ``hidden``, display:none, a closed <dialog> or an effective
+        # visibility:hidden as the page's own markup states them, and not aria-hidden itself.
+        display_none, own_visibility = _style(attr)
+        visibility = own_visibility or (self.stack[-1]["visibility"] if self.stack else "visible")
+        closed_dialog = tag == "dialog" and "open" not in attr
+        undrawn_here = hidden or display_none or closed_dialog
+        dialog_drawn = (
+            is_dialog and drawn and not undrawn_here and not self._undrawn()
+            and visibility != "hidden"
+            and attr.get("aria-hidden", "").strip().lower() != "true"
+        )
         inside = self._in_dialog()
-        if is_dialog and drawn:
+        if dialog_drawn:
             self.dialogs += 1
-        entry = {"tag": tag, "dialog": is_dialog and drawn, "hidden": hidden, "button": False,
+        entry = {"tag": tag, "dialog": dialog_drawn, "hidden": hidden, "undrawn": undrawn_here,
+                 "visibility": visibility, "button": False,
                  "heading": False, "face": [], "label": "", "title": "", "labelledby": False,
                  "role_ok": True, "disabled": False, "content_ok": True}
-        if drawn and (inside or is_dialog):
-            self._element(tag, attr, tokens, entry, is_dialog, inside)
+        if drawn and (inside or dialog_drawn):
+            self._element(tag, attr, tokens, entry, dialog_drawn, inside)
         if tag in _VOID:
             if entry["button"]:
                 self._finish_button(entry)

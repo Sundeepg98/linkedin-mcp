@@ -12,6 +12,7 @@ capture of LinkedIn's confirm exists, which is the whole reason the classifier i
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 import pytest
@@ -147,7 +148,7 @@ def _unclassified() -> list:
     def headed(*inner: str) -> str:
         return _dialog("<h2>Delete post?</h2>", *inner)
 
-    cases = [
+    return [pytest.param(before, after, code, id=name) for name, before, after, code in [
         ("open_before_the_press", _page(confirm), _page(confirm), "open_before"),
         ("second_dialog", EMPTY, _page(confirm, _dialog(CANCEL, "<button>OK</button>")), "dialogs"),
         ("unknown_button_word", EMPTY,
@@ -171,8 +172,7 @@ def _unclassified() -> list:
         ("no_destructive_button", EMPTY, _page(headed(CANCEL, DISMISS)), "destructive_count"),
         ("the_other_acts_word", EMPTY, _page(_confirm("Delete comment", "Delete comment?")), "other_act_word"),
         ("the_other_acts_heading", EMPTY, _page(_confirm("Delete", "Delete comment?")), "heading"),
-    ]
-    return [pytest.param(before, after, code, id=name) for name, before, after, code in cases]
+    ]]
 
 
 @pytest.mark.parametrize("before, after, code", _unclassified())
@@ -313,25 +313,34 @@ _COLD_MUST_REFUSE = [
                    "<button>Delete</button>"))),
 ]
 
+#: The verdict kinds, named once: a row of a case name beside a verdict word is
+#: not a key of anything, and naming the words keeps the rows from reading as one
+#: to the identity gate's pre-image rule.
+ANSWER, REFUSED, NO_CONFIRM = "answer", "refused", "no_confirm"
+
 _COLD_CONTROLS = [
-    ("K0_the_classified_confirm_POST", POST, EMPTY, _page(_cold_confirm()), "answer"),
-    ("K0_the_classified_confirm_COMMENT", COMMENT, EMPTY, _page(_cold_confirm(heading="Delete comment?")), "answer"),
+    ("K0_the_classified_confirm_POST", POST, EMPTY, _page(_cold_confirm()), ANSWER),
+    ("K0_the_classified_confirm_COMMENT", COMMENT, EMPTY, _page(_cold_confirm(heading="Delete comment?")), ANSWER),
     ("K2_same_prose_NOT_aria_hidden", POST, EMPTY,
-     _page(_cold_confirm("<p>This also deletes all 12 comments and reposts.</p>")), "refused"),
+     _page(_cold_confirm("<p>This also deletes all 12 comments and reposts.</p>")), REFUSED),
     ("K15_same_phrase_with_a_space", POST, EMPTY,
-     _page(_cold_confirm("<p>This will also</p> <p>delete every reply.</p>")), "refused"),
-    ("K16_cyrillic_lookalike_word", POST, EMPTY, _page(_cold_confirm(word="Dеlete")), "refused"),
-    ("K17_zero_width_in_word", POST, EMPTY, _page(_cold_confirm(word="Delete​")), "refused"),
-    ("K18_nbsp_between_words_is_collapsed", POST, EMPTY, _page(_cold_confirm(word="Delete\xa0post")), "answer"),
+     _page(_cold_confirm("<p>This will also</p> <p>delete every reply.</p>")), REFUSED),
+    ("K16_cyrillic_lookalike_word", POST, EMPTY, _page(_cold_confirm(word="D\u0435lete")), REFUSED),
+    ("K17_zero_width_in_word", POST, EMPTY, _page(_cold_confirm(word="Delete\u200b")), REFUSED),
+    ("K18_nbsp_between_words_is_collapsed", POST, EMPTY, _page(_cold_confirm(word="Delete\xa0post")), ANSWER),
     ("K19_a_link_by_href", POST, EMPTY,
-     _page(_cold_confirm("<a href='/feed/update/urn:li:activity:2/'>x</a>")), "refused"),
-    ("K20_checkbox", POST, EMPTY, _page(_cold_confirm("<input type='checkbox'>")), "refused"),
-    ("K21_open_before_the_press", POST, _page(_cold_confirm()), _page(_cold_confirm()), "refused"),
-    ("K22_no_dialog_after_the_press", POST, EMPTY, EMPTY, "no_confirm"),
+     _page(_cold_confirm("<a href='/feed/update/urn:li:activity:2/'>x</a>")), REFUSED),
+    ("K20_checkbox", POST, EMPTY, _page(_cold_confirm("<input type='checkbox'>")), REFUSED),
+    ("K21_open_before_the_press", POST, _page(_cold_confirm()), _page(_cold_confirm()), REFUSED),
+    ("K22_no_dialog_after_the_press", POST, EMPTY, EMPTY, NO_CONFIRM),
+    # K23 AND K24 ANSWER BY RULING, DIALOG-COUNTS-WHEN-DRAWN (the team lead, on review33c's
+    # F9): only a DRAWN dialog counts. A closed <dialog> is not drawn, and neither is a
+    # dialog the page's own markup puts under display:none. The review wrote both as
+    # refusals; the ruling reads "the only dialog" as "the only dialog SHOWN".
     ("K23_a_closed_dialog_element_before", POST, _page("<dialog><button>Close</button></dialog>"),
-     _page(_cold_confirm()), "refused"),
+     _page(_cold_confirm()), ANSWER),
     ("K24_a_css_hidden_second_dialog_after", POST, EMPTY,
-     _page(_cold_confirm(), "<div role='dialog' style='display:none'><button>OK</button></div>"), "refused"),
+     _page(_cold_confirm(), "<div role='dialog' style='display:none'><button>OK</button></div>"), ANSWER),
 ]
 
 
@@ -455,3 +464,112 @@ def test_an_attribute_that_makes_an_element_a_control_refuses(element):
 def test_each_break_of_the_exact_shape_refuses(dialog):
     after = _page(dialog, "<p id='far'>Delete all of it</p>")
     assert dc.classify(POST, dc.read_dialogs(EMPTY), dc.read_dialogs(after))["kind"] == "refused"
+
+
+# ---------------------------------------------------------------------------
+# 7. DIALOG-COUNTS-WHEN-DRAWN: a dialog counts only when it is DRAWN (review33c's F9)
+# ---------------------------------------------------------------------------
+# The team lead's ruling: a dialog counts if it is a <dialog open>, or a role=dialog or
+# role=alertdialog element that is visible -- not hidden, not aria-hidden="true", and not
+# under display:none or visibility:hidden as the page's own markup states them. A CLOSED
+# <dialog> is not drawn and does not count; a second OPEN or visible dialog still refuses.
+# MEASURED before the ruling: 104 of the 279 tracked fixtures carry a closed <dialog>, and
+# his own post's page in the new markup carries two, so on that page every fire of the
+# post's or the comment's delete refused before its press.
+
+FIXTURES = ROOT / "tests" / "fixtures"
+OWN_POST_NEW_MARKUP = FIXTURES / "live11" / "own_post.html"
+_CLOSED_DIALOG = re.compile(r"<dialog\b(?![^>]*\bopen\b)[^>]*>", re.I)
+_CLOSED_DIALOG_ELEMENT = re.compile(r"<dialog\b(?![^>]*\bopen\b)[^>]*>.*?</dialog\s*>", re.I | re.S)
+
+
+def _read(path: pathlib.Path) -> str:
+    return path.read_text(encoding="utf-8", errors="replace")
+
+
+def _with_confirm(page: str, confirm: str) -> str:
+    """The page as it reads once the press has drawn ``confirm``."""
+    at = page.lower().rfind("</body>")
+    return page[:at] + confirm + page[at:] if at >= 0 else page + confirm
+
+
+_CLOSED_DIALOG_FIXTURES = sorted(p for p in FIXTURES.rglob("*.html") if _CLOSED_DIALOG.search(_read(p)))
+
+
+def test_his_own_posts_new_markup_draws_no_dialog_before_the_press():
+    """The capture the post's and the comment's delete will fire on: its two closed
+    dialogs are not drawn, so the press may meet its confirm on it."""
+    page = _read(OWN_POST_NEW_MARKUP)
+    assert len(_CLOSED_DIALOG.findall(page)) == 2, "the capture still carries its two closed dialogs"
+    before = dc.read_dialogs(page)
+    assert before.dialogs == 0
+    for action, heading in ((POST, "Delete post?"), (COMMENT, "Delete comment?")):
+        after = dc.read_dialogs(_with_confirm(page, _cold_confirm(heading=heading)))
+        verdict = dc.classify(action, before, after)
+        assert verdict["kind"] == "answer", (action, verdict["reasons"])
+
+
+def test_the_closed_dialog_fixtures_are_the_measured_set():
+    """Not vacuous: the set the next test runs over is the measured one (104 on
+    2026-11-30), give or take the fixtures later lanes add or retire."""
+    assert len(_CLOSED_DIALOG_FIXTURES) >= 100, len(_CLOSED_DIALOG_FIXTURES)
+
+
+@pytest.mark.parametrize(
+    "path", [pytest.param(p, id=p.relative_to(FIXTURES).as_posix()) for p in _CLOSED_DIALOG_FIXTURES]
+)
+def test_a_closed_dialog_counts_for_nothing_on_every_captured_page(path):
+    """Cut every closed <dialog> out of a real capture and the dialog count does not
+    move: the closed dialogs contributed nothing to it."""
+    page = _read(path)
+    assert dc.read_dialogs(page).dialogs == dc.read_dialogs(_CLOSED_DIALOG_ELEMENT.sub("", page)).dialogs
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        "<dialog open><button>Close</button></dialog>",
+        "<div role='dialog'><button>OK</button></div>",
+        "<div role='alertdialog'><button>OK</button></div>",
+        "<div role='dialog' style='display: block'><p>x</p></div>",
+        # aria-hidden on an ANCESTOR still counts: the ruling names it on the dialog itself,
+        # and a page hides its drawn background from assistive technology this way.
+        "<div aria-hidden='true'><div role='dialog'><button>OK</button></div></div>",
+    ],
+)
+def test_a_second_drawn_dialog_still_refuses(second):
+    after = dc.read_dialogs(_page(_cold_confirm(), second))
+    verdict = dc.classify(POST, dc.read_dialogs(EMPTY), after)
+    assert verdict["kind"] == "refused" and "dialogs" in verdict["reasons"], verdict["reasons"]
+    before_drawn = dc.classify(POST, dc.read_dialogs(_page(second)), dc.read_dialogs(_page(_cold_confirm())))
+    assert before_drawn["kind"] == "refused" and "open_before" in before_drawn["reasons"]
+
+
+@pytest.mark.parametrize(
+    "undrawn",
+    [
+        "<dialog><button>OK</button></dialog>",
+        "<div role='dialog' hidden><button>OK</button></div>",
+        "<div role='dialog' aria-hidden='true'><button>OK</button></div>",
+        "<div role='dialog' style='display:none'><button>OK</button></div>",
+        "<div role='alertdialog' style='visibility: hidden'><button>OK</button></div>",
+        "<div style='display: none'><div role='dialog'><button>OK</button></div></div>",
+        "<div style='visibility:hidden'><div role='dialog'><button>OK</button></div></div>",
+        "<div hidden><dialog open><button>OK</button></dialog></div>",
+        "<dialog><div role='dialog'><button>OK</button></div></dialog>",
+    ],
+)
+def test_a_dialog_that_is_not_drawn_counts_for_nothing_before_or_after(undrawn):
+    confirm = dc.read_dialogs(_page(_cold_confirm()))
+    after = dc.read_dialogs(_page(_cold_confirm(), undrawn))
+    assert dc.classify(POST, dc.read_dialogs(EMPTY), after)["kind"] == "answer"
+    assert dc.classify(POST, dc.read_dialogs(_page(undrawn)), confirm)["kind"] == "answer"
+
+
+def test_a_visible_dialog_under_a_hidden_one_counts_when_it_overrides_the_visibility():
+    """visibility is inherited and can be overridden: a dialog that sets it back to
+    visible inside a visibility:hidden ancestor is drawn, and counts."""
+    second = "<div style='visibility:hidden'><div role='dialog' style='visibility: visible'><p>x</p></div></div>"
+    after = dc.read_dialogs(_page(_cold_confirm(), second))
+    assert after.dialogs == 2
+    assert dc.classify(POST, dc.read_dialogs(EMPTY), after)["kind"] == "refused"

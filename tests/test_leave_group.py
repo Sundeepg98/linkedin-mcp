@@ -406,14 +406,24 @@ async def test_control_3_it_refuses_a_second_use_of_the_same_grant(writes_on, br
 
 
 async def test_the_second_use_guard_is_shown_failing_without_its_flag(writes_on, browser_page, fast_menu):
-    """SHOWN FAILING. Clear the flag ``perform`` set on the first use and the
-    SAME grant object walks straight back to the page and presses twice more.
-    The flag is the whole of the second-use refusal."""
+    """SHOWN FAILING. Two guards stand at the second use since the cold boundary
+    review's F5 (2026-11-29): the flag ``perform`` sets on the first use, and the
+    handed-out registry it spends the grant from. Each alone refuses; remove the
+    inputs of BOTH and the SAME grant object walks straight back to the page and
+    presses twice more. The two are the whole of the second-use refusal."""
     grant, _block = await _granted(browser_page)
     await writes.perform(_Navigator(world(), world(absentRows=[GROUPS_LEAVE_ID])), browser_page, grant)
     assert grant.performed is True
 
-    grant.performed = False  # the mutation: the guard's input, removed
+    # TWO GUARDS SINCE F5 (the cold boundary review, 2026-11-29): each alone refuses.
+    grant.performed = False  # the flag's input removed: the registry still refuses
+    with pytest.raises(WriteAttemptError, match="not handed out"):
+        await writes.perform(object(), browser_page, grant)
+    grant.performed = True
+    writes._HANDED_OUT[grant.token] = grant  # the registry's input restored: the flag refuses
+    with pytest.raises(WriteAttemptError, match="already been used once"):
+        await writes.perform(object(), browser_page, grant)
+    grant.performed = False  # the mutation: BOTH guards' inputs removed
     replay = _Navigator(world(), world(absentRows=[GROUPS_LEAVE_ID]))
     receipt = await writes.perform(replay, browser_page, grant)
     assert replay.gotos[0] == _URL
