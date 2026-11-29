@@ -14170,3 +14170,33 @@ The lane's scratch tools (`_state/lane-scratch/build30/`): `probe_n104.py` and `
 (the capture's structure, by shape), `probe_d4.py` and `probe_d4_text.py` (the experience reader on the
 skeletons, counts only), `counts_n104.py`, `bank30_n104.py`, `pins30.py`, and the five
 mutant runners above, each restoring its target byte for byte after every run.
+
+## 130. A GENERATION OPENS ITS OWN DOOR, NEVER THE READ DOOR; ITS GATES REFUSE BEFORE ANYTHING LOADS; A QUOTA READING NAMES WHAT IT SEARCHED, NEVER A LIMIT IT DID NOT READ (build31, 2026-11-29)
+
+Lane build31 built the AI generations' WRITE half on build30's address half and measurement: the
+family's own flag, the GO and its cap, the ledger, the preview's readings and the fire
+(`linkedin_server/ai_generation_write.py`), and THE BOUNDARY CHANGE -- the write class, four specs
+in the grant table, `writes.assert_generation_url` and the browser's one door swap
+(`goto(generation_of=<grant>)`), the four tools -- with `J 78`, `J 116` to `J 120`, `J 126` and
+`P S2` banked GAP -> COVERED-UNFIRED, never fired. The record is `_audit/2026-11-29-build31.md`.
+Section number 130: the next free one, since the brief names none.
+
+    A WRITE WHOSE ADDRESS THE READ DOOR REFUSES GETS A DOOR OF ITS OWN,
+    NARROWER THAN THE WRITE DOOR IT WRAPS, AND THE READ DOOR STAYS
+    BYTE-IDENTICAL. A GATE THAT CAN REFUSE BEFORE A SESSION OPENS DOES.
+
+### 130.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_ai_generation_boundary.py` (49), holding the four specs, the class, the generation door, the browser's door swap, the census of its one caller, the fire's own door check before its load, and default-deny at the tool, the preview, `mint` and `perform` | on the parent commit, 39 failed and 7 passed (the read door's refusals and two censuses already true); then 13 of 13 mutants caught by a FAILED test, 0 by ERROR (scratch `mutants_boundary.json`, `mutants_boundary2.json`): the door opening for any write's grant, for an unredeemed grant; the browser swapping the door and checking nothing, never swapping, taking two doors at once; `mint`, the tool and the preview skipping the family's gates; `perform` sending a generation down the press path; the class made outward; a spec excusing a forbidden word; the fire loading without its door check; `perform`'s path skipping the write door |
+| `tests/test_ai_generation_write.py` (72), holding `ai_generation_write`: the closed tables, the flag, the GO, the cap, the ledger line, the two preview readings on the tracked captures (the posting's urn planted back), the landing, the fire over a fake navigator on a fake clock, and `ai_generation_change.tree_from_html` pinned equal to `OVERLAY_TREE_JS` on five pages | the file cannot import the module on the base; then 19 of 19 mutants caught by a FAILED test, 0 by ERROR (scratch `mutants_write_half.json`) -- one, the document parse walking scripts and styles, SURVIVED first, because neither tracked capture carries a script or a style, and the skipped-kinds page was added for it |
+| `tests/test_ai_generation_first_fire_is_measured.py` (16), the quota wording now: what was searched for, where, and what matched, no boolean | 6 of its 16 failed on the base (the rewritten quota tests); then 4 of 4 mutants caught (scratch `mutants_quota.json`): any match refusing, any shown segment read as a limit state, the old `limit_reached` put back, what was searched for dropped |
+
+### 130.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build31/`): `mutate.py` (the mutant runner: one exact
+snippet per mutant, newline-aware, the target restored byte for byte, a mutant caught only by a
+FAILED test), `edit.py` (a newline-aware snippet editor that refuses an unexpected count),
+`carry_overlay_js.py` and `splice_section3.py` (one-off edits), `bank31.py` (the banking) and
+`pins31.py` (the re-pin from `--check`'s measured values).
