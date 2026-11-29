@@ -14266,3 +14266,32 @@ to mask what the page changes by itself (lesson 31).
   Chrome's start, a known busy moment. It is a meter with no verdict, so it is kept, not entered.
 - **The review's other instruments** stay in its folder (`_state/lane-scratch/review14cq/scratch/`), for
   the orchestrator to rule.
+
+## 132. A WRAPPER COUNTS EVERY DOOR THE BROWSER HAS; A DOOR ASKS ITS OWN GATES, BUT NEVER A CAP ITS CALLER HAS SPENT; A CAP OUTLIVES A RESTART ONLY ON DISK; A READING BESIDE GENERATED TEXT LEAVES IT OUT (build31b, 2026-11-29)
+
+Lane build31b closed the code-side findings of review31's LANDABLE review of lane build31 (F4, F1, F2,
+F3), each red first in its own commit: the tracked live harness counts an AI generation's load as a door;
+the generation door asks the writes flag, the family's flag and the GO itself, its digest deliberately
+re-pinned; the cap counts one persistent ledger per sitting; the quota reading after the wait leaves the
+generated text out. The record is `_audit/2026-11-29-build31b.md`. Section number 132: the next free one,
+since the brief names none.
+
+    A DOOR IS ONLY AS NARROW AS WHAT IT ASKS ITSELF. A COUNT THAT MUST
+    SURVIVE A RESTART IS A FILE. A READING TAKEN BESIDE TEXT A MODEL
+    WROTE SAYS WHICH TEXT IT LEFT OUT.
+
+### 132.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_live_lane_session_2_harness.py`, its section THE FOURTH DOOR (6): the real `LinkedInBrowser.goto` behind `counted_goto` over a page that loads nothing -- one generation load is one ledger line, the ceiling refuses it before the page, it waits out the gap -- and the structural check that every keyword door of `goto` is in `counted_goto`'s predicate | all 6 failed on the parent (the load made with the ledger empty); then 3 of 3 mutants caught by a FAILED test, 0 by ERROR (scratch `mutants_f4.json`): the clause dropped, tested `is True`, read under another keyword |
+| `tests/test_ai_generation_boundary.py`, its section 4b (the door asks the flags and the GO): a hand-built grant refused without each gate and with none, the browser loading nothing on one, a GO for another target or feature refused, no refusal quoting the GO, the door NOT asking the cap, a fire through the real browser still making its one load; and every older door case given the door's gates | 25 new cases failed on the parent door, and the door's digest pin failed on the old digest before the deliberate re-pin; then 6 of 6 mutants caught (scratch `mutants_f1.json`): the writes flag dropped, `go_refusal` dropped, its flag dropped, its GO's naming dropped, the cap asked, the test inverted |
+| `tests/test_ai_generation_cap_outlives_a_restart.py` (31): the cap across a REAL restart (a fresh process, the same environment and state directory), another sitting's own cap, the sitting's closed shape, a fire's one line on disk with its outcome, an unreadable ledger and a held lock refusing, no test writing the real ledger | 24 of 31 failed on the parent (the fresh process admitted the second fire); then 10 of 10 mutants caught (scratch `mutants_f2.json`): no persist, nothing counted, the per-feature cap dropped, the per-sitting cap off by one, an unreadable line read past, a held lock ignored, the shape unchecked, the sitting unasked, the outcome unwritten, the real directory discarded |
+| `tests/test_ai_generation_first_fire_is_measured.py`, its section 1b (6, constructed trees, no page): a draft saying a limit was reached reads nothing, a draft's numbers read no figures, the reading says what it left out, a counter and a limit phrase drawn before the generation still read after it, a repeated counter left out once | 5 of 6 failed on the parent (the counter control passed, as it must); then 5 of 5 mutants caught (scratch `mutants_f3.json`): the whole tree read, only the draft read, nothing left out, a set for the multiset, the wording reverted |
+
+### 132.2 DECLARED DISPOSABLE
+
+The lane's scratch tools (`_state/lane-scratch/build31b/`): `mutate.py` (build31's mutant runner, pointed
+at this worktree: one exact snippet per mutant, newline-aware, the target restored byte for byte, a mutant
+caught only by a FAILED test) and `scan_corrections.py` (the back-pointer guard's own functions over the
+worktree -- candidate pairs, marker pairs, malformed markers -- without running its file).
