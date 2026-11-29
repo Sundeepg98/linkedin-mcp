@@ -14325,7 +14325,60 @@ not run (lesson 35). Its stubs had put `link` at the top of each record, which i
 - **Kept, not entered:** `cpu_sampler.ps1` (in `s14c_quater/`), the box's CPU load once a second. It ran
   beside session 15 (638 samples, mean 20.7%).
 
-## 133. A WRAPPER COUNTS EVERY DOOR THE BROWSER HAS; A DOOR ASKS ITS OWN GATES, BUT NEVER A CAP ITS CALLER HAS SPENT; A CAP OUTLIVES A RESTART ONLY ON DISK; A READING BESIDE GENERATED TEXT LEAVES IT OUT (build31b, 2026-11-29)
+## 133. A SITTING'S TALLIES SAY WHAT THEY HOLD, AND THE ACCOUNT WINDOW IS A BOUNDED PARAMETER OF ONE NAMED SITTING (live-s13, 2026-11-29)
+
+The live lane built these for session 16's runner, r6 (the main checkout's gitignored
+`_state/live-runner/s14c/`). Each is named by its sha256 (short), so a changed copy shows. None of them loads
+LinkedIn: the gate's slice drives the runner's real code in a local headless Chromium, with every request
+aborted and every `linkedin.com` address fulfilled from a synthetic page. The record is
+`_audit/2026-11-27-live-session-14.md`, sections 20 and 21.
+
+    A SITTING'S TALLIES NAME WHAT THEY HOLD, WRITE EVERY KEY, AND START AT
+    ZERO FOR EACH SITTING. THE ACCOUNT WINDOW IS A BOUNDED PARAMETER: 40 BY
+    DEFAULT, 60 ONLY FOR THE SITTING THE GO NAMES AND ONLY UNTIL ITS END TIME,
+    AND ANY OTHER VALUE IS REFUSED BEFORE ANY CONTACT.
+
+### 133.1 THE ENTRIES
+
+| path, in `_state/live-runner/s14c/` | sha256 | what it measures | shown failing by |
+|---|---|---|---|
+| `gate_checks_s14c.py`, slice r6 (`S14B_GATE_SLICE=r6`): R6a to R6n | `7405e149b09342c8` | the tallies' `pages` word, every key written, and the per-sitting rotation; one walker for every bar (N 44's `member.link`); the envelope facts three levels down; a navigation that raises inside a tool, STOP-ALL `navigation_raised`; the bounded account window; the seven settings lines and the purchase history's landing | on r5: 12 of 14 red, the 2 controls passing (record 20.2) |
+| `pins_s14c_r6.py` and `verify_pins_s14c_r6.py` | `386a9b2a9705dc22` and `fdf3213588fd99ae` | the live17 pins: the r6 kit (19 files, review15's checker among them), rank 71's items file, and the import closure (121 modules) | on a demo pins file: one comment line appended to `tests/repo_paths.py` read `module changed`, ALL-MATCH False; restored, True (record 20.5) |
+
+- **The window** is raised only by `flag_on --item account_window=60 --item sitting=session-16`. R6k shows
+  60 without the sitting, 60 for another sitting, and 61 each refused with no flag raised. R6n shows the raise
+  refused after its end time, and a flag that still carries it read as 40.
+- **The verifier's named difference:** a pins file without the items-file pin also reads True under
+  `verify_pins_s14c_r5.py`, so the GO named this verifier by its hash (C4).
+
+### 133.2 THE LANE'S OWN CHECKS THAT ALSO HELD LIVE (session 16; the record, 21.2 and 21.5)
+
+- **The tallies (R6a): HELD LIVE.** The sitting's tallies read pages 6 and every other key 0. Session 15's
+  were kept beside them at the flag, as `tallies-before-20261129-172855.json`.
+- **The bounded window (R6j to R6n): HELD LIVE.** The one `flag_on` raised it for `session-16`, and the
+  runner's own reading was "account ledger 38 of 60", equal to the lane's own count of the store. The account
+  reached 44, past the pipeline's 40, with every load metered. After `flag_off` the reading was "of 40" again.
+- **review15's `ledger_rows_check.py`** (`a40a8f52`, C5 of the GO): HELD LIVE after every phase call, 0
+  findings. It is the review's instrument; its entry is the orchestrator's to rule.
+- **132's friction instruments: HELD LIVE on 6 of 6 loads.** Every load carried status 200 and health
+  `clean` on its ledger line.
+- **Not met live, so not shown live:** R6e's `navigation_raised` (no navigation raised); R6c's walker and
+  R6d's facts (no tool line ran); R6g to R6i (the purchase history was dropped, C1).
+
+### 133.3 DECLARED DISPOSABLE
+
+- **The lane's** (the main checkout's gitignored `_state/live-runner/s16/`), each run for one proof the
+  record holds:
+  - `preflight_s16.py`: the runner's own account reading beside the lane's own parse of the store (C3, C7);
+  - `call.sh`: one phase call and C1 after it;
+  - `procs.ps1`: the box's python and node processes and its CPU load;
+  - `queue_cells_s16.py`: the six queue cells (21.6);
+  - `unpatch_gate_r7.py`: the gate's r7 edits reversed, written only on the r6-era hash (21, FIRST);
+  - `entry_e5_s16.py`, `gate_r6.py` and `gate_r6_raise.py`: the prep's proofs (20.3).
+- **Not entered here:** r7's slice and its five mutants (`gate_checks_s14c_r7.py`, `s16/mutants_r7.py`).
+  They wait for r7's own review.
+
+## 134. A WRAPPER COUNTS EVERY DOOR THE BROWSER HAS; A DOOR ASKS ITS OWN GATES, BUT NEVER A CAP ITS CALLER HAS SPENT; A CAP OUTLIVES A RESTART ONLY ON DISK; A READING BESIDE GENERATED TEXT LEAVES IT OUT (build31b, 2026-11-29)
 
 Lane build31b closed the code-side findings of review31's LANDABLE review of lane build31 (F4, F1, F2,
 F3), each red first in its own commit: the tracked live harness counts an AI generation's load as a door;
@@ -14334,14 +14387,14 @@ re-pinned; the cap counts one persistent ledger per sitting; the quota reading a
 generated text out. review31's warm re-check then found the preview broken (B1) and two limits of the cap
 (G1, G2), fixed in a second round: every generation preview renders again, the GO names its sitting and the
 grant carries it, and the ledger's root is the user's. The record is `_audit/2026-11-29-build31b.md`.
-Section number 133: written as 132, the next free one then; master's session 15 close-out took 132 first,
-and the tracked resolver renumbered this one at the merge.
+Section number 134, as the team lead allocated it: written as 132, the next free one then; master's session
+15 close-out took 132 and session 16's took 133, and the tracked resolver refused each repeat at a merge.
 
     A DOOR IS ONLY AS NARROW AS WHAT IT ASKS ITSELF. A COUNT THAT MUST
     SURVIVE A RESTART IS A FILE. A READING TAKEN BESIDE TEXT A MODEL
     WROTE SAYS WHICH TEXT IT LEFT OUT.
 
-### 133.1 THE ENTRIES
+### 134.1 THE ENTRIES
 
 | path | shown failing by |
 |---|---|
@@ -14354,7 +14407,7 @@ and the tracked resolver renumbered this one at the merge.
 | `tests/test_no_package_function_reads_an_unbound_global.py` (3), review31's `undefined_names.py` made standing: by the interpreter's symbol tables, no function or class scope in `linkedin_server/` reads a global its module never binds | 1 hit on the head that had B1 (`preview_block`'s `_LEDGER`, measured on that head's file), 0 after; its control finds a planted B1 and passes a bound name, a builtin and a declared global; and B1's mutant FAILED it |
 | `tests/test_ai_generation_cap_outlives_a_restart.py`, its sections 4 (G1) and 5 (G2): the GO naming its sitting, a variable beside it binding nothing, two sittings refused, a grant refused under another sitting and fired in its own; two state directories holding one cap, the root the user's, a device-named sitting a plain file name | sections 4 and 5 failed 7 of 7 and 3 of 3 on their parents; then 5 of 5 and 4 of 4 mutants caught (scratch `mutants_g1.json`, `mutants_g2.json`) |
 
-### 133.2 DECLARED DISPOSABLE
+### 134.2 DECLARED DISPOSABLE
 
 The lane's scratch tools (`_state/lane-scratch/build31b/`): `mutate.py` (build31's mutant runner, pointed
 at this worktree: one exact snippet per mutant, newline-aware, the target restored byte for byte, a mutant
