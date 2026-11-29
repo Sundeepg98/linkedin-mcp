@@ -27,7 +27,13 @@ from linkedin_server import schedule_window as sw  # noqa: E402
 
 
 def _at(text: str) -> dt.datetime:
-    return dt.datetime.strptime(text, "%Y-%m-%dT%H:%M")
+    """An AWARE instant in UTC: the rule compares no other kind."""
+    return dt.datetime.strptime(text, "%Y-%m-%dT%H:%M").replace(tzinfo=dt.timezone.utc)
+
+
+def _digits(text: str, zero: int) -> str:
+    """``text`` with its digits spelled in another script (review33c's P5)."""
+    return "".join(chr(zero + int(c)) if c.isdigit() else c for c in text)
 
 
 # ---------------------------------------------------------------------------
@@ -38,22 +44,66 @@ def _at(text: str) -> dt.datetime:
 def test_the_two_numbers_are_the_ruling_s():
     assert sw.MIN_DAYS_OUT == 30
     assert sw.DELETE_BY_MARGIN_DAYS == 7
+    assert sw.MIN_DAYS_ON_A_DATED_LINE == 31
 
 
 @pytest.mark.parametrize(
     "text, ok",
     [
-        ("2027-01-05T10:00", True),
-        ("2027-1-5T10:00", False),
-        ("2027-01-05 10:00", False),
-        ("2027-01-05T10:00:00", False),
-        ("2027-02-30T10:00", False),
+        ("2027-01-05T10:00Z", True),
+        ("2027-01-05T10:00+01:00", True),
+        ("2027-01-05T10:00-05:00", True),
+        ("2027-01-05T10:00", False),  # no zone: the rule could not compare it
+        ("2027-1-5T10:00Z", False),
+        ("2027-01-05 10:00Z", False),
+        ("2027-01-05T10:00:00Z", False),
+        ("2027-02-30T10:00Z", False),
+        ("2027-01-05T10:00+15:00", False),
+        ("2027-01-05T10:00+01:60", False),
         ("Jane Doe", False),
         ("", False),
     ],
 )
-def test_a_slot_is_one_strict_local_date_and_time(text, ok):
+def test_a_slot_is_one_strict_date_and_time_with_its_offset(text, ok):
     assert (sw.parse_slot(text) is not None) is ok, text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        _digits("2027-01-05T10:00Z", 0xFF10),  # fullwidth
+        _digits("2027-01-05T10:00Z", 0x0660),  # Arabic-Indic
+        _digits("2027-01-05T10:00Z", 0x0966),  # Devanagari
+        "2027-01-0" + chr(0xFF15) + "T10:00Z",  # one fullwidth digit
+        _digits("2027", 0x0660) + "-01-05T10:00Z",  # review33c: a year that strptime took
+        "2027-01-05T10:0" + chr(0x0660) + "Z",  # review33c: a last minute digit it took
+    ],
+)
+def test_a_slot_in_any_digits_but_ascii_is_refused(text):
+    """F4: ``\\d`` took Unicode digits, and two of these parsed -- one date and time,
+    two canonical targets. A slot is ASCII digits only."""
+    assert sw.parse_slot(text) is None
+    assert sw.canonical_slot(text) is None
+
+
+def test_two_spellings_of_one_instant_are_one_canonical_slot():
+    spellings = ("2027-01-05T10:00Z", "2027-01-05T11:00+01:00", "2027-01-05T05:00-05:00")
+    assert {sw.canonical_slot(text) for text in spellings} == {"2027-01-05T10:00Z"}
+
+
+def test_the_one_normaliser_binds_one_target_per_instant_and_refuses_other_digits():
+    from linkedin_server import writes
+    from linkedin_server.errors import WriteAttemptError
+
+    spec = writes.spec_for_action("set_scheduled_post_deleted")
+    words = "Draft, please ignore"
+    one = writes._target_for(spec, {"time": "2027-01-05T10:00Z", "text": words})
+    two = writes._target_for(spec, {"time": "2027-01-05T11:00+01:00", "text": words})
+    assert one == two == "2027-01-05T10:00Z" + writes.TARGET_JOIN + words
+    assert writes._target_for(spec, one) == one  # idempotent on its own output
+    for text in (_digits("2027", 0x0660) + "-01-05T10:00Z", "2027-01-05T10:00"):
+        with pytest.raises(WriteAttemptError):
+            writes._target_for(spec, {"time": text, "text": words})
 
 
 # ---------------------------------------------------------------------------
@@ -74,6 +124,21 @@ def test_a_schedule_thirty_days_out_passes():
 def test_a_schedule_closer_than_thirty_days_is_refused(fires):
     refusal = sw.schedule_refusal(_at(fires), _at("2026-11-30T09:00"))
     assert refusal is not None and "30" in refusal, fires
+
+
+def test_the_rule_compares_aware_instants_and_refuses_a_naive_one():
+    """F4: naive date-times carry no zone. A hosted runner's clock is UTC, so a
+    naive "now" read there let a post 29.854 days out pass."""
+    zone = dt.timezone(dt.timedelta(hours=9))  # a synthetic zone
+    now_local = dt.datetime(2026, 11, 29, 23, 30, tzinfo=zone)
+    fires_local = dt.datetime(2026, 12, 29, 20, 0, tzinfo=zone)
+    assert round((fires_local - now_local).total_seconds() / 86400, 3) == 29.854
+    assert sw.schedule_refusal(fires_local, now_local) is not None
+    assert sw.schedule_refusal(fires_local, now_local.astimezone(dt.timezone.utc)) is not None
+    for fires, now in ((fires_local.replace(tzinfo=None), now_local),
+                       (fires_local, now_local.replace(tzinfo=None))):
+        with pytest.raises(ValueError):
+            sw.schedule_refusal(fires, now)
 
 
 def test_the_delete_by_date_is_seven_days_before_the_post_fires():
@@ -126,6 +191,16 @@ def test_a_good_line_parses_and_has_no_problem():
         ("SCHEDULED-TEST-POST scheduled=2026-11-30 fires=2027-01-05 delete_by=2026-11-29", "before"),
         # deleted after it fired: it was published.
         (GOOD + " deleted=2027-01-06", "fired"),
+        # F2: deleted AFTER its delete-by date, a day before it fired (review33c's case).
+        (GOOD + " deleted=2027-01-04", "after its delete-by"),
+        (GOOD + " deleted=2026-12-30", "after its delete-by"),
+        # F4: a dated line 30 days apart can be 29 days and a minute.
+        ("SCHEDULED-TEST-POST scheduled=2026-11-29 fires=2026-12-29 delete_by=2026-12-22", "31"),
+        # a deleted date before it was even scheduled.
+        (GOOD + " deleted=2026-11-29", "before it was scheduled"),
+        # a date in another script's digits is no date.
+        ("SCHEDULED-TEST-POST scheduled=2026-11-30 fires=" + _digits("2027-01-05", 0x0660)
+         + " delete_by=2026-12-29", "malformed"),
         # no delete_by at all: the line is malformed, not silently skipped.
         ("SCHEDULED-TEST-POST scheduled=2026-11-30 fires=2027-01-05", "malformed"),
         # a date that is not a date.
@@ -135,6 +210,38 @@ def test_a_good_line_parses_and_has_no_problem():
 def test_each_line_rule_is_shown_failing(line, expect):
     problems = _problems(line)
     assert any(expect in p for p in problems), (line, problems)
+
+
+def test_a_dated_line_thirty_one_days_apart_passes():
+    line = "SCHEDULED-TEST-POST scheduled=2026-11-29 fires=2026-12-30 delete_by=2026-12-23"
+    assert _problems(line) == []
+
+
+#: review33c's P5: an OVERDUE post's line, and eight near-misses of it. Each was
+#: SILENT on the first build -- "0 scheduled test posts on record".
+OVERDUE = "SCHEDULED-TEST-POST scheduled=2026-10-01 fires=2026-11-15 delete_by=2026-11-08"
+NEAR_MISSES = {
+    "bullet": "- " + OVERDUE,
+    "indented": "  " + OVERDUE,
+    "code_span": "`" + OVERDUE + "`",
+    "bold_word": OVERDUE.replace("SCHEDULED-TEST-POST", "**SCHEDULED-TEST-POST**", 1),
+    "quote": "> " + OVERDUE,
+    "lowercase": OVERDUE.lower(),
+    "spaces_for_hyphens": OVERDUE.replace("SCHEDULED-TEST-POST", "SCHEDULED TEST POST", 1),
+    "table_cell": "| " + OVERDUE + " |",
+}
+
+
+@pytest.mark.parametrize("line", [pytest.param(v, id=k) for k, v in NEAR_MISSES.items()])
+def test_each_near_miss_line_is_malformed_never_silent(line):
+    posts, malformed = sw.parse_lines("# a lane record\n\n" + line + "\n", "plant.md")
+    assert posts == [] and len(malformed) == 1, (posts, malformed)
+    assert "plant.md:3" in malformed[0]
+
+
+def test_prose_that_mentions_the_line_mid_sentence_is_not_read():
+    text = "The record carries a SCHEDULED-TEST-POST line per post.\nIt is `checked` daily.\n"
+    assert sw.parse_lines(text, "plant.md") == ([], [])
 
 
 def test_an_open_post_is_overdue_only_after_its_delete_by_date():
@@ -153,9 +260,9 @@ def test_an_open_post_is_overdue_only_after_its_delete_by_date():
 SCRIPT = ROOT / "scripts" / "check_scheduled_test_posts.py"
 
 
-def _run(folder: pathlib.Path, today: str) -> subprocess.CompletedProcess:
+def _run(folder: pathlib.Path, today: str, *extra: str) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), "--records", str(folder), "--today", today],
+        [sys.executable, str(SCRIPT), "--records", str(folder), "--today", today, *extra],
         capture_output=True, text=True, timeout=60,
     )
 
@@ -190,11 +297,45 @@ def test_the_script_raises_an_overdue_post(tmp_path):
     assert "OVERDUE" in run.stdout
 
 
-def test_the_tracked_records_hold_no_bad_line():
-    """The live check: every SCHEDULED-TEST-POST line in the tracked records.
-    Today none exists (nothing is scheduled), and the script says so."""
+@pytest.mark.parametrize("name", sorted(NEAR_MISSES))
+def test_the_script_refuses_each_near_miss(tmp_path, name):
+    (tmp_path / "2026-12-01-lane.md").write_text("# a lane record\n\n" + NEAR_MISSES[name] + "\n",
+                                                 encoding="utf-8")
+    run = _run(tmp_path, "2026-11-29")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "malformed" in run.stdout
+
+
+def test_the_script_refuses_a_late_delete(tmp_path):
+    (tmp_path / "a.md").write_text(
+        "SCHEDULED-TEST-POST scheduled=2026-11-30 fires=2027-01-05 delete_by=2026-12-29 "
+        "deleted=2027-01-04\n", encoding="utf-8")
+    run = _run(tmp_path, "2027-01-04")
+    assert run.returncode == 1, run.stdout + run.stderr
+    assert "after its delete-by" in run.stdout
+
+
+def test_no_overdue_never_prints_the_all_clear_and_names_what_it_did_not_raise(tmp_path):
+    """F2: with the alarm off, the first build printed "none is overdue" about an
+    overdue post. The flag may skip the check; it may not say the check passed."""
+    (tmp_path / "a.md").write_text(OVERDUE + "\n", encoding="utf-8")
+    off = _run(tmp_path, "2026-11-29", "--no-overdue")
+    assert off.returncode == 0, off.stdout + off.stderr
+    assert "none is overdue" not in off.stdout
+    assert "overdue NOT CHECKED" in off.stdout.splitlines()[-1]
+    assert "NOT RAISED" in off.stdout and "a.md:1" in off.stdout
+    on = _run(tmp_path, "2026-11-29")
+    assert on.returncode == 2 and "OVERDUE" in on.stdout, on.stdout
+
+
+def test_the_tracked_records_hold_no_bad_line_and_no_overdue_post():
+    """The live check, WITHOUT ``--no-overdue`` (F2): every SCHEDULED-TEST-POST
+    line in the tracked records, its rules AND its deadline. A post still
+    standing after its delete-by date fails this test LOUDLY, with the script's
+    own words, on every run until the record says it was deleted. Today none
+    exists (nothing is scheduled), and the script says so."""
     run = subprocess.run(
-        [sys.executable, str(SCRIPT), "--records", str(ROOT / "_audit"), "--no-overdue"],
+        [sys.executable, str(SCRIPT), "--records", str(ROOT / "_audit")],
         capture_output=True, text=True, timeout=60,
     )
     assert run.returncode == 0, run.stdout + run.stderr

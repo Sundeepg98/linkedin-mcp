@@ -888,9 +888,16 @@ async def test_an_unredeemed_grant_performs_nothing(writes_on, browser_page):
 
 
 async def test_a_grant_with_no_reading_behind_it_performs_nothing(writes_on):
-    """A grant that preview did not build carries no observation, and stops."""
+    """A grant that preview did not build carries no observation, and stops.
+
+    Redeemed through the REAL ``consume``, because since the cold boundary
+    review's F5 ``perform`` admits only a grant the door handed out: a grant
+    built with ``consumed = True`` set by hand is refused one line earlier, for
+    being built by hand, and would never reach the reading check this pins.
+    """
     grant = _bare_grant()
-    grant.consumed = True
+    writes._GRANTS[grant.token] = grant
+    grant = writes.consume(grant.token, action=grant.action, target=grant.target)
     assert grant.observation is None
     with pytest.raises(WriteAttemptError) as excinfo:
         await writes.perform(object(), object(), grant)

@@ -617,7 +617,7 @@ TARGETS: dict[str, object] = {
         "item": "urn:li:activity:12345",
         "comment": "urn:li:comment:(ugcPost:12345,67891)",
     },
-    "set_scheduled_post_deleted": {"time": "2027-01-05T10:00", "text": "Draft, please ignore"},
+    "set_scheduled_post_deleted": {"time": "2027-01-05T10:00Z", "text": "Draft, please ignore"},
     "set_repost_deleted": "urn:li:activity:12347",
     "set_message_deleted": {"thread": "2-SYNTHETICCLEANTHREAD==", "text": "Please ignore (2)"},
     "set_post_draft_deleted": "Draft, please ignore",
@@ -652,7 +652,7 @@ CLEAN_COMPONENT = {
     # own urn (a word is refused by shape), and the scheduled-post delete's
     # subject, one strict date-time slot. Invented numbers and an invented date.
     "comment": "urn:li:comment:(ugcPost:12345,67891)",
-    "time": "2027-01-05T10:00",
+    "time": "2027-01-05T10:00Z",
 }
 
 #: THE TWO CONTENTS OF A FILE KIND (lane U, ``thread_and_file``): two files

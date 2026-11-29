@@ -1,0 +1,242 @@
+"""perform admits ONE grant: the object consume handed out, live, unsuperseded, for an action whose capture has landed.
+
+The cold boundary review's F5 (review33c, 2026-11-29), in the SHARED writes framework, so it binds
+every write that performs today, not only the six deletes lane deletes33 built. Its instrument P2
+drove ``save_job`` and found the model let three things through to the load:
+
+* **G1, a grant that outlived its life.** The 120 s life was checked only by ``consume``: a grant
+  redeemed in time and then held an hour still reached the load.
+* **G2, a grant built by hand.** ``perform`` trusted the public ``consumed`` field: a
+  ``WriteGrant(consumed=True, ...)`` nobody minted reached the load.
+* **G3, a target minted twice.** Two previews left two live grants for one action and target, and
+  both were redeemed and both reached the load.
+
+And one door was missing: ``perform`` had no ``CAPTURE_PENDING`` refusal of its own.
+
+RED FIRST, ON TODAY'S PERFORMABLE WRITES: every case below runs once per action in
+``writes.PERFORMABLE`` -- withdraw_reaction and every other -- through the REAL ``mint``,
+``consume`` and ``perform``, with ONE fake (``_take_observation`` hands back a stand-in reading, so
+``mint`` needs no page) and every load TRAPPED: the navigator, the page, ``writes._load``, the
+named-profile door, the account reading and the AI generation's fire. Reaching any trap is the
+proof that ``perform`` let a grant through. On the framework as it stood, G1, G2, G3 and the door
+reached the trap for every action; the control -- a grant granted properly -- reaches it still,
+which is "they still work when granted properly".
+"""
+from __future__ import annotations
+
+import asyncio
+import dataclasses
+import pathlib
+import sys
+import time
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from linkedin_server import ai_generation_write, config, writes  # noqa: E402
+from linkedin_server.errors import WriteAttemptError  # noqa: E402
+from tests import refusinggrant  # noqa: E402
+
+ACTIONS = sorted(writes.PERFORMABLE)
+
+#: The refusing harness's synthetic item is a placeholder the write door's own
+#: address pattern refuses -- that harness never needed an address to pass. A
+#: grant that must REACH the act needs an item the door admits: a synthetic urn
+#: of the house's short form.
+_ITEM = "urn:li:activity:12345"
+
+
+class Trip(RuntimeError):
+    """A grant reached something that loads, presses or navigates."""
+
+
+class _Trap:
+    def __init__(self, label: str) -> None:
+        object.__setattr__(self, "_label", label)
+
+    def __getattr__(self, name: str):
+        raise Trip(object.__getattribute__(self, "_label") + "." + name)
+
+
+class _Observation:
+    """A stand-in for the reading a preview took: present, fresh, aimed at nothing real."""
+
+    receipt = "synthetic-receipt"
+    facts: dict = {}
+
+    def __init__(self, target: str) -> None:
+        self.target = target
+
+    def age(self) -> float:
+        return 0.0
+
+    def expired(self) -> bool:
+        return False
+
+
+async def _tripped(*_args, **_kwargs):
+    raise Trip("a load")
+
+
+@pytest.fixture
+def armed(monkeypatch):
+    """Writes on, the one fake, every load trapped, and no grant left over either side."""
+    monkeypatch.setenv(writes.WRITES_FLAG, "1")
+    monkeypatch.setattr(writes, "_take_observation",
+                        lambda receipt, *, spec, target: _Observation(target))
+    monkeypatch.setattr(writes, "generation_gate", lambda spec, target: None)
+    monkeypatch.setattr(ai_generation_write, "current_sitting", lambda: "synthetic-sitting")
+    monkeypatch.setattr(ai_generation_write, "fire", _tripped)
+    for name in ("_load", "_load_named_profile", "_read_account_share_updates"):
+        monkeypatch.setattr(writes, name, _tripped)
+    # The harness's own temp upload root, holding the one file its rows name.
+    monkeypatch.setattr(config, "UPLOAD_ROOT", refusinggrant._harness_upload_root())
+    writes.discard_all()
+    yield
+    writes.discard_all()
+
+
+def _raw(action: str):
+    raw = refusinggrant.SYNTHETIC_RAW_TARGETS_BY_ACTION.get(
+        action, refusinggrant.SYNTHETIC_RAW_TARGETS[writes.spec_for_action(action).target_kind]
+    )
+    if raw == "example-harness-item":
+        return _ITEM
+    if isinstance(raw, dict) and raw.get("item") == "example-harness-item":
+        return dict(raw, item=_ITEM)
+    return raw
+
+
+def _granted(action: str) -> writes.WriteGrant:
+    """A grant granted PROPERLY: minted by the door, redeemed by the door."""
+    minted = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    return writes.consume(minted.token, action=action, target=_raw(action))
+
+
+def _perform(grant) -> str:
+    try:
+        asyncio.run(writes.perform(_Trap("navigator"), _Trap("page"), grant))
+        return "RETURNED"
+    except Trip as exc:
+        return "REACHED " + str(exc)
+    except WriteAttemptError as exc:
+        return "refused: " + str(exc)
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_control_a_grant_granted_properly_still_reaches_the_act(armed, action):
+    """The control: without it, every refusal below could be the harness's."""
+    assert _perform(_granted(action)).startswith("REACHED"), action
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g1_a_grant_redeemed_in_time_then_held_past_its_life_is_refused(armed, action):
+    grant = _granted(action)
+    grant.minted_at -= writes.GRANT_TTL_SECONDS + 3600.0
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "life has ended" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g2_a_grant_built_by_hand_is_refused(armed, action):
+    spec = writes.spec_for_action(action)
+    hand = writes.WriteGrant(
+        action=action, target=writes._target_for(spec, _raw(action)), token="never-minted",
+        minted_at=time.monotonic(), consumed=True, observation=_Observation("x"),
+    )
+    outcome = _perform(hand)
+    assert outcome.startswith("refused") and "not handed out" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g2_a_copy_of_a_handed_out_grant_is_not_the_grant(armed, action):
+    """Same token, same fields, another object: the registry compares identity."""
+    handed = _granted(action)
+    copy = dataclasses.replace(handed)
+    outcome = _perform(copy)
+    assert outcome.startswith("refused") and "not handed out" in outcome, outcome
+    assert _perform(handed).startswith("REACHED"), "the original must still act"
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g3_a_second_preview_supersedes_the_first_token(armed, action):
+    first = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    second = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    live = [g for g in writes._GRANTS.values() if (g.action, g.target) == (first.action, first.target)]
+    assert live == [second], "one live grant per action and target"
+    with pytest.raises(WriteAttemptError, match="superseded"):
+        writes.consume(first.token, action=action, target=_raw(action))
+    redeemed = writes.consume(second.token, action=action, target=_raw(action))
+    assert _perform(redeemed).startswith("REACHED")
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_g3_a_preview_after_redemption_supersedes_the_redeemed_grant(armed, action):
+    redeemed = _granted(action)
+    writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    outcome = _perform(redeemed)
+    assert outcome.startswith("refused") and "superseded" in outcome, outcome
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_the_capture_pending_door_holds_at_perform(armed, action, monkeypatch):
+    """A properly granted write whose action is still capture-pending performs nothing."""
+    grant = _granted(action)
+    monkeypatch.setitem(writes.CAPTURE_PENDING, action, "a synthetic capture that has not landed")
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "capture has not landed" in outcome, outcome
+
+
+def test_a_delete_armed_into_performable_is_refused_by_the_door_not_by_its_anchor(armed, monkeypatch):
+    """review33c's P1 part C at the click site: with a delete entered into PERFORMABLE with an
+    address, perform refused only because anchor_label_for had no branch for it."""
+    action = "set_post_deleted"
+    spec = writes.spec_for_action(action)
+    armed_spec = dataclasses.replace(spec, url_template="https://www.linkedin.com/feed/update/{target}/")
+    monkeypatch.setitem(writes.SANCTIONED_WRITES, "linkedin_set_post_deleted", armed_spec)
+    monkeypatch.setattr(writes, "PERFORMABLE", frozenset(writes.PERFORMABLE) | {action})
+    grant = writes.WriteGrant(
+        action=action, target=writes._target_for(armed_spec, "urn:li:activity:12345"),
+        token="planted-for-the-door", minted_at=time.monotonic(), consumed=True,
+        observation=_Observation("x"),
+    )
+    writes._HANDED_OUT[grant.token] = grant
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "capture has not landed" in outcome, outcome
+    assert "anchor" not in outcome
+
+
+def test_consume_has_the_capture_pending_door_too(armed):
+    action = "set_post_deleted"
+    planted = writes.WriteGrant(action=action, target="urn:li:activity:12345", token="planted",
+                                minted_at=time.monotonic())
+    writes._GRANTS[planted.token] = planted
+    with pytest.raises(WriteAttemptError, match="capture has not landed"):
+        writes.consume(planted.token, action=action, target="urn:li:activity:12345")
+
+
+def test_a_performed_grant_leaves_the_registry_and_a_second_perform_is_refused(armed):
+    grant = _granted("save_job")
+    assert grant.token in writes._HANDED_OUT
+    assert _perform(grant).startswith("REACHED")
+    assert grant.token not in writes._HANDED_OUT
+    outcome = _perform(grant)
+    assert outcome.startswith("refused") and "already been used once" in outcome, outcome
+
+
+def test_the_sweep_drops_an_expired_handed_out_grant(armed):
+    grant = _granted("save_job")
+    grant.minted_at -= writes.GRANT_TTL_SECONDS + 1.0
+    assert writes._sweep_expired_grants() >= 1
+    assert grant.token not in writes._HANDED_OUT
+
+
+def test_discard_all_drops_every_registry(armed):
+    _granted("save_job")
+    writes.mint("unsave_job", _raw("unsave_job"), receipt="synthetic-receipt")
+    writes.mint("unsave_job", _raw("unsave_job"), receipt="synthetic-receipt")
+    assert writes._HANDED_OUT and writes._GRANTS and writes._SUPERSEDED
+    writes.discard_all()
+    assert not writes._HANDED_OUT and not writes._GRANTS and not writes._SUPERSEDED

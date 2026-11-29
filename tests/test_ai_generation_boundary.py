@@ -85,6 +85,17 @@ def _grant(action: str, *, consumed: bool = True, performed: bool = True, target
                              observation=SimpleNamespace(facts={"quota": quota}), sitting=SITTING)
 
 
+def _redeemed(action: str) -> Any:
+    """A generation grant REDEEMED THROUGH THE REAL ``consume``, as the tool's
+    confirming call produces one. Since the cold boundary review's F5,
+    ``perform`` admits only the grant object ``consume`` handed out, so a grant
+    built here and handed straight to ``perform`` is refused for being built by
+    hand -- before any of the gates these tests are about."""
+    grant = _grant(action, consumed=False, performed=False)
+    writes._GRANTS[grant.token] = grant
+    return writes.consume(grant.token, action=action, target=grant.target)
+
+
 # ---------------------------------------------------------------------------
 # 1. The grant table: four specs, performable, each its own tool
 # ---------------------------------------------------------------------------
@@ -461,7 +472,7 @@ class _Navigator:
 async def test_perform_hands_a_generation_to_the_fire_for_one_load(monkeypatch):
     action = POSTING[0]
     _on(monkeypatch, _go(action))
-    grant = _grant(action, performed=False)
+    grant = _redeemed(action)
     navigator = _Navigator()
     receipt = await writes.perform(navigator, object(), grant)
     assert grant.performed is True
@@ -489,10 +500,12 @@ async def test_the_fire_checks_the_door_before_its_one_load(monkeypatch):
 async def test_perform_refuses_a_generation_with_no_go_before_any_load(monkeypatch):
     action = POSTING[0]
     _on(monkeypatch, _go(action))
+    grant = _redeemed(action)  # redeemed while the GO stood, so the GO is what refuses
     monkeypatch.delenv(w.GO_VARIABLE)
     navigator = _Navigator()
-    with pytest.raises(WriteAttemptError):
-        await writes.perform(navigator, object(), _grant(action, performed=False))
+    with pytest.raises(WriteAttemptError) as excinfo:
+        await writes.perform(navigator, object(), grant)
+    assert "not handed out" not in str(excinfo.value)
     assert navigator.calls == [] and w.ledger_lines() == []
 
 

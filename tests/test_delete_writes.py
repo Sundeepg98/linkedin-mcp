@@ -44,7 +44,7 @@ def _deletes() -> dict[str, object]:
             "item": "urn:li:activity:12345",
             "comment": "urn:li:comment:(ugcPost:12345,67891)",
         },
-        "set_scheduled_post_deleted": {"time": "2027-01-05T10:00", "text": "Draft, please ignore"},
+        "set_scheduled_post_deleted": {"time": "2027-01-05T10:00Z", "text": "Draft, please ignore"},
         "set_repost_deleted": "urn:li:activity:12347",
         "set_message_deleted": {"thread": "2-placeholder-thread", "text": "Please ignore (2)"},
         "set_post_draft_deleted": "Draft, please ignore",
@@ -248,7 +248,7 @@ PLANTED_NAME = "Jordan Example"
          "COMMENT's own urn"),
         ("set_scheduled_post_deleted", {"time": PLANTED_NAME, "text": "Draft, please ignore"},
          "one slot YYYY-MM-DDTHH:MM"),
-        ("set_scheduled_post_deleted", {"time": "2027-02-30T10:00", "text": "Draft, please ignore"},
+        ("set_scheduled_post_deleted", {"time": "2027-02-30T10:00Z", "text": "Draft, please ignore"},
          "one slot YYYY-MM-DDTHH:MM"),
         ("set_message_deleted", {"thread": PLANTED_NAME, "text": "Please ignore (2)"},
          "thread id"),
@@ -277,5 +277,5 @@ def test_the_one_normaliser_binds_the_same_target_at_both_doors():
     other["comment"] = "urn:li:comment:(ugcPost:12345,67899)"
     assert writes._target_for(comment, other) != writes._target_for(comment, _deletes()["set_comment_deleted"])
     sched = writes.spec_for_action("set_scheduled_post_deleted")
-    later = dict(_deletes()["set_scheduled_post_deleted"], time="2027-01-06T10:00")
+    later = dict(_deletes()["set_scheduled_post_deleted"], time="2027-01-06T10:00Z")
     assert writes._target_for(sched, later) != writes._target_for(sched, _deletes()["set_scheduled_post_deleted"])

@@ -22,9 +22,26 @@ scheduled test post, written in the lane record that schedules it::
 
     SCHEDULED-TEST-POST scheduled=YYYY-MM-DD fires=YYYY-MM-DD delete_by=YYYY-MM-DD [deleted=YYYY-MM-DD]
 
-The line must START a line: a mention of the format inside prose is not a
-post. ``scripts/check_scheduled_test_posts.py`` reads the tracked records for
-it, refuses a line that breaks a rule, and raises an OVERDUE post.
+The line must START a line, exactly. A line that starts like one after
+markdown marks are taken off -- a bullet, an indent, a quote, a code span, a
+table cell, bold, lower case, spaces for the hyphens -- and is not exactly one
+is MALFORMED, never skipped: a deadline written slightly wrong is a deadline
+nobody is holding. ``scripts/check_scheduled_test_posts.py`` reads the tracked
+records for it, refuses a line that breaks a rule, and raises an OVERDUE post.
+
+TIGHTENED 2026-11-29 on the cold boundary review's F2 and F4 (review33c):
+
+* A SLOT CARRIES ITS ZONE, AND HAS ONE CANONICAL FORM. ``YYYY-MM-DDTHH:MM``
+  then ``Z`` or a ``+HH:MM`` / ``-HH:MM`` offset, ASCII digits only. The first
+  build's ``\\d`` took Unicode digits, so one date and time had two canonical
+  spellings; :func:`canonical_slot` now names it once, in UTC.
+* THE 30-DAY RULE COMPARES AWARE UTC INSTANTS. A naive date-time has no zone,
+  so it is refused (``ValueError``) rather than read in whatever zone the
+  machine is in -- a hosted runner's clock is UTC.
+* THE RECORD LINE HOLDS UTC CALENDAR DATES, and a date-granular line can hide
+  a day: "scheduled the 29th, fires the 29th a month later" can be 29 days and
+  a minute. So a dated line needs :data:`MIN_DAYS_ON_A_DATED_LINE` (31).
+* A DELETE AFTER THE DELETE-BY DATE IS A PROBLEM, not only one after it fired.
 
 PURE. Standard library only; it reads no page and opens no file.
 """
@@ -43,15 +60,26 @@ MIN_DAYS_OUT = 30
 #: "at least 7 days before its date").
 DELETE_BY_MARGIN_DAYS = 7
 
-#: The one spelling a scheduled post's date and time is named by: local time,
-#: to the minute, no seconds and no zone -- what the composer's Date and Time
-#: inputs hold (live session 11's Schedule post dialog).
+#: The gap a DATED record line needs for its post to be 30 or more days out
+#: whatever the times within the two days: one more than :data:`MIN_DAYS_OUT`.
+MIN_DAYS_ON_A_DATED_LINE = MIN_DAYS_OUT + 1
+
+#: The date and time part of a slot: to the minute, no seconds.
 SLOT_FORMAT = "%Y-%m-%dT%H:%M"
-_SLOT = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}")
+
+#: THE ONE canonical spelling of a slot: the same date and time, in UTC.
+CANONICAL_SLOT_FORMAT = "%Y-%m-%dT%H:%MZ"
+
+#: The furthest a UTC offset reaches (the real zones run from -12:00 to +14:00).
+_MAX_OFFSET = dt.timedelta(hours=14)
+
+_SLOT = re.compile(
+    r"([0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2})(Z|([+-])([0-9]{2}):([0-9]{2}))"
+)
 
 #: The record line. Anchored at the start of a line, every field named.
 LINE_PREFIX = "SCHEDULED-TEST-POST"
-_DATE = r"(\d{4}-\d{2}-\d{2})"
+_DATE = r"([0-9]{4}-[0-9]{2}-[0-9]{2})"
 _LINE = re.compile(
     r"^" + LINE_PREFIX
     + r" scheduled=" + _DATE
@@ -60,24 +88,63 @@ _LINE = re.compile(
     + r"(?: deleted=" + _DATE + r")?\s*$"
 )
 
+#: What a NEAR-MISS starts with once its markdown marks are off, casefolded.
+_NEAR_MISS_PREFIXES = ("scheduled-test-post", "scheduled test post")
+_MARKS = " \t-*>|`_"
+
 
 def parse_slot(text: object) -> Optional[dt.datetime]:
-    """The date-time ``text`` names, or ``None`` when it is not one strict slot."""
-    if not isinstance(text, str) or not _SLOT.fullmatch(text):
+    """The AWARE date-time ``text`` names, or ``None`` when it is not one strict
+    slot: ``YYYY-MM-DDTHH:MM`` and ``Z`` or ``+HH:MM`` / ``-HH:MM``, ASCII digits."""
+    if not isinstance(text, str):
+        return None
+    match = _SLOT.fullmatch(text)
+    if match is None:
         return None
     try:
-        return dt.datetime.strptime(text, SLOT_FORMAT)
+        local = dt.datetime.strptime(match.group(1), SLOT_FORMAT)
     except ValueError:
         return None
+    if match.group(2) == "Z":
+        zone = dt.timezone.utc
+    else:
+        hours, minutes = int(match.group(4)), int(match.group(5))
+        if minutes > 59:
+            return None
+        offset = dt.timedelta(hours=hours, minutes=minutes)
+        if offset > _MAX_OFFSET:
+            return None
+        zone = dt.timezone(offset if match.group(3) == "+" else -offset)
+    return local.replace(tzinfo=zone)
+
+
+def canonical_slot(text: object) -> Optional[str]:
+    """THE one spelling of the slot ``text`` names -- UTC, to the minute -- or
+    ``None``. Two spellings of one instant canonicalise to the same string."""
+    when = parse_slot(text)
+    if when is None:
+        return None
+    return when.astimezone(dt.timezone.utc).strftime(CANONICAL_SLOT_FORMAT)
+
+
+def _aware(value: dt.datetime, name: str) -> dt.datetime:
+    if not isinstance(value, dt.datetime) or value.tzinfo is None or value.utcoffset() is None:
+        raise ValueError(
+            "%s must be an AWARE date-time: the 30-day rule compares UTC instants, and a "
+            "date-time with no zone names none" % name
+        )
+    return value.astimezone(dt.timezone.utc)
 
 
 def schedule_refusal(fires_at: dt.datetime, now: dt.datetime) -> Optional[str]:
     """``None`` when a post firing at ``fires_at`` is far enough out; else why not.
 
-    "30 or more days out" is measured in whole elapsed time, not calendar
-    days: a post scheduled at 09:00 for 08:59 thirty days later is refused.
+    "30 or more days out" is measured in whole elapsed time between two AWARE
+    instants, compared in UTC: a post scheduled at 09:00 for 08:59 thirty days
+    later is refused, and so is one whose zones were taken for each other.
+    Raises ``ValueError`` on a naive date-time rather than guess its zone.
     """
-    if fires_at - now >= dt.timedelta(days=MIN_DAYS_OUT):
+    if _aware(fires_at, "fires_at") - _aware(now, "now") >= dt.timedelta(days=MIN_DAYS_OUT):
         return None
     return (
         "a scheduled test post fires at least %d days after it is scheduled "
@@ -120,14 +187,20 @@ def _date(text: str) -> Optional[dt.date]:
         return None
 
 
+def _starts_like_a_line(line: str) -> bool:
+    """The line, with its markdown marks off, starts like a record line."""
+    return line.lstrip(_MARKS).casefold().startswith(_NEAR_MISS_PREFIXES)
+
+
 def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[str]]:
-    """Every record line in ``text``, and every line that STARTS like one and
-    is not one. A malformed line is a problem, never a skip: a deadline that
-    cannot be read is a deadline nobody is holding."""
+    """Every record line in ``text``, and every line that STARTS like one --
+    with its markdown marks off, in any letter case -- and is not exactly one.
+    A malformed line is a problem, never a skip: a deadline that cannot be read
+    is a deadline nobody is holding."""
     posts: list[ScheduledTestPost] = []
     malformed: list[str] = []
     for number, line in enumerate(text.splitlines(), start=1):
-        if not line.startswith(LINE_PREFIX):
+        if not _starts_like_a_line(line):
             continue
         match = _LINE.match(line)
         dates = [_date(g) if g else None for g in match.groups()] if match else []
@@ -135,9 +208,10 @@ def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[st
             match.group(4) and dates[3] is None
         ):
             malformed.append(
-                "%s:%d: a %s line is malformed -- it must read %s scheduled=YYYY-MM-DD "
-                "fires=YYYY-MM-DD delete_by=YYYY-MM-DD, optionally deleted=YYYY-MM-DD, "
-                "each a real date" % (where, number, LINE_PREFIX, LINE_PREFIX)
+                "%s:%d: a %s line is malformed -- it must START a line and read exactly "
+                "%s scheduled=YYYY-MM-DD fires=YYYY-MM-DD delete_by=YYYY-MM-DD, optionally "
+                "deleted=YYYY-MM-DD, each a real UTC date: no bullet, indent, quote, code "
+                "span, table cell or bold" % (where, number, LINE_PREFIX, LINE_PREFIX)
             )
             continue
         posts.append(ScheduledTestPost(dates[0], dates[1], dates[2], dates[3], "%s:%d" % (where, number)))
@@ -147,10 +221,12 @@ def parse_lines(text: str, where: str) -> tuple[list[ScheduledTestPost], list[st
 def post_problems(post: ScheduledTestPost) -> list[str]:
     """Every rule a parsed line breaks, each naming the line."""
     problems: list[str] = []
-    if post.fires - post.scheduled < dt.timedelta(days=MIN_DAYS_OUT):
+    if post.fires - post.scheduled < dt.timedelta(days=MIN_DAYS_ON_A_DATED_LINE):
         problems.append(
-            "%s: it fires %d days after it was scheduled, under the %d the ruling sets"
-            % (post.where, (post.fires - post.scheduled).days, MIN_DAYS_OUT)
+            "%s: it fires %d days after it was scheduled, under the %d a dated line needs "
+            "for the ruling's %d (the line holds days, so %d days can be %d and a minute)"
+            % (post.where, (post.fires - post.scheduled).days, MIN_DAYS_ON_A_DATED_LINE,
+               MIN_DAYS_OUT, MIN_DAYS_OUT, MIN_DAYS_OUT - 1)
         )
     margin = delete_by_refusal(post.fires, post.delete_by)
     if margin is not None:
@@ -161,6 +237,13 @@ def post_problems(post: ScheduledTestPost) -> list[str]:
         problems.append(
             "%s: it was deleted on or after the day it fired, so it was published" % post.where
         )
+    elif post.deleted is not None and post.deleted > post.delete_by:
+        problems.append(
+            "%s: it was deleted after its delete-by date, later than the %d days before it "
+            "fires that the ruling sets" % (post.where, DELETE_BY_MARGIN_DAYS)
+        )
+    if post.deleted is not None and post.deleted < post.scheduled:
+        problems.append("%s: its deleted date is before it was scheduled" % post.where)
     return problems
 
 

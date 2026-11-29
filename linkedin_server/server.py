@@ -15178,8 +15178,10 @@ async def linkedin_set_scheduled_post_deleted(
 
     Args:
         text: the scheduled post's exact words.
-        scheduled_for: the date and time it is scheduled for,
-            ``YYYY-MM-DDTHH:MM`` in local time.
+        scheduled_for: the date and time it is scheduled for, with its UTC
+            offset: ``YYYY-MM-DDTHH:MM`` then ``Z`` or ``+HH:MM`` / ``-HH:MM``,
+            as your scheduled list shows it in your zone. Two spellings of one
+            instant name the same post.
         confirm_token: accepted for the shape every write shares; no token is
             ever issued for this tool, so none can be redeemed.
     """

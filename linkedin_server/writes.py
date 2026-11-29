@@ -4936,6 +4936,18 @@ class WriteGrant:
 #: Live grants by token. Process-local by construction.
 _GRANTS: dict[str, WriteGrant] = {}
 
+#: Grants :func:`consume` HAS HANDED OUT and :func:`perform` has not yet spent,
+#: by token -- the OBJECT itself, so ``perform`` can tell the grant the door
+#: issued from one built by hand with ``consumed=True`` (the cold boundary
+#: review's F5, G2: before this, ``perform`` trusted that public field, and a
+#: grant nobody minted reached the load). Process-local, swept with the rest.
+_HANDED_OUT: dict[str, WriteGrant] = {}
+
+#: Tokens a NEWER preview of the same action and target superseded, kept for
+#: their life only, so :func:`consume` can say why a token stopped working
+#: (F5, G3: two previews used to leave two live grants, both redeemable).
+_SUPERSEDED: dict[str, float] = {}
+
 
 def _sweep_expired_grants() -> int:
     """Drop every grant past its TTL. Returns how many went.
@@ -4965,7 +4977,35 @@ def _sweep_expired_grants() -> int:
     dead = [token for token, grant in _GRANTS.items() if grant.expired()]
     for token in dead:
         _GRANTS.pop(token, None)
-    return len(dead)
+    # A HANDED-OUT grant past its life is dead too: ``perform`` refuses it, so
+    # holding it buys a caller nothing, and holding it here buys nobody anything.
+    spent = [token for token, grant in _HANDED_OUT.items() if grant.expired()]
+    for token in spent:
+        _HANDED_OUT.pop(token, None)
+    now = time.monotonic()
+    for token in [t for t, at in _SUPERSEDED.items() if now - at > GRANT_TTL_SECONDS]:
+        _SUPERSEDED.pop(token, None)
+    return len(dead) + len(spent)
+
+
+def _supersede(action: str, target: str) -> int:
+    """ONE LIVE GRANT PER (action, target): drop every grant for this pair,
+    minted or handed out, before a newer one is inserted. Returns how many went.
+
+    The cold boundary review's F5 (G3): two previews minted two live grants for
+    one action and one target, both were redeemed and both reached the load --
+    the press's own live check, and for a delete the differential's
+    before-refusal, were all that would have stopped the second. A preview is
+    the operator reading the CURRENT state, so the newest preview's token is
+    the one that confirms, and an older one is not a second permission.
+    """
+    gone = 0
+    for registry in (_GRANTS, _HANDED_OUT):
+        for token in [t for t, g in registry.items() if g.action == action and g.target == target]:
+            registry.pop(token, None)
+            _SUPERSEDED[token] = time.monotonic()
+            gone += 1
+    return gone
 
 
 def grant_is_possible(spec: WriteSpec) -> bool:
@@ -5102,6 +5142,9 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
             if action in ai_generation_write.ACTIONS else None
         ),
     )
+    # THE NEWEST PREVIEW SUPERSEDES (F5, G3), and only once this grant exists:
+    # a mint that failed above leaves the older grant standing.
+    _supersede(action, target)
     _GRANTS[grant.token] = grant
     # AFTER the insert, never before: sweeping first would leave this grant
     # unswept for its whole life and make the sweep one call behind forever.
@@ -5126,6 +5169,13 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
             "a boolean can be set by a caller that never saw a preview."
         )
     grant = _GRANTS.get(token)
+    if grant is None and token in _SUPERSEDED:
+        raise WriteAttemptError(
+            "this confirm token was superseded: a newer preview of the same action "
+            "and target was run after it, and only the newest preview's token "
+            "confirms. One live grant per target, so an older token is not a "
+            "second permission."
+        )
     if grant is None:
         raise WriteAttemptError("unknown or already-discarded confirm token")
     if grant.consumed:
@@ -5162,6 +5212,13 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     # is a second thing that can disagree with the first, and the whole job
     # of a canonical target is to be the ONE string a token is bound to.
     spec = spec_for_action(action)
+    # THE CAPTURE-PENDING DOOR HERE TOO (F5, P1): no grant for such an action
+    # can exist -- mint refuses it -- and if one ever did, it is not redeemed.
+    if spec.action in CAPTURE_PENDING:
+        raise WriteAttemptError(
+            f"no grant for {action!r} is redeemed: its capture has not landed ("
+            + CAPTURE_PENDING[spec.action] + ")."
+        )
     wanted = _target_for(spec, target)
     if grant.target != wanted:
         raise WriteAttemptError(
@@ -5169,6 +5226,9 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
         )
     grant.consumed = True
     _GRANTS.pop(token, None)
+    # HANDED OUT, AND RECORDED AS SUCH (F5, G2): the one registry ``perform``
+    # admits a grant from. A grant built by hand is never here.
+    _HANDED_OUT[token] = grant
     # SWEPT LAST, AND THAT PLACEMENT IS A CORRECTION. Sweeping before the
     # lookup was the obvious spot and it cost something real: an expired token
     # stopped getting "this confirm token expired after 120s -- run the
@@ -5193,6 +5253,8 @@ def discard_all() -> None:
     standing.
     """
     _GRANTS.clear()
+    _HANDED_OUT.clear()
+    _SUPERSEDED.clear()
     _OBSERVED.clear()
     field_restore.discard_all()
 
@@ -5733,7 +5795,8 @@ _COMPOSITE_TARGET_KINDS: dict[str, tuple[str, str]] = {
     "item_and_comment": ("item", "comment"),
     # 2026-11-29, lane deletes33, ``set_scheduled_post_deleted`` (census
     # M C17). The SUBJECT is the date and time his post is scheduled for, one
-    # strict ``YYYY-MM-DDTHH:MM`` slot (``schedule_window.parse_slot``); the
+    # strict slot with its UTC offset, kept in its ONE canonical UTC spelling
+    # (``schedule_window.canonical_slot``, review33c's F4); the
     # CONTENT is the post's words. The pair names one row of HIS scheduled
     # list, and neither part names a person.
     "time_and_text": ("time", "text"),
@@ -6184,13 +6247,20 @@ def _composite_target(spec: WriteSpec, target: Any) -> str:
                 "returns it -- and the comment value given is not one. A name "
                 "is not accepted, and it is not repeated here."
             )
-        if spec.target_kind == "time_and_text" and schedule_window.parse_slot(head) is None:
-            raise WriteAttemptError(
-                f"{spec.action!r} is addressed by the date and time the post is "
-                "scheduled for, as one slot YYYY-MM-DDTHH:MM (local time, to the "
-                "minute), and the value given is not one. It is not repeated "
-                "here."
-            )
+        if spec.target_kind == "time_and_text":
+            # ONE CANONICAL FORM PER SLOT (the cold boundary review's F4): the
+            # head is replaced by its UTC spelling, so two spellings of one
+            # instant -- another offset, or digits from another script, which
+            # the slot no longer accepts -- bind ONE target, never two.
+            canonical = schedule_window.canonical_slot(head)
+            if canonical is None:
+                raise WriteAttemptError(
+                    f"{spec.action!r} is addressed by the date and time the post is "
+                    "scheduled for, as one slot YYYY-MM-DDTHH:MM with its UTC offset "
+                    "(Z, or +HH:MM / -HH:MM), ASCII digits, to the minute, and the "
+                    "value given is not one. It is not repeated here."
+                )
+            head = canonical
         return head + TARGET_JOIN + tail
     if isinstance(target, str) and target.count(TARGET_JOIN) == 1:
         # THE CANONICAL FORM IS A VALID SPELLING OF THE TARGET, and accepting
@@ -15033,7 +15103,10 @@ async def perform(
        it requires a grant that :func:`consume` has already burned. So the
        token check -- single use, right action, right target, not expired --
        has provably happened before this function is entered, and a caller
-       cannot skip it by handing over a fresh grant object.
+       cannot skip it by handing over a fresh grant object: since 2026-11-29
+       (the cold boundary review's F5) ``perform`` admits only the grant OBJECT
+       ``consume`` handed out (:data:`_HANDED_OUT`), not superseded by a newer
+       preview of the same target, and still inside its 120 s life.
     3. **The write door**, :func:`assert_write_url`: the url is REBUILT from
        the grant, never accepted, and the forbidden list is not shortened.
     4. **The read door**, ``readonly.assert_read_url``, on the same navigation,
@@ -15097,6 +15170,18 @@ async def perform(
         raise WriteAttemptError("perform takes a WriteGrant and nothing else")
     spec = spec_for_action(grant.action)
     _refuse_unperformable(spec)
+    # THE CAPTURE-PENDING DOOR AT THE CLICK SITE (the cold boundary review's
+    # F5): an action entered into PERFORMABLE while its capture has not landed
+    # was refused here only because ``anchor_label_for`` happened to have no
+    # branch for it. Membership is not enough at THIS door either: the action
+    # must leave CAPTURE_PENDING, which is the capture landing.
+    if spec.action in CAPTURE_PENDING:
+        raise WriteAttemptError(
+            f"{spec.action!r} is not performed: its capture has not landed ("
+            + CAPTURE_PENDING[spec.action]
+            + "), so there is no measured control to press. Entering PERFORMABLE "
+            "alone is not enough at any door."
+        )
     if not grant.consumed:
         raise WriteAttemptError(
             "this grant has not been redeemed. A write is performed against a "
@@ -15117,7 +15202,34 @@ async def perform(
             "redeemed, and the redeemed grant is refused a second perform, so "
             "holding on to it buys nothing. Run the preview again."
         )
+    # ONLY A GRANT THE DOOR HANDED OUT (F5, G2). ``consumed`` is a public field,
+    # so a grant built by hand with ``consumed=True`` passed every line above
+    # and reached the load, and the sentence in this docstring -- "a caller
+    # cannot skip it by handing over a fresh grant object" -- was not so. The
+    # registry holds the OBJECT consume returned, compared by identity: a copy
+    # with the same token is not it, and a grant a newer preview superseded is
+    # gone from it.
+    if _HANDED_OUT.get(grant.token) is not grant:
+        raise WriteAttemptError(
+            "this grant was not handed out by consume(), or a newer preview of the "
+            "same action and target superseded it. perform acts only on the grant "
+            "object the door redeemed from a live token; one built by hand, or "
+            "one replaced by a later preview, performs nothing. Run the preview "
+            "again."
+        )
+    # THE 120 SECOND LIFE, AT THIS DOOR TOO (F5, G1). It was checked only by
+    # ``consume``, so a grant redeemed in time and then held for an hour still
+    # reached the load. A grant is permission to act SOON.
+    if grant.expired():
+        _HANDED_OUT.pop(grant.token, None)
+        raise WriteAttemptError(
+            f"this grant's {GRANT_TTL_SECONDS:.0f}s life has ended: it was minted "
+            f"{grant.age():.0f}s ago. Redeeming it in time does not extend it -- a "
+            "grant is permission to act soon after a preview that looked. Run the "
+            "preview again."
+        )
     grant.performed = True
+    _HANDED_OUT.pop(grant.token, None)
 
     observation = grant.observation
     if observation is None:
