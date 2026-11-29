@@ -14040,6 +14040,10 @@ trigger is closed by the ONE close word it draws (D2). 14c's All filters panel m
   FALSE. The not-closed skeleton is byte-identical to his root's first one, so both the form and the
   overlay had closed. The judge wanted the overlay's address back, and the page had gone back to his
   root (lesson 28).
+- The attended close's check that the page is closed ended 14c-ter at rank 145 (the record, 15.2). The
+  close's Escape loaded a document, and the check then used a popup handle from the document before the
+  press, which raised: STOP-ALL `press_outcome_unread`. The stop is safe, but it will fire on every
+  close that loads a document (lesson 29).
 
 ### 125.3 DECLARED DISPOSABLE
 

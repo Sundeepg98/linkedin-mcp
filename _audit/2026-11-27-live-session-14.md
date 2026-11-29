@@ -3329,6 +3329,204 @@ Each line was a capture, and a capture moves no row by itself (10.7).
   CI is run on this head and read by sha. The ids are in the READY message.
   The next sitting's GO names this head.
 
+## 15. Live session 14c-ter, the run (2026-11-29, unattended, on a quiet box)
+
+**Run by `live14b`**, on r3 and the live16 pins as re-pinned at 22:26:25
+(head `f060d77d`), continuing `live16`. It ran the 14c-ter order of 14.16
+item 8, after a machine reboot at 08:56. Nobody was at the window. No pinned
+file was edited, and every command ran in this worktree (`cd` into it
+first, `git -C` for git), as the GO ordered.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 09:2x IST, sha256 `34845d7703ff513c`). It
+was read whole and copied to the lane's gitignored scratch, and it is deleted
+in this sitting's first commit, as it asks.
+
+- The same pins (27 lines, the re-pin's note among them). Loads: at most the
+  smaller of the account's free count and the session's 32, at least 20 s
+  apart, 3 a call. 0 searches expected.
+- The order: phases 11 to 20 and 22 to 24, then 25 to 27, then 10 LAST.
+  Phases 3, 9, 7, 21 and 28 are not called.
+- AN EXIT 3 ENDS THE SESSION; `scroll_no_progress` is the only phase stop.
+  K6 is focus emulation only. Q1's press race is accepted. The CPU sampler
+  runs alongside.
+
+**BEFORE CHROME** (09:27 to 09:30 IST, VERIFIED):
+
+- `pwd` and the git toplevel both read this worktree.
+- `verify_pins_s14c.py` (09:29:41): ALL-MATCH True, the tree clean, the head
+  `f060d77d`. The GO's 27 pin lines equal `pins.json`, and the 13 check-set
+  pins re-hash equal on disk.
+- `os_check` (09:30:07): 9224 down, 0 clients, no Chrome on the profile, no
+  lock, no flag, the boot at 08:56:46. Ports 9223 and 9224: 0 listeners.
+- The pinned ledger at 09:30:25: 0 in the trailing 12 h, so 40 free. live16
+  held 8 of its 40. So the room was **32 loads**.
+- The box: CPU 5 to 18% over 6 samples; 0 test or runner processes; one
+  agent session.
+
+**THE START** (0 loads, VERIFIED):
+
+- 09:31:05: the CPU sampler started, bounded at 2,700 s.
+- 09:31:09: the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`. Outcome `started`, Chrome 158, `exit_type` Normal
+  before and after, the startup setting absent, 0 startup pages. The pid was
+  kept.
+- 09:31:24: `os_check`. One listener, the dedicated profile's one browser
+  (started 09:31:13), 0 clients, no lock.
+- 09:32:12: the flag raised. 09:32:19: `tabs_check`, exit 0 (1 page, 0 on
+  LinkedIn, 1 blank, the dedicated listener, a new launch). 09:32:40:
+  `attach_check --only attach_check`, PASS, `[0, 1, 0]`, 0 loads.
+
+### 15.1 The loads
+
+| load | IST | phase | landing | what it read |
+|---|---|---|---|---|
+| 9 | 09:32:55 | 11 `invitation_filter` | served exact | the invitation manager; the Focused pill drawn 0 times |
+| 10 | 09:33:18 | 12 `permalink_menus` | served exact | the member post; its control menu read and closed |
+| 11 | 09:34:08 | 12 | served exact | the Page post; its control menu read and closed |
+| 12 | 09:34:51 | 13 `key_skills` | served, same depth, another url | his skills details; read only |
+| 13 | 09:35:13 | 14 `connections_pills` | served exact | the two pills pressed and closed |
+| 14 | 09:36:17 | 15 `creator_hub` | landed on the hub's performance page | the hub's links; the overflow drawn 0 times |
+| 15 | 09:36:46 | 16 `notifications_card` | served exact | the first card's More options read and closed |
+| 16 | 09:37:29 | 17 `self_variant` | served, same depth, another url | E18 by structure, E5's member |
+| 17 | 09:37:51 | 17 | redirected, path depth 4 to 2: his root | P A25: no dialog |
+| 18 | 09:38:18 | 18 `learning_goal` | served, same depth, another url | the Career goal section drawn 0 times |
+| 19 | 09:38:49 | 19 `alert_row` | served exact | the row's control pressed; the editor read |
+| 20 | 09:39:13 | 19 | a document the close's Escape loaded | counted by hand; then STOP-ALL |
+
+- Every load was recorded in the pinned ledger before it was made, load 20
+  as soon as the watch saw it. None drew a wall, a checkpoint or a challenge.
+- **No search was made.** live16 still holds 3 of the 5.
+
+### 15.2 What each phase showed
+
+- **Phase 11, `invitation_filter` (rank 26): exit 0.** People gate v2
+  withheld the raw (L1 21, N1 65, R1 20, R2 29, R4 8). The first filter
+  pill, Focused, was drawn 0 times, so nothing was pressed.
+- **Phase 12, `permalink_menus` (rank 95): exit 0, 2 loads.** Both prepared
+  posts served exact, the raws withheld. Each post's control menu opened with
+  10 entries: Copy link to post, Embed this post, Not interested, Report post
+  and Save once each, Hide posts by once, and 4 others. Each closed on the
+  first Escape. Nothing in either was pressed.
+- **Phase 13, `key_skills` (rank 102): exit 0.** The alias rewrite arrived
+  after 256 ms. Skills 1 and Passed LinkedIn Skill Assessment 2 were drawn as
+  words, with 3 list items in main. The raw was withheld (5 other members).
+- **Phase 14, `connections_pills` (rank 109): exit 0.** The Locations and
+  Companies pills were each pressed once. Each added 0 controls and drew no
+  sort word, and each closed on the first Escape. Nothing was chosen.
+- **Phase 15, `creator_hub` (rank 111): exit 0.** `/dashboard/` landed on
+  `creator/grow/performance`. The hub's links: performance (current),
+  content and monetization. The overflow control was drawn 0 times, so
+  nothing was pressed.
+- **Phase 16, `notifications_card` (rank 115): exit 0.** The first card's
+  More options opened, with Delete notification and Show less like this drawn
+  and NOT pressed, and closed on the first Escape. 9 card links: 9 distinct
+  in full, 2 without the query.
+- **Phase 17, `self_variant` (rank 117): exit 0, 2 loads.** E18 was proven
+  by structure after the alias's wait, and the member is the one E5 proved.
+  For P A25, the contact-info overlay's own address REDIRECTED to his root
+  (path depth 4 to 2), with no dialog.
+- **Phase 18, `learning_goal` (rank 144): exit 2, a skip.** The window gate
+  read the tab usable at the first reading. The Career goal section was drawn
+  0 times, so its control was not pressed. People gate v2 kept the raw (no
+  other member), in gitignored state.
+- **Phase 19, `alert_row` (rank 145): exit 4, STOP-ALL
+  `press_outcome_unread`, 2 loads.**
+  - The window gate read the tab usable at the first reading. The alerts
+    manager served exact (load 19), the raw withheld.
+  - **The press:** the first row's control, on an allowed label, pressed once
+    with no document. It drew the alert editor as a modal: Alert frequency 2,
+    Daily 1, Weekly 1, Email and notification 1, Save 2, Next 3, Back 2 and
+    Dismiss 1 among its words. Its skeleton was kept (09:39:12). Nothing in
+    it was pressed.
+  - **The close:** the first Escape (09:39:12) made the page load a document.
+    The watch counted it by hand in both ledgers, as load 20 (09:39:13), and
+    its health read clean.
+  - **Then the STOP** (DERIVED, from `_attended_after`). The close's check,
+    `gone()`, evaluates a popup handle (`new_popups`) taken in the document
+    BEFORE the press, and that call has no guard. The Escape's document had
+    replaced the one the handle belonged to, so the call raised, and the
+    phase turned the error into STOP-ALL `press_outcome_unread`. That
+    happens every time a close loads a document, not by timing alone. Which
+    call raised is not on disk: the phase re-raises past its record (lesson
+    26), so only the run log and the skeletons hold the reading.
+  - **What was changed on his account: nothing that the runner did**
+    (DERIVED). No control inside the editor was pressed: no Save, no option,
+    nothing typed; the one key was Escape. Why the Escape loaded a document
+    is not known. The row's compare after the close was not reached, so the
+    alert is UNVERIFIED by a read. The next sitting's first read of the
+    alerts manager can compare the row with this sitting's skeleton from
+    before the press.
+  - **Not contention** (VERIFIED, the CPU sampler). From 09:39:05 to
+    09:39:16 the box read 4 to 37% busy.
+
+### 15.3 The close: no load after the STOP-ALL
+
+- No compare of his root was deferred: `root_signatures.json` is absent.
+- 09:39:33: `close_chrome_s14b.py`, with the flag standing: the dedicated
+  browser, 1 listener owned by the pid. `Browser.close` was answered in
+  0.57 s, and the browser exited 0.88 s later. The path:
+  `cdp_browser_close`. Nothing was killed.
+- 09:39:47: the flag lowered. 09:39:48: `os_check`: 9224 down, 0 listeners, 0
+  clients, no Chrome on the profile, no lock, no flag. Port 9223 had 0
+  listeners. `exit_type` Normal.
+- 09:40:10: no runner or automation process by command line. The CPU sampler
+  was stopped, with 0 of its processes left.
+- **The CPU across the sitting** (516 samples, 09:31:06 to 09:39:58): mean
+  15.7%, 12 samples above 50%, and 1 at 83%.
+- The session folder is preserved as `_state/preserved/live16-ter-2026-11-29`:
+  69 files, each identical by sha256. The raws kept are learning_journey's
+  (this sitting) and manage_syncing's (14c-bis), each kept by people gate v2
+  with no other member drawn. No raw page showing people is kept.
+
+### 15.4 The ledgers
+
+- The session ledger (`live16`): 20 loads, 14c's 3, 14c-bis's 5 and 14c-ter's
+  12, and 3 searches, all 14c's.
+- The pinned account ledger, read at 09:39:49: 12 in the trailing 12 h, all
+  this sitting's, so **28 free**. They leave the window by 21:39:13 IST.
+
+### 15.5 What 14c-ter did not reach
+
+- **Not run because of the STOP-ALL:** phases 20, 22, 23, 24, 25, 26, 27 and
+  10, in that order.
+- **Not called, by the GO:** phases 3, 9, 7, 21 and 28. Rank 30's capture
+  waits for 14d's close fix.
+
+### 15.6 Rows moved: none
+
+Each line was a capture, and a capture moves no row by itself (10.7). The
+capture queue's `captured_already` cells for ranks 26, 95, 102, 109, 111,
+115, 117, 144 and 145 now name this sitting's skeletons, in the preserved
+folder. They were written on the merged master's queue. No skeleton is
+exported to tracked fixtures: no order named an export.
+
+### 15.7 What needs the orchestrator
+
+1. **An attended close that loads a document always ends the session**
+   (DERIVED). `gone()` evaluates a handle from the document before the press.
+   For 14d, red first: after a close loads a document, the check re-takes its
+   handles on the new document, or judges the page left open, and still
+   compares the region. Rank 145 is the line that met it.
+2. **The alert after the sitting:** UNVERIFIED by a read. The next sitting
+   reads the alerts manager first and compares the row with
+   `jobs_alerts_manager.skeleton.html`.
+3. **Drawn 0 times, so not pressed:** rank 26's Focused pill, rank 111's
+   overflow and rank 144's Career goal section. Each line needs a re-aim on
+   this sitting's skeleton.
+4. **Rank 109's pills added 0 controls,** though each open skeleton grew from
+   77,011 to 81,489 bytes. The reader's count needs checking against them.
+5. **The account:** 28 free now, and 40 after 21:39 IST.
+6. **The next sitting:** phases 20, 22 to 24, 25 to 27 and 10, plus rank
+   30's capture once 14d's fix lands.
+7. **The GO's harvest list is already done on disk** (TRUST DISK). INSTRUMENTS
+   125, at `f060d77d` and on master, holds `c2_shapes.py` and
+   `c1_differential.py`. `c2_variant.py` stays struck, as ruled at 21:1x on
+   11-28: its author declared it disposable. It is re-entered only on a new
+   ruling.
+8. **Moved, as the GO asks:** `my_procs.ps1` now lives in the main
+   checkout's `_state/live-runner/`, identical by sha256, and the copy under
+   `lane-scratch/live-s13/` is gone.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -3460,4 +3658,9 @@ Each line was a capture, and a capture moves no row by itself (10.7).
     inside another, the inner close must also accept the outer one closing
     with it. The page's return to its own first state is the strongest
     evidence of a close.
+29. **A handle dies with its document.** The attended close kept a popup
+    handle from before the press. Rank 145's Escape loaded a new document,
+    and the next use of the handle raised, which ended the session (15.2). A
+    check that may outlive a navigation re-takes its handles, or reads the
+    page as new.
 
