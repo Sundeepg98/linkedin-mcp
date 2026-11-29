@@ -316,11 +316,7 @@ def digest_sweep_new_objects(rev_args: list[str]) -> tuple[int, list[str]]:
                                      f"[{spans[0][2]}]  digest-prefix  {shape}")
                 continue
             text = decode_text(data)
-            where = path or f"({kind})"
-            if path:
-                name_spans = [(s, e) for s, e, _k in index.spans(path)]
-                if name_spans:
-                    where = digest_shape(path, name_spans)
+            where = _shown_path(index, path) if path else f"({kind})"
             for _sha, _where, number, klass, shape in _digest_hits(index, oid, where, text):
                 found.append(f"  {oid[:9]}  {where}:{number}  [{klass}]  {shape}")
     except GitError as exc:
@@ -350,12 +346,21 @@ def _default_range() -> str:
     return "HEAD"
 
 
+def _shown_path(index, path: str) -> str:
+    """A path as it may be printed: its shape, digest spans as ``#``, when the
+    path NAME carries a digest prefix; otherwise the path itself. With no
+    digest index there is nothing to mask by."""
+    if index is None:
+        return path
+    name_spans = [(s, e) for s, e, _k in index.spans(path)]
+    return digest_shape(path, name_spans) if name_spans else path
+
+
 def _digest_hits(index, sha: str, path: str, text: str) -> list[tuple[str, str, int, str, str]]:
     """The digest half's hits in one blob, as the exact half's hit tuples:
     one per line, every span on it masked, and the path masked too when the
     path name itself carries a digest prefix."""
-    name_spans = [(s, e) for s, e, _k in index.spans(path)]
-    shown = digest_shape(path, name_spans) if name_spans else path
+    shown = _shown_path(index, path)
     lines = text.splitlines()
     out: list[tuple[str, str, int, str, str]] = []
     reported: set[int] = set()
@@ -514,11 +519,14 @@ def main(argv: list[str], *, digests: bool = True) -> int:
                 folded = text.casefold()
                 found = {cls for cls, s in spellings if s.casefold() in folded}
                 if found:
+                    # A PATH that carries a digest prefix prints as its shape in
+                    # the exact half's hit lines too: the path is published text.
+                    shown = _shown_path(digest_index, path)
                     for number, line in enumerate(text.splitlines(), 1):
                         low = line.casefold()
                         for cls, s in spellings:
                             if s.casefold() in low:
-                                hits.append((sha[:9], path, number, cls, redact(line)))
+                                hits.append((sha[:9], shown, number, cls, redact(line)))
                                 break
                 if digest_index is not None:
                     hits.extend(_digest_hits(digest_index, sha, path, text))

@@ -344,6 +344,24 @@ def test_the_tracked_sweep_passes_a_clean_tree(key, tmp_path, monkeypatch, capsy
     assert "PASS: 0 hits" in out and "digests:" in out, out
 
 
+def test_the_tracked_sweep_masks_a_digest_bearing_path_in_an_exact_hit(
+        key, tmp_path, monkeypatch, capsys):
+    """A path holding a digest, in a file whose CONTENT holds an exact value:
+    the exact half's hit line names the path, and --show prints the line, so
+    both must mask the digest."""
+    token = _token(12)
+    (tmp_path / "notes").mkdir()
+    rel = f"notes/{token}.md"
+    (tmp_path / rel).write_text(f"a line naming {PLANTED['spelling'][0]} and {token}\n",
+                                encoding="utf-8")
+    tracked = _tracked_sweep(tmp_path, [rel], monkeypatch, key)
+    monkeypatch.setattr(sys, "argv", ["prog", "--show"])
+    assert tracked.main() == 1
+    out = capsys.readouterr().out
+    assert f"[{CLASS}]" in out, out
+    assert token not in out and token.upper() not in out, "a digest reached the output"
+
+
 # ---------------------------------------------------------------------------
 # D. The blob sweep, read as its three consumers read it
 # ---------------------------------------------------------------------------
@@ -406,6 +424,22 @@ def test_the_blob_sweep_leaves_digests_to_a_caller_that_asks(
     sweep = _blob_sweep(repo.root, monkeypatch)
     assert sweep.main(["prog", f"{repo.base}..{tip}"], digests=False) == 0
     assert "digests: not run here" in capsys.readouterr().out
+
+
+def test_the_blob_sweep_masks_a_digest_bearing_path_in_an_exact_hit(
+        key, tmp_path, monkeypatch, capsys):
+    """The exact half's hit line names the blob's path; a digest in that path
+    is published text, so the line must carry it only as '#'."""
+    repo = Repo(tmp_path / "work")
+    token = _token(12)
+    tip = repo.commit({f"notes-{token}.md": f"a line naming {PLANTED['spelling'][0]}\n"})
+    sweep = _blob_sweep(repo.root, monkeypatch)
+    assert sweep.main(["prog", f"{repo.base}..{tip}"]) == 1
+    out = capsys.readouterr().out
+    visible = [m for m in map(VISIBILITY_HIT.match, out.splitlines()) if m]
+    failed = FAIL_LINE.search(out)
+    assert failed and int(failed.group(1)) == len(visible) == 1, out
+    assert token not in out, "the exact half's hit line printed the digest in its path"
 
 
 # ---------------------------------------------------------------------------

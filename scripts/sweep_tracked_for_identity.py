@@ -302,16 +302,23 @@ def main() -> int:
         # half reads those files too.
         if rel not in ALLOWED:
             lowered = [line.lower() for line in lines]
+            # A path that carries a digest prefix prints as its shape here too.
+            name_spans = ([(s, e) for s, e, _k in digest_index.spans(rel)]
+                          if digest_index is not None else [])
+            shown = digest_shape(rel, name_spans) if name_spans else rel
             for name, spellings in wordlist.items():
                 for spelling in spellings:
                     needle = spelling.lower()
                     for number, line in enumerate(lowered, 1):
                         if needle in line:
                             hits += 1
-                            rendered = lines[number - 1].strip() if show else redact(
-                                lines[number - 1]
-                            )
-                            print(f"  HIT {rel}:{number} [{name}]  {rendered}")
+                            raw = lines[number - 1]
+                            if show and digest_index is not None:
+                                # --show prints the line; never a digest span of it.
+                                for start, end, _k in digest_index.spans(raw):
+                                    raw = raw[:start] + "#" * (end - start) + raw[end:]
+                            rendered = raw.strip() if show else redact(raw)
+                            print(f"  HIT {shown}:{number} [{name}]  {rendered}")
                             break
         if digest_index is not None:
             for report in _digest_lines(digest_index, rel, lines, text):
