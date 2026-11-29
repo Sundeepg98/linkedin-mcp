@@ -12,13 +12,28 @@ check, so a place spent before a restart is spent after it.
 
 The cap's session is the SITTING the GO was issued for, which the GO names in
 its own ``sitting:<id>`` entry (``ai_generation_write.go_sitting``; review31's
-G1 bound it to the GO) -- for example ``s15``. Each sitting has one file, ``<sitting>.jsonl``, in :data:`LEDGER_DIR`:
-``ai-generation/`` under the server's own gitignored state directory
-(``config.STATE_DIR``, the ``_state/`` beside the browser profile). A restart
-under the same sitting reads the same file; a new sitting starts its own. The
-sitting's closed shape (``ai_generation_write.parse_sitting``) is checked
-before any call here, and it is also what keeps the file name a plain name
-under this directory.
+G1 bound it to the GO) -- for example ``s15``. Each sitting has ONE file,
+``sitting-<id>.jsonl``. A restart under the same sitting reads the same file;
+a new sitting starts its own. The sitting's closed shape
+(``ai_generation_write.parse_sitting``) is checked before any call here, and
+the ``sitting-`` prefix keeps every file name a plain name -- no device name
+(``nul``, ``con``) can be one (review31's NOTE).
+
+## WHERE: THE USER'S, NOT THE STATE DIRECTORY'S (review31's G2)
+
+The files live under :func:`default_ledger_dir`, ``~/.linkedin-mcp/ai-generation/``
+in the home directory of the user the server runs as. Until G2 they lived
+under the server's state directory (``config.STATE_DIR``), and review31
+measured what that meant: one GO and one sitting under two
+``LINKEDIN_STATE_DIR`` values fired TWICE, and since the default state
+directory is the importing checkout's own ``_state/``, a server started from
+the main checkout and a runner importing from a worktree would each have
+held a cap. Now ONE SITTING HAS ONE LEDGER for every checkout, worktree and
+state directory of this user on this machine. It is the one piece of this
+server's state kept outside ``_state/``, and that is why. What it cannot
+join, said: another user account, or another machine -- each holds its own;
+the fires happen on his machine, as his user. No variable moves it: a root a
+variable could move is a second cap waiting to be made.
 
 ## WHAT A LINE HOLDS, AND WHAT IT NEVER DOES
 
@@ -46,12 +61,31 @@ from typing import Any, Callable, Optional
 
 from linkedin_server import config
 
-#: Where the sittings' ledgers live: the server's own gitignored state directory.
-DEFAULT_LEDGER_DIR: Path = config.STATE_DIR / "ai-generation"
+#: The per-user root, under the home directory (review31's G2).
+LEDGER_HOME_PARTS: tuple[str, ...] = (".linkedin-mcp", "ai-generation")
 
-#: Read at call time. Every test points it at the test's own temporary
-#: directory (``tests/conftest.py``), so no test writes the real ledger.
-LEDGER_DIR: Path = DEFAULT_LEDGER_DIR
+#: ``None`` in the server: the root is :func:`default_ledger_dir`. Read at call
+#: time, and every test points it at the test's own temporary directory
+#: (``tests/conftest.py``), so no test writes the real ledger.
+LEDGER_DIR: Optional[Path] = None
+
+
+def default_ledger_dir() -> Path:
+    """The ledgers' root for the user this process runs as:
+    ``~/.linkedin-mcp/ai-generation/``, whatever the state directory."""
+    return Path.home().joinpath(*LEDGER_HOME_PARTS)
+
+
+def _root() -> Path:
+    if LEDGER_DIR is not None:
+        return Path(LEDGER_DIR)
+    try:
+        return default_ledger_dir()
+    except (RuntimeError, KeyError, OSError):
+        raise LedgerRefusal(
+            "no home directory to keep the AI-generation ledger in, so the cap cannot be "
+            "counted and nothing fires"
+        ) from None
 
 #: The keys a ledger line holds, in order: what this module writes, and all of it.
 LINE_KEYS: tuple[str, ...] = ("n", "feature", "target_sha256_16", "at", "loads", "outcome")
@@ -62,12 +96,13 @@ class LedgerRefusal(Exception):
 
 
 def ledger_file(sitting: str) -> Path:
-    """The sitting's ledger. ``sitting`` must already be of its closed shape."""
-    return Path(LEDGER_DIR) / f"{sitting}.jsonl"
+    """The sitting's ledger, ``sitting-<id>.jsonl`` under the per-user root.
+    ``sitting`` must already be of its closed shape."""
+    return _root() / f"sitting-{sitting}.jsonl"
 
 
 def _lock_file(sitting: str) -> Path:
-    return Path(LEDGER_DIR) / f"{sitting}.jsonl.lock"
+    return _root() / f"sitting-{sitting}.jsonl.lock"
 
 
 def _as_line(row: dict[str, Any]) -> dict[str, Any]:
@@ -106,7 +141,7 @@ def read(sitting: str) -> list[dict[str, Any]]:
 
 def _take_lock(sitting: str) -> None:
     try:
-        Path(LEDGER_DIR).mkdir(parents=True, exist_ok=True)
+        _root().mkdir(parents=True, exist_ok=True)
         handle = os.open(str(_lock_file(sitting)), os.O_CREAT | os.O_EXCL | os.O_WRONLY)
     except FileExistsError:
         raise LedgerRefusal(
@@ -163,7 +198,7 @@ def finish(sitting: str, line: dict[str, Any]) -> bool:
         return False
     try:
         rows = [_as_line(line) if row.get("n") == line.get("n") else row for row in read(sitting)]
-        temporary = ledger_file(sitting).with_name(f"{sitting}.jsonl.tmp")
+        temporary = ledger_file(sitting).with_name(f"sitting-{sitting}.jsonl.tmp")
         with open(temporary, "w", encoding="utf-8", newline="\n") as handle:
             handle.write("".join(json.dumps(row) + "\n" for row in rows))
             handle.flush()
@@ -180,12 +215,18 @@ def finish(sitting: str, line: dict[str, Any]) -> bool:
 
 def discard_all() -> None:
     """Delete every sitting's ledger -- FOR A TEST'S ISOLATION, and only in a
-    directory a test redirected: RAISES on the server's own, which no code
+    directory a test named: RAISES on the per-user root, which no code
     deletes. Nothing in the package calls it."""
-    if Path(LEDGER_DIR).resolve() == Path(DEFAULT_LEDGER_DIR).resolve():
-        raise LedgerRefusal("the server's own AI-generation ledger is never discarded by code")
+    if LEDGER_DIR is None:
+        raise LedgerRefusal("the per-user AI-generation ledger is never discarded by code")
+    try:
+        real = default_ledger_dir().resolve()
+    except (RuntimeError, KeyError, OSError):
+        real = None
+    if Path(LEDGER_DIR).resolve() == real:
+        raise LedgerRefusal("the per-user AI-generation ledger is never discarded by code")
     if not Path(LEDGER_DIR).is_dir():
         return
     for path in Path(LEDGER_DIR).iterdir():
-        if path.name.endswith((".jsonl", ".jsonl.lock", ".jsonl.tmp")):
+        if path.name.startswith("sitting-") and path.name.endswith((".jsonl", ".jsonl.lock", ".jsonl.tmp")):
             path.unlink()
