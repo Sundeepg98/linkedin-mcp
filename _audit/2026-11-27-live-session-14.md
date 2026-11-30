@@ -6511,6 +6511,9 @@ it). Every mutant file was deleted after.
 
 ### 25.10 The plan for session 18 (live18; at most 40 loads, at most 5 searches)
 
+**SUPERSEDED by 26.5 (r8b):** lines 5 and 7 are HELD. Session 18 is lines 1, 2, 3, 4 and 6: at most 12 loads and
+1 search. The GO's tools are r8b's (26.9).
+
 **The budget.** live18 is a new folder, with all 40 of its session loads.
 The account read 36 of 40 at 02:09:30, by the runner and by this lane's own
 count of the store (`s18/preflight_s18.py`, read only).
@@ -6550,6 +6553,9 @@ count of the store (`s18/preflight_s18.py`, read only).
   (UNREAD-SKIPPED), any write, and AI generation's first fire.
 
 ### 25.11 What the GO carries
+
+**SUPERSEDED by 26.9 (r8b):** the pin check is `verify_pins_s14c_r8b.py`, the close is
+`close_chrome_s14c_r8b.py`, and C4 compares the runner's line named in 26.6.
 
 - **C3:** the pin check is `verify_pins_s14c_r8.py`, by its literal path, and
   it must read ALL-MATCH True.
@@ -6629,6 +6635,254 @@ The ids are in the READY message, with the r8 delta note (in
 `s18/notes/`). **HOLD** for the cold review of MENU-PREVIEW-PRESS,
 `fire_queue` and `profile_confirm`, for review16's and review17c's warm
 re-checks, and then for a GO.
+
+## 26. r8b: the reviews' conditions, before session 18
+
+**Built by `live14b`** from the lead's `_TEAM_LEAD_R8B.md` (04:2x). The three
+reviews of r8 each read GO-ABLE ONLY WITH named conditions: review18c (cold),
+and review16 and review17c (warm). It is one short delta, beside the kit as
+before: each fix red on r8 as READY left it (25.14's head; the runner
+`fddceb52`) and green at the head. **No write, and no sitting is ordered.**
+
+### 26.1 C-1 and F13: no keyed skeleton on any fire_queue route or menu stop
+
+- **The finding** (review17c's I15). The REAL `fire_queue` ran on a synthetic
+  People tab of 30 employees. It wrote a full keyed skeleton beside the
+  session's shape key, and through that key 30 of 30 names, headlines and
+  slugs came back (88 keyed shapes). A keyed shape with its key beside it IS
+  the page.
+- **The fix, a reduced regime.** While `_REDUCED` is on, every skeleton
+  `load` or `close_all` writes is finding A's reduced form, with no keyed
+  shape. `fire_queue` and `menu_preview` turn it on for their whole call and
+  put it back after. So:
+  - the capture branch loads with `skeleton=False` and writes
+    `_reduced_skeleton`;
+  - the phase route (rank 159's `data_activity`) writes through the regime;
+  - a menu that will not close writes its stop skeleton through it too
+    (review18c's F13).
+- **Q6 (review18c): a tool route's record keeps ONLY what its queue row's
+  save rule names.**
+  - Every rank keeps the run's closed facts: flags, closed words and list
+    lengths, with no value of any record.
+  - A "counts only" rank (167, 168, 169) also keeps its envelope's counts,
+    and a state word such as the group page's reach verdict. A count is an
+    integer under a field name that names no id or link, below 100000.
+  - Never the envelope: no title, no link and no id, keyed or not.
+  - A save rule the runner cannot classify refuses before any contact.
+- **Red first:**
+  - I15, review17c's own tool, unchanged: 30, 30 and 30 recovered (88 keyed
+    shapes) on the r8 runner, and 0 (0 keyed shapes) on r8b's;
+  - R8s: the capture and phase-route skeletons held 1 keyed shape each on r8,
+    and 0 on r8b;
+  - R8r: the never-closing menu's stop skeleton held 12 keyed shapes on r8,
+    and 0 on r8b;
+  - R8t: on r8 every tool record kept the envelope as keyed shapes (1 or 2
+    each); on r8b, facts only, plus counts on the counts-only ranks, with
+    the stubs' synthetic id, title and link all left out.
+
+### 26.2 C1: ONE press
+
+- **The finding** (review18c's F1). When four Escapes leave the trigger
+  expanded, `close_all` presses it again, and `menu_preview` then read the
+  menu closed. The gate's `never_closes` row recorded 2 trigger clicks, and
+  passed, because it asserted only the STOP and the item clicks.
+- **The fix.** `menu_preview` closes with Escape only
+  (`close_all(..., escape_only=True)`): no trigger re-press and no toggle
+  re-press. A menu still open after the Escapes and the late watch is
+  STOP-ALL `menu_not_closed`.
+- **Red first, R8q.** On r8, `never_closes` recorded 2 clicks, and a
+  toggling trigger was closed by the second press and read
+  `closed_verified` with no STOP. On r8b, both STOP-ALL `menu_not_closed`,
+  with the trigger pressed exactly once and no menu item pressed.
+
+### 26.3 C8: the kept Page is pinned
+
+- live17's `followed_first_page.json`, the runner's `KEPT_PAGE_LIVE17`, is
+  pinned by digest in live18's pins, as the two OLD files are
+  (`kept_page_live17_sha256`).
+- **The verifier is `verify_pins_s14c_r8b.py`,** a new file under a new name
+  and hash; r8's is kept. The key reads False when that file's digest no
+  longer matches its pin.
+
+### 26.4 N15: the close never prints a claim it did not see
+
+- `close_chrome_s14c_r8b.py` is r8's close with one change: the path
+  `held_process_terminated` prints only when TerminateProcess succeeded.
+  Otherwise it is `terminate_failed`, with exit 3.
+- The runner's attach judge loads the r8b close. Its judge is r8's,
+  unchanged.
+- **Red first, K12** (`s18/close_r8_checks.py`). On the r8 close, a refused
+  TerminateProcess read `[3, "held_process_terminated", false, 0]`. On the
+  r8b close it reads `[3, "terminate_failed", false, 0]`. The close checks
+  read 12 of 13 on r8's close and 13 of 13 on r8b's.
+
+### 26.5 The plan, as the lead re-ruled it: lines 1, 2, 3, 4 and 6
+
+- **Line 5 (`del_sched_read`) is HELD.** The shipped tool presses 4 times on
+  its own, and no meter sees the documents those presses start
+  (review18c's F2). A DocumentWatch around `_fire` is r9's.
+- **Line 7 (`del_own_post`) is HELD.** On 5 of 5 tracked permalink captures
+  the control-menu pick refuses, because the left rail's member links come
+  before the post (F3). The pick is not widened: a post-card pick is r9's.
+- **Line 8 is not called,** R-1 stays held, T-1 stays dormant, and
+  `profile_confirm` is not called.
+
+| order | phase | rows | most loads | searches |
+|---|---|---|---|---|
+| 1 | `fire_queue`, ranks 165, 167, 168 | N 162, N 175, N 180 | 3 | 0 |
+| 2 | `fire_queue`, ranks 169, 170 | N 57; J 165, N 181 | 3 | 0 |
+| 3 | `fire_queue`, ranks 171, 159, 43 | J 108, N 102; J 87; J 16 | 3 | 1 |
+| 4 | `self_prove` | E5 in live18 | 2 | 0 |
+| 6 | `del_own_activity` | S1-2: R-0, R-2 | 1 | 0 |
+
+- **The total: at most 12 loads and 1 search.** The preflight's N is 12.
+- **The account** read 13 of 40 at 05:46:23, by the runner and by this
+  lane's own count of the store: the 12 fit now, and all 40 from 12:10:25.
+- **Line 6's EXPECTED outcome, on the one tracked capture of his
+  all-activity page** (`tests/fixtures/live2/activity_all.html`, session 2,
+  2026-09-28). The runner's own R-0 and R-2 JS ran in jsdom
+  (`s18/activity_probe_r8b.js`), with no browser and no page script:
+  - `<main>` is drawn, with 0 activity permalinks, 0 cards carrying an
+    activity urn, 0 closed triggers in main and 0 matches of the menu
+    selector;
+  - R-0 reads 0 items and 0 repost-shaped, under every reading of his slug
+    (none, and the capture's one `/in/` slug);
+  - so R-2 is not run: the record says `run: 0`, and nothing is pressed. On
+    this capture the pick neither presses, refuses nor meets the left rail.
+    It is never reached.
+  - **For the live page this is ESTIMATED:** the capture is two months old,
+    on the old markup. If today's page draws repost-shaped items, R-2
+    presses the first such card's first closed trigger only if that trigger
+    precedes every other member's link in its card. No tracked capture
+    shows either case.
+
+### 26.6 C4 goes in the GO: a call's load count
+
+- **The runner's line** is the LAST
+  `### <phase>: session ledger N of 40; searches S of 5; account ledger A of 40; this call L of 3; tallies {...}`
+  that a call prints. Its `this call L of 3` is the call's load count. The
+  first such line, printed before the phase, reads `... in the trailing 12
+  h; this call 0 of 3`.
+- **C1(b)'s checker,** run after every call on live18's ledger by its full
+  literal path, prints `rows in this call: R ; findings: ...`.
+- **The GO compares R with L.** Any difference ENDS the session. Session 17
+  shows the pair: purchases read "this call 2 of 3", and its check read
+  "rows in this call: 2".
+
+### 26.7 The mutants
+
+`s18/mutants_r8b.py` ran 43 mutants, each against the check that must catch
+it. **43 of 43 were caught** (`s18/out-r8b/mutants_r8b.txt`), and every
+mutant file was deleted after.
+- **The r8 set's 33, retargeted to the r8b files.**
+- **Eight runner mutants for items 1 and 2:**
+  - the capture writes the keyed skeleton again (R8s);
+  - fire_queue's call is not under the reduced regime (R8s);
+  - a menu stop writes the keyed skeleton again (R8r);
+  - menu_preview's call is not under the regime (R8r);
+  - a tool route's record keeps the envelope again (R8t);
+  - an id-shaped integer passes as a count (R8t);
+  - menu_preview may press the trigger a second time (R8q);
+  - close_all re-presses the trigger whatever `escape_only` says (R8q).
+- **One close mutant for item 4:** the close claims a kill TerminateProcess
+  refused (K12).
+- **One verifier mutant for item 3:** the kept Page is not pinned. On the
+  tampered pins, the real verifier names `kept_page_live17_sha256` False,
+  and the mutant does not.
+
+### 26.8 r8b installed, and the re-certification
+
+- **The build.** `patch_s14c_r8b.py` loads `patch_s14c_r8.py` beside it, left
+  as it is. It applies r8's 19 edits to r7b, then 15 of its own, each refused
+  unless its anchor occurs once.
+  - r8b was installed at 06:05:28: `runner_s14c.py` and
+    `runner_s14c_r8b.py` are r8b, and `gate_checks_s14c.py` is the r8b gate
+    (`s18/make_gate_r8b.py`).
+  - r8's runner, gate, close and verifier are kept under their own names.
+  - lane_fs and os_check are r8's, unchanged.
+- **Re-certified on the installed r8b,** in check mode, 06:05 to 06:14:
+
+| set | r8b |
+|---|---|
+| the gate, slices main, phase, r1, r2 | 31 of 31; 20 of 20; 16 of 16; 16 of 16 |
+| the gate, slices c14, q29, r5, r6 | 30 of 30; 13 of 13; 34 of 34; 10 of 10 |
+| the gate, slices r7, r7b, r8 | 23 of 23; 11 of 11; 20 of 20, the r8b rows included |
+| the close set, run alone | 31 of 31 |
+| K5 to K7 | 5 of 5 |
+| the table checks | red class 3 of 3, control 1 of 1 |
+| the tabs checks (r7b) | 18 of 18 |
+| the entry refusals | 17 of 20 as named, its output identical to r7b's; the same 3 read the E5 veto by `s16/entry_e5_s16.py` (3 of 3) |
+| review16's `q6_capture.py` | 22 of 22 |
+| review17c's I3 | 0 verbatim, 0 keyed, 0 unkeyed, no match file |
+| review17c's I15, on the installed runner | 0 names, 0 headlines, 0 slugs, 0 keyed shapes |
+| the preservation checks | 5 of 5 |
+| the r8b close checks | 13 of 13 |
+| the os_check checks | 5 of 5 |
+| the lane_fs checks | 3 of 3 |
+
+### 26.9 The pins (r8b), and what the GO carries
+
+- **What writes them.** `pins_s14c_r8b.py` writes `live18/pins.json` after
+  the commit that adds this section. Its keys are r8's, plus:
+  - live17's kept Page (26.3);
+  - the r8b close;
+  - the r8b kit, 42 files;
+  - the r8 and r8b checks in `s18/` and the GO's preflight, 8 files.
+- **THE pin check is `verify_pins_s14c_r8b.py`.** It is r8's verifier with
+  the kept Page added, and the r8b close, install and patches.
+- **Shown failing** (`s18/out-r8b/verify_demo_r8b_*.json`, on a demo pins
+  file written at 06:14:59, with this record not yet committed):
+  - every key reads True but the tracked tree's;
+  - with one kit hash replaced, it reads False, naming `lane_fs_s14c.py`;
+  - with the kept memberships' digest replaced, False on that key;
+  - with the kept Page's digest replaced, which is what a change to live17's
+    file would read, False on `kept_page_live17_sha256`;
+  - on r8's demo pins, False by 10 keys, `pins_are_r8b` among them;
+  - r8's verifier reads False on the r8b pins, naming the close, the install
+    and the build;
+  - in a demo kit left at r7b, `installed_is_r8b` and
+    `runner_is_r7b_patched` read False.
+- **What the GO carries:**
+  - **C3:** `verify_pins_s14c_r8b.py` by its literal path, ALL-MATCH True.
+  - **C4:** 26.6's pair of lines.
+  - **C6:** `s18/preflight_s18.py`, its N 12.
+  - **C7:** literal paths. The close is
+    `close_chrome_s14c_r8b.py --port 9224 --pid <pid>`, and the preservation
+    is `preserve_session_s14c.py live18 <name>`.
+  - **N9 at the attach:** exactly one listener on 9224, judged canonical.
+
+### 26.10 r9's list (NOT built in r8b)
+
+- **N14** (review17c): the two browser judges disagree on 6 of 173 lines,
+  every one fail-safe. Count mentions on the `CommandLineToArgvW` tokens in
+  both, and normalize paths the same way in both.
+- **review18c's r9 list:**
+  - the trigger re-checked at press time (F4: take the element itself, and
+    run the pick again just before the click);
+  - the kind taken from the caller, never the element (F9);
+  - reaction words (F7, F12);
+  - K-1's author check (F10);
+  - the id saved before the menu is read (F10);
+  - a press that opens nothing (F6);
+  - a reaction made (F12).
+- **The DocumentWatch around `_fire`** (C2, line 5).
+- **The post-card pick** (C3, line 7).
+- **PROFILE-CONFIRM-BY-CONNECTIONS-ROW-LINK,** the lead's 03:2x ruling, in
+  the lead's own record.
+- **Seen while building r8b, and not ruled:** line 4 (`self_prove`) still
+  writes his root's skeleton in the standing keyed form, as sessions 15 to 17
+  did. The reduced regime covers `fire_queue` and the menu paths, as ruled.
+  If his root draws other members, the same reasoning as C-1 applies there.
+
+### 26.11 READY, and THE HEAD
+
+**THE HEAD** is the commit that adds this section, on 25.14's head, the
+merge of master `298eac0e`. It holds the record and the derived views,
+regenerated by their scripts. The runner, its kit and its checks are
+gitignored.
+- After it, the pins name it (26.9), and lane CI runs on it, read by sha,
+  the full matrix too.
+- The ids are in `s18/notes/ready-r8b-s18-2026-11-30.md`. **HOLD.**
 
 ## Lessons (for the orchestrator to harvest)
 
@@ -6906,4 +7160,16 @@ re-checks, and then for a GO.
     session 18's eight lines would have refused. A data file that every
     check stubs is never checked, so pin it by sha, and a move reads False
     before a GO.
+52. **A rule about what a call writes must hold in every writer the call
+    reaches.** r8 reduced the skeletons its new `del_*` reads wrote, but
+    `fire_queue`'s capture went through `load()`'s default, its phase route
+    through `phase_read`'s, and a menu stop through `close_all`'s: three
+    writers in shared code, each still keyed (26.1). r8b sets the rule once
+    for the call, and every writer reads it. State such a rule where the
+    call starts, not at each writer you remember.
+53. **When a ruling counts presses, the check must assert the count.** R8i's
+    `never_closes` row asserted the STOP and 0 item clicks. It passed while
+    it printed 2 trigger clicks against a ruling of ONE press (review18c's
+    F1, 26.2). Wherever a ruling bounds a number, assert that number, not
+    only the outcome it leads to.
 
