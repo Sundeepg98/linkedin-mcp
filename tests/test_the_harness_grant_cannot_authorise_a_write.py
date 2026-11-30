@@ -41,9 +41,10 @@ def test_every_supplied_grant_carries_all_four_refusals(spec):
     grant = refusinggrant.grant_for(spec)
     assert refusinggrant.refusal_failures(grant) == []
     assert isinstance(grant, writes.WriteGrant), (
-        "perform() does isinstance(grant, WriteGrant); an object that fails "
-        "that check would be refused for the wrong reason and would stop "
-        "measuring the reader."
+        "a reader that asks isinstance(grant, WriteGrant) must get the shape "
+        "this grant declares; an object that fails that check would be refused "
+        "for the wrong reason and would stop measuring the reader (perform "
+        "takes a WriteGrant exactly since W1d, and the harness never reaches it)."
     )
 
 

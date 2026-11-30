@@ -32,6 +32,13 @@ from linkedin_server import ai_generation_change as change
 from linkedin_server import ai_generation_write as w
 from linkedin_server.errors import WriteAttemptError
 
+async def _fire(navigator, page, grant, **kwargs):
+    """``w.fire`` as ``writes.perform`` calls it: on the view it is acting on (lane deletes33,
+    W-BIS's W1e). The seam registers ``grant`` for the call, as perform registers its view."""
+    with writes._acting(grant):
+        return await w.fire(navigator, page, grant, **kwargs)
+
+
 REPO = Path(__file__).resolve().parent.parent
 POSTING = REPO / "tests" / "fixtures" / "job_detail_hydrated.html"
 PROFILE = REPO / "tests" / "fixtures" / "live14" / "in_me_profile.html"
@@ -454,7 +461,7 @@ async def test_the_fire_loads_once_and_returns_what_the_overlay_drew(_browser, m
     monkeypatch.setitem(w.WAIT, "clock", clock)
     navigator, grant = _Navigator(), _grant(action, JOB)
     try:
-        receipt = await w.fire(navigator, page, grant, spec=_spec(action), url=_url(action, JOB))
+        receipt = await _fire(navigator, page, grant, spec=_spec(action), url=_url(action, JOB))
     finally:
         await context.close()
 
@@ -482,7 +489,7 @@ async def test_a_fire_that_changed_nothing_says_so_and_carries_no_text(_browser,
     monkeypatch.setitem(w.WAIT, "clock", clock)
     navigator = _Navigator(landing="https://www.linkedin.com/in/someone-shape-example/overlay/enhance/")
     try:
-        receipt = await w.fire(navigator, page, _grant(action, "self"), spec=_spec(action),
+        receipt = await _fire(navigator, page, _grant(action, "self"), spec=_spec(action),
                                url=_url(action, "self"))
     finally:
         await context.close()
@@ -500,7 +507,7 @@ async def test_a_landing_elsewhere_is_withheld_and_nothing_is_read(_browser, mon
     context, page = await _page(_browser, "<html><body></body></html>")
     navigator = _Navigator(landing="https://www.linkedin.com/feed/?member=someone-shape-example")
     try:
-        receipt = await w.fire(navigator, page, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
+        receipt = await _fire(navigator, page, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
     finally:
         await context.close()
     assert receipt["performed"] == w.PERFORMED_UNKNOWN and receipt["reason"] == "landed_elsewhere"
@@ -513,7 +520,7 @@ async def test_a_load_that_failed_is_unknown_and_quotes_nothing(monkeypatch):
     action = "set_match_details_generated"
     _on(monkeypatch, f"match_details:{JOB}")
     navigator = _Navigator(error=RuntimeError("a page string: Someone Example"))
-    receipt = await w.fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
+    receipt = await _fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
     assert receipt["performed"] == w.PERFORMED_UNKNOWN and receipt["reason"] == "load_failed"
     assert receipt["load_error"] == "RuntimeError" and "Someone" not in repr(receipt)
     assert w.ledger_lines()[0]["loads"] == 1
@@ -524,7 +531,7 @@ async def test_a_door_refusal_loads_nothing_and_still_spends_the_cap(monkeypatch
     _on(monkeypatch, f"match_details:{JOB}")
     navigator = _Navigator(error=WriteAttemptError("write blocked"))
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
+        await _fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
     assert w.ledger_lines()[0]["loads"] == 0
     assert w.ledger_lines()[0]["outcome"] == "refused_before_the_load"
     assert w.gate_refusal(action, JOB)["error"] == "cap_spent"
@@ -537,7 +544,7 @@ async def test_a_limit_the_preview_read_refuses_before_the_act(monkeypatch):
                                    searched_in=change.SEARCHED_IN_FEATURE_CARD)
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError) as caught:
-        await w.fire(navigator, None, _grant(action, JOB, quota=limited), spec=_spec(action),
+        await _fire(navigator, None, _grant(action, JOB, quota=limited), spec=_spec(action),
                      url=_url(action, JOB))
     assert change.QUOTA_STATE_SHOWN in str(caught.value) and "monthly limit" not in str(caught.value)
     assert navigator.calls == [] and w.ledger_lines() == []
@@ -559,7 +566,7 @@ async def test_a_limit_the_overlay_draws_first_stops_the_wait(_browser, monkeypa
             return landed
 
     try:
-        receipt = await w.fire(_LimitNavigator(), page, _grant(action, JOB), spec=_spec(action),
+        receipt = await _fire(_LimitNavigator(), page, _grant(action, JOB), spec=_spec(action),
                                url=_url(action, JOB))
     finally:
         await context.close()
@@ -578,7 +585,7 @@ async def test_nothing_raises_after_the_load(monkeypatch):
         async def set_content(self, *_args: Any, **_kwargs: Any) -> None:
             return None
 
-    receipt = await w.fire(_Navigator(), _Closing(), _grant(action, JOB), spec=_spec(action),
+    receipt = await _fire(_Navigator(), _Closing(), _grant(action, JOB), spec=_spec(action),
                            url=_url(action, JOB))
     assert receipt["reason"] == "measurement_failed" and receipt["performed"] == w.PERFORMED_UNKNOWN
     assert receipt["measurement_error"] == "RuntimeError" and "Someone" not in repr(receipt)
@@ -592,7 +599,7 @@ async def test_the_fire_refuses_a_grant_perform_did_not_hand_it(monkeypatch, unr
     setattr(grant, unredeemed, False)
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, None, grant, spec=_spec(action), url=_url(action, JOB))
+        await _fire(navigator, None, grant, spec=_spec(action), url=_url(action, JOB))
     assert navigator.calls == [] and w.ledger_lines() == []
 
 
@@ -603,7 +610,7 @@ async def test_the_fire_rechecks_every_gate_before_the_act(monkeypatch, missing)
     monkeypatch.delenv(missing)
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
+        await _fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
     assert navigator.calls == [] and w.ledger_lines() == []
 
 
@@ -613,7 +620,7 @@ async def test_the_fire_rechecks_the_cap_before_the_act(monkeypatch):
     w._reserve("cover_letter", JOB)
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
+        await _fire(navigator, None, _grant(action, JOB), spec=_spec(action), url=_url(action, JOB))
     assert navigator.calls == []
 
 

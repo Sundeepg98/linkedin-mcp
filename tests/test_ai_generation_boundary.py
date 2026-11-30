@@ -30,6 +30,13 @@ from linkedin_server import ai_generation_write as w
 from linkedin_server import outward_classes, readonly, writes
 from linkedin_server.errors import WriteAttemptError
 
+async def _fire(navigator, page, grant, **kwargs):
+    """``w.fire`` as ``writes.perform`` calls it: on the view it is acting on (lane deletes33,
+    W-BIS's W1e). The seam registers ``grant`` for the call, as perform registers its view."""
+    with writes._acting(grant):
+        return await w.fire(navigator, page, grant, **kwargs)
+
+
 REPO = Path(__file__).resolve().parent.parent
 JOB = "4" + "0" * 4 + "12345"
 OTHER_JOB = "4" + "0" * 4 + "54321"
@@ -92,7 +99,8 @@ def _redeemed(action: str) -> Any:
     built here and handed straight to ``perform`` is refused for being built by
     hand -- before any of the gates these tests are about."""
     grant = _grant(action, consumed=False, performed=False)
-    writes._GRANTS[grant.token] = grant
+    # Kept as mint keeps one (lane deletes33, W1c): consume compares against mint's record.
+    writes._keep_minted(grant)
     return writes.consume(grant.token, action=action, target=grant.target)
 
 
@@ -341,7 +349,7 @@ async def test_a_fire_through_the_real_browser_still_makes_its_one_load(monkeypa
     action = POSTING[0]
     _on(monkeypatch, _go(action))
     nav, page = _navigator(monkeypatch), _Page()
-    receipt = await w.fire(nav, page, _grant(action), spec=writes.spec_for_action(action), url=_url(action))
+    receipt = await _fire(nav, page, _grant(action), spec=writes.spec_for_action(action), url=_url(action))
     assert page.visited == [_url(action)]
     assert receipt["pages_loaded"] == 1 and len(w.ledger_lines()) == 1
 
@@ -492,7 +500,7 @@ async def test_the_fire_checks_the_door_before_its_one_load(monkeypatch):
     _on(monkeypatch, _go(action))
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, object(), _grant(action), spec=writes.spec_for_action(action),
+        await _fire(navigator, object(), _grant(action), spec=writes.spec_for_action(action),
                      url=_url(action, OTHER_JOB))
     assert navigator.calls == [] and w.ledger_lines() == []
 

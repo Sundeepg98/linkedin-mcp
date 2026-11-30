@@ -29,6 +29,13 @@ from linkedin_server import ai_generation_write as w
 from linkedin_server import writes
 from linkedin_server.errors import WriteAttemptError
 
+async def _fire(navigator, page, grant, **kwargs):
+    """``w.fire`` as ``writes.perform`` calls it: on the view it is acting on (lane deletes33,
+    W-BIS's W1e). The seam registers ``grant`` for the call, as perform registers its view."""
+    with writes._acting(grant):
+        return await w.fire(navigator, page, grant, **kwargs)
+
+
 REPO = Path(__file__).resolve().parent.parent
 JOB = "4" + "0" * 4 + "12345"
 #: The variable the sitting lived in beside the GO until G1. Cleared for every test.
@@ -198,7 +205,7 @@ async def test_a_fire_leaves_one_line_on_disk_with_its_outcome(tmp_path, monkeyp
     _on(monkeypatch, f"cover_letter:{JOB}")
     url = w.address_template(COVER).format(target=JOB)
     navigator = _Navigator()
-    receipt = await w.fire(navigator, object(), _grant(COVER, JOB), spec=writes.spec_for_action(COVER), url=url)
+    receipt = await _fire(navigator, object(), _grant(COVER, JOB), spec=writes.spec_for_action(COVER), url=url)
     assert navigator.calls == [url] and receipt["reason"] == "landed_elsewhere"
     on_disk = [json.loads(raw) for raw in _ledger_file(tmp_path).read_text(encoding="utf-8").splitlines()]
     assert len(on_disk) == 1
@@ -319,7 +326,7 @@ async def test_a_grant_minted_under_one_sitting_is_refused_under_another(monkeyp
     monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-two,match_details:{JOB}")
     navigator = _Navigator()
     with pytest.raises(WriteAttemptError):
-        await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
+        await _fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
                      url=w.address_template(MATCH).format(target=JOB))
     assert navigator.calls == [] and w.ledger_lines() == [], "nothing loaded, no place spent in s-two"
     monkeypatch.setenv(w.GO_VARIABLE, f"sitting:s-one,match_details:{JOB}")
@@ -336,7 +343,7 @@ async def test_a_grant_minted_under_one_sitting_value_loads_nothing_under_anothe
     with pytest.raises(WriteAttemptError):
         grant = _minted(MATCH, JOB)
         monkeypatch.setenv(OLD_SITTING_VARIABLE, "s-beta")
-        await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
+        await _fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH),
                      url=w.address_template(MATCH).format(target=JOB))
     assert navigator.calls == []
 
@@ -348,7 +355,7 @@ async def test_a_grant_fires_in_the_sitting_it_was_minted_in(monkeypatch):
     grant = _minted(MATCH, JOB)
     navigator = _Navigator()
     url = w.address_template(MATCH).format(target=JOB)
-    receipt = await w.fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH), url=url)
+    receipt = await _fire(navigator, object(), grant, spec=writes.spec_for_action(MATCH), url=url)
     assert navigator.calls == [url] and receipt["pages_loaded"] == 1
     assert len(w.ledger_lines()) == 1
 

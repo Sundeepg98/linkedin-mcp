@@ -1428,7 +1428,8 @@ def test_a_confirm_token_bound_to_one_comment_is_refused_for_another(writes_on):
     assert approved != substituted
 
     grant = _bare_grant(action="comment_on_item", target=approved)
-    writes._GRANTS[grant.token] = grant
+    # Kept as mint keeps one (lane deletes33, W1c), so the door that refuses is the one named.
+    writes._keep_minted(grant)
 
     # THE MAPPING, NOT THE CANONICAL STRING, and the change is what the tool
     # actually does. ``consume`` normalises through ``_target_for`` since
@@ -2585,7 +2586,7 @@ def test_consume_normalises_its_target_the_way_mint_did(writes_on):
     assert str(TARGETS["update_setting"]) != canonical
 
     grant = _bare_grant(action="update_setting", target=canonical)
-    writes._GRANTS[grant.token] = grant
+    writes._keep_minted(grant)  # as mint keeps one (W1c)
     redeemed = consume(
         grant.token, action="update_setting", target=TARGETS["update_setting"]
     )
@@ -2689,7 +2690,7 @@ def test_the_expired_token_keeps_its_own_answer_rather_than_the_sweepers(
     """
     writes.discard_all()
     grant = _bare_grant(action="save_job", target="4600000042")
-    writes._GRANTS[grant.token] = grant
+    writes._keep_minted(grant)  # as mint keeps one (W1c)
     monkeypatch.setattr(
         writes.time,
         "monotonic",

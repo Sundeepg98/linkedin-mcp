@@ -1057,14 +1057,15 @@ async def test_perform_REFUSES_a_grant_that_carries_no_digest_at_all(
     treating a missing digest as "no objection", which is the difference
     between a check and a decoration.
 
-    The digest is taken away BEFORE ``consume`` (W-BIS's W1b): a preview
-    swapped after it is refused as REWRITTEN before the act, which is the
-    perform file's G2o, so only a grant whose preview had no digest when it
-    was redeemed reaches this branch.
+    The digest is taken away BEFORE ``consume``, and THROUGH THE DOOR (W-BIS's
+    W1b and W1c): a preview swapped after consume is refused as REWRITTEN
+    before the act (the perform file's G2o), and one written around the door
+    is refused at consume. So only a grant whose recorded preview carried no
+    digest reaches this branch, which is what it pins.
     """
 
     def without_a_digest(minted):
-        minted.preview = {}
+        writes._attach_preview(minted, {})
 
     grant, _path, _block = await _granted_upload(
         browser_page, root, monkeypatch, before_consume=without_a_digest

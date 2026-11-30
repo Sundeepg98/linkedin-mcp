@@ -876,6 +876,14 @@ async def fire(navigator: Any, page: Any, grant: Any, *, spec: Any, url: str) ->
             "a generation fires only on a grant that consume() redeemed and perform() "
             "entered; this one is not that, and nothing was loaded."
         )
+    # THE SAME QUESTION AS EVERY OTHER DOOR (lane deletes33, W-BIS's W1e): is this the
+    # very view perform() built and is acting on? The caller's own object, consumed
+    # and marked performed by hand, is not, so calling this directly acts on nothing.
+    if not writes._is_acting(grant):
+        raise WriteAttemptError(
+            "a generation fires only on the view perform() is acting on; this object "
+            "is not that view, and nothing was loaded."
+        )
     feature = ACTION_FEATURES.get(grant.action)
     if feature is None or getattr(spec, "action", None) != grant.action:
         raise WriteAttemptError("this grant is not an AI generation's, and nothing was loaded.")

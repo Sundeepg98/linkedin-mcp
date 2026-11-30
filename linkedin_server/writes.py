@@ -201,6 +201,7 @@ after. The capability and the route to it are both real now.
 
 from __future__ import annotations
 
+import contextlib
 import copy
 import dataclasses
 import os
@@ -4956,10 +4957,15 @@ def _freeze(value: Any) -> Any:
     """An IMMUTABLE deep copy of ``value`` (W1b): a mapping becomes a read-only proxy
     over a private copy, a list a tuple, a set a frozenset, and a scalar of a
     subclass an exact copy of its base type -- so a ``str`` subclass's ``__eq__``
-    can never reach a frozen value. Anything else is deep-copied and kept private."""
-    if isinstance(value, dict):
+    can never reach a frozen value.
+
+    A CLOSED SET, and anything outside it is REFUSED (W-BIS's B): a deep copy is
+    only as private as the object's own ``__deepcopy__``, and one that returns
+    itself is the caller's object still, shared with the act. A reading's facts
+    and a preview block are built of these types, so nothing real is refused."""
+    if isinstance(value, (dict, MappingProxyType)):
         return MappingProxyType({_freeze(k): _freeze(v) for k, v in value.items()})
-    if isinstance(value, list):
+    if isinstance(value, (list, _FrozenList)):
         return _FrozenList(_freeze(v) for v in value)
     if isinstance(value, tuple):
         return tuple(_freeze(v) for v in value)
@@ -4975,11 +4981,17 @@ def _freeze(value: Any) -> Any:
         return float.__float__(value)
     if isinstance(value, bytes):
         return value if type(value) is bytes else bytes(memoryview(value))
-    return copy.deepcopy(value)
+    raise WriteAttemptError(
+        "a value of a type the grant's freeze does not know (%s) is in what the act "
+        "would read, so nothing is granted: a reading and a preview hold mappings, "
+        "lists, tuples, sets, strings, numbers, booleans and None only."
+        % type(value).__name__
+    )
 
 
 def _thaw(value: Any) -> Any:
-    """A fresh mutable copy of a frozen value, for the act alone (W1b)."""
+    """A fresh mutable copy of a frozen value, for the act alone (W1b). Only what
+    :func:`_freeze` makes ever reaches it."""
     if isinstance(value, MappingProxyType):
         return {_thaw(k): _thaw(v) for k, v in value.items()}
     if isinstance(value, _FrozenList):
@@ -4988,7 +5000,7 @@ def _thaw(value: Any) -> Any:
         return tuple(_thaw(v) for v in value)
     if isinstance(value, (str, int, float, bool, bytes, frozenset)) or value is None:
         return value
-    return copy.deepcopy(value)
+    raise WriteAttemptError("a frozen value of an unknown type (%s)" % type(value).__name__)
 
 
 def _freeze_observation(observation: Any) -> Any:
@@ -5052,6 +5064,126 @@ _HANDED_OUT: dict[str, _Redeemed] = {}
 _SUPERSEDED: dict[str, float] = {}
 
 
+@dataclass(frozen=True)
+class _Minted:
+    """What :func:`mint` set, FROZEN when it set it, and the preview the ONE door
+    recorded since (lane deletes33, W-BIS's W1c).
+
+    ``mint`` RETURNS the grant, and it waits, caller-held, in ``_GRANTS`` until
+    ``consume``: the leg W1b left open. A value moved in that window with exact types
+    -- a minted time moved forward, a sitting moved to the new GO's -- was frozen by
+    ``consume`` as if the door had set it, and acted. So ``mint`` keeps the very
+    objects it set, which ``consume`` compares BY IDENTITY, and IMMUTABLE COPIES of
+    the two containers the act reads. The preview is written after ``mint``, by the
+    preview itself, so the door that writes it (:func:`_attach_preview`) records it
+    here. ``consume`` hands the act the copies made HERE, so a change made in place
+    in that window reaches nothing either.
+    """
+
+    grant: WriteGrant
+    token: str
+    action: str
+    target: str
+    minted_at: float
+    sitting: Optional[str]
+    observation_held: Any
+    preview_held: Any
+    observation: Any
+    preview: Any
+
+
+#: Grants :func:`mint` issued and :func:`consume` has not yet redeemed, by token,
+#: each with what mint set frozen beside it (W1c). Every token here is in
+#: ``_GRANTS``; a grant in ``_GRANTS`` with no record here was not minted, and
+#: ``consume`` refuses it.
+_MINTED: dict[str, _Minted] = {}
+
+
+def _minted_record(grant: WriteGrant) -> _Minted:
+    """``grant`` frozen as it stands: the very objects, and immutable copies of its
+    observation and its preview (W1c)."""
+    return _Minted(
+        grant=grant, token=grant.token, action=grant.action, target=grant.target,
+        minted_at=grant.minted_at, sitting=grant.sitting,
+        observation_held=grant.observation, preview_held=grant.preview,
+        observation=_freeze_observation(grant.observation), preview=_freeze(grant.preview),
+    )
+
+
+def _keep_minted(grant: WriteGrant, record: Optional[_Minted] = None) -> None:
+    """Keep ``grant`` as MINTED: live in ``_GRANTS``, and frozen as mint set it in
+    ``_MINTED`` (W1c). Called by :func:`mint`; the suite's seams that stand in for a
+    mint call it too, rather than write the two registries' shapes themselves. The
+    record is made BEFORE either registry is written, so a freeze that refuses (B)
+    leaves neither holding the grant."""
+    record = record if record is not None else _minted_record(grant)
+    _GRANTS[grant.token] = grant
+    _MINTED[grant.token] = record
+
+
+def _attach_preview(grant: WriteGrant, block: dict[str, Any]) -> None:
+    """THE ONE DOOR a grant's preview is written through (W1c). It writes ``block``
+    onto the grant and records it, frozen, beside what mint set. A preview written any
+    other way is not the one recorded, so :func:`consume` refuses the grant."""
+    minted = _MINTED.get(grant.token) if type(grant.token) is str else None
+    if minted is None or minted.grant is not grant or _GRANTS.get(grant.token) is not grant:
+        raise WriteAttemptError(
+            "no preview is attached to a grant that mint() did not issue, or that "
+            "was already redeemed: a preview is recorded only on a live, minted grant."
+        )
+    frozen = _freeze(block)  # first: a block the freeze refuses changes nothing
+    grant.preview = block
+    _MINTED[grant.token] = dataclasses.replace(minted, preview_held=block, preview=frozen)
+
+
+def _moved_since_mint(grant: WriteGrant, minted: _Minted) -> list[str]:
+    """The fields of ``grant`` that are not, BY IDENTITY, what mint set -- or, for
+    the preview, what the door recorded (W1c)."""
+    return [name for name, held in _HELD_FIELDS
+            if getattr(grant, name) is not getattr(minted, held)]
+
+
+def _pending_expired(token: str, grant: WriteGrant) -> bool:
+    """A pending grant past its life, measured from the minted time MINT set (W1c),
+    never a field a holder may since have moved forward."""
+    minted = _MINTED.get(token)
+    if minted is not None and minted.grant is grant:
+        return _clock() - minted.minted_at > GRANT_TTL_SECONDS
+    return grant.expired()
+
+
+def _pending_pair(token: str, grant: WriteGrant) -> tuple[Any, Any]:
+    """The action and target a pending grant was MINTED for (W1c)."""
+    minted = _MINTED.get(token)
+    if minted is not None and minted.grant is grant:
+        return minted.action, minted.target
+    return grant.action, grant.target
+
+
+#: The VIEWS :func:`perform` is acting on right now, by ``id`` (W-BIS's W1e): an act
+#: that is called directly rather than by ``perform`` -- the generation ``fire`` --
+#: asks this, so the caller's own object, even consumed and marked performed, is
+#: never what it acts on. A view is registered for the act's duration only.
+_ACTING: dict[int, WriteGrant] = {}
+
+
+@contextlib.contextmanager
+def _acting(view: WriteGrant):
+    """Register ``view`` as the grant :func:`perform` is acting on, for the act's
+    duration (W1e). ``perform`` holds it around the act; the suite's seams that call an
+    act directly hold it too, rather than write the registry's shape themselves."""
+    _ACTING[id(view)] = view
+    try:
+        yield view
+    finally:
+        _ACTING.pop(id(view), None)
+
+
+def _is_acting(grant: Any) -> bool:
+    """``grant`` is the very view :func:`perform` is acting on now (W1e)."""
+    return _ACTING.get(id(grant)) is grant
+
+
 def _sweep_expired_grants() -> int:
     """Drop every grant past its TTL. Returns how many went.
 
@@ -5077,9 +5209,12 @@ def _sweep_expired_grants() -> int:
     its own. The cost is bounded by how many grants a process can hold, which
     is small by construction.
     """
-    dead = [token for token, grant in _GRANTS.items() if grant.expired()]
+    dead = [token for token, grant in _GRANTS.items() if _pending_expired(token, grant)]
     for token in dead:
         _GRANTS.pop(token, None)
+    # A MINT RECORD GOES WITH ITS GRANT (W1c), and none outlives one.
+    for token in [t for t in _MINTED if t not in _GRANTS]:
+        _MINTED.pop(token, None)
     # A HANDED-OUT grant past its life is dead too: ``perform`` refuses it, so
     # holding it buys a caller nothing, and holding it here buys nobody anything.
     now = _clock()
@@ -5092,15 +5227,22 @@ def _sweep_expired_grants() -> int:
     return len(dead) + len(spent)
 
 
-def _hand_out(grant: WriteGrant) -> None:
+def _hand_out(grant: WriteGrant, minted: Optional[_Minted] = None) -> None:
     """Record ``grant`` as handed out, every field the act reads FROZEN beside it
     (W1, W1b). Called by :func:`consume`; the suite's seams that stand in for a
-    redemption call it too, rather than write the registry's shape themselves."""
-    _HANDED_OUT[grant.token] = _Redeemed(
-        grant=grant, token=grant.token, action=grant.action, target=grant.target,
-        minted_at=grant.minted_at, redeemed_at=_clock(), sitting=grant.sitting,
-        observation_held=grant.observation, preview_held=grant.preview,
-        observation=_freeze_observation(grant.observation), preview=_freeze(grant.preview),
+    redemption call it too, rather than write the registry's shape themselves.
+
+    ``consume`` hands it the mint record (W1c), and then EVERY field is taken from
+    that record -- the server's own -- never by re-reading the caller's object, so
+    a grant whose reads change between two readers cannot hand the snapshot a
+    sibling (W-BIS's C), and a change made in place between mint and consume
+    reaches nothing. A seam, with no mint record, freezes the grant as it stands."""
+    source = minted if minted is not None else _minted_record(grant)
+    _HANDED_OUT[source.token] = _Redeemed(
+        grant=grant, token=source.token, action=source.action, target=source.target,
+        minted_at=source.minted_at, redeemed_at=_clock(), sitting=source.sitting,
+        observation_held=source.observation_held, preview_held=source.preview_held,
+        observation=source.observation, preview=source.preview,
     )
 
 
@@ -5143,8 +5285,11 @@ def _supersede(action: str, target: str) -> int:
     the one that confirms, and an older one is not a second permission.
     """
     gone = 0
-    for token in [t for t, g in _GRANTS.items() if g.action == action and g.target == target]:
+    # A pending grant is matched by what it was MINTED for (W1c), never by fields a
+    # holder may since have moved.
+    for token in [t for t, g in _GRANTS.items() if _pending_pair(t, g) == (action, target)]:
         _GRANTS.pop(token, None)
+        _MINTED.pop(token, None)
         _SUPERSEDED[token] = _clock()
         gone += 1
     # A handed-out grant is matched by its SNAPSHOT (W1), the fields the door
@@ -5290,10 +5435,14 @@ def mint(action: str, target: str, *, receipt: str) -> WriteGrant:
             if action in ai_generation_write.ACTIONS else None
         ),
     )
+    # WHAT MINT SET, FROZEN (W1c), before anything is superseded: a reading the
+    # freeze refuses (B) mints nothing and leaves the older grant standing.
+    record = _minted_record(grant)
     # THE NEWEST PREVIEW SUPERSEDES (F5, G3), and only once this grant exists:
     # a mint that failed above leaves the older grant standing.
     _supersede(action, target)
-    _GRANTS[grant.token] = grant
+    # KEPT WITH THAT RECORD BESIDE IT (W1c): consume compares against it.
+    _keep_minted(grant, record)
     # AFTER the insert, never before: sweeping first would leave this grant
     # unswept for its whole life and make the sweep one call behind forever.
     _sweep_expired_grants()
@@ -5333,7 +5482,10 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
     # redeemed -- before the life is measured or a single field is compared. Each is
     # caller-held from mint to here: mint returns the grant, and it waits in _GRANTS.
     exact = (
-        type(action) is str
+        # The HOLDER first (W-BIS's W1d and C): a subclass of the grant can hand each
+        # reader the exact value that reader checks for, through a property.
+        type(grant) is WriteGrant
+        and type(action) is str
         and all(type(getattr(grant, name)) is str for name in ("action", "target", "token"))
         and type(grant.minted_at) is float
         and (grant.sitting is None or type(grant.sitting) is str)
@@ -5343,6 +5495,29 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
             "this grant is not of the exact types the door mints, so nothing is "
             "redeemed. Run the preview again."
         )
+    # NOTHING MOVED SINCE MINT (W1c). Every field the act will read is compared BY
+    # IDENTITY with what mint set, and the preview with what the ONE door recorded.
+    # A grant mint never recorded, or one with a value moved in that window, is
+    # SPENT and redeems nothing -- before its life is measured or a field compared.
+    minted = _MINTED.get(token)
+    if minted is None or minted.grant is not grant:
+        _GRANTS.pop(token, None)
+        _MINTED.pop(token, None)
+        raise WriteAttemptError(
+            "this grant was not issued by mint(), so nothing is redeemed, and it is "
+            "spent. Run the preview again."
+        )
+    moved = _moved_since_mint(grant, minted)
+    if moved:
+        _GRANTS.pop(token, None)
+        _MINTED.pop(token, None)
+        raise WriteAttemptError(
+            "this grant was REWRITTEN between mint() and consume(): its "
+            + ", ".join(moved)
+            + " is not what the door minted it with (a preview counts only as the "
+            "door wrote it). A grant is permission for what the operator was shown, "
+            "so it is spent and nothing is redeemed. Run the preview again."
+        )
     if grant.consumed:
         raise WriteAttemptError(
             "this confirm token has already been used. Grants are single-use, "
@@ -5350,6 +5525,7 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
         )
     if grant.expired():
         _GRANTS.pop(token, None)
+        _MINTED.pop(token, None)
         raise WriteAttemptError(
             f"this confirm token expired after {GRANT_TTL_SECONDS:.0f}s. Run "
             "the preview again and read it before confirming."
@@ -5393,10 +5569,11 @@ def consume(token: str, *, action: str, target: str) -> WriteGrant:
         )
     grant.consumed = True
     _GRANTS.pop(token, None)
+    _MINTED.pop(token, None)
     # HANDED OUT, AND RECORDED AS SUCH (F5, G2): the one registry ``perform``
     # admits a grant from, with the fields redeemed frozen beside it (W1). A
-    # grant built by hand is never here.
-    _hand_out(grant)
+    # grant built by hand is never here. The act's copies are mint's (W1c).
+    _hand_out(grant, minted)
     # SWEPT LAST, AND THAT PLACEMENT IS A CORRECTION. Sweeping before the
     # lookup was the obvious spot and it cost something real: an expired token
     # stopped getting "this confirm token expired after 120s -- run the
@@ -5421,6 +5598,8 @@ def discard_all() -> None:
     standing.
     """
     _GRANTS.clear()
+    _MINTED.clear()
+    _ACTING.clear()
     _HANDED_OUT.clear()
     _SUPERSEDED.clear()
     _OBSERVED.clear()
@@ -9777,8 +9956,10 @@ async def preview(
             # :func:`_name_the_invitation_recipient` below: the label is added
             # to a NEW dict afterwards, so the object retained on the grant
             # provably never held it -- there is no scrubbing step to get
-            # wrong and no copy to forget.
-            grant.preview = block
+            # wrong and no copy to forget. Written through THE ONE DOOR, which
+            # records it beside what mint set (W1c): a preview written any
+            # other way is refused at consume.
+            _attach_preview(grant, block)
         block = await _name_the_invitation_recipient(page, spec, observation, block)
         # THE SAME ORDER FOR A REPLY: the conversation's title is added to a
         # NEW dict after ``grant.preview`` was assigned, so the retained block
@@ -15334,8 +15515,13 @@ async def perform(
         raise WriteAttemptError(
             f"writes are disabled: set {WRITES_FLAG}=1 to enable them."
         )
-    if not isinstance(grant, WriteGrant):
-        raise WriteAttemptError("perform takes a WriteGrant and nothing else")
+    # EXACTLY A WriteGrant (W-BIS's W1d): a subclass can answer two reads of one
+    # field two ways through a property, so the spec taken here and the value the
+    # identity check reads below could name two different actions.
+    if type(grant) is not WriteGrant:
+        raise WriteAttemptError(
+            "perform takes a WriteGrant, exactly -- not a subclass -- and nothing else"
+        )
     spec = spec_for_action(grant.action)
     _refuse_unperformable(spec)
     # THE CAPTURE-PENDING DOOR AT THE CLICK SITE (the cold boundary review's
@@ -15420,6 +15606,16 @@ async def perform(
     # caller's object: an in-place change to its observation's facts or its
     # preview's approved digest, made after consume, reaches nothing below.
     grant = _view_of(redeemed)
+    # AND THE SPEC IS THE VIEW'S (W-BIS's W1d). The one above was taken from the
+    # caller's object before the identity check; nothing derived from that object
+    # is read past this line, so its two doors are asked again of the view.
+    spec = spec_for_action(grant.action)
+    _refuse_unperformable(spec)
+    if spec.action in CAPTURE_PENDING:
+        raise WriteAttemptError(
+            f"{spec.action!r} is not performed: its capture has not landed ("
+            + CAPTURE_PENDING[spec.action] + ")."
+        )
 
     observation = grant.observation
     if observation is None:
@@ -15440,10 +15636,12 @@ async def perform(
         # admission of either overlay). ``ai_generation_write.fire`` asks the
         # family's own gates again, takes the preview's quota reading, writes
         # the one ledger line, loads once and measures; nothing raises after
-        # the load.
-        generation_receipt = await ai_generation_write.fire(
-            navigator, page, grant, spec=spec, url=_generation_address(spec, grant)
-        )
+        # the load. The VIEW is registered as the one being acted on for the
+        # fire's duration (W-BIS's W1e), and fire refuses any other object.
+        with _acting(grant):
+            generation_receipt = await ai_generation_write.fire(
+                navigator, page, grant, spec=spec, url=_generation_address(spec, grant)
+            )
         generation_receipt["where_to_look"] = _where_to_look(spec.action)
         return generation_receipt
 
