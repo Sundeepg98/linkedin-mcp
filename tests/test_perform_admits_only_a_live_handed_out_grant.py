@@ -807,6 +807,34 @@ def test_w1c_that_walk_would_notice_a_second_writer():
         "m._attach_preview", "m.preview", "m.shortcut", "m.inner", "m.nested"}
 
 
+def test_w1c1_the_door_records_a_preview_once(armed):
+    """review33c's W1c-1: a SECOND door call on a live grant replaced the recorded preview,
+    and consume redeemed the replacement. The door records once, as the preview that mints
+    the grant does; the second call is refused, and the record keeps the first block."""
+    minted = writes.mint("save_job", _raw("save_job"), receipt="synthetic-receipt")
+    first = {"file": {"sha256_prefix": "a" * 16}}
+    writes._attach_preview(minted, first)
+    with pytest.raises(WriteAttemptError, match="ONCE"):
+        writes._attach_preview(minted, {"file": {"sha256_prefix": "e" * 16}})
+    assert writes._MINTED[minted.token].preview_held is first and minted.preview is first
+
+
+@pytest.mark.parametrize("action", ACTIONS)
+def test_w1c1_a_second_door_call_is_refused_and_the_act_reads_the_first_preview(recorded, action):
+    minted = writes.mint(action, _raw(action), receipt="synthetic-receipt")
+    first = {"file": {"sha256_prefix": "a" * 16}, "recorded": "first"}
+    _attach(minted, first)
+    try:
+        _attach(minted, {"file": {"sha256_prefix": "e" * 16}, "recorded": "second"})
+        second = "recorded"
+    except WriteAttemptError:
+        second = "refused"
+    outcome = _redeem_or_act(action, minted)
+    assert second == "refused", "the door recorded a second preview"
+    assert outcome.startswith("redeemed, then REACHED"), outcome
+    assert recorded[-1].preview == first
+
+
 def test_w1c_only_mints_recorder_and_the_door_write_the_mint_registry():
     """The confinement rule for _MINTED, by the syntax tree, as for _OBSERVED."""
     from tests.test_writes import _functions_assigning_into

@@ -32,6 +32,7 @@ leaks_an_absolute_path` sweeps every refusal this file produces.
 from __future__ import annotations
 
 import ast
+import dataclasses
 import os
 import pathlib
 
@@ -1057,15 +1058,18 @@ async def test_perform_REFUSES_a_grant_that_carries_no_digest_at_all(
     treating a missing digest as "no objection", which is the difference
     between a check and a decoration.
 
-    The digest is taken away BEFORE ``consume``, and THROUGH THE DOOR (W-BIS's
-    W1b and W1c): a preview swapped after consume is refused as REWRITTEN
-    before the act (the perform file's G2o), and one written around the door
-    is refused at consume. So only a grant whose recorded preview carried no
-    digest reaches this branch, which is what it pins.
+    The digest is taken away BEFORE ``consume``, in the server's OWN RECORD of
+    the preview (W-BIS's W1b, W1c and W1c-1): a preview swapped after consume is
+    refused as REWRITTEN before the act (the perform file's G2o), one written
+    around the door is refused at consume, and the door records a preview ONCE,
+    which the preview above already did. So the record is planted directly, as
+    every in-process plant is (R-INPROC), and the act reads a recorded preview
+    that carries no digest -- the branch this pins.
     """
 
     def without_a_digest(minted):
-        writes._attach_preview(minted, {})
+        record = writes._MINTED[minted.token]
+        writes._MINTED[minted.token] = dataclasses.replace(record, preview=writes._freeze({}))
 
     grant, _path, _block = await _granted_upload(
         browser_page, root, monkeypatch, before_consume=without_a_digest

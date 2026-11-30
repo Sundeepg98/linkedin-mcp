@@ -5090,6 +5090,9 @@ class _Minted:
     preview_held: Any
     observation: Any
     preview: Any
+    #: Whether THE DOOR has recorded this grant's preview (W1c-1, review33c's W1c
+    #: re-check): it does so ONCE, as the preview that minted the grant does.
+    attached: bool = False
 
 
 #: Grants :func:`mint` issued and :func:`consume` has not yet redeemed, by token,
@@ -5124,16 +5127,24 @@ def _keep_minted(grant: WriteGrant, record: Optional[_Minted] = None) -> None:
 def _attach_preview(grant: WriteGrant, block: dict[str, Any]) -> None:
     """THE ONE DOOR a grant's preview is written through (W1c). It writes ``block``
     onto the grant and records it, frozen, beside what mint set. A preview written any
-    other way is not the one recorded, so :func:`consume` refuses the grant."""
+    other way is not the one recorded, so :func:`consume` refuses the grant. It records
+    ONCE (W1c-1): a second call would replace the preview the operator was shown."""
     minted = _MINTED.get(grant.token) if type(grant.token) is str else None
     if minted is None or minted.grant is not grant or _GRANTS.get(grant.token) is not grant:
         raise WriteAttemptError(
             "no preview is attached to a grant that mint() did not issue, or that "
             "was already redeemed: a preview is recorded only on a live, minted grant."
         )
+    if minted.attached:
+        raise WriteAttemptError(
+            "a preview is recorded on a grant ONCE, by the preview that minted it, and "
+            "this grant already holds one, so nothing was attached. Run the preview again."
+        )
     frozen = _freeze(block)  # first: a block the freeze refuses changes nothing
     grant.preview = block
-    _MINTED[grant.token] = dataclasses.replace(minted, preview_held=block, preview=frozen)
+    _MINTED[grant.token] = dataclasses.replace(
+        minted, preview_held=block, preview=frozen, attached=True
+    )
 
 
 def _moved_since_mint(grant: WriteGrant, minted: _Minted) -> list[str]:
