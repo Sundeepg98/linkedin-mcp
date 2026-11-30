@@ -72,7 +72,21 @@ PINNED = {
     #: record, `_audit/2026-10-10-lane-b2-network-build.md` section 4 -- is
     #: reachable. Found by the lane's CI run 38047725191.
     ("_audit/_census/network.md", "133", "COVERED-PROVEN"),
+    #: ONE MORE, 2026-11-30 (lane bank18), the same generator: `N 57` fired
+    #: live in the live lane's session 18 and was banked. Its one gitignored
+    #: citation, the 2026-09-20 raw `_state/cap-newsletters.html`, sits in the
+    #: PRIOR READING its cell keeps from lane rejudge29 (2026-11-29), written
+    #: before the row was banked, as the raw a tracked copy was to be made
+    #: from. The evidence for the promotion -- the live record's section 27,
+    #: the tracked copy `tests/fixtures/rc/newsletter_subscriptions.html` and
+    #: the lane's record, `_audit/2026-11-30-bank18.md` section 3 -- is
+    #: reachable. It is the first such citation outside `_audit/_scratch/`.
+    ("_audit/_census/network.md", "57", "COVERED-PROVEN"),
 }
+
+#: The one unreachable artifact outside `_audit/_scratch/`: `N 57`'s kept
+#: prior reading (see PINNED). Named exactly, so a second one is still caught.
+UNREACHABLE_OUTSIDE_SCRATCH = frozenset({"_state/cap-newsletters.html"})
 
 #: A census table shaped like the real ones, for planting defects into.
 #: `{state}` and `{cell}` are filled per test.
@@ -399,9 +413,13 @@ def test_every_unreachable_artifact_is_named_and_classified(measured):
     # discharge of N 133, 2026-10-10: its cell's two kept prior readings.
     # 8 SINCE INTEGRATION 6, 2026-11-26, MEASURED: the seven jobs rows that
     # returned to GAP left the banked states with their twelve (see PINNED).
-    assert len(bad) == 8, [str(a) for a in bad]
+    # 9 SINCE LANE BANK18, 2026-11-30, MEASURED: `N 57`'s kept prior reading
+    # cites the gitignored raw a tracked copy was made from (see PINNED).
+    assert len(bad) == 9, [str(a) for a in bad]
     assert {a.verdict for a in bad} == {"GITIGNORED"}, sorted({a.verdict for a in bad})
-    assert all(a.path.startswith("_audit/_scratch/") for a in bad), bad
+    assert all(a.path.startswith("_audit/_scratch/") or a.path in UNREACHABLE_OUTSIDE_SCRATCH
+               for a in bad), bad
+    assert sum(1 for a in bad if a.path in UNREACHABLE_OUTSIDE_SCRATCH) == 1, bad
 
 
 def test_an_absolute_path_is_never_printed_by_value():

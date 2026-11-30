@@ -989,8 +989,11 @@ _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
 #: them; only the state each row claims on it changed.
 #: `N 175` MOVED UP 2026-11-30 (lane bank18): fired live in the live lane's
 #: session 18 and banked COVERED-PROVEN on member_view.
+#: `N 57` MOVED UP 2026-11-30 (lane bank18): fired live in the same session and
+#: banked COVERED-PROVEN, 5 newsletters returned as title-and-link records.
 _BUILD32_MOVED: dict[tuple[str, str], str] = {
     ("network.md", "175"): "COVERED-PROVEN",
+    ("network.md", "57"): "COVERED-PROVEN",
 }
 
 
