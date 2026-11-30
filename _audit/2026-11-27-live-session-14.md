@@ -7441,8 +7441,8 @@ deleted:
 
 - **The converter.** `s19/convert_keyed_skeletons.py` (`2f35ff09`) writes a REDUCED copy beside each keyed skeleton
   in the 11 folders: sessions 14b to 17, the worktree's three and their eight preserved copies.
-  - The copy is C-1's reduced form, with N16's positional rewrites: member links become `/in/self` or `/in/m1`,
-    `/in/m2` ..., and id references become `k1`, `k2` ... .
+  - The copy is C-1's reduced form, with N16's positional rewrites: a member link keeps only its position (his own
+    reads `self`, the others `m1`, `m2` ...), and id references become `k1`, `k2` ... .
   - An I15-style recovery through each folder's key must read 0. The manifest (`e956b75f`) reads 210 written,
     recovery 0, and the originals unchanged.
 - **His word, as the lead quotes it: "Delete them".**
@@ -8015,3 +8015,7 @@ file written by the Write tool, then run.
     When the guard learned to refuse its own crash, the destroyer's crashing-guard case went on passing, but through
     the guard's refusal, never through the destroyer's own except. Mutant d5, which removes that except, passed the
     old cases (29.6). After moving a handler, re-aim the caller's test at the path it no longer reaches.
+69. **The identity test reads a positional member link as a slug.**
+    It passes a slug of `me`, `in`, an x-shape or a synthetic token, and nothing else. Section 29 first named the
+    reduced form's own link literally, `self` after the `/in/` path. Lane CI's identity test failed on it, while the
+    pre-commit gate, which reads spellings and digests, had passed it. Describe a positional link by its position.
