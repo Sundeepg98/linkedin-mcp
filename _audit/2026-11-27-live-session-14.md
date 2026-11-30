@@ -6859,7 +6859,8 @@ mutant file was deleted after.
 - **review18c's r9 list:**
   - the trigger re-checked at press time (F4: take the element itself, and
     run the pick again just before the click);
-  - the kind taken from the caller, never the element (F9);
+  - the kind taken from the element, never only the caller's word (F9: the finding is that it is the caller's word
+    today; this line first read the other way round, and was corrected in r9a's round, section 28);
   - reaction words (F7, F12);
   - K-1's author check (F10);
   - the id saved before the menu is read (F10);
@@ -7231,6 +7232,193 @@ to move, on 27.3's readings.
 - Lane CI and `--full` run on THE HEAD, read by sha, and the FINAL names
   the run ids. **HOLD** for the orchestrator. r9 (26.10) follows.
 
+## 28. r9a, and live session 19a: Person A confirmed by the 1st-degree name search (2026-11-30)
+
+**The orders.** Each was read whole, copied to the runner's gitignored notes folder with its hash equal, and deleted as
+the ack. None was tracked, so no commit carries a delete.
+- `_TEAM_LEAD_R9.md` (08:39): r9, offline, with no sitting.
+- `_TEAM_LEAD_R9_ADDENDUM.md` (08:45): path (b), CONFIRM-BY-FIRST-DEGREE-NAME-SEARCH.
+- `_TEAM_LEAD_R9A_NOW.md` (08:47): build path (b) FIRST, as r9a, then a one-line sitting.
+- `_TEAM_LEAD_R9A_GO.md` (09:08, sha256 first 8 `14ff825e`): it wins over every earlier r9a note. The checker is
+  GENERAL, with THE STANDING RULE.
+- `_TEAM_LEAD_R9A_FIX.md` (09:46): review17c's one change (28.3).
+- `_TEAM_LEAD_R9A_R9DENY.md` (10:07): the consent hook's deny, ruled (28.4).
+- The GO for session 19a: `ecd3974c` (10:03), and on r9a3 `1be92891` (10:20).
+- `_TEAM_LEAD_R9_RETENTION.md` (08:55): for after the sitting (28.1).
+
+### 28.1 r9's item 2, first: the kept keyed root skeletons, MEASURED (counts only; nothing changed)
+
+- **The folders:** 11 in all. They are the worktree's live15 (session 14b), live16 (14c) and live17 (sessions 15 to 17),
+  and their 8 preserved copies. Each has its shape key beside it, and each has his proven self.
+- **38 keyed ROOT skeletons** (his profile root). Each holds 10 to 12 other members' links, each a distinct member:
+  394 in all. All 210 keyed skeletons in those folders hold 1,779 other members' links.
+- **The instrument,** `s19/measure_root_skeletons.py`, is read only, and was shown failing.
+  - Its first run read the shape key file as raw bytes; the file holds the key as hex text.
+  - So every link of his read as another member's: his own read 0 in 38 of 38.
+  - Its self-check (his slug's shape on his own sub-path links) now verifies in 38 of 38.
+- **The ruling (RETENTION), for after the sitting:**
+  - an offline converter writes a reduced copy beside each original;
+  - it is proven by an I15-style recovery;
+  - the delete of the originals and their keys waits for his word.
+  - Until then the folders stay exactly as they are.
+
+### 28.2 r9a: the general checker, and THE STANDING RULE
+
+- **The admission (VERIFIED offline):** the address `people_search.compose(keywords=<a name>, network="F")` builds is
+  admitted by the read allowlist's pattern 42.
+  - That is THE PEOPLE SEARCH, admitted 2026-09-20 under SEARCH-RESULTS-SURFACE and widened 2026-09-24.
+  - `readonly.is_read_url` and the module's `boundary_verdict` both say admitted.
+  - Sessions 11 and 12 loaded the 1st-degree search live.
+- **`person_confirm_search`,** 1 load and 1 search, with its one item a TARGET word (`target=person_a`).
+  - A word names pinned entries of the key's `operator_named_live_targets`, by the first 12 hex of their sha256,
+    never by a typed name.
+  - **The read:** one people search, filtered to his 1st-degree network, for the target's one two-word form. It is
+    composed at run time by the shipped `people_search.compose`, and refused before any load unless it is built,
+    admitted and 1st-degree.
+  - It makes no press, type or scroll, opens no profile, and touches no named-read token.
+  - **The rows** are read IN MEMORY: each card's name line is its paragraph's own member link, as sessions 11 and 12
+    captured the page.
+  - **CONFIRMED only on 1 exact and 0 near** under N6's fold. It also needs the filter kept on the landing, the exact
+    row's 1st mark, a member address, no unparsed person card, and a page that is not full.
+  - Anything else is NOT CONFIRMED, as counts.
+  - **On CONFIRMED only:** her bare slug goes to the gitignored key by the existing key-write path, and the target is
+    marked confirmed by its word and path.
+  - Her name and the address that carries it reach no file, print or message. The record carries the address
+    TEMPLATE.
+- **THE STANDING RULE:** a phase whose act reaches a person is refused before any load unless its target is CONFIRMED.
+  - Today that is `profile_confirm` (DORMANT), for `person_a`.
+  - The writes framework gets the same rule in its own lane: noted, not built.
+- **live19** is admitted beside live17 and live18.
+- **The checks, red first:**
+  - slice r9a failed on r8b (9 of 9 rows) and passed on r9a, for TWO synthetic targets;
+  - 20 of 20 mutants were caught;
+  - every set re-certified on the installed r9a as on r8b.
+- **Found by its first run:** the reader read 0 of 10 cards on the tracked captures served as HTML (28.8, lesson 55).
+
+### 28.3 r9a2: review17c's one change
+
+- **review17c's leak check (I19)** read NOT AS BUILT, GO-ABLE on one change.
+  - The phase's reduced skeleton could carry keyed hashes of her slug's tokens in its id references.
+  - It could also carry her JOINED name in kept kebab and lower-case attribute values.
+  - The runner's whole-word guard missed both.
+- **RULED and built:**
+  - the phase writes NO skeleton, and no longer reads the page's content at all;
+  - the runner's guard on the record and the printed line now folds as a leak scan should: percent- and
+    entity-decoded, NFKC, casefolded, marks dropped;
+  - it matches every spelling: joined, '+', '-' and '_', and digest prefixes.
+- **R9a9's control is no longer blind.** It plants each spelling: as typed, joined, a slug-built id and its keyed id
+  hash, NFKC, accented, percent- and entity-encoded, and a digest prefix.
+  - The gate's scan and the runner's guard both catch each one, and a clean text reads 0.
+  - The first build's scan read 0 on seven of those spellings.
+- **A new row, R9a11:** a hostile page CONFIRMS, and every output holds 0 of any spelling.
+- **The result:**
+  - the first build failed 3 rows;
+  - r9a2 passed 11 of 11;
+  - 22 of 22 mutants were caught;
+  - live19 was re-pinned.
+
+### 28.4 The first sitting attempt, and the consent hook's R9 deny
+
+- **10:03, not started.** The box was not clear: another lane's local test run had begun at 10:03:18, under a 120 s
+  timeout. It was reported, and the lead re-checked the box at 10:04:40.
+- **10:06, flag_on DENIED by the consent hook** (R9, 9.4 FILE-CONTENT).
+  - The runner's text names the browser profile, and r9a's `_mark_confirmed` held an `os.replace` of its own.
+  - So R9 read the runner as a mover in a file that names the profile.
+  - Nothing was written or run. The dedicated browser was closed (`cdp_browser_close`), the flag was never raised,
+    and 0 loads were made.
+  - The exact command went to the lead. It was neither retried nor reshaped.
+- **RULED and built (r9a3):**
+  - the marks go through lane_fs's existing atomic writer, the one the key write uses;
+  - the runner holds no replace, rename, copy or move of its own;
+  - a new row, R9a12, counts the runner's movers by AST: 1 on r9a2, 0 on r9a3.
+  - Slice r9a then passed 12 of 12, and 23 of 23 mutants were caught. live19 was re-pinned.
+- **THE HONEST GAP:** the gate and the mutants import the runner, so no check in them reaches the hook's shell-run
+  judgement.
+  - Measured once beyond the gate: a shell run of r9a3 with no phase (it stops at its usage line, before any
+    contact) was allowed.
+  - The R9 false positive, a mover of a non-profile file inside a file that names the profile, is on the hook's
+    backlog. Nothing in the hook changed.
+
+### 28.5 Live session 19a, the run (10:20 to 10:24, unattended, on a quiet box)
+
+**Run by `live14b`** on r9a3, with the live19 pins of 10:18:21 (head `afeaf587`), in live19, its first sitting.
+
+| start | end | call | exit | C4 |
+|---|---|---|---|---|
+| 10:21:27 | 10:21:29 | `verify_pins_s14c_r9a.py` (its own hash read first) | 0 | |
+| 10:21:29 | 10:21:31 | `preflight_s19.py 1` | 0 | |
+| 10:21:38 | 10:21:40 | `os_check` | 0 | |
+| 10:21:51 | 10:21:55 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 10:21:55 | 10:21:57 | `os_check` | 0 | |
+| 10:22:12 | 10:22:14 | `flag_on` | 0 | |
+| 10:22:27 | 10:22:29 | the account after `flag_on` | 0 | |
+| 10:22:29 | 10:22:34 | `tabs_check` | 0 | |
+| 10:22:44 | 10:22:49 | `attach_check --only attach_check` | 0 | |
+| 10:22:49 | 10:22:51 | `os_check` (added, read only) | 0 | |
+| 10:23:07 | 10:23:25 | 1 `person_confirm_search --item target=person_a` | 0 | R 1 = L 1, clean |
+| 10:23:57 | 10:23:59 | `os_check` | 0 | |
+| 10:23:59 | 10:24:02 | `close_chrome_s14c_r8b.py --port 9224 --pid <pid>` | 0 | |
+| 10:24:02 | 10:24:04 | `flag_off` | 0 | |
+| 10:24:13 | 10:24:15 | `os_check` | 0 | |
+| 10:24:15 | 10:24:15 | `preserve_session_s14c.py live19 live19-s19-2026-11-30` | 0 | |
+
+- **Before Chrome:**
+  - CPU 11%, no flag, no lock, and 0 listeners. The only lane processes were another lane's remote-CI wait.
+  - ALL-MATCH True.
+  - The account read **22 of 40**, matching this lane's own count, so the room was 18.
+- **The start:**
+  - one listener, the dedicated profile's browser;
+  - `flag_on` passed the consent hook, and its record carries session 19;
+  - the first status line read "account ledger 22 of 40";
+  - `tabs_check` read dedicated, with 1 listener (N9), and `attach_check` read PASS.
+- **The load:** load 1 at 10:23:20, surface search, class search, status 200, health clean (walled False, 0
+  challenge terms). It was SERVED at the same depth on a different url. The people gate read withhold-raw, and raw was
+  not asked.
+- **The verdict: CONFIRMED.**
+  - Rows read 1: exact 1, near 0, other 0, unparsed 0.
+  - Not a full page; the 1st-degree filter was kept on the landing; the exact row draws its 1st mark.
+  - The key write: "added", her bare slug, by the existing path. The mark: `person_a:first_degree_name_search`.
+  - The record holds counts, closed words and the template. There is no skeleton, no raw and no match file.
+- **Totals:** 1 load, 1 of 5 searches, 0 presses, 0 /in/ loads. The account went from 22 to 23 of 40.
+- **C4:** R 1 = L 1, the checker's exit 0, no findings.
+- **CPU over the call:** 19 one-second samples, mean 25.7%, max 59%.
+- **The close:**
+  - `cdp_browser_close`, judged the dedicated browser, exited after CDP;
+  - `flag_off`;
+  - `os_check`: 9224 down, no Chrome on the profile, no lock, no flag. His own Chrome was never touched;
+  - preserved as `live19-s19-2026-11-30`: 9 files, identical, no match file.
+- **Outside the runner's files** (review17c's item 5): the dedicated browser's own history, and LinkedIn's recent
+  searches on his account, keep the search address.
+
+### 28.6 Late messages, and disk
+
+- The lead's messages reached this lane at its turn ends, after their notes on disk had been superseded.
+- NOW, FAST, CANCEL, FULL, GATES, GENERAL, STOP and the 09:03 search removal came together at 09:40, after the READY.
+- The 09:08 GO on disk was newer, and it won. Nothing from STOP or the removal was acted on, and the lead was told.
+
+### 28.7 THE HEAD, and what follows
+
+- **The change is kit-only** (gitignored). The close-out commits this record.
+- **Master** read `afeaf587`, this branch's own head, so there is nothing to merge.
+- **Lane CI and `--full`** run on THE HEAD by sha. The FINAL names the ids. **HOLD.**
+- **Then r9 resumes in its own order:**
+  - the RETENTION converter;
+  - `self_prove` reduced;
+  - the DocumentWatch;
+  - the post-card pick;
+  - review18c's list;
+  - N16 for the reduced form elsewhere;
+  - path (a) dormant;
+  - the next fire batch.
+
+### 28.8 Found by building it
+
+The reader read 0 of 10 cards on the first run of R9a4.
+- The tracked captures nest each card's outer member link around its name line, as the live page's script builds it.
+- Served as HTML, a parser closes the outer link at the inner one's start tag, and the cards are re-parented.
+- The gate now builds both the captures and its synthetic pages with the DOM's own calls. The reader itself was
+  unchanged, and it reads 10 of 10.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -7526,4 +7714,28 @@ to move, on 27.3's readings.
     only (27.7). Rank 170's save rule names a keyed shape, which C-1
     overrules. Before a GO, read each rank's plan against its save rule and
     the rulings over it, and settle any difference in the queue first.
+55. **A browser's parser re-parents nested links.** The captures of the
+    1st-degree search nest each card's outer member link around its name
+    line, because the live page builds them by script. Served as HTML, the
+    reader read 0 of 10 cards (28.8). When markup nests what HTML forbids,
+    test the reader on a tree built with the DOM's own calls.
+56. **A leak guard of whole words is blind to the spellings a page
+    carries.** review17c found her joined name in a kept kebab value, and
+    keyed hashes of her slug's tokens in id references (28.3). The first
+    control was blind to joined, NFKC, accented, encoded and digest forms.
+    Scan with a leak fold (decode, NFKC, casefold, drop marks), every
+    spelling and digest prefixes. Then show the control failing on each.
+57. **A gate that imports the code never meets a hook that judges a shell
+    run.** Every slice and 20 mutants passed, while the consent hook denied
+    the runner's first shell run (28.4). Before a GO, read the hook's
+    judgement of the real command shape with a run that makes no contact.
+58. **A key file can hold its key as text.** The measurement's first run
+    hashed with the shape key file's raw bytes; the harness reads it as hex.
+    So every link of his read as another member's (28.1). A self-check on a
+    known answer caught it. Read a key the way its writer wrote it.
+59. **A recursive read rooted above a protected folder walks it.** A
+    `grep -r` over the main checkout's state (seeking a ruling's text)
+    walked the dedicated profile for about two minutes before it was
+    stopped and its orphan killed by PID. It printed nothing. Name the
+    folders a search reads.
 
