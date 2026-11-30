@@ -14367,6 +14367,10 @@ async def linkedin_unset_search_job_alert(
         if query is None:
             return _search_alert_refusal(why)
         if not str(confirm_token or "").strip():
+            # WRITES OFF IS SAID FIRST, before the match spends a load on an
+            # act that could not happen -- the order ``_write_tool`` keeps.
+            if not writes.writes_enabled():
+                return _writes_off("unset_search_job_alert")
             # THE MATCH IS THE PREVIEW'S (the ROUND_T_T4 note): exactly one of
             # his alerts by keyword AND place value, or nothing more is done.
             # A token is minted only past it, and the act re-reads the switch

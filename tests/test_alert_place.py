@@ -205,6 +205,18 @@ async def test_the_unset_refuses_before_any_preview_unless_exactly_one_matches(w
     assert calls == [("unset_search_job_alert", "keywords=example+role+three", "")]
 
 
+async def test_writes_off_is_said_before_the_manager_is_read(monkeypatch):
+    """The order ``_write_tool`` keeps: an act that could not happen spends no
+    load on its match."""
+    async def alerts():  # pragma: no cover - must not be called
+        raise AssertionError("the manager was read with writes off")
+
+    monkeypatch.delenv(writes.WRITES_FLAG, raising=False)
+    monkeypatch.setattr(server, "_alerts_for_match", alerts)
+    out = await server.linkedin_unset_search_job_alert("example role three")
+    assert out["error"] == "writes_disabled" and out["performed"] is False
+
+
 async def test_a_confirm_token_goes_straight_to_the_act(writes_on, monkeypatch):
     """The match is the PREVIEW's: a token was minted only on one, and the act
     re-reads the switch itself at the press."""

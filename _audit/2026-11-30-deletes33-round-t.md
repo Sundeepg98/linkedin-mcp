@@ -8,7 +8,7 @@ One shell command was denied (section 9).
 note said). People are named by role only. The round's orders are the team lead's two notes,
 `_TEAM_LEAD_ROUND_T.md` and its addendum `_TEAM_LEAD_ROUND_T_T4.md`, each read and deleted as its ack.
 The reads each build needs from the live lane are listed per tool, and gathered for session 20 in the
-lane's `READY-ROUND-T.md` (gitignored).
+lane's `READY-ROUND-T.md`, at its worktree root and untracked.
 
 Evidence classes, as the house uses them: VERIFIED (read from disk or by a parser in this lane),
 DERIVED (follows from what is on disk), ESTIMATED, UNVERIFIED.
@@ -466,8 +466,14 @@ Mutants, each on `tests/test_alert_place.py`, each killed by FAILED rows:
 | T4h | the hold ignored: a place id composed and loaded | 2 |
 | T4i | a landing that drops the place id accepted | 1 |
 | T4j | a place id of any shape composed | 1 |
+| T4k | writes off said after the manager read, not before (the follow-up commit) | 1 |
 
-All ten are killed, and none by an ERROR. Every restore was checked byte for byte.
+All eleven are killed, and none by an ERROR. Every restore was checked byte for byte.
+
+THE FOLLOW-UP, found reading the built tool: the unset's match read his alert manager BEFORE
+`_write_tool` could say writes are off. So a call with writes off spent one load on an act
+that could not happen. Writes-off is now said first, the order `_write_tool` keeps, and
+`test_writes_off_is_said_before_the_manager_is_read` holds it.
 
 ### 4.3 What the hold waits on, and why it is a hold and not a build
 
@@ -521,6 +527,17 @@ an alert of his own at runtime, and records booleans and counts only.
    guess.
 
 ---
+
+## 7. Lane CI, by sha
+
+| head | lane CI run | verdict |
+|---|---|---|
+| T1 | 46380955945 | 4 FAILED in three files, the tables of 1.7; fixed in the next commit |
+| T2 | 46383308883 | 1 FAILED, the blocker map (2.6); rebuilt in T3's commit |
+| T3 | 46384785772 | success |
+
+The later heads are certified by the same command. Their run ids are in the lane's `READY-ROUND-T.md`
+(untracked), because a record cannot name the commit that contains it.
 
 ## 8. Lessons, for the orchestrator to harvest
 
