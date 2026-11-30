@@ -27,8 +27,8 @@ are listed as `(undated)`; no date is taken from git history, because
 
 | what | count |
 | --- | --- |
-| audit documents git tracks under `_audit` | 339 |
-| of those, carrying a `YYYY-MM-DD-` date prefix | 299 |
+| audit documents git tracks under `_audit` | 341 |
+| of those, carrying a `YYYY-MM-DD-` date prefix | 301 |
 | distinct dates | 26 |
 | documents with no level-1 heading | 2 |
 | `CORRECTS:` marker lines | 136 |
@@ -39,7 +39,7 @@ are listed as `(undated)`; no date is taken from git history, because
 | documents at either end of a cross-document edge | 120 |
 | intra-document correction markers | 4 |
 | documents that correct themselves later on | 2 |
-| documents no correction marker touches at all | 217 |
+| documents no correction marker touches at all | 219 |
 | blockquoted markers naming ANOTHER document | 0 |
 | edges missing one of their two markers | 0 |
 | edges declared a different number of times in each direction | 2 |
@@ -2062,7 +2062,9 @@ ways, which is a fact about markers and not a verdict on the document.
 | 2026-11-29 | [2026-11-29-rejudge29.md](2026-11-29-rejudge29.md) | Lane rejudge29: two sets the orchestrator ruled, applied to the census |  |
 | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | Rulings of 2026-11-29 on lane bank15's four questions, registered by lane bank15 |  |
 | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md) | The rulings on lane deletes33's READY-PLAN, registered (2026-11-29) |  |
+| 2026-11-30 | [2026-11-30-bank18.md](2026-11-30-bank18.md) | Lane bank18: live session 18 banked against the census, and the /m/ to /d/ ruling applied |  |
 | 2026-11-30 | [2026-11-30-identity-i8.md](2026-11-30-identity-i8.md) | Lane identity-i8, 2026-11-30: a digest of a needle is refused, by the identity gate, the push gate, both sweeps and the visibility tool's open |  |
+| 2026-11-30 | [2026-11-30-rulings-bank18.md](2026-11-30-rulings-bank18.md) | The ruling of 2026-11-30 on the /m/ to /d/ settings landings, registered by lane bank18 |  |
 
 ## 6. What the scan rejected, could not join, or had to repair
 

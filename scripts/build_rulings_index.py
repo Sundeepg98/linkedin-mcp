@@ -3087,6 +3087,23 @@ REGISTER: tuple = (
              "code; the residuals recorded under it are in the lane record, "
              "section 21.5.",
     ),
+    # REGISTERED 2026-11-30 BY LANE BANK18, on its brief's ruling of 02:3x IST
+    # (lane bank15's question of its record's section 18.7), applied by the lane.
+    Ruling(
+        id="SETTINGS-M-TO-D-IS-THE-SAME-PAGE",
+        claim="A settings page asked at its admitted /mypreferences/m/ address that "
+              "lands at the /mypreferences/d/ address of the same path, at the same "
+              "depth, is the same page: the landing passes and the admission stands.",
+        binds="admissions -- the ads settings pages of P P10 to P P14 (queue ranks "
+              "123 to 127) and J 87's data-and-activity page (rank 159)",
+        document="_audit/2026-11-30-rulings-bank18.md",
+        anchor="RULED: (orchestrator, 2026-11-30) SETTINGS-M-TO-D-IS-THE-SAME-PAGE",
+        aliases=("bank15 question 18.7",),
+        note="The orchestrator's ruling of 02:3x IST on lane bank15's question of "
+             "its record's section 18.7, registered and applied by lane bank18 "
+             "(its record, section 2). No row moves on it. The sheet names no "
+             "reopener.",
+    ),
 )
 
 

@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       246
-    documents scanned        338
-    RULED: declarations      231 claimed, 7 triaged, 0 unclaimed
+    rulings registered       247
+    documents scanned        340
+    RULED: declarations      232 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -63,6 +63,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `J175-ADMISSION-PASSES-NO-ACT-SUBSTRING` | J 175's admission of /learning/me/my-library/saved/ stands only if the address passes no act substring of the write guard or the press gate (save the one to check); measured: none of the 33 forbidden substrings, none of the press gate's markers, and no press basis, so both sanctioned shapes are refused there. | his Learning saved list (J 175) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*5. Lane jobs7's nine (13:45, 14:05, 14:30 and 15:51)* |
 | `RECEIVED-LEAF-ADMITTED-WITH-ITS-READER` | N 13's received-tab leaf, /mynetwork/invitation-manager/received/, is admitted together with its reader's landing check by the lane that owns the reader, red first: one reader is never split across two lanes. | the invitation manager's received leaf (N 13) | 2026-11-27 | [2026-11-27-rulings-integration-7.md](2026-11-27-rulings-integration-7.md)<br>*4. Lane net7's seven (13:25, 17:20 and 17:50)* |
 | `LANDING-UNRECORDED-IS-INCONCLUSIVE` | A landing check that read SERVED at a different url and kept no landed address neither passed nor failed: the admission stands for exactly one more read-only landing-and-capture load that records the landed address, in a later sitting; outside the admitted address's own family the next integration reverts it, inside it passes, and no row moves on the admission alone. | J 175's admission of his Learning saved list | 2026-11-29 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md)<br>*3. J 175: a landing read SERVED at a different url, with no landed address kept* |
+| `SETTINGS-M-TO-D-IS-THE-SAME-PAGE` | A settings page asked at its admitted /mypreferences/m/ address that lands at the /mypreferences/d/ address of the same path, at the same depth, is the same page: the landing passes and the admission stands. | the ads settings pages of P P10 to P P14 (queue ranks 123 to 127) and J 87's data-and-activity page (rank 159) | 2026-11-30 | [2026-11-30-rulings-bank18.md](2026-11-30-rulings-bank18.md)<br>*1. The /m/ to /d/ landings of the settings pages* |
 
 ### admissions and presses
 
@@ -704,6 +705,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | a GAP with a NAMED BLOCKER | `EXCLUDED-RULED-ADMISSION` |
 | A9 | `REDACTION-FORK-CLOSED-VOCABULARY` |
 | ANALYTICS-CONTROLS-UNPRESSED | `DISCLOSING-PRESS-PERMITTED` |
+| bank15 question 18.7 | `SETTINGS-M-TO-D-IS-THE-SAME-PAGE` |
 | blocker 16 | `MENTION-COMPOSITION-RULING` |
 | blocker 49 | `FEED-CONTENT-READ-RULING` |
 | condition 2 amended | `SEARCH-CONDITION-2-CLOSED` |
@@ -1263,6 +1265,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`SESSION-SURFACE`** -- Orchestrator's call applying CREDENTIAL-SETTINGS-NEED-THE-OPERATOR; overridable. Decides P N9 and P N10.
 
+**`SETTINGS-M-TO-D-IS-THE-SAME-PAGE`** -- The orchestrator's ruling of 02:3x IST on lane bank15's question of its record's section 18.7, registered and applied by lane bank18 (its record, section 2). No row moves on it. The sheet names no reopener.
+
 **`SHARE-AND-POLL-PROOFS-OWN-POSTS`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable.
 
 **`SIGN-IN-CHALLENGES-ARE-HIS`** -- Orchestrator's call; overridable. Decides P N13 and P N14.
@@ -1301,7 +1305,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 168 | 363 |
+| a heading naming a ruling | 170 | 365 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 48 | 129 |
@@ -1444,6 +1448,7 @@ Every `RULED:` line in the corpus, and what became of it. An UNCLAIMED row fails
 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES -- YES: this is t | `CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES` |
 | [2026-11-29-rulings-bank15.md](2026-11-29-rulings-bank15.md) | RULED: (orchestrator, 2026-11-29) LANDING-UNRECORDED-IS-INCONCLUSIVE -- the check neither | `LANDING-UNRECORDED-IS-INCONCLUSIVE` |
 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md) | RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED -- capture D-1, the post d | `DRAFT-CAPTURE-RUNS-UNATTENDED` |
+| [2026-11-30-rulings-bank18.md](2026-11-30-rulings-bank18.md) | RULED: (orchestrator, 2026-11-30) SETTINGS-M-TO-D-IS-THE-SAME-PAGE -- a settings page aske | `SETTINGS-M-TO-D-IS-THE-SAME-PAGE` |
 
 ### 5.1 Triaged -- a declaration hit that is not a ruling made here
 
