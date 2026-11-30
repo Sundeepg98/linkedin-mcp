@@ -275,6 +275,12 @@ TRIAGE: dict[str, tuple[str, str, str]] = {
     # `N 180` LEFT THE READ-GAP SET 2026-11-29 (lane build32): COVERED-UNFIRED
     # on linkedin_recommended_events, over the tracked copy of the 2026-09-20
     # capture, so its line goes, as a line whose row left GAP must.
+    # `N 180` ENTERED THE READ-GAP SET AGAIN 2026-11-30 (lane bank18): its first
+    # fire, live session 18, read no section of the 2026-09-20 card classes, and
+    # the row went back to GAP by its queue line's own rule
+    # (_audit/2026-11-30-bank18.md section 4). Not RETURNED: that class is lane R's.
+    "N 180": ("BUILDABLE", "", "the events home's recommendation sections "
+                              "re-keyed red first on a fresh capture of it"),
     "N 174": ("RULING", "", "the surface is unobservable until a pending "
                             "request exists, and creating one is a WRITE at a "
                             "real group"),

@@ -991,9 +991,13 @@ _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
 #: session 18 and banked COVERED-PROVEN on member_view.
 #: `N 57` MOVED UP 2026-11-30 (lane bank18): fired live in the same session and
 #: banked COVERED-PROVEN, 5 newsletters returned as title-and-link records.
+#: `N 180` MOVED BACK TO GAP 2026-11-30 (lane bank18): its first fire in the same
+#: session read 0 sections drawn, the reading its queue line named for a return
+#: to GAP. The tool still calls its reader; the row no longer claims coverage.
 _BUILD32_MOVED: dict[tuple[str, str], str] = {
     ("network.md", "175"): "COVERED-PROVEN",
     ("network.md", "57"): "COVERED-PROVEN",
+    ("network.md", "180"): "GAP",
 }
 
 

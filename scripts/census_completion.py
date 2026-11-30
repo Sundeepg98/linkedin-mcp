@@ -1412,7 +1412,8 @@ PINNED = {
     #: 293 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 292).
     #: 289 ON LANE BANK15'S RESUME (2026-11-29), MEASURED by --check, never summed: `P L7` GAP -> MEASURED-ABSENT on the orchestrator's CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES (17:26 IST), its post ideas drawn on neither surface measured, the dashboard's landing (live session 12, load 37) and the creator hub's own navigation (live session 14c-ter, load 14); out of scope, off bucket 3 (its address REFUSED, no pattern), and queue rank 111 left with it (`_audit/2026-11-29-bank15.md` section 12) (was 288).
     #: 294 AT LANE BANK15'S MERGE OF MASTER 63bebf44 (lane build32's landing, 2026-11-29), MEASURED by --check on the merged tree, never summed: both lanes' moves above, in one tree (master read 293).
-    "adjudicated": 294,
+    #: 293 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 294).
+    "adjudicated": 293,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1577,7 +1578,8 @@ PINNED = {
     #: 212 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 211).
     #: 214 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 212).
     #: 215 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 214).
-    "delivered_broad": 215,
+    #: 214 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 215).
+    "delivered_broad": 214,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1777,7 +1779,8 @@ PINNED = {
     #: 492 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 493).
     #: 496 ON LANE BANK15'S RESUME (2026-11-29), MEASURED by --check, never summed: `P L7` GAP -> MEASURED-ABSENT on the orchestrator's CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES (17:26 IST), its post ideas drawn on neither surface measured, the dashboard's landing (live session 12, load 37) and the creator hub's own navigation (live session 14c-ter, load 14); out of scope, off bucket 3 (its address REFUSED, no pattern), and queue rank 111 left with it (`_audit/2026-11-29-bank15.md` section 12) (was 497).
     #: 491 AT LANE BANK15'S MERGE OF MASTER 63bebf44 (lane build32's landing, 2026-11-29), MEASURED by --check on the merged tree, never summed: both lanes' moves above, in one tree (master read 492).
-    "gap": 491,
+    #: 492 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 491).
+    "gap": 492,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1962,7 +1965,8 @@ PINNED = {
     #: 113 ON LANE BANK15'S FOURTH ROUND (2026-11-30), MEASURED by --check, never summed: `N 44` and `P L2b` COVERED-UNFIRED -> COVERED-PROVEN on their live bar, lane B1's spec in the live lane's session 17 (the live17 session ledger's loads 28 to 30): the list readable, 19 rows read, every record's link a canonical profile link, and the invitation badge unchanged (`_audit/2026-11-29-bank15.md` section 18) (was 115).
     #: 112 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3) (was 113).
     #: 111 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 57` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 169 in the live lane's session 18 (the live18 session ledger's loads 4 and 5): `linkedin_newsletter_titles` returned 5 newsletters as title-and-link records, 5 of 5 distinct links, the heading seen and the badge unmoved, on this cell's own bar (`_audit/2026-11-30-bank18.md` section 3) (was 112).
-    "unfired": 111,
+    #: 110 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 111).
+    "unfired": 110,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2040,7 +2044,8 @@ PINNED = {
     #: 54 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 55).
     #: 57 ON LANE BANK15'S RESUME (2026-11-29), MEASURED by --check, never summed: `P L7` GAP -> MEASURED-ABSENT on the orchestrator's CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES (17:26 IST), its post ideas drawn on neither surface measured, the dashboard's landing (live session 12, load 37) and the creator hub's own navigation (live session 14c-ter, load 14); out of scope, off bucket 3 (its address REFUSED, no pattern), and queue rank 111 left with it (`_audit/2026-11-29-bank15.md` section 12) (was 58).
     #: 53 AT LANE BANK15'S MERGE OF MASTER 63bebf44 (lane build32's landing, 2026-11-29), MEASURED by --check on the merged tree, never summed: both lanes' moves above, in one tree (master read 54).
-    "gap_read": 53,
+    #: 54 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4); a read row entering read GAP (was 53).
+    "gap_read": 54,
     #: 151, not the 152 published by `_audit/2026-09-21-the-write-ceiling.md`.
     #: That document scoped itself to `profile.md`, `network.md` and
     #: `messaging-and-content.md`; measured at HEAD those three carry W 151 and
@@ -2309,7 +2314,8 @@ PINNED = {
     #: 39 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 175` GAP -> COVERED-UNFIRED on `linkedin_group_page`'s positive branch that can fire, `member_view`, a link to the group's own member list counted by whole segments over the three tracked group captures (`_audit/2026-11-29-build32.md` section 4); a read, bucket 1 under no ruling, and bucket 3 blocked on nothing falls to 0 (was 40).
     #: 37 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 39).
     #: 36 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 37).
-    "b3_admitted": 36,
+    #: 37 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4); its address, the events home, is admitted (was 36).
+    "b3_admitted": 37,
     #: 38 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 40 ON LANE L5'S ORDER OF 2026-09-28 12:32, MEASURED: `N 30`, `N 31`, `N 65`
@@ -2685,7 +2691,8 @@ PINNED = {
     #: 83 ON LANE BANK15'S FOURTH ROUND (2026-11-30), MEASURED by --check, never summed: `N 44` and `P L2b` COVERED-UNFIRED -> COVERED-PROVEN on their live bar, lane B1's spec in the live lane's session 17 (the live17 session ledger's loads 28 to 30): the list readable, 19 rows read, every record's link a canonical profile link, and the invitation badge unchanged (`_audit/2026-11-29-bank15.md` section 18); two reads held by no ruling left bucket 1 (was 85).
     #: 82 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3); a read held by no ruling left bucket 1 (was 83).
     #: 81 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 57` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 169 in the live lane's session 18 (the live18 session ledger's loads 4 and 5): `linkedin_newsletter_titles` returned 5 newsletters as title-and-link records, 5 of 5 distinct links, the heading seen and the badge unmoved, on this cell's own bar (`_audit/2026-11-30-bank18.md` section 3); a read held by no ruling left bucket 1 (was 82).
-    "b1_no_ruling": 81,
+    #: 80 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4); a read held by no ruling left bucket 1 (was 81).
+    "b1_no_ruling": 80,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -3374,7 +3381,11 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: `linkedin_recommended_events`), over the tracked copies of real captures;
         #: never fired. Reads: NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES returns the
         #: titles at runtime, and no ruling holds them.
-        "N 162", "N 180",
+        "N 162",
+        #: `N 180` LEFT ON LANE BANK18 (2026-11-30): its first fire, the live
+        #: lane's session 18 (the live18 session ledger's load 3), read 0 sections
+        #: drawn and 0 cards seen, and the row went back to GAP by the reading its
+        #: queue line named (`_audit/2026-11-30-bank18.md`).
         #: `N 57` entered on lane build32 (2026-11-29): which newsletters are on his
         #: list, each a title and the root of its drawn link (`linkedin_newsletter_titles`),
         #: over the tracked copy of the 2026-09-20 raw; never fired. A read:
