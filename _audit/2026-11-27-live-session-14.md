@@ -7419,6 +7419,411 @@ The reader read 0 of 10 cards on the first run of R9a4.
 - The gate now builds both the captures and its synthetic pages with the DOM's own calls. The reader itself was
   unchanged, and it reads 10 of 10.
 
+## 29. r9: RETENTION, the standing guard, RG1 to RG3, review18c's list, and the fixed-address reads (2026-11-30)
+
+**Built by `live14b`, offline, with no sitting.** r9 runs in its own order, with the RETENTION converter first. The
+lead's notes were each read whole and copied to the runner's gitignored notes folder, the copy's hash equal, then
+deleted:
+
+| note | what it ordered |
+|---|---|
+| R9 GO (`b2becd04`) | r9's items, and item 8's additions (a) to (e) |
+| RETENTION DELETE (`a4ff8c0e`) | his word given; the 210 originals and 11 keys deleted |
+| R9 RETENTION GUARD (`335d6173`) | the standing guard, red first, in every GO's close-out |
+| RG RULINGS (`5c4fad7a`) | RG1, RG2, RG3; the older data copied, not deleted |
+| RG ACCEPT (`055df01f`) | the conditions on ruling 6 and on R9b19; a reader census and a dry run |
+| S19 PLAN (`bf89b778`) | the plan stands; merge master now; B1, B2, B3 as items 10 to 12 |
+| R3 ALERTS (`eba34a69`) | no LinkedIn probe alert exists; (a) re-ruled |
+| FORKS B1 B3 (`c790089b`) | R8's key class; B3's per-call cap |
+| S19 NO A (`f63031d6`) | (a) deferred to Round T's T4; session 19 re-planned |
+
+### 29.1 RETENTION: the 210 copies, and their delete on his word
+
+- **The converter.** `s19/convert_keyed_skeletons.py` (`2f35ff09`) writes a REDUCED copy beside each keyed skeleton
+  in the 11 folders: sessions 14b to 17, the worktree's three and their eight preserved copies.
+  - The copy is C-1's reduced form, with N16's positional rewrites: a member link keeps only its position (his own
+    reads `self`, the others `m1`, `m2` ...), and id references become `k1`, `k2` ... .
+  - An I15-style recovery through each folder's key must read 0. The manifest (`e956b75f`) reads 210 written,
+    recovery 0, and the originals unchanged.
+- **His word, as the lead quotes it: "Delete them".**
+  - `s19/retention_plan_s19.py` (`3e250df7`) re-hashed and re-recovered all 210 copies at 0.
+  - The delete was one generated script of literal paths (`f12ad619`), run one folder per run, each file deleted
+    only at its planned sha256: 210 originals and 11 shape keys, 11:33:02 to 11:33:18.
+  - The consent hook allowed every run. After: 0 originals and 0 keys remain, all 210 copies stand unchanged, and
+    every folder's other files are as they were.
+
+### 29.2 The standing retention guard, and every session folder measured
+
+- **The guard.** `s14c/retention_guard_s14c.py` (`f2df2a2e`) is a close-out step over the new session folder:
+  - after os_check and BEFORE the preserve;
+  - exit 0 is PASS, 1 a DEFECT that blocks the FINAL, 2 REFUSED. A guard that cannot run (an unpinned converter) or
+    that crashes has judged nothing: REFUSED, never a DEFECT. That was found late, while the READY was being written,
+    as the same flaw review17c found in the destroyer.
+  - It counts: keyed files with the folder's key beside them; keyed id hashes; non-positional member links;
+    identity-key spellings and their keyed marks; text or labels outside FURNITURE; and entries it cannot read.
+  - It runs the converter's own recovery from its pinned bytes. It names no store, no profile and no mover.
+  - **Red first:** `--self-test`, 16 synthetic cases. The clean folder passes, each planted class fails on its own,
+    an empty folder is refused, and an unpinned converter and a crash are each refused (exit 2). Its first run failed
+    2 cases on my own wrong expectation: the keyed form shapes ids as keyed shapes, not as k-hashes.
+- **The GO's After block** (`s14c/GO-AFTER-BLOCK.md`, `c2693933`): close, flag_off, os_check, the guard, the key's
+  destruction (29.3), then the preserve, only after both read exit 0.
+- **The measurement: every session folder, 21, counts only.**
+  - 5 PASS; worktree live12 is empty.
+  - **Sessions 11 to 14 still held 166 keyed files WITH their keys.** Item 2's ruled scope had been sessions 15-17.
+  - live18 and its copy hold 564 keyed id hashes each: r8b's C-1 form, written while N16 was open.
+  - Sessions 16-17 hold raw pages and records with HIS spellings only.
+  - Her class reads 0 in every folder.
+
+### 29.3 RG1 to RG3: what the runner writes
+
+- **RG1, the belt.** Every page goes through `h._write`. A skeleton holding a keyed shape or a keyed id hash, or any
+  raw page, is refused BEFORE a byte is written: STOP-ALL `retention_write_held`, registered as a STOP-ALL kind. So
+  "any phase that would write a keyed skeleton stays HELD" is code. By AST, 21 phases reach a direct keyed write, and
+  each is held there.
+- **RG2: the reduced form is the default** in `load()` and `close_all()`, and a raw page is never kept (recorded
+  `raw_withheld_rg2`).
+  - A call's own compares read the keyed form from MEMORY (`_kept_skeleton`). The disk holds only the reduced form.
+  - contact_info's nested close keeps its root reading reduced. R9b22 runs that STOP path (no keyed shape in its
+    file, records, prints or exception); R9b22b runs it under the belt, which holds it.
+- **Ruling 6:** under the reduced form, phase_alert_state is a STRUCTURE check. An equal reading says
+  `structure_unchanged`, and its record says `text_compared: false`. QA3b measures the limit (a status-text change
+  reads `structure_unchanged`), and a q29 run without QA3b fails.
+- **RG3, first half:** EVERY tool line's record keeps the run's facts and counts, never the envelope (0
+  `reduce_envelope` calls by AST). The re-proof's state keeps only the authorship verdict and his items' activity
+  urns.
+- **RG3, second half:** `s14c/destroy_shape_key_s14c.py` runs the guard itself, from the guard's pinned bytes. It
+  removes the session's `shape.key` only on that PASS, and never touches a preserved copy.
+  - Each refusal that leaves the key standing exits **3**: an unpinned guard, an unpinned converter, a guard that
+    crashed, a guard whose main() itself raised, and an unlink refused after a PASS (review17c's Q3). The After block
+    STOPS before the preserve on it. The test reads the contract, 3: mutant d3 showed that a test against the
+    module's own constant would move with the mutant.
+  - Its self-test has 10 cases.
+- **The preserve REFUSES while a shape key stands** anywhere in the session's folder (`s14c/preserve_session_s14c.py`),
+  so it never copies a key. `s19/preserve_r9_checks.py` passes 6 of 6, and its P6 is red on r7b's preserve.
+- **Fourteen tool mutants** are caught, each on its own FAIL line: six of the guard, six of the destroyer and two of
+  the preserve (29.6).
+
+### 29.4 The older data: copies only, a reader census, a dry run
+
+- **Copies, not deletes.** `s19/convert_older_s19.py` (`6f7e4faf`) runs the same converter. It wrote 183 reduced
+  copies beside their originals, with recovery 0 and the originals unchanged (manifest `940eb871`):
+  - 159 keyed skeletons (sessions 11-14);
+  - 6 C-1 skeletons (live18 and its copy);
+  - 18 raw pages (13 of session 16, 5 of session 11).
+- **The reader census.** `s19/reader_census_older.py` (`83c15809`) parses paths and globs by AST over 1,699 code
+  files. Its self-test is red first.
+  - 26 readers of the 183 or the 8 keys. None is standing code, so each is RETIRED: 14 older runners, 5 older copies
+    of the entry-refusal checks, and 7 finished lanes' scratch tools.
+  - r9 reads none of them.
+- **The dry run.** `s19/retention_plan_older_s19.py`: exactly 183 originals and 8 keys would go. The 7 keyed records,
+  316 copies and 390 other files stay.
+- **The delete, on his "Delete them" (12:39) and the lead's GO, with review17c's read of the copies (13:29 to
+  13:31).**
+  - The dry run, re-run, EQUALS the first one by name and sha256, and every copy reads recovery 0.
+  - The delete is the 210's pattern: one generated script of 191 literal paths, run one folder per run, each file
+    deleted only at its planned sha256.
+  - After: 183 originals and 8 keys deleted, 0 remaining; the 183 copies and 703 untouched files are unchanged by hash
+    (`deleted-older.json`).
+  - Both batches were UNLINKED, not overwritten. The lead's later addendum asks future retention deletes to
+    overwrite first.
+- **Waiting, untouched:** a twin tree under `_state/preserved/worktrees-2026-11-28/` (10 keys, keyed skeletons, raw
+  pages and keyed records) goes through the same pipeline after session 19 closes.
+
+### 29.5 r9's items, as built and red first
+
+| item | what | rows |
+|---|---|---|
+| 1 | self_prove writes the reduced form | R9b1 |
+| 6 | N16: positional ids in the reduced form | R9b2 |
+| 3 | the DocumentWatch around `_fire` | R9b3 |
+| 4 | the post-card pick; the rail's menus are furniture | R9b4 to R9b6 |
+| 5 | review18c's list: F6, F7, F4, F10, F12 | R9b7 to R9b11 |
+| RG | RG1 to RG3, ruling 6, R9b19's condition | R9b12 to R9b22b |
+| 10 (B1) | the fixed-address route kind, home_feed, own_school | R9b23 to R9b26 |
+| 11 (B2) | this session's reduced alert baseline; (a)'s expected delta | R9b27, R9b28 |
+
+- **Slice r9:** 29 of 29 on r9, and all 29 fail on r9a3.
+- **The runner's mutants:** 29, each caught by its named rows. Four first runs showed the rows needing re-aims:
+  - m04's ignored order is R9b4's to catch;
+  - m06 showed R9b6 passing with P-1's prefix check removed (`_repick_control` carries the same words), so R9b6 now
+    pins P-1's own condition;
+  - m25 was caught only by `load()`'s own boundary, as a crash of R9b24. R9b24 now requires the fixed kind's OWN
+    refusal at fire time;
+  - m26 was hidden by `_fixed_read`'s own refusal. R9b25's no-key case is now a two-rank call, refused before its
+    FIRST load.
+- **The gate mutant** (QA3b dropped) is caught.
+- **B1's conditions:** the address comes only from the runner's table; rank 13's segment comes only from the
+  gitignored key; there is no press verb, by AST; the address is admitted again at fire time; the belt applies.
+- **R8:** his school's segment goes to the key's new class `own_school_segment`. The lead ruled the class added once,
+  by a written script with a backup and a read-back (21 to 22 classes, every other class equal). The shipped matcher
+  loads every list class whose name does not start with "_", so the segment is a needle.
+- **B3 is NOT built.** (a) is deferred: the shipped alert tools refuse a location, and the list returns facet names,
+  never values. It goes to Round T's T4.
+
+### 29.6 The merge of master `7e5cf8fa`, and the re-certification
+
+- **The merge.** live-s13 fast-forwarded ONCE, `760fd4af` to `7e5cf8fa` (bank18 landed). It brought 16 files: census
+  scripts, tests and records. There was no module of the runner's closure.
+- **The gate's NAMED DIFFERENCES for r9:**
+  - q29's QA1 and r5's R5a to R5b3 read the REDUCED copies of the deleted originals. QA6 states the old baseline's
+    refusal.
+  - q29's QA3 and QA3b are RG2's, as in 29.3.
+  - r7b's M1 and M1b read the record's counts (RG3).
+  - r8's fire_queue rows read the capture queue frozen at `760fd4af` (bank18 banked ranks 167 to 169).
+  - R8l's synthetic post sits in its card.
+- **The re-certification of the installed r9** (13:45 to 14:19, then the two fixed tools at 14:19 and 14:20) ran
+  every set, beside r9a's full
+  re-certification of 09:21. r9a2 and r9a3 were certified by slice r9a, main and the mutants.
+
+| set | r9 | r9a, 09:21 |
+|---|---|---|
+| gate: main, phase, r1, r2, c14 | 31, 20, 16, 16, 30, all passed | the same |
+| gate: q29 | 15 of 15 | 13 of 13 (QA6 and QA3b are r9's) |
+| gate: r5, r6, r7, r7b, r8 | 34, 10, 23, 11, 20, all passed | the same |
+| gate: r9a | 12 of 12 | 10 of 10 (r9a2 and r9a3 added R9a11 and R9a12) |
+| gate: r9 | 29 of 29 | r9's own; all 29 fail on r9a3 |
+| table; tabs (r7b); K5 to K7; E5's veto; the close set | 10; 18; 5; 3; 31, all passed | the same |
+| q6; lane_fs; the r8b close; os_check | 22; 3; 13; 5, all passed | the same |
+| the entry refusals; I3 and I15 on the installed runner | output identical to r9a's | |
+| the preserve: r9's checks | 6 of 6 | r9's own |
+| the preserve: r7b's checks | 4 of 5: P5 is a NAMED DIFFERENCE | 5 of 5 |
+| the guard's self-test | PASS, 16 cases (after the fix below) | r9's own |
+| the destroyer's self-test | 10 of 10 (after the fix below) | r9's own |
+| the older census's self-test | CANNOT RUN: below | r9's own |
+| mutants: the runner's, the gate's, the tools' | 29 of 29; 1 of 1; 14 of 14 (after the fix below) | |
+
+- **r7b's P5** runs the preserve on a folder that still holds its key, and r9's preserve refuses it: "the session's
+  shape key stands: destroy it first". r9's own checks run P6 with the key standing (refused) and P5 after its
+  destruction.
+- **The tool mutants are now counted on their own FAIL lines only.** The re-certification showed g5 (the guard's
+  refusal to run read as a DEFECT again) caught only because the refusal escaped the self-test, which died with exit
+  1 before its own check.
+  - Both close-out tools' self-tests now read each exit as the CLI's caller does, so any escape is a FAIL line.
+  - The destroyer's own except for a crash was untested: the guard's main() now refuses its own crashes, so the
+    "guard that crashed" case never reached it. A fifth refusal case, a guard whose main() itself raised, reaches it.
+    The control: mutant d5, which removes that except, passes the self-test without the fifth case and fails with it.
+  - g6 (the guard's crash read as a DEFECT), d4 (an unpinned guard's refusal escapes), d5 (a crash escapes) and d6
+    (a guard that judged nothing, its key standing, read as nothing to keep) are new.
+  - The guard's summary counted its folder cases only ("14 cases" of 16). The destroyer re-pins the fixed guard.
+- **The older census's self-test cannot run.** It took its fixture from the batch it censused, and the delete removed
+  the batch: lesson 61, on the census itself.
+  - A re-parse with the census's own scanner, over a synthetic table of the batch's 12 folder names, shows a blind
+    spot. A path bound by a for-loop over a literal table reads as unknown. So the census did not list the older
+    converter, the dry run or itself, though each reads the batch by design.
+  - The census is finished and RETIRED. The check that no standing code read the batch is this table: every standing
+    set passes after the delete.
+
+### 29.7 Session 19's plan, as the lead re-checked and re-planned it
+
+- **At most 17 loads, counted per call, and 0 searches,** in live19. The room was 30 at 12:36.
+  - fire_queue 164, 147 and 148 (3 loads); fire_queue 143 (2); home_feed (1);
+  - line 4, self_prove (2); line 5, del_sched_read (2); line 6, del_own_activity (1); line 7, del_own_post (3);
+  - own_school (1); fire_queue 13 (1); line 8, del_own_comment, only if line 7 met no comment of his (1).
+- **R7's dependency is code:** del_own_activity is in SELF_BLOCK, so it is refused before any load unless line 4
+  proved E5 in this session.
+- **Not in session 19:**
+  - (a), deferred to Round T's T4;
+  - (b)'s company-Page alert, (c)'s undo and (d)'s unsave, which are another lane's tool builds;
+  - rank 162, which fits no route kind;
+  - the profile ranks.
+- **The hook's judgement of the real command shape,** read once (lesson 57): the installed r9 runner, run by shell
+  with no phase under live19, printed its usage line and was ALLOWED. No flag was raised, and live19 was unchanged.
+
+### 29.8 r10's list (recorded, not built)
+
+- **N-RG1b** (review17c): 12 reachable writes still hand the keyed form to the belt. press_open's `save=True` default
+  (16 of 19 callers) STOPs after its press with no close. close_opened's `editor_not_closed` becomes
+  `retention_write_held`. None of these is on session 19's lines.
+- **N-RG1c** (review17c): the belt reads `.html` only, so a keyed `.json` or a raw `.txt` passes it. No r9 path writes
+  either, and the close-out guard catches a keyed `.json`.
+- **Future retention deletes overwrite before they unlink** (the lead's addendum): the state disk spins, with no TRIM.
+- **Before the twin tree's reader census** (29.6): its evaluator binds a loop's names over a literal table, and its
+  self-test builds its own targets, each shown failing first.
+- B3, the cap of 4 and B2's alert baseline wait for T4.
+- The twin tree's conversion waits until after session 19.
+
+### 29.9 The consent hook's denies, each reported with its command, none retried
+
+- A Write whose content named the session store's file name, in a recon's label set.
+- A heredoc that ran `compile()` on a value built at run time (R6).
+- Twice, a shell command that made a script and ran it in the same line (R9).
+
+Each was reported with its exact command. The work went on by a different route that the hook judges in full: a
+file written by the Write tool, then run.
+
+### 29.10 THE HEAD
+
+- **THE HEAD is this commit,** on master `7e5cf8fa` (merged once, by fast-forward). The installed runner and gate are
+  r9's.
+- **live19's pins come after this commit.** `pins_s14c_r9.py` writes them, and `verify_pins_s14c_r9.py` checks them:
+  r9's verifier, with the close-out tools and the converter pinned by name, and the runner rebuilt from r9a3, r8b and
+  r7b in memory.
+- **Lane CI and the full matrix certify this commit by sha.**
+- **The installed r9a3 gate is RETIRED.** No live session runs on r9a3; the next GO names r9.
+- **HOLD** for the cold review and the warm re-checks.
+
+### 29.11 Two more before the GO: the re-proof's closed words, and every close-out case shown failing
+
+The lead's note R9 TWO MORE (`3d80557d`, from review17c's r9-final; acked hash-equal at 14:53) ordered two items
+before the GO.
+
+- **1. The re-proof's REPROOF state, its error record and its print keep closed words only.** review17c's I25 had
+  found that `phase_reproof` on `ac09f531` copied `refused`, `pages_loaded` and `self_signal` verbatim, and that its
+  print echoed `pages_loaded`. It was ruled into r9 at 13:3x and had not been built.
+  - Two edits in `patch_s14c_r9.py` (43 edits now): `refused` and `self_signal` go through `_closed_word`, and
+    `pages_loaded` through the int form that del_sched_read already uses. The error's record goes through
+    `_closed_word` too: the same class, in the same function.
+  - The runner is `60722bec`. Its gate, `a248be56`, adds R9b29: three envelopes (the shipped contract's, names
+    planted in every closed slot, and an error carrying a name), read through REPROOF, the record and the prints.
+  - **Red first:** R9b29 fails on `ac09f531`: the planted name 4 times and a member link in the adversarial mode, and
+    once in the error's record. Slice r9 reads 30 of 30 on the fix.
+  - review17c's I25, run in this lane's scratch, reads the same. On `ac09f531` its adversarial mode finds 3 spellings
+    and a member link in REPROOF and a spelling in the print. On the fix it reads 0, and its realistic mode reads 0 on
+    both.
+  - Six runner mutants, one per closed field (m30 to m35), each turn R9b29 red. Installed: slice r9 30 of 30, main
+    31 of 31.
+- **2. Every case of the two close-out self-tests is shown failing.** The re-certification's 14 tool mutants were each
+  caught, but they turned only 7 of the guard's 16 cases red, and 7 of the destroyer's 10.
+  - review17c's ten case mutants (its I27) are folded into `s19/mutants_rg_tools.py` as g7 to g13 and d7 to d9, with
+    their anchors and target cases. The guard and destroyer code did not change.
+  - The harness now runs each tool's self-test unmutated first and takes its cases from that run. It fails unless
+    every case prints FAIL under some mutant, and every mutant turns its own target cases red.
+  - **All 24 mutants are caught,** and every case is shown failing: 16 of 16 and 10 of 10.
+  - **The control:** without review17c's ten, the harness reads 7 of 16 and 7 of 10, names the same 12 cases review17c
+    named, and exits 1.
+- **The hook's judgement,** read once on the new runner: a run with no phase under live19 printed its usage line and
+  was ALLOWED. live19 was unchanged.
+- **Lines 5 and 6 are HELD from session 19** (the lead's note R9 LINES 5 6, `79aa0611`, from review18c's r9
+  section; acked hash-equal at 15:14).
+  - Line 5 (del_sched_read): the tool's own try/except swallows the watch's STOP, so friction would read as a SKIP;
+    and a document the tool's own press starts is counted only at reconcile, so its in-tool spacing is not held.
+  - Line 6 (del_own_activity, the irreversible R-2): F4 (the trigger re-checked at press time) and F9 (the kind from
+    the element, not the caller) do not hold for it.
+  - **Session 19 is at most 14 loads and 0 searches:** fire_queue 164, 147 and 148 (3); fire_queue 143 (2);
+    home_feed (1); line 4 (2); line 7 (3); own_school (1); fire_queue 13 (1); line 8, only if line 7 met no comment
+    of his (1).
+  - **r10's list adds:** line 5's fixes, red first with the shipped try/except (a STOP kept in `_FRICTION` before it
+    re-raises; a press-started document counted at its request; R9b3's stub given the tool's real shape); F4 and F9
+    for R-2, and F9 for K-1; and P-1's unmeasured label on his own post ("Open control menu"), which line 7 either
+    presses or refuses, both safe.
+- **THE HEAD is this commit.** live19 is re-pinned after it, and lane CI certifies it by sha.
+
+## 30. Live session 19, on r9: eleven loads, two refusals, and the guard's first false positive (2026-11-30)
+
+**The orders.** Each was read whole, copied to the runner's gitignored notes folder with its hash equal, and deleted as
+the ack:
+- the GO for session 19 on r9 (`e07a9978`, 15:3x), on the READY (`e0d98a58`), the delta (`7beea403`) and THE HEAD
+  `ade0c919`, after review19c (cold, GO-ABLE), review18c (lines 7 and 8 GO-ABLE; 5 and 6 HELD) and review17c (HOLDS);
+- `_TEAM_LEAD_GUARD_PLACEHOLDER.md` (`ee923f43`, 15:5x): the guard's one-allowance fix, ruled (30.3).
+
+### 30.1 Before load 1
+
+- **The box** (15:42): CPU 11%, no listener on 9224, no flag, no lock; other lanes' CI waits only.
+- **The pins (C1):** the verifier `0eaaa661`, its own hash read first, read ALL-MATCH True on live19's pins (written
+  15:15:21, naming THE HEAD). The checker is `a40a8f52` and the preflight `4d826910`.
+- **The budget (C6):** the account read 10 of 40, the plan of 14 loads fit now, and the room was 30.
+- **The dedicated Chrome** started with session restore refused, as one listener, judged the profile browser.
+- **C3:** live19 held no self file. **C4:** the key's `own_school_segment` class held 0 entries. No `DEBUG` variable.
+- **After flag_on:** the first status line read "account ledger 10 of 40", equal to my own count. tabs_check: the
+  dedicated browser, one listener, no LinkedIn page. attach_check: PASS. N9: one listener.
+- **The items for lines 7 and 8** came from the gitignored items the plan names (deletes33 15.3: his own post with
+  comments), checked to be among the rail's own ids, and went to live19's gitignored items files. No id went on a
+  command line, and none was printed.
+
+### 30.2 The calls, in the GO's order (C4 after each)
+
+| call | phase | exit | loads | what it read |
+|---|---|---|---|---|
+| 1 | fire_queue 164, 147, 148 | 0 | 3 | 164 served exact; 147 and 148 at the same depth on another address |
+| 2 | fire_queue 143 | 0 | 1 | redirected one level deeper (planned 2) |
+| 3 | home_feed | 0 | 1 | served exact |
+| 4 | line 4, self_prove | 0 | 1 | his root; E5 proven for the session (planned 2) |
+| 5 | line 7, del_own_post | 0 | 2 | the re-proof established (9 items); the permalink exact; P-1 REFUSED; the post unchanged |
+| 6 | own_school | 0 | 1 | his first education entry; its segment to the key only (the class 0 to 1) |
+| 7 | fire_queue 13 | 0 | 1 | his school's people page, at the same depth on another address |
+| 8 | line 8, del_own_comment | 0 | 1 | the permalink exact; 15 comments, 6 his; K-1 REFUSED; the post unchanged |
+
+- **Totals:** 11 loads, 0 searches and 0 presses. The account went from 10 to 21 of 40. Every load read status 200
+  with clean health, at least 20 s apart, and no friction signal appeared.
+- **C4 held on every call** (rows in the call equal to the runner's own count). After call 4, my first checker run
+  was given 7 rows before the call, where 6 stood: the runner's own line read "session ledger 6 of 40" before the
+  call. It read 0 rows. Re-run with 6, it read 1, with no findings. Both outputs are kept.
+- **P-1 refused, safely.** Line 7's structural pick found the card and the trigger's place, but the trigger's label
+  did not carry the closed prefix measured live. So nothing was pressed, the owner veto read False, and R-1 and K-1
+  did not run. This measures P-1's label on his own post for r10.
+- **K-1 refused, safely.** Line 8 found 6 comments of his among 15, but no options trigger by its structural aim, so
+  nothing was pressed.
+- Lines 5 and 6 were not called (HELD), nor (a), (b) to (d), rank 162 or the profile ranks.
+
+### 30.3 The After block, and the guard's first false positive
+
+- **Steps 1 to 3:** the close went by the browser's own close and the browser exited; flag_off; os_check found no
+  listener, no profile process, no lock and no flag.
+- **Step 4, the guard (`f2df2a2e`): DEFECT,** one non-positional member link in one record, every other count 0.
+  The block STOPPED there, and the key stood.
+- **Located read-only, by file, field and shape only:** live19's self_prove record, its `landed_template`, which read
+  `/in/<segment>/`. That is the runner's own `path_template` placeholder, written for every non-route segment: his
+  slug had never reached it. The guard's member-link rule, the converter's `recovery()`, admits only `self`, `me`,
+  `m<N>` and `x`. Line 4 had never run under the guard: session 18 held it.
+- **RULED (GUARD PLACEHOLDER): the smallest fix, in the guard only, red first.** The guard is now `aa2f42ea`, and the
+  old one is kept beside it.
+  - A member-link segment that is EXACTLY the literal `<segment>` is counted as an allowance and printed, never as a
+    member link.
+  - A real-shaped slug in the same field still fails, and so does each of eight near misses: `<segment>x`,
+    `<Segment>`, `<segment`, `segment>`, `%3Csegment%3E`, `<segment>.`, `<<segment>>` and `<segment>>`.
+  - Without the allowance, only the placeholder row fails. The guard's self-test reads 26 of 26.
+  - The destroyer (`7dd6fcf9`) pins the new guard, and its self-test reads 10 of 10.
+  - All 30 tool mutants are caught, each on its own FAIL line, and every case of both self-tests is shown failing.
+    The six new mutants drop the allowance, loosen it (to a prefix, to any case, to a percent-decoded match, to its
+    brackets stripped) and widen it. My first widening mutant was not faithful: it also took the allowed segments
+    and drove a count negative. It was replaced, and both runs are kept.
+  - The converter, the runner and live19's pins did not change.
+- **Resumed on review17c's HOLDS** (the lead's note AFTER RESUME, `35c20a4d`). review17c read 19 near-miss forms
+  still DEFECT, the change confined to the allowance, and live19 passing for the right reason: 1 placeholder, 194
+  positional and 0 other `/in/` segments.
+  - **Step 4, the guard `aa2f42ea`** (its hash read first): PASS, every count 0. It used one placeholder allowance
+    and his proven slug's one; 0 of 31 records and 0 of 10 skeletons fired.
+  - **Step 5, the destroyer `7dd6fcf9`** (its hash read first): it ran the guard itself (PASS), then destroyed
+    live19's shape key.
+  - **Step 6, the preserve:** `live19-s19-r9-2026-11-30`, 41 files, identical, none excluded.
+
+### 30.4 The loads and the tallies
+
+| load | at | call | surface | status | health |
+|---|---|---|---|---|---|
+| 2 | 15:44:50 | fire_queue 164 | explore-career-insights | 200 | clean |
+| 3 | 15:45:13 | fire_queue 147 | learning | 200 | clean |
+| 4 | 15:45:42 | fire_queue 148 | company | 200 | clean |
+| 5 | 15:46:20 | fire_queue 143 | learning | 200 | clean |
+| 6 | 15:46:52 | home_feed | feed | 200 | clean |
+| 7 | 15:47:24 | line 4, self_prove | in (own) | 200 | clean |
+| 8 | 15:48:23 | line 7, its re-proof | in (own) | 200 | clean |
+| 9 | 15:48:46 | line 7, the permalink | feed | 200 | clean |
+| 10 | 15:49:30 | own_school | in (own) | 200 | clean |
+| 11 | 15:50:15 | fire_queue 13 | school | 200 | clean |
+| 12 | 15:50:43 | line 8, the permalink | feed | 200 | clean |
+
+- Load 1 is session 19a's search (10:23). The session's tallies: 8 pages, 3 of his own, 0 of other members, 0
+  searches, 0 presses, and 0 presses that loaded a document.
+- The account read 21 of 40 at the close.
+
+### 30.5 r10's list gains
+
+- **review17c's guard residual:** a value AFTER an exact placeholder (a later segment, a query or a fragment) now
+  passes, though path_template cannot write one. Grant the allowance only when the WHOLE string is a pure template.
+- **review19c's `people_gate_own.json` cache:** 2 unkeyed digest prefixes of his own identity, by design. Key it or
+  drop it.
+- **P-1 on his own post:** the trigger's label did not carry the closed prefix, so P-1 refused (30.2). Measure the
+  label, then aim the press.
+- **K-1 on his comments:** 6 comments of his, and no options trigger by the structural aim (30.2). Measure the
+  comment's options control, then aim the press.
+
+### 30.6 THE HEAD
+
+- **THE HEAD is this commit,** on master `7e5cf8fa`. There was no merge, because master had not moved. Lane CI and the
+  full matrix certify it by sha.
+- **r10 is next.** Its list is in the READY, the delta and 30.5.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -7738,4 +8143,56 @@ The reader read 0 of 10 cards on the first run of R9a4.
     walked the dedicated profile for about two minutes before it was
     stopped and its orphan killed by PID. It printed nothing. Name the
     folders a search reads.
-
+60. **A converter scoped by a measurement inherits the measurement's scope.**
+    The 210 covered sessions 15-17 because item 2 was ruled there. The standing guard, run over every folder, found
+    166 more keyed files, still beside their keys, in sessions 11-14 (29.2). Before a retention delete, measure every
+    folder the rule's words cover, not only the ones an earlier measurement named.
+61. **A delete changes every test that reads what it deleted.**
+    The installed gate crashed at q29, because it read a deleted keyed original (29.6). Before the next delete, a
+    census by parsing found 26 readers of the older batch, none of them standing (29.4). Find a delete's readers by
+    their paths and globs, before the delete.
+62. **A reduced form cannot compare what it reduced.**
+    Under RG2 the alert check reads a status-text change as no change (QA3b). contact_info's same-call compare broke
+    until its keyed form was kept in memory (29.3). Where a check compares text, keep the keyed form in memory for
+    that call, or say plainly that the check compares structure only.
+63. **A command that makes a script and runs it in one line is denied, whatever the script holds.**
+    The consent hook judges a script when it runs. A script that the same command writes does not yet exist when the
+    hook reads the command (29.9). Write the file in one call; run it in the next.
+64. **A gate's fixture can be another lane's live data.**
+    Slice r8's fire_queue rows read the live capture queue. bank18 banked three of its ranks, and three rows went red
+    with no runner change (29.6). Freeze the data a row was written against, and pin it.
+65. **A second line of defence can hide a missing first one.**
+    Two B1 mutants were caught only by a later check: load()'s own boundary, and _fixed_read's own refusal. One of
+    them showed only as a crash (29.5). Aim each row at its own line of defence, through the harness's run(), so that
+    the line it tests is the line that answers.
+66. **A tool that refuses a parameter cannot serve a ruling that needs it.**
+    (a)'s re-ruling needed each alert's location. Both alert tools refuse one, and the list returns facet names only
+    (29.5). Read the tools' own refusals before planning a write with them.
+67. **A static path census misses a path that a loop binds.**
+    The older batch's census evaluated each file's paths by parsing. A re-parse with its own scanner shows that a
+    path bound by a for-loop over a literal table reads as unknown. So it did not list the older converter, the dry
+    run or itself, though each reads the batch (29.6). Its self-test could not show this: it took its fixture from
+    the batch, and the delete removed it. Test a census on the loop-bound shape, with a fixture it builds.
+68. **A handler moved into a callee leaves the caller's own handler untested.**
+    When the guard learned to refuse its own crash, the destroyer's crashing-guard case went on passing, but through
+    the guard's refusal, never through the destroyer's own except. Mutant d5, which removes that except, passed the
+    old cases (29.6). After moving a handler, re-aim the caller's test at the path it no longer reaches.
+69. **The identity test reads a positional member link as a slug.**
+    It passes a slug of `me`, `in`, an x-shape or a synthetic token, and nothing else. Section 29 first named the
+    reduced form's own link literally, `self` after the `/in/` path. Lane CI's identity test failed on it, while the
+    pre-commit gate, which reads spellings and digests, had passed it. Describe a positional link by its position.
+70. **Every mutant caught is not every case tested.**
+    The re-certification's 14 tool mutants were each caught. Yet 12 of the two self-tests' 26 cases never printed FAIL
+    under any of them (29.11), and a case that no mutant turns red is untested. Count coverage by case: run the
+    self-test unmutated, take its cases, and require each one red under some mutant.
+71. **A checker's input is a claim too.**
+    C4's check takes the ledger's rows before the call as its input. After call 4, I gave it 7 from my own tally,
+    where 6 stood, and it read 0 rows in the call (30.2). Take the rows before from the runner's own "session ledger
+    N" line, written before the call, not from memory.
+72. **A guard first meets a field when the phase that writes it first runs.**
+    The retention guard was proven on every folder kept so far, but line 4 had never run under it. Its record's
+    template field held the runner's own placeholder, and the guard read it as a member link (30.3). Before a phase's
+    first live run, run the guard on that phase's record from a gate row.
+73. **A ruling sent only by message can reach a lane hours late.**
+    The 13:3x REPROOF ruling had no disk note. It queued until 15:3x, after the READY. R9 TWO MORE, on disk, carried
+    it at 14:53, and 29.11 records the fix. Every ruling goes to disk; a message only points to it.
