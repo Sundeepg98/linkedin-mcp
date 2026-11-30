@@ -281,13 +281,15 @@ def landed_on_search(landed: Any, target: str) -> bool:
 
     The host must be LinkedIn's and the path the AI search's or, should
     LinkedIn serve it again, the classic search's (:data:`SEARCH_PATHS`);
-    ``keywords`` must read the caller's value once, and ``location`` too when
-    a target carries one. A ``geoId`` is compared EITHER WAY: a target naming
-    a place must land on that place, and a target naming none must land on
-    none -- a place gained is another search, whose switch is another alert's
-    (review33c's T4-1). Until 2026-11-30 this said a geo id LinkedIn added
-    did not re-address the search. LinkedIn's other additions to the query
-    (an origin, a tracking id) are not compared."""
+    ``keywords`` must read the caller's value once. A place is compared
+    EITHER WAY, by id (``geoId``) and by name (``location``, the classic
+    path's): a target naming a place must land on that place, and a target
+    naming none must land on none -- a place gained is another search, whose
+    switch is another alert's (review33c's T4-1, and its note on the classic
+    path). Until 2026-11-30 this said a geo id LinkedIn added did not
+    re-address the search, and a text location was compared only when a
+    target carried one. LinkedIn's other additions to the query (an origin, a
+    tracking id) are not compared."""
     try:
         parts = urlsplit(str(landed or ""))
     except ValueError:
@@ -313,6 +315,12 @@ def landed_on_search(landed: Any, target: str) -> bool:
     # match must never press the switch of a placed alert with the same
     # keywords.
     if not wanted["geo_id"] and got.get("geoId"):
+        return False
+    # AND BY NAME (review33c's note on the T4-1 fix, ordered before landing): on
+    # the classic path a place is a text ``location``, so a target naming none
+    # must land on none. A blank one refuses too, and so does a place's text
+    # beside the id a placed target asked for: fail-closed.
+    if not wanted["location"] and got.get("location"):
         return False
     return True
 

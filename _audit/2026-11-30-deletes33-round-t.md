@@ -478,8 +478,9 @@ Mutants, each on `tests/test_alert_place.py`, each killed by FAILED rows:
 | T4j | a place id of any shape composed | 1 |
 | T4k | writes off said after the manager read, not before (the follow-up commit) | 1 |
 | T4l | review33c's T4-1 fix reverted: a place gained accepted again (section 11); 1 more in `tests/test_search_job_alert.py` | 1 |
+| T4m | the classic path's line dropped: a place gained BY NAME accepted again (section 12); 1 more in `tests/test_search_job_alert.py` | 1 |
 
-All twelve are killed, and none by an ERROR. Every restore was checked byte for byte.
+All thirteen are killed, and none by an ERROR. Every restore was checked byte for byte.
 
 THE FOLLOW-UP, found reading the built tool: the unset's match read his alert manager BEFORE
 `_write_tool` could say writes are off. So a call with writes off spent one load on an act
@@ -540,6 +541,8 @@ an alert of his own at runtime, and records booleans and counts only.
 3. **R-T4-3: `/jobs/search-results/?keywords=<that alert's keywords>&geoId=<its id>`, composed the way
    `query_for` composes it.** It reads:
    - whether a COMPOSED `geoId` is kept;
+   - whether the settled address also carries a text `location` (a boolean). Since section 12's line,
+     a landing that does is refused, so this read says whether the placed tools can land at all;
    - the place text drawn, as a boolean against R-T4-2's;
    - the switch's state.
 4. **R-T4-4, the typed place: `/jobs/search-results/?keywords=<words with a place in them>`.** It reads
@@ -653,3 +656,29 @@ T4-1), then 86 passed after both. Two mutants each revert one fix, and each fail
 One consequence is named rather than hidden: if the AI route adds a
 default `geoId` to a keyword-only search, the keyword-only set and unset now refuse that landing. That
 is consistent with the team lead's hold on keyword-only use before R-T4-2 and R-T4-4.
+
+## 12. review33c's re-check of the fixes, and the one line its note named (ordered before landing)
+
+review33c re-read the two fixes: LANDABLE. Both findings are fixed as measured, nothing new reaches
+the act, and the identity sweep reads 0. Its non-blocking note named one more line in the same door,
+and the team lead ordered it before landing.
+
+**On the CLASSIC path, a keywords-only landing that gained a text `location`, with no `geoId`,
+still passed.** The classic search names a place by its text, and the T4-1 line reads only the id.
+
+- THE FIX, the line as ordered: `if not wanted["location"] and got.get("location"): return False`,
+  beside the T4-1 line. The docstring now says a place is compared either way, by id and by name.
+- THE ROWS, each red before the fix. The two landing test files read 2 failed, 65 passed before it,
+  and 67 passed after:
+  - `test_a_placeless_search_that_gains_a_place_by_name_is_another_search`;
+  - `tests/test_search_job_alert.py`'s landing case `a-place-gained-by-name`, on the classic page.
+- THE MUTANT, T4m, the line dropped: 1 failed, 15 passed in `tests/test_alert_place.py`, and 1
+  failed, 50 passed in `tests/test_search_job_alert.py`. Each failure is the new row.
+- WHAT THE LINE ALSO REFUSES, named and pinned in the new row, all fail-closed:
+  - a blank `location`;
+  - a place's text beside the `geoId` a placed target asked for.
+
+  No target the tools compose carries a `location`, because a place by name is refused before any
+  load. So no landing that carries one is accepted. If R-T4-3 finds a composed `geoId` settling with
+  the place's text beside it, the placed set and unset refuse that landing. R-T4-3 now reads that
+  boolean (section 4), and the pinned row is where a ruling would change it.

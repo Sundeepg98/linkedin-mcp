@@ -148,12 +148,15 @@ def test_a_target_not_in_the_one_spelling_is_refused(target):
      (URL + "&geoId=100000000&refresh=true", False),
      ("https://www.linkedin.com/jobs/search-results?keywords=Example+role", True),
      ("https://www.linkedin.com/jobs/search/?keywords=Example+role", True),
+     # AND BY NAME (review33c's note on the T4-1 fix): the classic page's place is
+     # a text location, and a place gained is another search.
+     ("https://www.linkedin.com/jobs/search/?keywords=Example+role&location=Example+Place", False),
      ("https://www.linkedin.com/jobs/search-results/?keywords=Another+role", False),
      ("https://www.linkedin.com/jobs/search-results/", False),
      ("https://www.linkedin.com/jobs/search-results/?keywords=Example+role&keywords=Another", False),
      ("https://example.com/jobs/search-results/?keywords=Example+role", False)],
     ids=["the-same", "linkedin-added-params", "a-place-gained", "no-trailing-slash", "the-classic-page",
-         "other-keywords", "the-keywords-dropped", "keywords-twice", "another-host"],
+         "a-place-gained-by-name", "other-keywords", "the-keywords-dropped", "keywords-twice", "another-host"],
 )
 def test_the_page_may_veto_the_search_and_never_supply_one(landed, on_search):
     assert search_alert_switch.landed_on_search(landed, QUERY) is on_search

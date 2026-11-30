@@ -298,6 +298,28 @@ def test_a_placeless_search_that_gains_a_place_is_another_search():
     assert sas.canonical("keywords=a&location=b&geoId=90001")[0] is None
 
 
+def test_a_placeless_search_that_gains_a_place_by_name_is_another_search():
+    """REVIEW33C'S NOTE ON THE T4-1 FIX, ordered before landing: on the CLASSIC
+    path a place is a text ``location``, and a keywords-only target landing on
+    a search that GAINED one, with no geoId, was accepted. A place gained by
+    name is another search too, and is refused."""
+    query = "keywords=example+role+one"
+    classic = "https://www.linkedin.com/jobs/search/?"
+    assert sas.landed_on_search(classic + query + "&origin=x", query)
+    assert not sas.landed_on_search(classic + query + "&location=Example+Place", query)
+    # The AI path is read by the same rule.
+    ai = "https://www.linkedin.com/jobs/search-results/?"
+    assert not sas.landed_on_search(ai + query + "&location=Example+Place", query)
+    # FAIL-CLOSED, BY THE LINE AS ORDERED: a blank location refuses too, and so
+    # does a place's text beside the id a placed target asked for. No target the
+    # tools compose carries a location (a place by name is refused before any
+    # load), so no landing that carries one is accepted.
+    assert not sas.landed_on_search(classic + query + "&location=", query)
+    placed = "keywords=example+role+one&geoId=90001"
+    assert sas.landed_on_search(classic + placed, placed)
+    assert not sas.landed_on_search(classic + placed + "&location=Example+Place", placed)
+
+
 async def test_the_tools_hold_a_place_id_before_opening_anything(writes_on, monkeypatch):
     _NoBrowser.opened = 0
     monkeypatch.setattr(server, "BROWSER", _NoBrowser())
