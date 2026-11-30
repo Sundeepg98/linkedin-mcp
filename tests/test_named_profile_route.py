@@ -812,7 +812,10 @@ async def test_nothing_a_named_act_keeps_or_returns_after_the_press_carries_the_
     grant = consume(block["to_confirm"], action=MESSAGE.action, target=TARGET)
     receipt = await writes.perform(_Navigator(DISPATCHING), browser_page, grant)
     assert receipt["performed"] is True, receipt["verification"]["why"]
-    kept = repr(list(writes._GRANTS.values())) + repr(list(writes._OBSERVED.values()))
+    # The mint records and handed-out snapshots too (lane deletes33, W1b and W1c): each
+    # keeps frozen copies of the preview and the observation.
+    kept = (repr(list(writes._GRANTS.values())) + repr(list(writes._MINTED.values()))
+            + repr(list(writes._HANDED_OUT.values())) + repr(list(writes._OBSERVED.values())))
     for text in (OWNER, HEADLINE):
         assert text not in kept, text
         assert text not in json.dumps(receipt, default=repr), text

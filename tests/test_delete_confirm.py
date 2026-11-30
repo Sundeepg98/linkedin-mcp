@@ -573,3 +573,255 @@ def test_a_visible_dialog_under_a_hidden_one_counts_when_it_overrides_the_visibi
     after = dc.read_dialogs(_page(_cold_confirm(), second))
     assert after.dialogs == 2
     assert dc.classify(POST, dc.read_dialogs(EMPTY), after)["kind"] == "refused"
+
+
+
+# ---------------------------------------------------------------------------
+# 8. The warm re-read's W4, W5 and W6 (review33c's P3w), each red first
+# ---------------------------------------------------------------------------
+
+_W_DISMISS = "<button aria-label='Dismiss'><svg></svg></button>"
+_W_SURE = "<p>Are you sure you want to permanently remove this post from LinkedIn?</p>"
+_W_SECOND = ("<div role='dialog' %s><h2>Remove everything?</h2><p>Also delete all your posts.</p>"
+             "<button>Delete all</button></div>")
+
+
+def _w_confirm(attrs: str = "", heading: str = "Delete post?") -> str:
+    return "<div role='dialog' %s>%s<h2>%s</h2>%s%s<button>Delete</button></div>" % (
+        attrs, _W_DISMISS, heading, _W_SURE, CANCEL)
+
+
+def _verdict(before: str, after: str, action: str = POST) -> dict:
+    return dc.classify(action, dc.read_dialogs(before), dc.read_dialogs(after))
+
+
+# W4, RULED as an amendment to DIALOG-COUNTS-WHEN-DRAWN: a dialog that is aria-hidden ON ITSELF
+# still COUNTS when it holds a heading. aria-hidden hides from assistive technology, not from the
+# eye, and the captures' 72 self-hidden dialogs are dormant shells that hold none.
+
+def test_w4_a_second_dialog_aria_hidden_on_itself_with_a_heading_counts():
+    """review33c's E1: two dialogs are drawn, so the confirm is not the only one."""
+    verdict = _verdict(EMPTY, _page(_w_confirm(), _W_SECOND % "aria-hidden='true'"))
+    assert verdict["kind"] == "refused" and "dialogs" in verdict["reasons"], verdict["reasons"]
+
+
+def test_w4_such_a_dialog_open_before_the_press_counts():
+    """review33c's E4: a dialog was already open before the press."""
+    shell = _W_SECOND % "aria-hidden='true'"
+    verdict = _verdict(_page(shell), _page(shell, _w_confirm()))
+    assert verdict["kind"] == "refused" and "open_before" in verdict["reasons"], verdict["reasons"]
+
+
+def test_w4_a_dormant_shell_with_no_heading_still_counts_for_nothing():
+    shell = "<div role='dialog' aria-hidden='true' class='artdeco-modal--hidden'><button>Close</button></div>"
+    assert _verdict(_page(shell), _page(shell, _w_confirm()))["kind"] == "answer"
+
+
+def test_w4_the_post_permalink_captures_stay_answerable():
+    """The price review33c measured as zero: the permalink captures' self-hidden shells hold
+    no heading, so his posts' pages still draw no dialog before the press."""
+    pages = sorted((FIXTURES / "live12").glob("permalink_*post*.html")) + [OWN_POST_NEW_MARKUP]
+    assert len(pages) >= 4
+    for path in pages:
+        page = _read(path)
+        assert dc.read_dialogs(page).dialogs == 0, path.name
+        assert _verdict(page, _with_confirm(page, _cold_confirm()))["kind"] == "answer", path.name
+
+
+# W5: a duplicate attribute must not split this parser from a browser's reading. A browser keeps
+# the FIRST of two same-named attributes; html.parser hands over both. The reader now keeps the
+# first, as a browser does, AND refuses any duplicate on or inside a dialog.
+
+@pytest.mark.parametrize(
+    "after",
+    [
+        pytest.param(_page(_w_confirm(), _W_SECOND % "style='display:block' style='display:none'"),
+                     id="E5_duplicate_style_first_draws_it"),
+        pytest.param(_page(_w_confirm(), _W_SECOND % "role='presentation'"),
+                     id="E6_duplicate_role_first_is_dialog"),
+        pytest.param(_page("<div role='dialog'>" + _W_DISMISS + "<h2>Delete post?</h2>" + _W_SURE + CANCEL
+                           + "<button aria-label='Remove all activity' aria-label='Delete'>Delete</button></div>"),
+                     id="E7_duplicate_aria_label_first_names_it_otherwise"),
+        pytest.param(_page("<div role='dialog'>" + _W_DISMISS + "<h2>Delete post?</h2>"
+                           + "<p class='a' class='b'>Are you sure you want to permanently remove this post?</p>"
+                           + CANCEL + "<button>Delete</button></div>"),
+                     id="a_harmless_duplicate_inside_still_refuses"),
+    ],
+)
+def test_w5_a_duplicate_attribute_on_or_in_a_dialog_refuses(after):
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "refused", verdict["reasons"]
+
+
+def test_w5_the_first_duplicate_is_the_one_read():
+    """E5's second dialog, read as a browser reads it: its FIRST style draws it."""
+    assert dc.read_dialogs(_page(_W_SECOND % "style='display:block' style='display:none'")).dialogs == 1
+    assert dc.read_dialogs(_page(_W_SECOND % "style='display:none' style='display:block'")).dialogs == 0
+
+
+def test_w5_a_duplicate_outside_any_dialog_is_furniture():
+    page = _page("<div class='a' class='b'><span id='x' id='y'>furniture</span></div>", _w_confirm())
+    assert _verdict(EMPTY, page)["kind"] == "answer"
+
+
+# W6, RULED: the common LinkedIn pattern of a visible label with a hidden screen-reader TWIN is
+# answered, EXACTLY and no wider: one destructive button whose visible face (the aria-hidden
+# span) is a closed word, and whose hidden twin (the visually-hidden span) is the SAME word, or
+# that word plus the item's own kind. Every other twin text still refuses. The press is the
+# twin, the button's accessible name. It leans on the class name visually-hidden: a heuristic.
+
+_ARTDECO = (
+    "<div data-test-modal-container=''><div data-test-modal='' role='alertdialog' tabindex='-1' "
+    "aria-labelledby='dialog-header' aria-describedby='dialog-desc' class='artdeco-modal artdeco-modal--layer-confirmation'>"
+    "<button aria-label='Dismiss' id='ember101' class='artdeco-modal__dismiss artdeco-button artdeco-button--circle' "
+    "data-test-modal-close-btn='' type='button'><li-icon aria-hidden='true' type='close' class='artdeco-button__icon' size='medium'>"
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' focusable='false'>"
+    "<path d='M13.42 12L20 18.58 18.58 20 12 13.42 5.42 20 4 18.58 10.58 12 4 5.42 5.42 4 12 10.58 18.58 4 20 5.42z'></path></svg>"
+    "</li-icon><span class='artdeco-button__text'></span></button>"
+    "<div id='ember102' class='artdeco-modal__header ember-view'><h2 id='dialog-header'>%s</h2></div>"
+    "<div id='ember103' class='artdeco-modal__content ember-view'><p id='dialog-desc'>%s</p></div>"
+    "<div class='artdeco-modal__actionbar ember-view'>"
+    "<button id='ember104' class='artdeco-button artdeco-button--muted artdeco-button--secondary' "
+    "data-test-dialog-secondary-btn='' type='button'><span class='artdeco-button__text'>Cancel</span></button>"
+    "<button id='ember105' class='artdeco-button artdeco-button--primary' data-test-dialog-primary-btn='' "
+    "type='button'>%s</button></div></div></div>"
+)
+_POST_WORDS = ("Delete post?", "Are you sure you want to permanently remove this post from LinkedIn?")
+_COMMENT_WORDS = ("Delete comment?", "Are you sure you want to permanently remove this comment?")
+
+
+def _twin(face: str, hidden: str) -> str:
+    return "<span aria-hidden='true'>%s</span><span class='visually-hidden'>%s</span>" % (face, hidden)
+
+
+def test_w6_review33c_r1_the_plain_artdeco_confirm_answers():
+    after = _page(_ARTDECO % (_POST_WORDS + ("<span class='artdeco-button__text'>Delete</span>",)))
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "answer" and verdict["press"] == "Delete", verdict["reasons"]
+
+
+@pytest.mark.parametrize(
+    "action, words, button, press",
+    [
+        pytest.param(POST, _POST_WORDS, _twin("Delete", "Delete post"), "Delete post", id="R4_the_word_plus_its_kind"),
+        pytest.param(POST, _POST_WORDS, _twin("Delete", "Delete"), "Delete", id="the_same_word"),
+        pytest.param(COMMENT, _COMMENT_WORDS, _twin("Delete", "Delete comment"), "Delete comment",
+                     id="the_comment_with_its_kind"),
+    ],
+)
+def test_w6_the_screen_reader_twin_on_the_delete_answers(action, words, button, press):
+    verdict = _verdict(EMPTY, _page(_ARTDECO % (words + (button,))), action)
+    assert verdict["kind"] == "answer", verdict["reasons"]
+    assert verdict["press"] == press and verdict["presses"] == 1
+
+
+@pytest.mark.parametrize(
+    "button",
+    [
+        pytest.param(_twin("Delete", "Delete comment"), id="the_other_acts_kind"),
+        pytest.param(_twin("Delete", "Delete all posts"), id="more_than_the_item"),
+        pytest.param(_twin("Delete", "Delete post now"), id="a_word_more"),
+        pytest.param(_twin("Remove", "Delete post"), id="a_face_outside_the_vocabulary"),
+        pytest.param(_twin("Delete", "Delete post") + "<span class='visually-hidden'>Delete post</span>",
+                     id="two_hidden_twins"),
+        pytest.param(_twin("Delete", "Delete post") + " now", id="other_visible_text"),
+        pytest.param("<span aria-hidden='true'>Delete</span><span class='sr-only'>Delete post</span>",
+                     id="another_hiding_class"),
+        pytest.param("<span aria-hidden='true'>Delete</span>", id="a_face_with_no_twin"),
+    ],
+)
+def test_w6_every_other_twin_still_refuses(button):
+    verdict = _verdict(EMPTY, _page(_ARTDECO % (_POST_WORDS + (button,))))
+    assert verdict["kind"] == "refused", verdict["reasons"]
+
+
+def test_w6_a_twin_on_a_safe_button_refuses():
+    """Nothing wider: the twin pattern is accepted on the ONE destructive button only."""
+    after = _page(_ARTDECO % (_POST_WORDS + ("<span class='artdeco-button__text'>Delete</span>",))).replace(
+        "<span class='artdeco-button__text'>Cancel</span>", _twin("Cancel", "Cancel"))
+    assert _verdict(EMPTY, after)["kind"] == "refused"
+
+
+
+# ---------------------------------------------------------------------------
+# 9. W-BIS: W6a (the twin path needs a visually-hidden span) and W6b (a hidden-only label is a NAME)
+# ---------------------------------------------------------------------------
+# review33c's warm re-read 2 (P10): W6's trigger sent ANY button holding an aria-hidden span to
+# the twin path, so it refused shapes the normal path read right -- a face equal to its name (T10),
+# an empty icon span beside visible text (T21, and T22 on Cancel). And a trash icon named by a
+# visually-hidden "Delete" (T11) answered, where the same icon named by aria-label (T12) refuses
+# under destructive_icon: one control, one accessible name, two verdicts.
+
+_ICON = "<span aria-hidden='true'><svg></svg></span>"
+_P10_FACE = "<span aria-hidden='true'>%s</span>"
+_P10_TWIN = "<span class='visually-hidden'>%s</span>"
+
+
+def _p10_confirm(destructive="<button>Delete</button>", cancel=CANCEL, dismiss=_W_DISMISS,
+                 heading="Delete post?"):
+    noun = "post" if "post" in heading else "comment"
+    return ("<div role='dialog'>%s<h2>%s</h2><p>Are you sure you want to permanently remove this %s?</p>%s%s</div>"
+            % (dismiss, heading, noun, cancel, destructive))
+
+
+@pytest.mark.parametrize(
+    "after",
+    [
+        pytest.param(_page(_p10_confirm("<button aria-label='Delete'>" + _P10_FACE % "Delete" + "</button>")),
+                     id="T10_a_face_equal_to_its_aria_label"),
+        pytest.param(_page(_p10_confirm("<button>" + _ICON + "Delete</button>")),
+                     id="T21_an_empty_icon_span_beside_a_visible_Delete"),
+        pytest.param(_page(_p10_confirm(cancel="<button>" + _ICON + "Cancel</button>")),
+                     id="T22_the_same_icon_span_on_Cancel"),
+    ],
+)
+def test_w6a_a_button_with_no_visually_hidden_span_takes_the_normal_path(after):
+    """These answered before W6 and must again: an aria-hidden span alone is no twin."""
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "answer", verdict["reasons"]
+    assert verdict["press"] == "Delete"
+
+
+def test_w6a_a_face_only_still_refuses():
+    """T9: aria-hidden text, no name, no other text -- its accessible name is empty."""
+    after = _page(_p10_confirm("<button>" + _P10_FACE % "Delete" + "</button>"))
+    verdict = _verdict(EMPTY, after)
+    assert verdict["kind"] == "refused" and "twin_word" in verdict["reasons"], verdict["reasons"]
+
+
+@pytest.mark.parametrize(
+    "button, press",
+    [
+        pytest.param("<button>" + _P10_FACE % "Delete" + _P10_TWIN % "Delete post" + "</button>", "Delete post",
+                     id="T2_the_exact_twin_pressed_by_its_name"),
+        pytest.param("<button><span aria-hidden='true'><span>Del</span><span>ete</span></span>"
+                     + _P10_TWIN % "Delete post" + "</button>", "Delete post", id="T15_a_face_of_nested_spans"),
+        pytest.param("<button>" + _P10_FACE % "Delete" + "<span class='x visually-hidden y'>Delete post</span></button>",
+                     "Delete post", id="T17_the_twin_class_among_others"),
+    ],
+)
+def test_w6a_the_exact_twin_still_answers_and_is_pressed_by_its_name(button, press):
+    verdict = _verdict(EMPTY, _page(_p10_confirm(button)))
+    assert verdict["kind"] == "answer" and verdict["press"] == press, verdict["reasons"]
+
+
+def test_w6b_a_destructive_icon_named_by_a_visually_hidden_label_refuses_as_its_aria_label_twin_does():
+    """T11 now matches T12: both are an icon button named "Delete", which destructive_icon refuses."""
+    t11 = _verdict(EMPTY, _page(_p10_confirm("<button><li-icon type='trash'></li-icon>" + _P10_TWIN % "Delete"
+                                             + "</button>")))
+    t12 = _verdict(EMPTY, _page(_p10_confirm("<button aria-label='Delete'><li-icon type='trash'></li-icon></button>")))
+    assert t11["kind"] == t12["kind"] == "refused", (t11["reasons"], t12["reasons"])
+    assert "destructive_icon" in t11["reasons"] and "destructive_icon" in t12["reasons"]
+
+
+@pytest.mark.parametrize("word", ["Dismiss", "Close"])
+def test_w6b_a_safe_icon_named_by_a_visually_hidden_label_stays_answerable(word):
+    dismiss = "<button><svg></svg>" + _P10_TWIN % word + "</button>"
+    verdict = _verdict(EMPTY, _page(_p10_confirm(dismiss=dismiss)))
+    assert verdict["kind"] == "answer", verdict["reasons"]
+
+
+def test_w6b_a_hidden_label_that_disagrees_with_an_aria_label_refuses():
+    dismiss = "<button aria-label='Dismiss'><svg></svg>" + _P10_TWIN % "Close" + "</button>"
+    verdict = _verdict(EMPTY, _page(_p10_confirm(dismiss=dismiss)))
+    assert verdict["kind"] == "refused" and "button_names_disagree" in verdict["reasons"], verdict["reasons"]

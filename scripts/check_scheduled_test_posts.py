@@ -76,6 +76,12 @@ def main(argv: list[str]) -> int:
         problems += malformed
     for post in posts:
         problems += sw.post_problems(post)
+        if sw.deleted_ahead_of_time(post, today):
+            problems.append(
+                "%s: its deleted date %s is after today (%s, UTC): a deletion is recorded once "
+                "it has happened, and a date written ahead of time would silence the overdue "
+                "alarm whether or not the post was deleted" % (post.where, post.deleted, today)
+            )
 
     word = "post" if len(posts) == 1 else "posts"
     if not posts and not problems:

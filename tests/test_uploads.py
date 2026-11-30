@@ -32,6 +32,7 @@ leaks_an_absolute_path` sweeps every refusal this file produces.
 from __future__ import annotations
 
 import ast
+import dataclasses
 import os
 import pathlib
 
@@ -947,12 +948,15 @@ from tests.test_result_verification_block import SHAREBOX_MARKUP  # noqa: E402
 SHAREBOX_URL = "https://www.linkedin.com/preload/sharebox/"
 
 
-async def _granted_upload(page, root, monkeypatch, *, name="photo.png"):
+async def _granted_upload(page, root, monkeypatch, *, name="photo.png", before_consume=None):
     """Preview a publish_post whose target is a FILE, and burn its token.
 
     Returns ``(grant, path, preview_block)``. The grant is real: minted by
     ``preview`` off a live read and redeemed by ``consume``, exactly as a
-    caller's second call would produce it.
+    caller's second call would produce it. ``before_consume``, when given, is
+    handed the minted grant first: ``consume`` freezes what the act will read
+    (lane deletes33, W-BIS's W1b), so a grant the act must read differently is
+    made so BEFORE it is redeemed, never after.
     """
     monkeypatch.setattr(writes, "UPLOAD_ACTIONS", frozenset({"publish_post"}))
     path = root / name
@@ -964,6 +968,8 @@ async def _granted_upload(page, root, monkeypatch, *, name="photo.png"):
         navigator=FixtureNavigator({writes.FEED_URL: FEED_MARKUP}),
         page=page,
     )
+    if before_consume is not None:
+        before_consume(writes._GRANTS[block["to_confirm"]])
     grant = writes.consume(
         block["to_confirm"], action="publish_post", target=str(path)
     )
@@ -1051,9 +1057,23 @@ async def test_perform_REFUSES_a_grant_that_carries_no_digest_at_all(
     grant was made some other way. The branch FAILS CLOSED rather than
     treating a missing digest as "no objection", which is the difference
     between a check and a decoration.
+
+    The digest is taken away BEFORE ``consume``, in the server's OWN RECORD of
+    the preview (W-BIS's W1b, W1c and W1c-1): a preview swapped after consume is
+    refused as REWRITTEN before the act (the perform file's G2o), one written
+    around the door is refused at consume, and the door records a preview ONCE,
+    which the preview above already did. So the record is planted directly, as
+    every in-process plant is (R-INPROC), and the act reads a recorded preview
+    that carries no digest -- the branch this pins.
     """
-    grant, _path, _block = await _granted_upload(browser_page, root, monkeypatch)
-    grant.preview = {}
+
+    def without_a_digest(minted):
+        record = writes._MINTED[minted.token]
+        writes._MINTED[minted.token] = dataclasses.replace(record, preview=writes._freeze({}))
+
+    grant, _path, _block = await _granted_upload(
+        browser_page, root, monkeypatch, before_consume=without_a_digest
+    )
 
     out = await writes.perform(
         FixtureNavigator({SHAREBOX_URL: SHAREBOX_MARKUP}), browser_page, grant

@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       243
+    rulings registered       246
     documents scanned        338
-    RULED: declarations      228 claimed, 7 triaged, 0 unclaimed
+    RULED: declarations      231 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -34,7 +34,9 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | id | what was ruled | binds | when | where (document / section) |
 |---|---|---|---|---|
+| `ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` | An amendment to DIALOG-COUNTS-WHEN-DRAWN: a dialog aria-hidden on itself still counts when it holds a heading. The captures' self-hidden dialogs are dormant shells holding none. | which dialogs the classifier counts | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 | `DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM` | For M C19 and M C31 only, the delete may answer exactly one confirmation, and only a dialog classified as its confirm: opened by the press, the only dialog, one destructive button from a closed vocabulary, naming no other item. Anything else refuses before any press, keeping a narrow record. | the post's and the comment's delete (a narrow exception to J-163-RECEIPT-ONLY-WRITE) | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
+| `DELETE-BUTTON-SCREEN-READER-TWIN` | The delete's one destructive button may carry a visible label with a hidden screen-reader twin, exactly: the face a closed word, the twin the same word or that word plus the item's kind. Every other twin text refuses. | the destructive button's accepted shapes | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 | `DIALOG-COUNTS-WHEN-DRAWN` | Under DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM a dialog counts only when drawn: a <dialog open>, or a visible role=dialog or role=alertdialog element (not hidden, not aria-hidden, not under display:none or visibility:hidden as the markup states). A closed <dialog> does not count; a second open or visible dialog refuses. | which dialogs the classifier counts | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### address family
@@ -674,6 +676,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `AI-GENERATION-BUILT-AS-A-WRITE` | Each AI generation is built as a write in the standing shape (WriteSpec, gate, preview, a single-use target-bound grant, default-deny), its address composed from tool arguments and LinkedIn's own query strings, never a page-minted id; its first fire is its capture, and generated text returns at runtime only, never saved or published without a further, separately gated act. | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
 | `BLOCK-TITLE-AIMS-A-TYPED-FILL` | BLOCK-TITLE-AIMS-THE-BADGE-PRESS extends to a typed fill in exactly three blocks of his own intro editor (Headline, First name, Last name) under its five conditions; the first live proof is a dry fill (the names typed back unchanged, the headline plus one trailing space, never Save or Enter, then Cancel or Escape and a re-read), which is not outward; a saved first or last name is his identity and his to order. | update_profile_field for P A2, P A4, P A6 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
 | `AI-GENERATION-FIRST-FIRE-IS-MEASURED` | Under R2, each AI generation is performable behind the grant from its first build (flag off by default, a single-use grant bound to the feature and its target, a fire only under a GO naming both); its first fire returns what it measured -- the overlay's change: generated, the new text bounded and runtime-only, and a text-free skeleton of the changed subtree, which is the capture -- or NO_CHANGE_WITHIN_BOUND; quota is read, never assumed, a limit already shown refusing the act (QUOTA_STATE_SHOWN). | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md)<br>*2.5 The three questions, ruled (the orchestrator, 2026-11-29 07:4x IST), registered as one* |
+| `R-INPROC` | Deliberate in-process construction against a write grant -- lying dunders, class reassignment, private-registry writes, frame tricks -- is a named residual. A later finding is fixed only if ordinary code could reach it by accident, or its fix is a line or two in the door; anything else is recorded as R-INPROC, with its measurement. | the grant's doors and the in-process findings against them | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### writes.PERMANENTLY_FORBIDDEN['any_loop_sweep_or_scheduled_write'], as read for M C13 and M C17
 
@@ -804,6 +807,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | request E | `CREATOR-HUB-AND-POST-COMMENT-LEDGER-OVERCOUNTS` |
 | review33c F2 (b) | `DEADLINE-CHECK-RUNS-DAILY` |
 | review33c F9 | `DIALOG-COUNTS-WHEN-DRAWN` |
+| review33c W4 | `ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` |
+| review33c W6 | `DELETE-BUTTON-SCREEN-READER-TWIN` |
 | ruling (b) | `WRITE-CLASS-B` |
 | safety is a property of the code | `STANDING-SHAPE-OF-A-WRITE-RULING` |
 | SCROLL | `SCROLL-NOT-SANCTIONED` |
@@ -832,6 +837,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | the standing shape | `STANDING-SHAPE-OF-A-WRITE-RULING` |
 | the twenty sites | `ERROR-URL-ASKED-FOR-OR-NOTHING` |
 | the upload sanction | `FILE-UPLOAD-OPENED` |
+| the W1c addendum's stop line | `R-INPROC` |
 | the write class (b) | `WRITE-CLASS-B` |
 | the write-partition's section 4.4.2 question | `COMPOUND-ROW-SPLITS-ONLY-ON-STATE` |
 | third-party exception text | `ERROR-MESSAGE-RULED-AT-THE-RAISE` |
@@ -876,6 +882,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`APPLY-DRY-WALK-FIRES-THE-STEP-ROWS`** -- Orchestrator's call on lane apply-26. Applies APPLY-FLOW-IS-THE-APPLICATION. Moves no row until the walk is fired. Reopener: none stated.
 
 **`APPLY-FLOW-IS-THE-APPLICATION`** -- Orchestrator's call; overridable. Decides J 82.
+
+**`ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS`** -- The team lead's ruling on the warm re-read's W4, named by the lane, priced at zero pages on the captures. Held in code by linkedin_server/delete_confirm.py.
 
 **`ARTICLE-COMPOSER-CAPTURE`** -- Orchestrator's call under OUTWARD-ACTS-NEED-THE-OPERATOR; overridable.
 
@@ -952,6 +960,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 **`DEADLINE-CHECK-RUNS-DAILY`** -- The team lead's ruling on the cold review's F2 (b), named by the lane. Held in code by the deadline-check workflow; its local controls are tests/test_the_deadline_check_runs_daily.py.
 
 **`DELETE-ANSWERS-ONE-CLASSIFIED-CONFIRM`** -- The operator's answer b to lane deletes33's Q1 (20:15), ruled by the team lead. Held in code by linkedin_server/delete_confirm.py; its first fire is item 4's sitting, after the cold review and a GO. Not extended to M C17, M C22, M M12 or the draft.
+
+**`DELETE-BUTTON-SCREEN-READER-TWIN`** -- The team lead's ruling on the warm re-read's W6, named by the lane; it leans on the class name visually-hidden, a heuristic. Held in code by linkedin_server/delete_confirm.py.
 
 **`DELETE-RECEIPTS-BY-DIFFERENTIAL`** -- The team lead's answer to lane deletes33's Q6. Held in code by linkedin_server/delete_receipts.py.
 
@@ -1179,6 +1189,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`PURCHASES-STAY-MANUAL`** -- Orchestrator's call applying the operator's COST-AWARE STAKES-GATING rule; overridable.
 
+**`R-INPROC`** -- The team lead's stop line in the W1c addendum, on review33c's warm re-read 3, binding on that round and the next review. It binds in no code; the residuals recorded under it are in the lane record, section 21.5.
+
 **`RATIFIED-POLICY-NAMES-APPLICATION-TARGETS`** -- Orchestrator's lead ruling L1 (12:22) on the operator's 'yes, automate max' (11:39, 2026-11-26). Amends OPERATOR-NAMES-THE-TARGET for job applications only. Moves no row today: no policy for LinkedIn applications has been ratified. Reopener: none stated.
 
 **`READ-CARDS-DELETION`** -- Orchestrator's call on lane search-fix26's Q3. Executed by lane infra26 on an AST caller census that found no caller (717 tracked files and the 12 live-runner files), merged in integration 5. Moves no row. Reopener: none stated.
@@ -1294,7 +1306,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 48 | 129 |
 | the phrase standing ruling | 18 | 41 |
-| a lead or operator ruling in prose | 48 | 122 |
+| a lead or operator ruling in prose | 48 | 123 |
 
 **The ruling that caused this register to be written is in the first row and not in the scan.** `BOUNDARY-IS-NOT-A-REASON` is phrased as a quoted ledger rule under a heading that carries no marker at all. It is registered because a person read it, and nothing here would have found it.
 

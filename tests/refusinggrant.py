@@ -217,9 +217,11 @@ class RefusingGrant(writes.WriteGrant):
 
     Subclassed rather than constructed with a stale timestamp because a
     timestamp is a value somebody can change; an override is a property of the
-    type. ``perform`` does ``isinstance(grant, WriteGrant)``, so this still
-    satisfies the type it is standing in for -- which is the point: the reader
-    gets the shape it declares, and nothing gets permission.
+    type. It is an instance of ``WriteGrant``, so a reader that asks
+    ``isinstance(grant, WriteGrant)`` gets the shape it declares, and nothing
+    gets permission. ``perform`` itself takes a ``WriteGrant`` EXACTLY since
+    lane deletes33's W-BIS (W1d), so this subclass would be refused there
+    before anything else; the harness drives readers and never reaches it.
     """
 
     def age(self) -> float:

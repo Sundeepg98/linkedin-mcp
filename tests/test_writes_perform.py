@@ -896,7 +896,7 @@ async def test_a_grant_with_no_reading_behind_it_performs_nothing(writes_on):
     being built by hand, and would never reach the reading check this pins.
     """
     grant = _bare_grant()
-    writes._GRANTS[grant.token] = grant
+    writes._keep_minted(grant)  # as mint keeps one (lane deletes33, W1c)
     grant = writes.consume(grant.token, action=grant.action, target=grant.target)
     assert grant.observation is None
     with pytest.raises(WriteAttemptError) as excinfo:

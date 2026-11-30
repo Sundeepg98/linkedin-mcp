@@ -39,6 +39,9 @@ performable action with an opaque target kind must satisfy ONE of two things:
 A prose warning nobody re-reads is how this became stale in the first place.
 """
 
+import dataclasses
+import re
+
 import pytest
 
 from linkedin_server import writes
@@ -54,11 +57,43 @@ GARBAGE_TARGETS = [
     "urn:li:activity:abc",
 ]
 
+#: COMPOSITE KINDS WHOSE SUBJECT IS AN OPAQUE ITEM (the cold boundary review's F8, lane
+#: deletes33, 2026-11-30). Their subject half is what reaches a url, through
+#: ``writes.url_target_of``, and it is exactly as opaque as an ``item_urn``. The rule selected
+#: ``_OPAQUE_TARGET_KINDS`` alone, so ``comment_on_item`` was constrained only by its own
+#: pattern with nothing here checking it, and nothing would check ``set_comment_deleted``'s
+#: pattern the day it gains an address.
+_ITEM_SUBJECT_KINDS = frozenset(
+    kind for kind, parts in writes._COMPOSITE_TARGET_KINDS.items() if parts[0] == "item"
+)
+
+#: A well-formed second half for each composite kind, so only the SUBJECT is garbage.
+_SECOND_HALF = {"text": "a synthetic comment", "comment": "urn:li:comment:(ugcPost:12345,67891)"}
+
 _OPAQUE_PERFORMABLE = sorted(
     action
     for action in writes.PERFORMABLE
-    if writes.spec_for_action(action).target_kind in writes._OPAQUE_TARGET_KINDS
+    if writes.spec_for_action(action).target_kind in writes._OPAQUE_TARGET_KINDS | _ITEM_SUBJECT_KINDS
 )
+
+
+def _url_from(spec, subject: str) -> str:
+    """The url ``spec`` builds when its opaque item is ``subject``: through
+    ``url_target_of`` for a composite, as ``perform`` builds it."""
+    if spec.target_kind in _ITEM_SUBJECT_KINDS:
+        second = writes._COMPOSITE_TARGET_KINDS[spec.target_kind][1]
+        canonical = subject + writes.TARGET_JOIN + _SECOND_HALF[second]
+        return spec.url_template.format(target=writes.url_target_of(spec, canonical))
+    return spec.url_template.format(target=subject)
+
+
+def _admitted_garbage(spec) -> list[str]:
+    """Every garbage target whose url the spec's own pattern ACCEPTS (route one), or
+    that reaches a url at all (route two). Empty is compliant."""
+    if "{target}" not in spec.url_template:
+        return [garbage for garbage in GARBAGE_TARGETS if garbage in _url_from(spec, garbage)]
+    return [garbage for garbage in GARBAGE_TARGETS
+            if spec.url_pattern is None or spec.url_pattern.match(_url_from(spec, garbage))]
 
 
 def test_there_is_something_to_check():
@@ -109,14 +144,13 @@ def test_an_opaque_target_is_constrained_before_it_can_reach_a_url(action):
 
     # ROUTE ONE: the pattern must actually refuse what the normaliser accepts.
     assert spec.url_pattern is not None, action
-    for garbage in GARBAGE_TARGETS:
-        built = spec.url_template.format(target=garbage)
-        assert not spec.url_pattern.match(built), (
-            "%s builds %r from a garbage target and its own url_pattern "
-            "ACCEPTS it. _opaque_target declines to validate on the way in, "
-            "so this pattern is the only thing between a caller's string and "
-            "a navigation." % (action, built)
-        )
+    admitted = _admitted_garbage(spec)
+    assert not admitted, (
+        "%s builds a url from garbage targets %r and its own url_pattern "
+        "ACCEPTS them. _opaque_target declines to validate on the way in, "
+        "so this pattern is the only thing between a caller's string and "
+        "a navigation." % (action, admitted)
+    )
 
 
 @pytest.mark.parametrize("action", _OPAQUE_PERFORMABLE)
@@ -146,8 +180,47 @@ def test_the_constraint_still_admits_a_real_target(action):
     # under his real name. Constructing it keeps the shape and puts no
     # urn literal in the file.
     real = "urn:li:" + "activity:" + ("1234567890" * 2)[:19]
-    built = spec.url_template.format(target=real)
+    built = _url_from(spec, real)
     assert spec.url_pattern.match(built), (action, built)
+
+
+def test_the_rule_reaches_every_item_subject_composite_that_performs():
+    """F8: the selection holds every performable action whose item is opaque, a
+    composite's subject included -- ``comment_on_item`` among them today."""
+    assert _ITEM_SUBJECT_KINDS >= {"item_and_text", "item_and_comment"}, _ITEM_SUBJECT_KINDS
+    assert "comment_on_item" in _OPAQUE_PERFORMABLE
+    for action in writes.PERFORMABLE:
+        if writes.spec_for_action(action).target_kind in _ITEM_SUBJECT_KINDS:
+            assert action in _OPAQUE_PERFORMABLE, action
+
+
+def _armed_comment_delete(pattern: str):
+    """``set_comment_deleted`` as it will be the day it gains an address: the
+    item's permalink, with ``pattern`` as its url_pattern. Never registered."""
+    spec = writes.spec_for_action("set_comment_deleted")
+    return dataclasses.replace(
+        spec, url_template="https://www.linkedin.com/feed/update/{target}/",
+        url_pattern=re.compile(pattern))
+
+
+def test_the_rule_will_check_the_comment_delete_when_it_gains_an_address():
+    """SHOWN FAILING on a planted hole. Armed with a strict pattern, the comment
+    delete admits no garbage; armed with a permissive one, the rule names it --
+    where the selection before F8 never looked at an item-subject composite."""
+    strict = _armed_comment_delete(r"^https://www\.linkedin\.com/feed/update/urn:li:activity:[0-9]{6,25}/$")
+    assert _admitted_garbage(strict) == []
+    assert strict.url_pattern.match(_url_from(strict, "urn:li:" + "activity:" + "1234567"))
+    loose = _armed_comment_delete(r"^https://www\.linkedin\.com/feed/update/.+/$")
+    assert _admitted_garbage(loose), "a permissive pattern must be caught"
+
+
+def test_a_planted_hole_in_the_comment_writes_pattern_is_caught():
+    """SHOWN FAILING on today's performable composite: ``comment_on_item`` with a
+    permissive pattern admits garbage, and the rule says so."""
+    spec = writes.spec_for_action("comment_on_item")
+    assert _admitted_garbage(spec) == []
+    holed = dataclasses.replace(spec, url_pattern=re.compile(r"^https://www\.linkedin\.com/.*$"))
+    assert _admitted_garbage(holed)
 
 
 def test_the_opaque_docstring_records_the_guarantee_it_lost():

@@ -2907,7 +2907,8 @@ REGISTER: tuple = (
     ),
     # REGISTERED 2026-11-29 BY LANE DELETES33, on the team lead's rulings note
     # on its READY-PLAN (Q2 to Q6, and Q1 on its second note; Q7 was an allocation),
-    # and the two the lead ruled on the cold review's F9 and F2 (b) in a third note.
+    # and the two the lead ruled on the cold review's F9 and F2 (b) in a third note,
+    # and the two on the warm re-read's W4 and W6 after the landing.
     Ruling(
         id="DRAFT-CAPTURE-RUNS-UNATTENDED",
         claim="Capture D-1, his post draft saved and deleted inside item 2's yes, "
@@ -3042,6 +3043,49 @@ REGISTER: tuple = (
         note="The team lead's ruling on the cold review's F2 (b), named by the "
              "lane. Held in code by the deadline-check workflow; its local "
              "controls are tests/test_the_deadline_check_runs_daily.py.",
+    ),
+    Ruling(
+        id="ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS",
+        claim="An amendment to DIALOG-COUNTS-WHEN-DRAWN: a dialog aria-hidden on "
+              "itself still counts when it holds a heading. The captures' "
+              "self-hidden dialogs are dormant shells holding none.",
+        binds="M C19 and M C31 -- which dialogs the classifier counts",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-30) ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS",
+        aliases=("review33c W4",),
+        note="The team lead's ruling on the warm re-read's W4, named by the lane, "
+             "priced at zero pages on the captures. Held in code by "
+             "linkedin_server/delete_confirm.py.",
+    ),
+    Ruling(
+        id="DELETE-BUTTON-SCREEN-READER-TWIN",
+        claim="The delete's one destructive button may carry a visible label with "
+              "a hidden screen-reader twin, exactly: the face a closed word, the "
+              "twin the same word or that word plus the item's kind. Every other "
+              "twin text refuses.",
+        binds="M C19 and M C31 -- the destructive button's accepted shapes",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-30) DELETE-BUTTON-SCREEN-READER-TWIN",
+        aliases=("review33c W6",),
+        note="The team lead's ruling on the warm re-read's W6, named by the lane; "
+             "it leans on the class name visually-hidden, a heuristic. Held in "
+             "code by linkedin_server/delete_confirm.py.",
+    ),
+    Ruling(
+        id="R-INPROC",
+        claim="Deliberate in-process construction against a write grant -- lying "
+              "dunders, class reassignment, private-registry writes, frame tricks -- "
+              "is a named residual. A later finding is fixed only if ordinary code "
+              "could reach it by accident, or its fix is a line or two in the door; "
+              "anything else is recorded as R-INPROC, with its measurement.",
+        binds="writes -- the grant's doors and the in-process findings against them",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-30) R-INPROC",
+        aliases=("the W1c addendum's stop line",),
+        note="The team lead's stop line in the W1c addendum, on review33c's warm "
+             "re-read 3, binding on that round and the next review. It binds in no "
+             "code; the residuals recorded under it are in the lane record, "
+             "section 21.5.",
     ),
 )
 

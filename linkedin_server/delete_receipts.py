@@ -61,7 +61,8 @@ RULING = "DELETE-RECEIPTS-BY-DIFFERENTIAL"
 PRESENT_ONCE = "present_once"
 ABSENT = "absent"
 
-#: A surface is named by a KEY the reader sets from the address it loaded --
+#: A surface is named by a KEY the reader sets from the address it LANDED on -- the
+#: landed address, not the one it asked for, so a redirect shows as another surface --
 #: never by anything read off the page, so a surface name carries no page string.
 SURFACE_KEY = re.compile(r"[a-z][a-z0-9_]{0,63}")
 
@@ -272,8 +273,8 @@ RECEIPT_PLANS: dict[str, ReceiptPlan] = {
         absent_state=_FIRST_FIRE,
         surface_key="own_activity_all",
         complete_means=(
-            "his whole activity list, scrolled until no further item is drawn; NEEDS- "
-            "CAPTURE R-0 measures how its end is drawn"
+            "his whole activity list, scrolled until no further item is drawn; "
+            "NEEDS-CAPTURE R-0 measures how its end is drawn"
         ),
     ),
     "set_message_deleted": ReceiptPlan(

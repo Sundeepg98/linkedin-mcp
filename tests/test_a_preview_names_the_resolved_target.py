@@ -40,6 +40,7 @@ carried a person record with an empty headline, whoever they named.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import logging
 
@@ -93,9 +94,12 @@ def _is_a_title_record(value) -> bool:
 
 def retained_state() -> str:
     """Everything the write path keeps after a call returns, as one text: the
-    grant store (targets, retained previews, observations) and the observation
-    store. repr, so a field the check does not know about is still read."""
-    return repr(list(writes._GRANTS.values())) + repr(list(writes._OBSERVED.values()))
+    grant store (targets, retained previews, observations), the mint records and
+    the handed-out snapshots (each holding frozen copies of the preview and the
+    observation: lane deletes33, W1b and W1c), and the observation store. repr,
+    so a field the check does not know about is still read."""
+    return (repr(list(writes._GRANTS.values())) + repr(list(writes._MINTED.values()))
+            + repr(list(writes._HANDED_OUT.values())) + repr(list(writes._OBSERVED.values())))
 
 
 def carried(name: str, *, receipts=(), records=()) -> list[str]:
@@ -294,6 +298,19 @@ async def test_the_retained_state_check_convicts_a_name_that_reached_a_grant(
     assigned to the grant it was built beside. It must convict."""
     block, _nav_used = await _preview(browser_page)
     writes._GRANTS[block["to_confirm"]].preview = dict(block)
+    assert carried(_TITLE) == ["retained write state"]
+
+
+async def test_the_retained_state_check_reads_the_mint_records_too(writes_on, browser_page):
+    """THE CONTROL for the mint records (W1c): the named block planted in the mint
+    record's frozen copy, through the record itself (the door records a preview ONCE,
+    W1c-1, and the preview already did), while the grant's own preview stays clean. So
+    the name is ONLY in the record -- which the check must still convict."""
+    block, _nav_used = await _preview(browser_page)
+    token = block["to_confirm"]
+    writes._MINTED[token] = dataclasses.replace(
+        writes._MINTED[token], preview=writes._freeze(dict(block)))
+    assert _TITLE not in repr(list(writes._GRANTS.values())), "the grant itself still holds it"
     assert carried(_TITLE) == ["retained write state"]
 
 
