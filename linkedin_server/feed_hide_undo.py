@@ -46,8 +46,10 @@ landed and was not undone opens with a closed word that is not a success --
   PRESSED here -- the first press this server makes on a derived undo -- and
   only on the gate's exact condition; any other page presses nothing more.
 * DERIVED, never captured: what pressing it draws. Restored only when the new
-  undo is gone from the page's main AND the item's one control-menu trigger is
-  drawn again, visible and closed. Anything else is not success.
+  undo is gone from the page's main AND the item's one control-menu trigger,
+  gone after the hide, is drawn again, visible and closed. A trigger the hide
+  never removed is a state, not a change: that shape reads unverified, even on
+  a real restore (review33c's T2-1). Anything else is not success.
 """
 from __future__ import annotations
 
@@ -231,7 +233,9 @@ def verification_verdict(
     * ``item_restored``, ``restored`` ONLY when both presses were let through,
       the undo gate read the undo this hide drew (so the hide is read landed),
       and now the undo is gone from the page's main and the item's one
-      trigger is drawn again, visible and closed.
+      trigger -- NOT drawn when the undo gate read the hide -- is drawn again,
+      visible and closed. A trigger the hide never removed proves nothing, so
+      that shape reads ``unverified`` even on a real restore.
     * ``item_shown``, ``not_pressed``: the first gate refused; nothing past the
       trigger was pressed, nothing hidden.
     * ``item_shown``, ``not_landed``: the hide's press was made and the menu
@@ -284,7 +288,13 @@ def verification_verdict(
     base = _facts(hide_before)
     undo_gone = facts["undo_in_main"] <= base["undo_in_main"] < prior["undo_in_main"]
     undo_still = facts["undo_in_main"] >= prior["undo_in_main"] > base["undo_in_main"]
-    item_back = (facts["triggers"] == 1 and facts["triggers_visible"] == 1
+    # THE ITEM BACK IS A CHANGE, NOT A STATE (review33c's T2-1, the team lead's
+    # fix note): its trigger must have been GONE when the undo gate read the
+    # hide, and be drawn again now. A trigger the hide never removed is drawn
+    # either way, so in that shape even a real restore reads unverified --
+    # never success -- the accepted cost.
+    item_back = (prior["triggers_visible"] == 0
+                 and facts["triggers"] == 1 and facts["triggers_visible"] == 1
                  and facts["triggers_expanded"] == 0)
     counts = (f"{base['undo_in_main']} undo control(s) in the page's main before the hide, "
               f"{prior['undo_in_main']} after it, {facts['undo_in_main']} after the undo; the "

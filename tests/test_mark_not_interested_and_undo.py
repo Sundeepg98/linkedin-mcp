@@ -50,7 +50,9 @@ FORWARD = spec_for_action(fc.ACTION)
 #: WHAT EACH PRESS LEAVES, the test's choice. After ``Not interested``:
 #: ``undo`` draws one undo in the page's main and hides the item's trigger, as
 #: a card replaced by its hidden state is DERIVED to; ``undo_keep`` draws the
-#: undo and leaves the trigger drawn; ``two_undos`` draws two in main;
+#: undo and leaves the trigger drawn; ``undo_keep_expiring`` does too, and its
+#: undo vanishes the moment a press reaches for it, an undo EXPIRED before its
+#: press; ``two_undos`` draws two in main;
 #: ``undo_elsewhere`` draws one outside main, as a toast would be; ``nothing``
 #: draws nothing; ``open`` leaves the menu open with its item. After ``Undo``:
 #: ``restore`` removes the undo and draws the trigger again; ``stay`` leaves
@@ -98,6 +100,13 @@ document.addEventListener('click', function (e) {
   if (leave === 'undo' || leave === 'two_undos') { own.style.display = 'none'; card(document.querySelector('main')); }
   if (leave === 'two_undos') card(document.querySelector('main'));
   if (leave === 'undo_keep') card(document.querySelector('main'));
+  if (leave === 'undo_keep_expiring') {
+    card(document.querySelector('main'));
+    var expiring = document.querySelector('main button.planted-undo');
+    ['pointerover', 'pointermove', 'mouseover', 'mousemove', 'pointerdown', 'mousedown'].forEach(function (kind) {
+      expiring.addEventListener(kind, function () { if (expiring.parentNode) expiring.parentNode.remove(); }, true);
+    });
+  }
   if (leave === 'undo_elsewhere') { own.style.display = 'none'; card(document.body); }
 }, true);
 </script>"""
@@ -197,6 +206,12 @@ def test_restored_is_two_changes_and_the_residual_is_never_success():
         hide_pressed=True, undo_pressed=True)
     assert state == fhu.RESTORED and why.startswith(fhu.RESTORED_BY_THE_UNDO + ":"), why
     assert fhu.RESIDUAL_ACCEPTED not in why
+    # THE TRIGGER NEVER LEFT (review33c's T2-1): drawn before the undo and after
+    # it is a state, not a change -- unverified, the residual named.
+    _f, state, why = fhu.verification_verdict(
+        after_restore, hide_before=_BEFORE_HIDE, undo_before=dict(_AFTER_HIDE, triggers_visible=1),
+        hide_pressed=True, undo_pressed=True)
+    assert state == fhu.UNKNOWN and fhu.RESIDUAL_ACCEPTED in why, why
     # THE UNDO PRESSED AND STILL DRAWN, THE ITEM NOT BACK: the hide stands.
     _f, state, why = fhu.verification_verdict(
         _AFTER_HIDE, hide_before=_BEFORE_HIDE, undo_before=_AFTER_HIDE,
@@ -351,11 +366,38 @@ async def test_the_hide_then_its_undo_is_restored(writes_on, page, fast_gates):
     assert "Example Member" not in json.dumps(receipt)
 
 
-async def test_an_undo_kept_beside_a_drawn_trigger_is_restored_too(writes_on, page, fast_gates):
+async def test_a_restore_beside_a_trigger_the_hide_never_removed_reads_unverified(writes_on, page, fast_gates):
+    """REVIEW33C'S T2-1, THE ACCEPTED COST (the team lead's fix note). When the
+    hide leaves the item's trigger drawn, a trigger drawn after the undo is a
+    STATE, not a change, so even a genuine restore reads unverified -- never
+    success -- with the residual named. Until the fix this read restored."""
     receipt = await _run(page, answering("undo_keep", "restore"))
     assert await _witness(page) == {"trigger": 1, "item": 1, "undo": 1, "other": 0}
-    assert receipt["verification"]["observed_state"] == fhu.RESTORED
-    assert receipt["performed"] is True
+    assert receipt["verification"]["observed_state"] == fhu.UNKNOWN
+    assert receipt["performed"] is not True
+    assert receipt["undo_gate"]["residual"] == fhu.RESIDUAL_ACCEPTED
+
+
+async def test_an_undo_that_vanishes_beside_a_kept_trigger_is_never_restored(writes_on, page, fast_gates):
+    """REVIEW33C'S T2-1, measured through the real preview, consume and perform:
+    an undo that vanished, the item's trigger never having left, read
+    item_restored with performed true."""
+    receipt = await _run(page, answering("undo_keep", "vanish"))
+    assert receipt["verification"]["observed_state"] != fhu.RESTORED
+    assert receipt["performed"] is not True
+    assert receipt["undo_gate"]["residual"] == fhu.RESIDUAL_ACCEPTED
+
+
+async def test_an_undo_that_expired_before_its_press_is_never_restored(writes_on, page, fast_gates, monkeypatch):
+    """REVIEW33C'S T2-1, the second shape: the undo the gate read is gone when
+    the press reaches for it. It was never pressed, and it read item_restored
+    with performed true while the receipt carried the click's error."""
+    monkeypatch.setattr(writes, "CLICK_TIMEOUT_MS", 1_000)
+    receipt = await _run(page, answering("undo_keep_expiring"))
+    assert (await _witness(page))["undo"] == 0, "the expired undo was never pressed"
+    assert receipt["verification"]["observed_state"] != fhu.RESTORED
+    assert receipt["performed"] is not True
+    assert receipt["undo_gate"]["residual"] == fhu.RESIDUAL_ACCEPTED
 
 
 async def test_an_undo_that_does_not_land_leaves_the_hide_standing(writes_on, page, fast_gates):

@@ -282,8 +282,12 @@ def landed_on_search(landed: Any, target: str) -> bool:
     The host must be LinkedIn's and the path the AI search's or, should
     LinkedIn serve it again, the classic search's (:data:`SEARCH_PATHS`);
     ``keywords`` must read the caller's value once, and ``location`` too when
-    a target carries one. LinkedIn's own additions to the query (a geo id, an
-    origin) do not re-address the search, so they are not compared."""
+    a target carries one. A ``geoId`` is compared EITHER WAY: a target naming
+    a place must land on that place, and a target naming none must land on
+    none -- a place gained is another search, whose switch is another alert's
+    (review33c's T4-1). Until 2026-11-30 this said a geo id LinkedIn added
+    did not re-address the search. LinkedIn's other additions to the query
+    (an origin, a tracking id) are not compared."""
     try:
         parts = urlsplit(str(landed or ""))
     except ValueError:
@@ -304,6 +308,11 @@ def landed_on_search(landed: Any, target: str) -> bool:
     # AI route was measured DROPPING a text location, so a landing that dropped
     # or changed the id is another search, and is refused.
     if wanted["geo_id"] and got.get("geoId") != [wanted["geo_id"]]:
+        return False
+    # AND A PLACE GAINED IS ANOTHER SEARCH (review33c's T4-1): a placeless
+    # match must never press the switch of a placed alert with the same
+    # keywords.
+    if not wanted["geo_id"] and got.get("geoId"):
         return False
     return True
 

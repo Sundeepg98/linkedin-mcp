@@ -142,14 +142,17 @@ def test_a_target_not_in_the_one_spelling_is_refused(target):
 @pytest.mark.parametrize(
     "landed, on_search",
     [(URL, True),
-     (URL + "&geoId=100000000&refresh=true", True),
+     (URL + "&refresh=true", True),
+     # A PLACE GAINED IS ANOTHER SEARCH (review33c's T4-1, lane deletes33's Round
+     # T): until 2026-11-30 a geoId LinkedIn added was read as its own addition.
+     (URL + "&geoId=100000000&refresh=true", False),
      ("https://www.linkedin.com/jobs/search-results?keywords=Example+role", True),
      ("https://www.linkedin.com/jobs/search/?keywords=Example+role", True),
      ("https://www.linkedin.com/jobs/search-results/?keywords=Another+role", False),
      ("https://www.linkedin.com/jobs/search-results/", False),
      ("https://www.linkedin.com/jobs/search-results/?keywords=Example+role&keywords=Another", False),
      ("https://example.com/jobs/search-results/?keywords=Example+role", False)],
-    ids=["the-same", "linkedin-added-params", "no-trailing-slash", "the-classic-page",
+    ids=["the-same", "linkedin-added-params", "a-place-gained", "no-trailing-slash", "the-classic-page",
          "other-keywords", "the-keywords-dropped", "keywords-twice", "another-host"],
 )
 def test_the_page_may_veto_the_search_and_never_supply_one(landed, on_search):

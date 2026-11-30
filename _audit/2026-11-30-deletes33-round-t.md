@@ -609,3 +609,45 @@ The team lead read the round's READY and answered in a note at the worktree root
 6. **The R9 deny is recorded, not re-done.** CI's own run of the envelope test drove the tools against
    the baseline entries and passed, so CI measured them. A probe is now written with the Write tool in
    its own call, then run.
+
+## 11. review33c's Round T read, and the two fixes it named (the team lead's FIX note)
+
+review33c read the round warm on the framework. Its verdict: NOT LANDABLE as built, LANDABLE once T2-1
+is in. It held Q1 (all four tools), Q2a, the Q3 match and Q4. The team lead ordered two one-line fixes
+in one commit, red first (`_TEAM_LEAD_ROUND_T_FIX.md`, read and deleted as the ack):
+
+1. **T2-1, class (b): a failed undo could report success.** When the hide leaves the item's trigger
+   drawn (the shape this lane's own `undo_keep` test runs), `item_back` read the restore as a STATE.
+   The reviewer measured it through the real preview, consume and perform:
+   - an undo that vanished read `item_restored` with `performed: true`;
+   - so did one that expired before its press, while its receipt carried the click's error.
+
+   THE FIX: `item_back` also requires the trigger to have been gone when the undo gate read the hide
+   (`prior["triggers_visible"] == 0`). THE ACCEPTED COST: in the kept-trigger shape, a genuine restore
+   also reads `unverified`, which is never success, and the residual is named. THE ROWS, each red
+   before the fix:
+   - a pure row;
+   - the kept-trigger vanish;
+   - the expired undo, whose card goes the moment a press reaches for it, never pressed;
+   - the old kept-trigger restore test, renamed
+     `test_a_restore_beside_a_trigger_the_hide_never_removed_reads_unverified` and flipped to expect
+     unverified.
+2. **T4-1, class (b): the landing check.** `landed_on_search` accepted a keywords-only landing that GAINED
+   a `geoId`, and its docstring said a geo id LinkedIn added did not re-address the search. A placeless
+   match could then press the switch of the placed alert with the same keywords. It is not reachable
+   today, because none of his alerts is placeless. THE FIX: a target naming no place refuses a landing
+   that carries one, and the docstring is corrected. THE ROWS:
+   - `test_a_placeless_search_that_gains_a_place_is_another_search`;
+   - `tests/test_search_job_alert.py`'s landing case with an added `geoId`, flipped from accepted to
+     refused (`a-place-gained`), beside a kept case with LinkedIn's other additions only.
+
+THE RED: the three touched test files read 6 failed, 80 passed before either fix (4 for T2-1, 2 for
+T4-1), then 86 passed after both. Two mutants each revert one fix, and each fails exactly its rows:
+- T2k (the item back read as a state again): 4 failed, 17 passed in the T2 test file, the four T2-1
+  rows above;
+- T4l (a place gained accepted again): 1 failed, 14 passed in `tests/test_alert_place.py`, and 1
+  failed, 49 passed in `tests/test_search_job_alert.py` (the `a-place-gained` case).
+
+One consequence is named rather than hidden: if the AI route adds a
+default `geoId` to a keyword-only search, the keyword-only set and unset now refuse that landing. That
+is consistent with the team lead's hold on keyword-only use before R-T4-2 and R-T4-4.

@@ -282,6 +282,17 @@ def test_once_lifted_a_place_id_is_composed_and_must_survive_the_landing(monkeyp
     # DROPPED OR CHANGED, the landing is another search.
     assert not sas.landed_on_search(base + "keywords=example+role+one", query)
     assert not sas.landed_on_search(base + "keywords=example+role+one&geoId=90002", query)
+
+
+def test_a_placeless_search_that_gains_a_place_is_another_search():
+    """REVIEW33C'S T4-1: a keywords-only target landing on a search that GAINED
+    a geoId was accepted, so a placeless match could press the switch of the
+    placed alert with the same keywords. Not reachable today -- none of his
+    alerts is placeless -- and refused now."""
+    query = "keywords=example+role+one"
+    base = "https://www.linkedin.com/jobs/search-results/?"
+    assert sas.landed_on_search(base + query + "&origin=x", query)
+    assert not sas.landed_on_search(base + query + "&geoId=90001", query)
     # A target spelled by hand, or carrying a name AND an id, is refused.
     assert sas.canonical("geoId=90001&keywords=example+role+one")[0] is None
     assert sas.canonical("keywords=a&location=b&geoId=90001")[0] is None
