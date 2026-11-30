@@ -7662,6 +7662,52 @@ file written by the Write tool, then run.
 - **The installed r9a3 gate is RETIRED.** No live session runs on r9a3; the next GO names r9.
 - **HOLD** for the cold review and the warm re-checks.
 
+### 29.11 Two more before the GO: the re-proof's closed words, and every close-out case shown failing
+
+The lead's note R9 TWO MORE (`3d80557d`, from review17c's r9-final; acked hash-equal at 14:53) ordered two items
+before the GO.
+
+- **1. The re-proof's REPROOF state, its error record and its print keep closed words only.** review17c's I25 had
+  found that `phase_reproof` on `ac09f531` copied `refused`, `pages_loaded` and `self_signal` verbatim, and that its
+  print echoed `pages_loaded`. It was ruled into r9 at 13:3x and had not been built.
+  - Two edits in `patch_s14c_r9.py` (43 edits now): `refused` and `self_signal` go through `_closed_word`, and
+    `pages_loaded` through the int form that del_sched_read already uses. The error's record goes through
+    `_closed_word` too: the same class, in the same function.
+  - The runner is `60722bec`. Its gate, `a248be56`, adds R9b29: three envelopes (the shipped contract's, names
+    planted in every closed slot, and an error carrying a name), read through REPROOF, the record and the prints.
+  - **Red first:** R9b29 fails on `ac09f531`: the planted name 4 times and a member link in the adversarial mode, and
+    once in the error's record. Slice r9 reads 30 of 30 on the fix.
+  - review17c's I25, run in this lane's scratch, reads the same. On `ac09f531` its adversarial mode finds 3 spellings
+    and a member link in REPROOF and a spelling in the print. On the fix it reads 0, and its realistic mode reads 0 on
+    both.
+  - Six runner mutants, one per closed field (m30 to m35), each turn R9b29 red. Installed: slice r9 30 of 30, main
+    31 of 31.
+- **2. Every case of the two close-out self-tests is shown failing.** The re-certification's 14 tool mutants were each
+  caught, but they turned only 7 of the guard's 16 cases red, and 7 of the destroyer's 10.
+  - review17c's ten case mutants (its I27) are folded into `s19/mutants_rg_tools.py` as g7 to g13 and d7 to d9, with
+    their anchors and target cases. The guard and destroyer code did not change.
+  - The harness now runs each tool's self-test unmutated first and takes its cases from that run. It fails unless
+    every case prints FAIL under some mutant, and every mutant turns its own target cases red.
+  - **All 24 mutants are caught,** and every case is shown failing: 16 of 16 and 10 of 10.
+  - **The control:** without review17c's ten, the harness reads 7 of 16 and 7 of 10, names the same 12 cases review17c
+    named, and exits 1.
+- **The hook's judgement,** read once on the new runner: a run with no phase under live19 printed its usage line and
+  was ALLOWED. live19 was unchanged.
+- **Lines 5 and 6 are HELD from session 19** (the lead's note R9 LINES 5 6, `79aa0611`, from review18c's r9
+  section; acked hash-equal at 15:14).
+  - Line 5 (del_sched_read): the tool's own try/except swallows the watch's STOP, so friction would read as a SKIP;
+    and a document the tool's own press starts is counted only at reconcile, so its in-tool spacing is not held.
+  - Line 6 (del_own_activity, the irreversible R-2): F4 (the trigger re-checked at press time) and F9 (the kind from
+    the element, not the caller) do not hold for it.
+  - **Session 19 is at most 14 loads and 0 searches:** fire_queue 164, 147 and 148 (3); fire_queue 143 (2);
+    home_feed (1); line 4 (2); line 7 (3); own_school (1); fire_queue 13 (1); line 8, only if line 7 met no comment
+    of his (1).
+  - **r10's list adds:** line 5's fixes, red first with the shipped try/except (a STOP kept in `_FRICTION` before it
+    re-raises; a press-started document counted at its request; R9b3's stub given the tool's real shape); F4 and F9
+    for R-2, and F9 for K-1; and P-1's unmeasured label on his own post ("Open control menu"), which line 7 either
+    presses or refuses, both safe.
+- **THE HEAD is this commit.** live19 is re-pinned after it, and lane CI certifies it by sha.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -8019,3 +8065,7 @@ file written by the Write tool, then run.
     It passes a slug of `me`, `in`, an x-shape or a synthetic token, and nothing else. Section 29 first named the
     reduced form's own link literally, `self` after the `/in/` path. Lane CI's identity test failed on it, while the
     pre-commit gate, which reads spellings and digests, had passed it. Describe a positional link by its position.
+70. **Every mutant caught is not every case tested.**
+    The re-certification's 14 tool mutants were each caught. Yet 12 of the two self-tests' 26 cases never printed FAIL
+    under any of them (29.11), and a case that no mutant turns red is untested. Count coverage by case: run the
+    self-test unmutated, take its cases, and require each one red under some mutant.
