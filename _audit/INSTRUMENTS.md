@@ -14554,3 +14554,43 @@ The lane's scratch tools, in `_state/lane-scratch/identity-i8/probes/` (gitignor
 - `p01`, `p02` and `p05` to `p09`: the key's structure as counts, the `load_wordlist` equality, the
   forms' uniqueness, the escape rewrite, and the three cost readings.
 - `ident_i8.py`: a copy of hygiene31's scoped identity runner.
+
+## 138. AN INVERSE IS BUILT BEFORE ITS FORWARD WRITE FIRES; A WRITE WHOSE SURFACE NOTHING HOLDS SHIPS REFUSING, AS A PAIR; AN ALERT'S PLACE IS MATCHED EXACTLY OR NOT AT ALL (deletes33's Round T, 2026-11-30)
+
+Lane deletes33's Round T built four items on the team lead's two notes:
+
+- T1, `linkedin_unsave_post`, the inverse of the save;
+- T2, `linkedin_mark_not_interested_and_undo`, the hide and its undo as one act;
+- T3, the company-Page job alert pair, refusing;
+- T4, an alert's place: read, matched exactly before an unset, and composed by id and held.
+
+`M C37` moved GAP to COVERED-UNFIRED; no other row moved. The record is
+`_audit/2026-11-30-deletes33-round-t.md`.
+
+    A FORWARD WRITE FIRES ONLY WITH ITS INVERSE BUILT; AN UNDO DRAWN ONCE
+    IS THE SAME PAGE'S NEXT STEP; A RESIDUAL IS NAMED, NEVER REPORTED AS
+    SUCCESS; A SURFACE NOTHING HOLDS IS REFUSED BEFORE ANY LOAD; A PLACE
+    IS LINKEDIN'S OWN ID, MATCHED EXACTLY, OR NOTHING IS PRESSED.
+
+### 138.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `tests/test_unsave_post.py` (17) | ten source mutants, T1a to T1j, each killed by FAILED rows (1 to 8), none by an ERROR |
+| `tests/test_mark_not_interested_and_undo.py` (19) | stage A, the spec without perform's arms: 10 FAILED; ten mutants, T2a to T2j (1 to 9 FAILED each) |
+| `tests/test_company_job_alert.py` (26) | stage A, the gate not taught the pair: 6 FAILED; seven mutants, T3a to T3g (1 to 6 FAILED each) |
+| `tests/test_alert_place.py` (12) | before any code: 12 FAILED, beside 4 in the existing pins; ten mutants, T4a to T4j (1 to 2 FAILED each) |
+
+### 138.2 DECLARED DISPOSABLE
+
+The lane's scratch tools, in `_state/lane-scratch/deletes33/` (gitignored):
+
+- `mutants_round_t.py`, the round's mutant runner. It rewrites one module, restores it byte for byte
+  and checks the bytes. It counts FAILED and ERROR rows apart, and prints each result as it is
+  measured. It was shown failing by its own first run: a mutant whose anchor matched nothing stopped
+  the run before a result printed.
+- `t2_wire_writes.py`, `t3_wire_writes.py`, `t4_wire.py`, `t3_server.py` and `t4_server.py`: the
+  staged edit scripts. Each anchor must occur exactly once, and a stage can be applied alone, which is
+  how each red was taken.
+- `t2_pins.py`, `t3_pins.py`, `t2_prose.py` and `t4_tests_edit.py`: the house pins and prose counts,
+  re-measured per tool.

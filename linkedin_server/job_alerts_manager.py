@@ -33,8 +33,21 @@ draws ``Done`` and a ``Dismiss`` control.
   file names, his job-alert keywords"), through the tool-envelope guard's one
   narrow door, ``ADMITTED_OWN_TEXT``. Sanitised and bounded, never stored.
 * Each alert's ``facets`` -- the NAMES of the filter keys its href carries,
-  from a closed list; a filter's VALUE never leaves (a salary band is his pay
-  expectation), and the place id never does.
+  from a closed list.
+* Each alert's ``facet_values`` -- EACH FACET'S VALUE, as the href holds it,
+  and ``place`` -- the place's id (``geoId``, digits only) and its display
+  text. A VALUE NEVER LEFT UNTIL 2026-11-30: this said "a filter's VALUE never
+  leaves (a salary band is his pay expectation), and the place id never
+  does." Lane deletes33's Round T, T4, on the team lead's order: no alert with
+  a place could be set, matched before an unset, or proven by a read-back
+  while its place left as a name only. The values are HIS OWN SETTINGS on his
+  own account, returned to his own session under HIS-OWN-TEXT-AT-RUNTIME, never
+  stored; bounded, and the href itself still never leaves. THE PLACE'S DISPLAY
+  TEXT IS NOT READ: the row draws two lines of words beside its anchor, both
+  reduced to ``x`` in every capture, so which of them -- if either -- is the
+  place is UNMEASURED (:data:`PLACE_TEXT_UNMEASURED`; the read that settles it
+  is on Round T's list for the live lane). ``place.text`` is ``None`` until
+  then, never a guess.
 * Counts: rows seen, rows without a search anchor, and the buttons drawn.
 
 NOT READ: the second line and the detail line (unmeasured words), the row
@@ -81,6 +94,18 @@ MAX_ROWS = 60
 #: Milliseconds any one read may wait.
 READ_TIMEOUT_MS = 2000
 
+#: Characters kept of one facet's value: LinkedIn's own values are short codes
+#: and ids, and this keeps a value from being a document.
+MAX_VALUE_CHARS = 100
+
+#: Why ``place.text`` is ``None`` (lane deletes33's Round T, T4).
+PLACE_TEXT_UNMEASURED = (
+    "UNMEASURED: each row draws two lines of words beside its search anchor, "
+    "both reduced in every capture, so which of them, if either, is the "
+    "place's display text has never been read; the place's id is the href's "
+    "own geoId, LinkedIn's, never a guess."
+)
+
 
 def collapsed(text: Any) -> str:
     return " ".join(text.split()) if isinstance(text, str) else ""
@@ -112,10 +137,65 @@ def alert_entry(href: Optional[str]) -> Optional[dict[str, Any]]:
     if not parts.path.startswith("/jobs/") or "keywords" not in query:
         return None
     keywords = shape.notification_handles(str(href)).get("search_keywords")
+    facets = [facet for facet in FACETS if facet in query]
+    values = {facet: facet_value(query[facet]) for facet in facets}
     return {
         "search_keywords": shape.trim(keywords, MAX_KEYWORDS_CHARS) if keywords else None,
-        "facets": [facet for facet in FACETS if facet in query],
+        "facets": facets,
+        # EACH FACET'S VALUE, as the href holds it (lane deletes33's Round T,
+        # T4): his own setting, bounded; the href itself never leaves.
+        "facet_values": values,
+        "place": {"geo_id": place_id(values.get("geoId")), "text": None},
     }
+
+
+def facet_value(values: Any) -> str:
+    """One facet's value, the FIRST the query holds, control characters dropped
+    and bounded. PURE. An empty value is returned empty: the page holds it so."""
+    first = values[0] if isinstance(values, list) and values else ""
+    text = "".join(ch for ch in str(first) if ord(ch) >= 32 and ord(ch) != 127)
+    return text[:MAX_VALUE_CHARS]
+
+
+def match_alert(alerts: Any, *, keywords: str, geo_id: Optional[str]) -> dict[str, Any]:
+    """THE ONE ALERT an unset may act on, matched by keyword AND place value,
+    EXACTLY (lane deletes33's Round T, T4). PURE.
+
+    An alert matches only when its ``search_keywords`` equal ``keywords`` as
+    stored, character for character, and its place equals ``geo_id``: the same
+    id when one is given, and NO ``geoId`` at all when none is. ``proceed`` only
+    on exactly one match; 0 or 2 and more refuse. The sentence carries counts,
+    never the keywords or the id."""
+    rows = [a for a in (alerts if isinstance(alerts, list) else []) if isinstance(a, dict)]
+    wanted_place = geo_id if geo_id else None
+
+    def place_of(alert: dict[str, Any]) -> Optional[str]:
+        if "geoId" not in (alert.get("facets") or []):
+            return None
+        return (alert.get("facet_values") or {}).get("geoId", "")
+
+    same_words = [a for a in rows if a.get("search_keywords") == keywords]
+    matches = [a for a in same_words if place_of(a) == wanted_place]
+    with_a_place = sum(1 for a in same_words if place_of(a) is not None)
+    counts = (f"{len(rows)} alert(s) read; {len(same_words)} carry exactly these "
+              f"keywords, {with_a_place} of them with a place; {len(matches)} match "
+              f"the place {'given' if wanted_place else 'of none'} exactly")
+    if len(matches) == 1:
+        return {"proceed": True, "matched": 1, "position": matches[0].get("position"),
+                "why": f"{counts}: the one alert this unset acts on."}
+    return {"proceed": False, "matched": len(matches), "position": None,
+            "why": (f"{counts}. An unset acts on EXACTLY ONE alert, matched by keyword "
+                    "AND place value; with 0 or 2 and more it refuses, and nothing "
+                    "was pressed.")}
+
+
+def place_id(value: Any) -> Optional[str]:
+    """The place's id when the value is LinkedIn's shape for one -- 1 to 20 ASCII
+    digits -- else ``None``. PURE; never a guess."""
+    text = value if isinstance(value, str) else ""
+    if text.isascii() and text.isdigit() and 1 <= len(text) <= 20:
+        return text
+    return None
 
 
 async def _count(locator: Any, failed: list[int]) -> int:
@@ -191,6 +271,7 @@ async def read_alert_manager(page: Any) -> dict[str, Any]:
             continue
         out["alerts"].append({"position": len(out["alerts"]), **entry})
     out["reads_failed"] = failed[0]
+    out["place_text"] = PLACE_TEXT_UNMEASURED
     if not out["alerts"]:
         raise ExtractionFailedError(
             f"the alert manager drew {out['rows_seen']} row(s) and none read as "

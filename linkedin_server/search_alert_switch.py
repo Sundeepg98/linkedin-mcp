@@ -145,7 +145,10 @@ ARIA_STATES: dict[str, str] = {"false": ALERT_OFF, "true": ALERT_ON}
 MAX_KEYWORDS = 200
 MAX_LOCATION = 100
 
-#: Why a place is refused, before any load (lane jobs7).
+#: Why a place by NAME is refused, before any load (lane jobs7). Live session
+#: 13 measured it since (``C-SRCH-2``, its loads 1 and 2): the AI route DROPS a
+#: text ``location`` -- no ``geoId`` written in its place -- and returns the
+#: same ids as no location at all.
 PLACE_UNMEASURED = (
     "a place is not taken yet: the alert is set on LinkedIn's AI job search, "
     "which addresses a place by geoId and distance, and what it does with a "
@@ -153,6 +156,42 @@ PLACE_UNMEASURED = (
     "keywords in that place could silently be set on the keywords alone. "
     "Call again with keywords only."
 )
+
+
+#: A PLACE BY LINKEDIN'S OWN ID (lane deletes33's Round T, T4): the ``geoId`` an
+#: alert of his already carries, as ``linkedin_job_alerts`` returns it in
+#: ``place.geo_id`` -- never a guessed id. Composed into the search as the
+#: AI route's own links compose it, and HELD, refused before any load, while
+#: this names the reads that would show the AI route honours a composed
+#: ``geoId`` and where its page draws the resolved place for the preview.
+#: ``None`` once they land, and only then is a place pressed.
+GEO_ID_PENDING: Optional[str] = (
+    "a place by its id is held until it is measured: whether LinkedIn's AI job "
+    "search keeps a composed geoId, and where its page draws the place that id "
+    "resolves to -- so the preview can show it and the press can require it -- "
+    "have never been read (reads R-T4-2 and R-T4-3 on lane deletes33's Round T "
+    "list for the live lane). Nothing was loaded."
+)
+
+#: The longest place id this composes; LinkedIn's own are 8 or 9 digits.
+MAX_GEO_ID = 20
+
+
+def checked_geo_id(value: Any) -> tuple[Optional[str], str]:
+    """``(digits, "")`` for one place id, ``("", "")`` for none, else
+    ``(None, why)``. PURE; the why never repeats the value."""
+    if value is None:
+        return ("", "")
+    if not isinstance(value, str):
+        return (None, "geo_id must be text: LinkedIn's numeric id for a place.")
+    text = value.strip()
+    if not text:
+        return ("", "")
+    if not (text.isascii() and text.isdigit() and len(text) <= MAX_GEO_ID):
+        return (None, "geo_id is LinkedIn's numeric id for a place -- digits only, as "
+                      "linkedin_job_alerts returns it in place.geo_id -- and the value "
+                      "given is not one. It is not repeated here.")
+    return (text, "")
 
 
 def _clean(value: Any, *, name: str, limit: int, required: bool) -> tuple[Optional[str], str]:
@@ -174,11 +213,13 @@ def _clean(value: Any, *, name: str, limit: int, required: bool) -> tuple[Option
     return (text, "")
 
 
-def query_for(keywords: Any, location: Any = "") -> tuple[Optional[str], str]:
+def query_for(keywords: Any, location: Any = "", geo_id: Any = "") -> tuple[Optional[str], str]:
     """``(query, why)``: the canonical query string for one search, or
-    ``(None, why)``. PURE. ``keywords`` alone, urlencoded -- one spelling, so a
-    grant's target is one string. A ``location`` is checked as before and then
-    REFUSED (:data:`PLACE_UNMEASURED`): the AI route's place is unmeasured."""
+    ``(None, why)``. PURE. ``keywords`` urlencoded first, then ``geoId`` when a
+    place id is given -- one spelling, so a grant's target is one string. A
+    ``location`` by name is checked and REFUSED (:data:`PLACE_UNMEASURED`); a
+    ``geo_id`` is composed and then HELD while :data:`GEO_ID_PENDING` names the
+    reads that would lift it."""
     words, why = _clean(keywords, name="keywords", limit=MAX_KEYWORDS, required=True)
     if words is None:
         return (None, why)
@@ -187,6 +228,13 @@ def query_for(keywords: Any, location: Any = "") -> tuple[Optional[str], str]:
         return (None, why)
     if place:
         return (None, PLACE_UNMEASURED)
+    geo, why = checked_geo_id(geo_id)
+    if geo is None:
+        return (None, why)
+    if geo:
+        if GEO_ID_PENDING:
+            return (None, GEO_ID_PENDING)
+        return (urlencode([("keywords", words), ("geoId", geo)]), "")
     return (urlencode([("keywords", words)]), "")
 
 
@@ -201,10 +249,12 @@ def canonical(target: Any) -> tuple[Optional[str], str]:
     except ValueError:
         return (None, "the search is not a query string of keywords.")
     keys = [key for key, _value in pairs]
-    if keys not in (["keywords"], ["keywords", "location"]):
-        return (None, "the search must carry keywords and nothing else.")
+    if keys not in (["keywords"], ["keywords", "location"], ["keywords", "geoId"]):
+        return (None, "the search must carry keywords, and a place id at most.")
     values = dict(pairs)
-    query, why = query_for(values.get("keywords"), values.get("location", ""))
+    query, why = query_for(
+        values.get("keywords"), values.get("location", ""), values.get("geoId", "")
+    )
     if query is None:
         return (None, why)
     if query != raw:
@@ -216,7 +266,8 @@ def canonical(target: Any) -> tuple[Optional[str], str]:
 def describe(target: str) -> dict[str, str]:
     """The caller's own values, for the block he confirms."""
     values = dict(parse_qsl(str(target or ""), keep_blank_values=True))
-    return {"keywords": values.get("keywords", ""), "location": values.get("location", "")}
+    return {"keywords": values.get("keywords", ""), "location": values.get("location", ""),
+            "geo_id": values.get("geoId", "")}
 
 
 def landed_on_search(landed: Any, target: str) -> bool:
@@ -242,6 +293,11 @@ def landed_on_search(landed: Any, target: str) -> bool:
     if got.get("keywords") != [wanted["keywords"]]:
         return False
     if wanted["location"] and got.get("location") != [wanted["location"]]:
+        return False
+    # A PLACE BY ID MUST SURVIVE THE LANDING (lane deletes33's Round T, T4): the
+    # AI route was measured DROPPING a text location, so a landing that dropped
+    # or changed the id is another search, and is refused.
+    if wanted["geo_id"] and got.get("geoId") != [wanted["geo_id"]]:
         return False
     return True
 

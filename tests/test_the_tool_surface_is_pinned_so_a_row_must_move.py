@@ -136,8 +136,8 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     "linkedin_set_similar_jobs_alert": ("confirm_token", "job_id"),
     "linkedin_unset_similar_jobs_alert": ("confirm_token", "job_id"),
     # Lane build-jmn26, 2026-11-25 (census J 31): the search-alert pair.
-    "linkedin_set_search_job_alert": ("confirm_token", "keywords", "location"),
-    "linkedin_unset_search_job_alert": ("confirm_token", "keywords", "location"),
+    "linkedin_set_search_job_alert": ("confirm_token", "geo_id", "keywords", "location"),
+    "linkedin_unset_search_job_alert": ("confirm_token", "geo_id", "keywords", "location"),
     # Lane build-msg2, 2026-11-26 (census M M26, M M27, M M29, M M31): the
     # five acts on one conversation's own options menu, by its thread id.
     "linkedin_set_conversation_muted": ("confirm_token", "thread_id"),
@@ -1020,8 +1020,14 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: NO ROW MOVES -- the pair is sanctioned and not performable until its
 #: capture lands, so `J 32` stays GAP. See
 #: `_audit/2026-11-30-deletes33-round-t.md`, section 3.
+#: **135 TOOLS AND 206 PARAMETERS LATER STILL IN THE SAME ROUND (T4)** -- no tool
+#: added; `linkedin_set_search_job_alert` and `linkedin_unset_search_job_alert`
+#: each gain `geo_id`, a place by LinkedIn's own id, held until its reads land,
+#: counted off `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE
+#: SAME COMMIT: NO ROW MOVES -- `J 31` and `J 37` stay where they are; the
+#: place path is held. See `_audit/2026-11-30-deletes33-round-t.md`, section 4.
 PINNED_TOOL_COUNT = 135
-PINNED_PARAMETER_COUNT = 204
+PINNED_PARAMETER_COUNT = 206
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

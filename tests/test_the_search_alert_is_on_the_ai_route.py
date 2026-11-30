@@ -199,7 +199,7 @@ async def test_set_previews_from_off_on_the_ai_page_and_mints(writes_on, page):
     nav = FixtureNavigator({URL: AI_BASE})
     block = await preview(SET_SPEC, target=QUERY, navigator=nav, page=page)
     assert nav.gotos == [URL]
-    assert block["where"]["search"] == {"keywords": KEYWORDS, "location": ""}
+    assert block["where"]["search"] == {"keywords": KEYWORDS, "location": "", "geo_id": ""}
     assert block["direction"]["currently"] == "alert_off"
     assert block["direction"]["after"] == "alert_on"
     assert isinstance(block["to_confirm"], str) and block["to_confirm"]

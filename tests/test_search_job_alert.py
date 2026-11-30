@@ -218,7 +218,7 @@ async def test_set_previews_from_off_and_mints(writes_on, page):
     nav = FixtureNavigator({URL: BASE})
     block = await preview(SET_SPEC, target=QUERY, navigator=nav, page=page)
     assert nav.gotos == [URL]
-    assert block["where"]["search"] == {"keywords": KEYWORDS, "location": ""}
+    assert block["where"]["search"] == {"keywords": KEYWORDS, "location": "", "geo_id": ""}
     assert block["where"]["target"] == QUERY
     assert block["read"]["same_page_as_the_action"] is True
     assert block["read"]["page_loads"] == 1

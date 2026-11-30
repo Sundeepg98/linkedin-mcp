@@ -1,8 +1,8 @@
 # Lane deletes33, Round T: the inverses his census items need, each built red first (T1 to T4)
 
-STATUS: IN PROGRESS. T1 (unsave a post) is built; T2 to T4 follow in this record. No page was loaded,
-nothing was pressed, and no browser, DevTools port or MCP call was used. One shell command was denied
-(section 9).
+STATUS: T1 TO T4 BUILT, HOLDING FOR A COLD REVIEW; LANDS ONLY ON THE TEAM LEAD'S WORD, AFTER LIVE SESSION
+19 CLOSES. No page was loaded, nothing was pressed, and no browser, DevTools port or MCP call was used.
+One shell command was denied (section 9).
 
 2026-11-30, branch `deletes33`, fast-forwarded to master `7e5cf8fa` (an ancestor, as the team lead's
 note said). People are named by role only. The round's orders are the team lead's two notes,
@@ -33,6 +33,12 @@ DERIVED (follows from what is on disk), ESTIMATED, UNVERIFIED.
    is not admitted and in no capture, and the employer-scoped AI search is unmeasured. So each act is
    sanctioned and not performable, loads nothing, and names the four reads that would lift it. One of
    them is an admission only the orchestrator can rule. `J 32` stays GAP. (VERIFIED, section 3.)
+4. **T4, an alert's place: BUILT, the place path HELD.** `linkedin_job_alerts` returns each facet's
+   value and the place's id; the place's display text is unmeasured and returned `None`. An unset
+   acts on exactly one alert, matched by keyword AND place value; 0, or 2 and more, refuse. A place
+   id is composed, kept through the landing or refused, and held before any load until four reads
+   land. A place by name stays refused, on session 13's measurement. No census row moves. (VERIFIED,
+   section 4.)
 
 ---
 
@@ -389,6 +395,146 @@ These are `company_job_alert.READS`, printed in every block the pair returns:
    how its row names the company: a facet key, a word, or nothing.
 
 ---
+
+## 4. T4: a job alert's place, read, matched and composed (the addendum `_TEAM_LEAD_ROUND_T_T4.md`)
+
+### 4.1 What disk said first
+
+The addendum: the live lane measured two limits that block his alert repoint. Both hold on disk
+(VERIFIED):
+
+- `linkedin_set_search_job_alert` and its inverse refused any `location` before anything loaded
+  (`search_alert_switch.PLACE_UNMEASURED`).
+- `linkedin_job_alerts` returned each facet's NAME and never its value. Its module said so: "a
+  filter's VALUE never leaves (a salary band is his pay expectation), and the place id never does."
+
+The note asks to measure first what the AI search does with a typed place. Disk already holds one
+measurement: live session 13's `C-SRCH-2`, loads 1 and 2. The AI route DROPS a text `location`,
+writes no `geoId` in its place, and returns the same 25 ids as a search with no place. What it does
+with a COMPOSED `geoId`, and where its page draws the place that id resolves to, is in no capture.
+LinkedIn's own links into the AI route carry `geoId` (live session 12's job preferences and
+notifications pages, values reduced). So no one has seen a composed id honoured.
+
+### 4.2 What was built
+
+1. **The read (T4.1).** `job_alerts_manager.alert_entry` now returns, beside the names:
+   - `facet_values`: each facet's VALUE as the alert's own link holds it, bounded to 100 characters,
+     control characters dropped, an empty value returned empty;
+   - `place`: `geo_id`, the `geoId` value when it is LinkedIn's shape for one (1 to 20 ASCII digits),
+     else `None`. Its `text` is `None`: each row draws two word lines beside its anchor, both reduced
+     in every capture, so which of them, if either, is the place is UNMEASURED. The reading says so in
+     `place_text`, and never guesses.
+
+   The href itself still never leaves. These are his own settings and text, returned to his own
+   session under HIS-OWN-TEXT-AT-RUNTIME. The envelope guard's own-text door names the values.
+2. **The match (T4.3).** `job_alerts_manager.match_alert` matches by keyword AND place value, EXACTLY:
+   - the keywords as stored, never case-folded or trimmed;
+   - the same `geo_id`, or no `geoId` at all when none is asked.
+
+   It proceeds only on exactly one match; 0, or 2 and more, refuse. Its sentence carries counts,
+   never the keywords or the id. `linkedin_unset_search_job_alert` reads his alert manager before any
+   preview (one load, as `linkedin_job_alerts` does) and refuses unless exactly one alert matches. A
+   token is minted only past the match, and the act re-reads the switch itself at the press.
+3. **The place by id (T4.2).** Both tools take `geo_id`, LinkedIn's own id: the `place.geo_id` an
+   alert of his already carries, never a guessed one.
+   - It is checked by shape and composed after the keywords, as `keywords=<k>&geoId=<id>`.
+   - `canonical` admits that one spelling, and `describe` names it.
+   - A landing that drops or changes the id is another search, and is refused.
+   - Then it is HELD. While `search_alert_switch.GEO_ID_PENDING` names the reads below, a place id is
+     refused before anything loads, by both tools.
+   - A place by NAME stays refused, now citing session 13's measurement.
+
+### 4.2b Red first, and the pins
+
+The new file, `tests/test_alert_place.py`, and the edits to four existing files were run before any
+code: 16 FAILED and 77 passed. That is 12 in the new file, plus the two `job_alerts_manager` rows and
+the two preview rows whose block now names `geo_id`. With the code, 93 passed. The pinned surface
+gains two parameters (206). The envelope guard's own-text door names the values. `linkedin_job_alerts`'
+docstring says what it now returns, and since when.
+
+Mutants, each on `tests/test_alert_place.py`, each killed by FAILED rows:
+
+| mutant | what it breaks | rows FAILED |
+|---|---|---|
+| T4a | the values dropped: the read back to names only | 2 |
+| T4b | a place id taken whatever its shape | 2 |
+| T4c | the match by keywords alone | 2 |
+| T4d | the match proceeding on one or more | 1 |
+| T4e | the keywords compared case-folded and trimmed | 1 |
+| T4f | no place asked matching an alert that carries one | 2 |
+| T4g | the unset skipping the match | 1 |
+| T4h | the hold ignored: a place id composed and loaded | 2 |
+| T4i | a landing that drops the place id accepted | 1 |
+| T4j | a place id of any shape composed | 1 |
+
+All ten are killed, and none by an ERROR. Every restore was checked byte for byte.
+
+### 4.3 What the hold waits on, and why it is a hold and not a build
+
+The note asks that the preview show the resolved place and that the press happen only on the
+preview's exact match. Neither the place the AI search draws for an id, nor whether it keeps a
+composed id at all, has been read. So the press cannot be bound to it, and the path stays held.
+Lifting it takes four things:
+
+1. `GEO_ID_PENDING` set to `None`;
+2. the write door's pattern, which admits `?keywords=` only, gaining `&geoId=<digits>`;
+3. a place reader for the preview and the click, built on R-T4-3's capture;
+4. the first supervised fire, read back on his alert manager.
+
+### 4.4 What changes for the shipped keyword-only unset
+
+`linkedin_unset_search_job_alert` with keywords alone now matches an alert with those keywords and NO
+place. Every row of live session 11's alert manager carries a `geoId` (5 of 5, by facet name). So
+today the keyword-only unset refuses all of his captured alerts. That is the rule working: none of
+them can be matched by its keywords alone. It also reads the manager first, which is one more load
+before its preview. The keyword-only SET is unchanged; whether the AI route applies a default place
+to an alert set from keywords alone is unmeasured.
+
+### 4.5 The census decision
+
+NO ROW MOVES. `J 37` (the alert list) stays as it is; its read returns more of his own settings. `J 31`
+(an alert from a search) stays as it is; its place path is held.
+
+### 4.6 The reads it needs, for session 20
+
+Each read is admitted, read-only, by address template, and carries no value. The live lane fills in
+an alert of his own at runtime, and records booleans and counts only.
+
+1. **R-T4-1: his alert manager, `/jobs/jam/`, loaded once.** For each row, it reads which of its two
+   word lines is the place's display text. That is a boolean per line: does it equal the place text
+   R-T4-2 draws for the row's own `geoId`. It also reads each line's keyed shape, and how many rows'
+   links carry a `geoId`.
+2. **R-T4-2: one of his alerts' OWN search links, the href the manager draws, loaded once.** It reads:
+   - whether the settled address keeps the link's `geoId` (a boolean, compared in process);
+   - whether the page draws its alert switch, and whether it reads ON. This MEASURES the switch's
+     derived on-shape, `C-SRCH-6`, with no press;
+   - where the page draws the place's text, by keyed shape.
+3. **R-T4-3: `/jobs/search-results/?keywords=<that alert's keywords>&geoId=<its id>`, composed the way
+   `query_for` composes it.** It reads:
+   - whether a COMPOSED `geoId` is kept;
+   - the place text drawn, as a boolean against R-T4-2's;
+   - the switch's state.
+4. **R-T4-4, the typed place: `/jobs/search-results/?keywords=<words with a place in them>`.** It reads
+   whether the AI route resolves a place named inside its natural-language keywords to a `geoId` in
+   the settled address. That is the way the jobs search itself now takes a place, since a text
+   `location` is dropped. If it does, that settled `geoId` is LinkedIn's own resolution, and never a
+   guess.
+
+---
+
+## 8. Lessons, for the orchestrator to harvest
+
+1. **A sibling's commit is not the map of the tables a new write meets.** T1 copied save_post's
+   house pins from the commit that built it. Three more files held save_post by name, and lane CI
+   named all three. The map is every test file that names the sibling's action. Grep for it before
+   the first push, not the commit list.
+2. **The derived views are three, every time.** T2's commit checked the index and the rulings
+   register and not the blocker map, and CI failed on exactly that. A record that names a surface's
+   words moves the map's candidate counts, even when no row moves.
+3. **A refusal test needs its rows to fail, not its module to error.** T2, T3 and T4 were each built
+   in a stage that left the wiring half done (no perform arms; the gate untaught; no code). So each red
+   is FAILED rows that name what is missing. A module-level call into the code under test turns the
+   red into one collection ERROR, as T4's first run did, so the test's fixtures are kept lazy.
 
 ## 9. Denied commands
 

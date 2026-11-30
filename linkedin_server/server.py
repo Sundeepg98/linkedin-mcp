@@ -14244,6 +14244,23 @@ async def linkedin_my_followers_list() -> dict[str, Any]:
 from linkedin_server import search_alert_switch  # noqa: E402 -- lane build-jmn26's one block
 
 
+async def _alerts_for_match() -> list[dict[str, Any]]:
+    """His alerts off the manager, for an unset's match (lane deletes33's Round
+    T, T4): ONE load of the jobs home, read exactly as ``linkedin_job_alerts``
+    reads it. Raises as that read raises -- a manager that does not read is
+    never an empty list here either."""
+    async with BROWSER.session() as page:
+        landed = await BROWSER.goto(page, job_alerts_manager.HOME_URL)
+        assert_not_authwall(landed, surface="jobs home")
+        if not job_alerts_manager.landed_on_the_home(landed):
+            raise ExtractionFailedError(
+                "the jobs home did not keep its own address, so the alert manager "
+                "was not read and no alert can be matched. The landing is withheld."
+            )
+        reading = await job_alerts_manager.read_alert_manager(page)
+    return list(reading.get("alerts") or [])
+
+
 def _search_alert_refusal(why: str) -> dict[str, Any]:
     """A search these arguments cannot compose, refused before any page loads."""
     return {
@@ -14258,7 +14275,7 @@ def _search_alert_refusal(why: str) -> dict[str, Any]:
 
 @mcp.tool()
 async def linkedin_set_search_job_alert(
-    keywords: str, location: str = "", confirm_token: str = ""
+    keywords: str, location: str = "", confirm_token: str = "", geo_id: str = ""
 ) -> dict[str, Any]:
     """Turn ON LinkedIn's job alert for one job search -- a WRITE.
 
@@ -14289,13 +14306,19 @@ async def linkedin_set_search_job_alert(
 
     Args:
         keywords: the search's keywords, as you would type them.
-        location: leave empty: a place is refused until the AI search's place
-            is measured.
+        location: leave empty: a place by NAME is refused -- live session 13
+            measured the AI search dropping one.
         confirm_token: leave empty to preview. Pass the token from that
             preview to actually press the switch.
+        geo_id: a place by LinkedIn's OWN id -- the ``place.geo_id`` an alert
+            of yours already carries, as ``linkedin_job_alerts`` returns it,
+            never a guessed one. It is composed into the search and HELD,
+            refused before anything loads, until the reads that show the AI
+            search keeps it and where its page draws the resolved place have
+            landed (lane deletes33's Round T, T4).
     """
     try:
-        query, why = search_alert_switch.query_for(keywords, location)
+        query, why = search_alert_switch.query_for(keywords, location, geo_id)
         if query is None:
             return _search_alert_refusal(why)
         return await _write_tool("set_search_job_alert", query, confirm_token)
@@ -14305,7 +14328,7 @@ async def linkedin_set_search_job_alert(
 
 @mcp.tool()
 async def linkedin_unset_search_job_alert(
-    keywords: str, location: str = "", confirm_token: str = ""
+    keywords: str, location: str = "", confirm_token: str = "", geo_id: str = ""
 ) -> dict[str, Any]:
     """Turn OFF LinkedIn's job alert for one job search -- a WRITE, the inverse of
     ``linkedin_set_search_job_alert``.
@@ -14321,16 +14344,50 @@ async def linkedin_unset_search_job_alert(
     reading this starts from is derived (no capture holds the switch on), so
     the first supervised round trip measures it. Census row ``J 31``.
 
+    IT ACTS ON EXACTLY ONE OF YOUR ALERTS (lane deletes33's Round T, T4).
+    Before any preview it reads your alert manager, as ``linkedin_job_alerts``
+    does, and proceeds only when exactly ONE alert carries these keywords AND
+    this place, exactly: the same ``geo_id``, or no place at all when none is
+    given. With 0 matches, or 2 and more, it refuses and loads nothing more.
+    An alert LinkedIn stored with a place cannot be unset by its keywords
+    alone.
+
     Args:
-        keywords: the same keywords the alert was set with.
+        keywords: the same keywords the alert was set with, exactly as
+            ``linkedin_job_alerts`` returns them.
         location: leave empty, as for the set.
         confirm_token: leave empty to preview. Pass the token from that
             preview to actually press the switch.
+        geo_id: the alert's place id, exactly as ``linkedin_job_alerts``
+            returns it in ``place.geo_id``; held, as for the set, until its
+            reads land.
     """
     try:
-        query, why = search_alert_switch.query_for(keywords, location)
+        query, why = search_alert_switch.query_for(keywords, location, geo_id)
         if query is None:
             return _search_alert_refusal(why)
+        if not str(confirm_token or "").strip():
+            # THE MATCH IS THE PREVIEW'S (the ROUND_T_T4 note): exactly one of
+            # his alerts by keyword AND place value, or nothing more is done.
+            # A token is minted only past it, and the act re-reads the switch
+            # at the press.
+            described = search_alert_switch.describe(query)
+            match = job_alerts_manager.match_alert(
+                await _alerts_for_match(),
+                keywords=described["keywords"],
+                geo_id=described["geo_id"] or None,
+            )
+            if not match["proceed"]:
+                return {
+                    "error": "alert_not_matched",
+                    "message": match["why"],
+                    "performed": False,
+                    "pages_loaded": 1,
+                }
+            block = await _write_tool("unset_search_job_alert", query, confirm_token)
+            if isinstance(block, dict):
+                block["alert_matched"] = {"position": match["position"], "why": match["why"]}
+            return block
         return await _write_tool("unset_search_job_alert", query, confirm_token)
     except Exception as exc:
         return _error(exc)
@@ -14742,10 +14799,15 @@ async def linkedin_job_alerts() -> dict[str, Any]:
     a module constant, the jobs home (``/jobs/jam/``), where LinkedIn draws its
     alert manager open on load (session 11's capture). Each alert comes back as
     ``search_keywords`` -- the query exactly as ``linkedin_search_jobs`` takes
-    it, read off the alert's own search link -- and ``facets``, the NAMES of
-    the filters it carries (``distance``, ``geoId``, ``f_TPR``, ``f_SAL`` ...),
-    never their values. The keywords are your own text, returned to your own
-    session (HIS-OWN-TEXT-AT-RUNTIME).
+    it, read off the alert's own search link -- ``facets``, the NAMES of the
+    filters it carries (``distance``, ``geoId``, ``f_TPR``, ``f_SAL`` ...), and,
+    since lane deletes33's Round T (T4), ``facet_values``, each filter's VALUE
+    as the alert's own link holds it, and ``place``: the place's id
+    (``geo_id``, LinkedIn's own, digits) and its display text, which is
+    ``None`` -- which line of the row draws it has never been measured, and it
+    is never guessed (``place_text`` says so). These are your own settings and
+    text, returned to your own session (HIS-OWN-TEXT-AT-RUNTIME), never
+    stored. Until 2026-11-30 a value never left.
 
     WHAT IT WILL NOT TELL YOU: how often an alert notifies you, what its row
     button does, or anything a press would open -- those words have never been

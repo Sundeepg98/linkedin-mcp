@@ -72,9 +72,12 @@ async def test_the_five_alerts_are_read_off_the_manager_with_their_filters(brows
     facets = [a["facets"] for a in out["alerts"]]
     assert all({"distance", "geoId"} <= set(f) for f in facets), facets
     assert sum("f_TPR" in f for f in facets) == 2 and sum("f_SAL" in f for f in facets) == 3, facets
-    # No filter VALUE leaves -- the capture's values are x, and nothing of
-    # the href but the planted keywords comes back.
+    # THE HREF NEVER LEAVES WHOLE. Until 2026-11-30 no filter VALUE left
+    # either; since lane deletes33's Round T (T4) each value comes back under
+    # its own name -- held in tests/test_alert_place.py -- and the capture's
+    # are all x, so no row here reads a place id.
     assert "geoId=" not in json.dumps(out)
+    assert [a["place"]["geo_id"] for a in out["alerts"]] == [None] * 5
 
 
 async def test_THIS_CONTROL_CAN_FAIL_each_doubt_raises_or_is_counted(browser_page):
@@ -113,7 +116,9 @@ async def test_THIS_CONTROL_CAN_FAIL_each_doubt_raises_or_is_counted(browser_pag
 
 def test_an_alert_entry_is_a_job_search_or_nothing():
     assert jam.alert_entry("https://www.linkedin.com/jobs/search/?keywords=a+b&f_SAL=x") == {
-        "search_keywords": "a b", "facets": ["f_SAL"]}
+        "search_keywords": "a b", "facets": ["f_SAL"],
+        # Since lane deletes33's Round T (T4): each value, and the place.
+        "facet_values": {"f_SAL": "x"}, "place": {"geo_id": None, "text": None}}
     for href in (None, "", "https://www.linkedin.com/feed/?keywords=a",
                  "https://www.linkedin.com/jobs/search/?distance=25", "::not a url"):
         assert jam.alert_entry(href) is None or jam.alert_entry(href)["search_keywords"] is None

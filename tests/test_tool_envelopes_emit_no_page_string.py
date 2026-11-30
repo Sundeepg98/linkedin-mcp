@@ -159,7 +159,9 @@ ADMITTED_OWN_TEXT: dict[str, tuple[str, str]] = {
     # "his job-alert keywords".
     "linkedin_job_alerts": (
         HIS_OWN_AUTHORED,
-        "/jobs/jam/: each job alert's search_keywords, the query he typed",
+        "/jobs/jam/: each job alert's search_keywords, the query he typed, and "
+        "(since lane deletes33's Round T) its facet_values and place id, the "
+        "filters he set",
     ),
     # 2026-11-26 (lane build-net2, census N 95, SEARCH-BOX-TYPEAHEAD-DISCLOSURE,
     # which names this ruling): his own search box's recent searches.
