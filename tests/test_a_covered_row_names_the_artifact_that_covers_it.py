@@ -149,9 +149,15 @@ COVERED_ROWS: dict[tuple[str, str], tuple[str, str]] = {
     #: `N 175` MOVED UP 2026-11-29 (lane build32): its positive branch built,
     #: `member_view`, keyed on the group's own member-list link over the three
     #: tracked group captures. The pin moves with it and is not removed.
+    #: `N 175` MOVED UP AGAIN 2026-11-30 (lane bank18): its first fire, the live
+    #: lane's session 18, read member_view, the bar its queue line named. The
+    #: pin moves with it and is not removed.
     ("network.md", "175"): (
-        "COVERED-UNFIRED",
-        "the direct link to a group, its positive branch member_view keyed on "
+        "COVERED-PROVEN",
+        "the direct link to a group, FIRED 2026-11-30 in the live lane's session "
+        "18 on a group he belongs to and reading member_view with "
+        "member_view_links 1 (lane bank18); before that, its positive branch "
+        "member_view keyed on "
         "the link to the group's own member list over the three tracked group "
         "captures (lane build32, 2026-11-29), never fired; before that, "
         "returned to GAP 2026-11-29 on a buildable positive branch, and before "
@@ -978,6 +984,15 @@ _BUILD32_CHAINS: dict[str, tuple[str, tuple[tuple[str, str], ...]]] = {
         "newsletters.subscription_titles", (("network.md", "57"),)),
 }
 
+#: The rows of those chains that have moved since lane build32 banked them,
+#: each with the state it moved to. The chain still holds for every one of
+#: them; only the state each row claims on it changed.
+#: `N 175` MOVED UP 2026-11-30 (lane bank18): fired live in the live lane's
+#: session 18 and banked COVERED-PROVEN on member_view.
+_BUILD32_MOVED: dict[tuple[str, str], str] = {
+    ("network.md", "175"): "COVERED-PROVEN",
+}
+
 
 def _function_calls(source: str, name: str) -> set[str]:
     """Every call made inside the function ``name``, plain or async."""
@@ -995,7 +1010,8 @@ def test_the_build32_chains_are_still_whole() -> None:
     """``J 16`` and ``N 175`` (lane build32, 2026-11-29): ``linkedin_search_jobs``
     reaches the AI reader through ``_read_job_search``, the reader still reads
     the suggested filters, ``linkedin_group_page`` still counts the member view,
-    and each row still claims COVERED-UNFIRED on its chain."""
+    and each row still claims COVERED-UNFIRED on its chain -- or the state it
+    moved to since, as :data:`_BUILD32_MOVED` records it."""
     source = _source("server.py")
     assert "_read_job_search" in _tool_calls(source, "linkedin_search_jobs")
     route_source = _source("job_search_route.py")
@@ -1003,7 +1019,8 @@ def test_the_build32_chains_are_still_whole() -> None:
     for tool, (reader, rows) in _BUILD32_CHAINS.items():
         assert reader in _tool_calls(source, tool), f"{tool} no longer calls {reader}"
         for slice_name, row in rows:
-            assert _states(slice_name).get(row) == "COVERED-UNFIRED", (tool, slice_name, row)
+            want = _BUILD32_MOVED.get((slice_name, row), "COVERED-UNFIRED")
+            assert _states(slice_name).get(row) == want, (tool, slice_name, row, want)
 
 
 def test_control_the_build32_chain_convicts_a_dropped_reader() -> None:

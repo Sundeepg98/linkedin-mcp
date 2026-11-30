@@ -1626,7 +1626,8 @@ PINNED = {
     #: 97 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 96).
     #: 100 ON LANE BANK15 (2026-11-29), MEASURED by --check, never summed: `P D4`, `P D10` and `N 104` COVERED-UNFIRED -> COVERED-PROVEN, each on its first fire in the live lane's session 15 (the live17 session ledger's loads 1 to 5; `_audit/2026-11-27-live-session-14.md` sections 19.2 and 19.3) and its own cell's bar: his experience and education details read with their counts filled, and one companies search returning each organisation's name and the Page link it drew (`_audit/2026-11-29-bank15.md` section 2) (was 97).
     #: 102 ON LANE BANK15'S FOURTH ROUND (2026-11-30), MEASURED by --check, never summed: `N 44` and `P L2b` COVERED-UNFIRED -> COVERED-PROVEN on their live bar, lane B1's spec in the live lane's session 17 (the live17 session ledger's loads 28 to 30): the list readable, 19 rows read, every record's link a canonical profile link, and the invitation badge unchanged (`_audit/2026-11-29-bank15.md` section 18) (was 100).
-    "delivered_strict": 102,
+    #: 103 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3) (was 102).
+    "delivered_strict": 103,
     #: The live lane's merge: N 134, P O3 and M C72 left GAP.
     #: Lane D's merge: N 132 left GAP, for COVERED-UNFIRED under D6.
     #: 544 AT THE ORCHESTRATOR'S MERGE OF LANE D (2026-09-27), MEASURED: lane D
@@ -1958,7 +1959,8 @@ PINNED = {
     #: 118 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 117).
     #: 115 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: at lane build32's merge of master `0a7ebbbc`, measured on the merged tree: bank15's `P D4`, `P D10` and `N 104` left COVERED-UNFIRED for COVERED-PROVEN, and this lane's `J 16`, `N 175`, `N 162`, `N 180` and `N 57` entered it, each a read under no ruling (`_audit/2026-11-29-build32.md`) (was 110).
     #: 113 ON LANE BANK15'S FOURTH ROUND (2026-11-30), MEASURED by --check, never summed: `N 44` and `P L2b` COVERED-UNFIRED -> COVERED-PROVEN on their live bar, lane B1's spec in the live lane's session 17 (the live17 session ledger's loads 28 to 30): the list readable, 19 rows read, every record's link a canonical profile link, and the invitation badge unchanged (`_audit/2026-11-29-bank15.md` section 18) (was 115).
-    "unfired": 113,
+    #: 112 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3) (was 113).
+    "unfired": 112,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2679,7 +2681,8 @@ PINNED = {
     #: 88 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 87).
     #: 85 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: at lane build32's merge of master `0a7ebbbc`, measured on the merged tree: bank15's `P D4`, `P D10` and `N 104` left COVERED-UNFIRED for COVERED-PROVEN, and this lane's `J 16`, `N 175`, `N 162`, `N 180` and `N 57` entered it, each a read under no ruling (`_audit/2026-11-29-build32.md`) (was 80).
     #: 83 ON LANE BANK15'S FOURTH ROUND (2026-11-30), MEASURED by --check, never summed: `N 44` and `P L2b` COVERED-UNFIRED -> COVERED-PROVEN on their live bar, lane B1's spec in the live lane's session 17 (the live17 session ledger's loads 28 to 30): the list readable, 19 rows read, every record's link a canonical profile link, and the invitation badge unchanged (`_audit/2026-11-29-bank15.md` section 18); two reads held by no ruling left bucket 1 (was 85).
-    "b1_no_ruling": 83,
+    #: 82 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3); a read held by no ruling left bucket 1 (was 83).
+    "b1_no_ruling": 82,
     #: 7 AT THE ORCHESTRATOR'S MERGE OF LANE L7'S P B9 (2026-09-27), MEASURED: P B9
     #: (Premium badge) moved GAP -> COVERED-UNFIRED, released like the intro edits.
     #: 4 AT THE LIVE LANE'S MERGE OF MASTER c2825a4 (2026-09-28), MEASURED on the
@@ -3359,7 +3362,9 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
         #: branch that can fire, `member_view` (`linkedin_group_page`), keyed on the
         #: link to the group's own member list over the three tracked group captures;
         #: never fired. A read, and no ruling holds it.
-        "N 175",
+        #: `N 175` LEFT ON LANE BANK18 (2026-11-30): fired at the live lane's
+        #: session 18 (the live18 session ledger's load 2), member_view read --
+        #: banked COVERED-PROVEN on the bar its queue line named (`_audit/2026-11-30-bank18.md`).
         #: `N 162` and `N 180` entered on lane build32 (2026-11-29): the groups his
         #: Groups page suggests and the events his events home recommends, each a title
         #: and a canonical link (`linkedin_suggested_groups`,
