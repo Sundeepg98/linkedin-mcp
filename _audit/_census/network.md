@@ -476,6 +476,22 @@ section 18.
 `N 44` moves with its sibling `P L2b`, whose live bar session 17 met in full (the live record,
 section 24.3). `N 143` was captured in session 16 and stays GAP: a capture moves no row.
 
+**DELTA, 2026-11-30, LANE BANK18 -- live session 18's first fires: two banked, one back to GAP.** The
+blocks above are UNCHANGED; what moved, re-derived with `scripts/count_census_states.py` on this branch
+(master `afeaf587` read GAP 126, COVERED-PROVEN 33, COVERED-UNFIRED 35). Record:
+`_audit/2026-11-30-bank18.md`, sections 3 and 4.
+
+    COVERED-PROVEN          33  ->  35    N 175 and N 57 joined it
+    COVERED-UNFIRED         35  ->  32    N 175, N 57 and N 180 left it
+    GAP                    126  -> 127    N 180 joined it; stated rows 217 -> 217
+
+`linkedin_group_page` and `linkedin_newsletter_titles` fired in the live lane's session 18
+(`_audit/2026-11-27-live-session-14.md`, section 27.3) and returned what `N 175`'s and `N 57`'s bars
+ask. `linkedin_recommended_events` read no section on the events home, the reading `N 180`'s queue
+line named for a return to GAP. `N 162` fired too and stays COVERED-UNFIRED, its counts not kept;
+`N 181` and `N 102` were captured and stay where they are, each cell saying why (record, sections 5
+and 6).
+
 ---
 
 ## 2. HOW A CAPABILITY WAS ASSIGNED A STATE
