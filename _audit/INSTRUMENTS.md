@@ -14511,3 +14511,46 @@ W1c added these, each disposable and run over this branch only (record section 2
 - `w1e_tests_edit.py` routed the 17 direct calls of the generation fire, in three test files,
   through the seam that registers the view, keeping each file's line endings;
 - `swap_run.py` now swaps several modules at once, for a red that needs two of them.
+
+## 137. A DIGEST OF A NEEDLE IS A SPELLING THE WORDLIST CANNOT HOLD; EVERY READER OF THE KEY ASKS ONE BUILDER WHETHER A HEX RUN BEGINS ONE; A PUSH IS JUDGED ON WHAT IT WOULD NEWLY PUBLISH (identity-i8, 2026-11-30)
+
+Lane identity-i8 put review17c's I8 into five places:
+
+- the pre-commit identity gate;
+- the pre-push gate;
+- both shipped sweeps;
+- the visibility tool's open.
+
+The trigger was finding M2: an unkeyed sha256 prefix of a real name, on a public `ci/` ref. No census
+row moved. The record is `_audit/2026-11-30-identity-i8.md`.
+
+    A DIGEST SHARES NO LETTER WITH ITS VALUE AND STILL NAMES THE PERSON;
+    THE GUARD THAT HOLDS THE KEY CAN COMPUTE IT; A RUN IS JUDGED WHOLE,
+    SO A SHA IS NEVER A NEEDLE; A PUSH IS READ FOR WHAT IT WOULD NEWLY
+    PUBLISH, ITS MESSAGES AND NAMES INCLUDED.
+
+### 137.1 THE ENTRIES
+
+| path | shown failing by |
+|---|---|
+| `scripts/identity_digests.py`, the one builder (19 forms; sha256, sha1, md5; floor 8), held by `tests/test_a_needle_digest_is_refused.py` (82) | each drop-an-algorithm mutant fails 19 of 57; each of the 19 drop-a-form mutants fails 4 of 58; raising the floor to 9 fails 59 of 71; `mask` returning the raw line fails 11 of 82; a case-sensitive lookup fails 1. All by FAILED, 0 errors. The floor's first test planted at the builder's own floor, and the floor mutant SURVIVED (0 of 69 failed); it was fixed by pinning `FLOOR = 8` in the test |
+| the digest half of `scripts/pre_commit_identity_gate.py` (staged content and staged path names) | against master's gate both refusal cases FAIL (it exits 0); the mutants "no content scan" and "no path-name scan" fail 1 each |
+| the digest half of `scripts/sweep_tracked_for_identity.py` (tracked files and path names), and its `load_values()` | against master's sweep the planted case FAILS; three mutants fail 1 each: the half off, a raw path in an exact hit, a raw `--show` line |
+| the digest half of `scripts/sweep_blobs_for_identity.py`, in the exact half's line format, and `digest_sweep_new_objects` | against master's sweep the planted case and the `digests=False` case FAIL; two mutants fail 1 each: digest hits dropped, a raw path in an exact hit. The two readers' hit-line patterns, `sweep_new_only.py`'s and the visibility tool's, are copied into the test as contracts |
+| the digest clause of `scripts/pre_push_ref_gate.py`: new objects against `--remotes=<remote>`; content, tree names, and commit and tag text; master and `ci/`; not lifted by the ref override | against master's gate every planted push is allowed, and each case FAILS. Five mutants: judged against nothing (the already-public case fails), the override lifting it, master skipped (fails 6 of 8), no tree names, no commits; each other one fails 1 |
+| `tests/test_digests.py` in the orchestrator's visibility tool (12), with the tool's mutants D01 to D08 (its README, "Verification record, v2.3") | against the v2.2 pin, 10 of 12 FAIL. The 2 content cases pass, because the shipped sweep's digest hits already reach v2.2. D01 to D08 are each KILLED by FAILED, and all 139 of the tool's mutants are killed on the minted copy `tested-6c5069b3e7a2` |
+
+### 137.2 DECLARED DISPOSABLE
+
+The lane's scratch tools, in `_state/lane-scratch/identity-i8/probes/` (gitignored):
+
+- `p03_census.py`, the census (section 1.3 of the record): every object in the store, classed by
+  master, refs and store, in hex and base64 modes. It was shown failing: it found M2's token in the two
+  unreachable record versions. It is a one-off; the recurring readings are the shipped sweeps and the
+  push clause.
+- `p04_b64_control.py`, the base64 reading's in-memory red: 6 of 6 plants found, the clean case not.
+- `run_mutants.py` (restores each file by sha256), `stage_commits.py` and `apply_stage.py`: the
+  mutant runner, and the per-commit staging with its applier.
+- `p01`, `p02` and `p05` to `p09`: the key's structure as counts, the `load_wordlist` equality, the
+  forms' uniqueness, the escape rewrite, and the three cost readings.
+- `ident_i8.py`: a copy of hygiene31's scoped identity runner.
