@@ -51,33 +51,36 @@ INTENDED_SURFACE: str = "https://www.linkedin.com/company/<numeric id>/jobs/"
 #: THE READS THAT LIFT IT, in the order they would be taken. Ids are this
 #: round's own (``R-T3-<n>``); the capture-queue line is the live lane's.
 READS: tuple[str, ...] = (
-    "R-T3-1 (a ruling, not a load): admission of /company/<numeric id>/jobs/ "
-    "for reads -- readonly.py refuses it by name today; the admission is the "
-    "orchestrator's.",
-    "R-T3-2: that tab, once admitted, loaded once for a company he names, "
-    "read-only: its landing (the numeric id is expected to canonicalise to a "
-    "slug), and its job-alert control by closed words -- the control's word, "
-    "its role, and the attribute its on or off state is drawn in -- counted, "
-    "drawn closed, nothing pressed.",
-    "R-T3-3 (the other route, by D6): capture queue line C-SRCH-5, the AI "
-    "route's keyword-less employer search -- whether the AI route honours an "
-    "employer scope, and whether it draws its alert switch "
-    "('Get job alerts for this search') on such a search; read-only, nothing "
-    "pressed.",
+    # THE D6 ROUTE FIRST, on the team lead's rulings of 2026-11-30: no new
+    # admission is sought unless it fails.
+    "R-T3-3 (FIRST, the D6 route): capture queue line C-SRCH-5, the AI route's "
+    "keyword-less employer search on the admitted /jobs/search-results/ -- "
+    "whether the AI route honours an employer scope, and whether it draws its "
+    "alert switch ('Get job alerts for this search') on such a search; "
+    "read-only, nothing pressed.",
+    "R-T3-1 (ONLY IF R-T3-3 FAILS, and then by a separate ruling, not a load): "
+    "admission of /company/<numeric id>/jobs/ for reads -- readonly.py refuses "
+    "it by name today.",
+    "R-T3-2 (only after R-T3-1): that tab, loaded once, read-only, for a company "
+    "the orchestrator picks from his own job-search records, with no page load "
+    "to pick it and the company kept only in the gitignored key: its landing "
+    "(the numeric id is expected to canonicalise to a slug), and its job-alert "
+    "control by closed words -- the control's word, its role, and the attribute "
+    "its on or off state is drawn in -- counted, drawn closed, nothing pressed.",
     "R-T3-4: his alert manager on the jobs home (/jobs/jam/, admitted), read "
     "as linkedin_job_alerts reads it, before and after the pair's first round "
-    "trip: whether an alert set from a company Page is listed there, and how "
-    "its row names the company (a facet key, a word, or nothing).",
+    "trip: whether an alert set for one company is listed there, and how its "
+    "row names the company (a facet key, a word, or nothing).",
 )
 
 #: What each act's capture-pending block names as lifting it.
 LIFTED_BY: str = (
-    "R-T3-1 and R-T3-2: the company Page's jobs tab, /company/<numeric id>/jobs/, "
-    "admitted and read once, its alert control by closed words (or, by D6, "
-    "R-T3-3: the AI route's employer-scoped search drawing its own alert "
-    "switch); then the pair is "
-    "built on that capture and proven together, set then unset, in one "
-    "sitting, read back on his alert manager (R-T3-4)."
+    "R-T3-3 first: the AI route's employer-scoped search (capture C-SRCH-5, on "
+    "the admitted /jobs/search-results/) drawing its own alert switch with the "
+    "scope honoured; only if that fails, R-T3-1 and R-T3-2: the company Page's "
+    "jobs tab, /company/<numeric id>/jobs/, admitted by a separate ruling and "
+    "read once. Then the pair is built on that capture and proven together, "
+    "set then unset, in one sitting, read back on his alert manager (R-T3-4)."
 )
 
 #: THE RECEIPT, ONCE BUILT, by differential on his alert manager.

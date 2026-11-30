@@ -31,8 +31,9 @@ DERIVED (follows from what is on disk), ESTIMATED, UNVERIFIED.
 3. **T3, `linkedin_set_company_job_alert` and `linkedin_unset_company_job_alert` (census `J 32`):
    BUILT REFUSING, shipped as a pair.** Nothing on disk holds the surface: the company Page's jobs tab
    is not admitted and in no capture, and the employer-scoped AI search is unmeasured. So each act is
-   sanctioned and not performable, loads nothing, and names the four reads that would lift it. One of
-   them is an admission only the orchestrator can rule. `J 32` stays GAP. (VERIFIED, section 3.)
+   sanctioned and not performable, loads nothing, and names the four reads that would lift it. The
+   team lead's rulings put the D6 route first; an admission follows only if it fails. `J 32` stays
+   GAP. (VERIFIED, section 3.)
 4. **T4, an alert's place: BUILT, the place path HELD.** `linkedin_job_alerts` returns each facet's
    value and the place's id; the place's display text is unmeasured and returned `None`. An unset
    acts on exactly one alert, matched by keyword AND place value; 0, or 2 and more, refuse. A place
@@ -129,8 +130,10 @@ The prose that counts the surface moved with it, each line checked by its own gu
 
 ### 1.5 The census decision
 
-`M C37` moves GAP to COVERED-UNFIRED, built and never fired. Its cell says that the pressed word is
-DERIVED, and that the gate presses it only when the owned menu draws it once.
+`M C37` moves GAP to COVERED-UNFIRED, built and never fired. Its cell says "press word DERIVED", in
+the team lead's words, and that the gate presses it only when the owned menu draws it once. The
+team lead's rulings let the move stand. A wrong word refuses and never mis-presses. The first live
+round trip moves the row to PROVEN, and a refusal there sends it back to GAP with the measured word.
 
 - `write-classes.tsv` `M C37` reads `built:unsave_post`.
 - Its `next-step.tsv` line is removed. `scripts/check_next_step.py` requires one line per GAP row and
@@ -366,9 +369,11 @@ address, and WHAT WOULD LIFT IT.
 
 ### 3.4 Admissions it needs
 
-**`/company/<numeric id>/jobs/` for reads.** It is refused by name today, and the admission is the
-orchestrator's (R-T3-1). The D6 route needs no admission (`/jobs/search-results/` is admitted). It
-needs only its capture, queue line `C-SRCH-5`.
+None first. The team lead's rulings (2026-11-30) put the D6 route FIRST:
+
+- queue line `C-SRCH-5`, the AI route's keyword-less employer search, on the already-admitted
+  `/jobs/search-results/`;
+- `/company/<numeric id>/jobs/` is admitted ONLY if that read fails, and then by a separate ruling.
 
 ### 3.5 The census decision
 
@@ -379,20 +384,24 @@ COVERED-PROVEN on its own cell's bar.
 
 ### 3.6 The reads it needs, for session 20
 
-These are `company_job_alert.READS`, printed in every block the pair returns:
+These are `company_job_alert.READS`, printed in every block the pair returns, in the order the team
+lead's rulings set:
 
-1. **R-T3-1, a ruling and not a load:** admission of `/company/<numeric id>/jobs/` for reads.
-2. **R-T3-2:** that tab, once admitted, loaded once for a company he names, read-only. It reads:
+1. **R-T3-3, FIRST, the D6 route:** queue line `C-SRCH-5`, the AI route's keyword-less employer search
+   on the admitted `/jobs/search-results/`. It reads whether the route honours an employer scope, and
+   whether it draws its alert switch ("Get job alerts for this search") on such a search. Read-only.
+2. **R-T3-1, ONLY IF R-T3-3 FAILS, and then by a separate ruling:** admission of
+   `/company/<numeric id>/jobs/` for reads.
+3. **R-T3-2, only after R-T3-1:** that tab, loaded once, read-only. The company is the one the
+   orchestrator picks from his own job-search records, with no page load to pick it, and it is kept
+   only in the gitignored key. It is NOT "a company he names", as this list first said. It reads:
    - its landing (the numeric id is expected to canonicalise to a slug);
    - its job-alert control by closed words: its word, its role, and the attribute its on or off state
      is drawn in;
    - counted, drawn closed, nothing pressed.
-3. **R-T3-3, the other route, by D6:** queue line `C-SRCH-5`, the AI route's keyword-less employer
-   search. It reads whether the route honours an employer scope, and whether it draws its alert switch
-   ("Get job alerts for this search") on such a search. Read-only.
 4. **R-T3-4:** his alert manager (`/jobs/jam/`, admitted), read as `linkedin_job_alerts` reads it,
-   before and after the pair's first round trip. It reads whether a company alert is listed there, and
-   how its row names the company: a facet key, a word, or nothing.
+   before and after the pair's first round trip. It reads whether an alert set for one company is
+   listed there, and how its row names the company: a facet key, a word, or nothing.
 
 ---
 
@@ -503,6 +512,10 @@ them can be matched by its keywords alone. It also reads the manager first, whic
 before its preview. The keyword-only SET is unchanged; whether the AI route applies a default place
 to an alert set from keywords alone is unmeasured.
 
+The team lead's rulings ACCEPT both. The unset's change, with its extra load, is recorded in its
+docstring and in census row `J 31`'s cell. The set's docstring now says that no keyword-only use of
+it runs before reads R-T4-2 and R-T4-4.
+
 ### 4.5 The census decision
 
 NO ROW MOVES. `J 37` (the alert list) stays as it is; its read returns more of his own settings. `J 31`
@@ -573,3 +586,26 @@ scratch folder and ran it in the same command. That folder is inside the linkedi
 holds a live session. The probe would have driven `linkedin_save_post` and `linkedin_unsave_post`
 through the tool-envelope harness, to measure the new baseline entry. Nothing was written and nothing
 ran. The entry is written by analogy (1.4), and the house test certifies it on CI.
+
+## 10. The team lead's rulings on this round, and what each changed
+
+The team lead read the round's READY and answered in a note at the worktree root
+(`_TEAM_LEAD_ROUND_T_RULINGS.md`, 2026-11-30 15:0x), read and deleted as its ack. In order:
+
+1. **R-T3-1: the D6 route first, no new admission now.** `company_job_alert.READS` and its lifted-by
+   text now put `C-SRCH-5` first. `/company/<numeric id>/jobs/` is sought only if that read fails, and
+   then by a separate ruling. R-T3-2's company is the one the orchestrator picks from his own
+   job-search records, with no page load to pick it, kept only in the gitignored key. The list's first
+   wording, "a company he names", is corrected. The pair's refusal text now names the order. Sections
+   3.4 and 3.6.
+2. **T1's move stands.** `M C37`'s cell and its write-classes line say "press word DERIVED". A refusal
+   at the first live round trip sends the row back to GAP with the measured word. Section 1.5.
+3. **The keyword-only unset's new refusal is accepted.** The behaviour change, with its extra manager
+   load, is in the tool's docstring and in census row `J 31`'s cell. Section 4.4.
+4. **The keyword-only set's unmeasured default place is accepted as written.** No use of it runs before
+   reads R-T4-2 and R-T4-4; its docstring says so, and so does `J 31`'s cell.
+5. **T2's read-once restore is accepted.** "unverified" is never success, and the first fire decides
+   whether a short poll is owed.
+6. **The R9 deny is recorded, not re-done.** CI's own run of the envelope test drove the tools against
+   the baseline entries and passed, so CI measured them. A probe is now written with the Write tool in
+   its own call, then run.

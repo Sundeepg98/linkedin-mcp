@@ -14306,6 +14306,11 @@ async def linkedin_set_search_job_alert(
     The on shape has never been captured, so that reading is derived and the
     first supervised use measures it.
 
+    NOT YET TO BE USED WITH KEYWORDS ALONE (the team lead's rulings,
+    2026-11-30): whether LinkedIn's AI search applies a default place to an
+    alert set from keywords alone is unmeasured, so no such use runs before
+    the reads R-T4-2 and R-T4-4 of lane deletes33's Round T are taken.
+
     Args:
         keywords: the search's keywords, as you would type them.
         location: leave empty: a place by NAME is refused -- live session 13
@@ -14352,7 +14357,11 @@ async def linkedin_unset_search_job_alert(
     this place, exactly: the same ``geo_id``, or no place at all when none is
     given. With 0 matches, or 2 and more, it refuses and loads nothing more.
     An alert LinkedIn stored with a place cannot be unset by its keywords
-    alone.
+    alone. THE BEHAVIOUR CHANGED ON 2026-11-30: until then it previewed off
+    the search alone; now the preview costs ONE MORE PAGE LOAD (the manager),
+    and every alert captured so far carries a place, so a keyword-only call
+    refuses them all until the place path's reads land. A stricter tool, ruled
+    safer than one that might unset a different alert.
 
     Args:
         keywords: the same keywords the alert was set with, exactly as

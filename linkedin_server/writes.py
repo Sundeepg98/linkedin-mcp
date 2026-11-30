@@ -11949,9 +11949,10 @@ _NINE_REFUSALS: dict[str, str] = {
         "alert switch was live session 2's classic page "
         "(tests/fixtures/live2/j107_search_alert.html), which no longer serves "
         "(live session 12, load 3). WHAT WOULD LIFT IT: company_job_alert.READS -- "
-        "the tab admitted (R-T3-1) and read once with nothing pressed (R-T3-2), "
-        "or queue line C-SRCH-5 (R-T3-3) -- then the pair built on it and proven "
-        "together, set then unset, in one sitting."
+        "queue line C-SRCH-5 first (R-T3-3, the D6 route on the admitted AI "
+        "search), and only if it fails the tab admitted by a separate ruling "
+        "(R-T3-1) and read once with nothing pressed (R-T3-2) -- then the pair "
+        "built on it and proven together, set then unset, in one sitting."
     ),
     "unset_company_job_alert": (
         "unset_company_job_alert is sanctioned and cannot be performed, for its "
