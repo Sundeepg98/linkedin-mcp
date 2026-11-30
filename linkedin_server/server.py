@@ -14288,10 +14288,12 @@ async def linkedin_set_search_job_alert(
 
     THE SEARCH IS YOURS TO NAME: ``keywords``, composed into LinkedIn's AI
     job search's address the way ``linkedin_search_jobs`` composes a keyword
-    search; filters are not carried. A ``location`` is REFUSED before anything
-    loads: the classic job search no longer serves, and what the AI search does
-    with a typed place has not been measured, so an alert asked for "these
-    keywords in that place" could be set on the keywords alone. THE PREVIEW
+    search; filters are not carried. A ``location`` by NAME is REFUSED before
+    anything loads: the classic job search no longer serves, and live session
+    13 measured the AI search DROPPING a text location, so an alert asked for
+    "these keywords in that place" would be set on the keywords alone. A place
+    by LinkedIn's own id, ``geo_id``, is composed and HELD until its reads
+    land (lane deletes33's Round T, T4). THE PREVIEW
     READS that search: exactly one switch on the page, inside LinkedIn's
     alert toggle and captioned with its words, reading off (on a classic page,
     should LinkedIn serve one: the toggle with LinkedIn's own class and its

@@ -148,13 +148,19 @@ MAX_LOCATION = 100
 #: Why a place by NAME is refused, before any load (lane jobs7). Live session
 #: 13 measured it since (``C-SRCH-2``, its loads 1 and 2): the AI route DROPS a
 #: text ``location`` -- no ``geoId`` written in its place -- and returns the
-#: same ids as no location at all.
+#: same ids as no location at all. THE WORDS BELOW SAID "unmeasured" and "call
+#: again with keywords only" UNTIL 2026-11-30 (lane deletes33's Round T, T4):
+#: the first stopped being true at session 13, and the second stopped being the
+#: only way on once a place by LinkedIn's own id was built (``geo_id``, held).
+#: The name of the constant is kept, so no caller of it moves.
 PLACE_UNMEASURED = (
-    "a place is not taken yet: the alert is set on LinkedIn's AI job search, "
-    "which addresses a place by geoId and distance, and what it does with a "
-    "text location is unmeasured (capture C-SRCH-2), so an alert for these "
-    "keywords in that place could silently be set on the keywords alone. "
-    "Call again with keywords only."
+    "a place by name is not taken: LinkedIn's AI job search was measured "
+    "DROPPING a text location (live session 13, capture C-SRCH-2) -- no geoId "
+    "written in its place, and the same results as no place at all -- so an "
+    "alert for these keywords in that place would be set on the keywords "
+    "alone. A place is named by LinkedIn's own id instead: geo_id, as "
+    "linkedin_job_alerts returns it in place.geo_id, which is held until the "
+    "reads that measure it land."
 )
 
 
@@ -170,7 +176,7 @@ GEO_ID_PENDING: Optional[str] = (
     "search keeps a composed geoId, and where its page draws the place that id "
     "resolves to -- so the preview can show it and the press can require it -- "
     "have never been read (reads R-T4-2 and R-T4-3 on lane deletes33's Round T "
-    "list for the live lane). Nothing was loaded."
+    "list for the live lane)."
 )
 
 #: The longest place id this composes; LinkedIn's own are 8 or 9 digits.

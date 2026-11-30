@@ -283,4 +283,11 @@ async def test_the_tools_hold_a_place_id_before_opening_anything(writes_on, monk
         out = await tool("example role one", geo_id="90001")
         assert out["error"] == "bad_argument" and out["performed"] is False
         assert sas.GEO_ID_PENDING in out["message"]
+        # ONE closing sentence: the wrapper says it, the refusal does not.
+        assert out["message"].count("Nothing was loaded") == 1
+        # A PLACE BY NAME: refused on session 13's measurement, said once.
+        named = await tool("example role one", location="Example City")
+        assert "DROPPING" in named["message"] and "Example City" not in named["message"]
+        assert named["message"].count("Nothing was loaded") == 1
+        assert "keywords only" not in named["message"]
     assert _NoBrowser.opened == 0

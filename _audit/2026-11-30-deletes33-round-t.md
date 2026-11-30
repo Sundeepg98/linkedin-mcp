@@ -475,6 +475,13 @@ THE FOLLOW-UP, found reading the built tool: the unset's match read his alert ma
 that could not happen. Writes-off is now said first, the order `_write_tool` keeps, and
 `test_writes_off_is_said_before_the_manager_is_read` holds it.
 
+A SECOND FOLLOW-UP, the same reading: the refusal for a place by name still said a text location's
+handling was "unmeasured" and told the caller to "call again with keywords only". The first stopped
+being true at session 13. The second stopped being the only way on once `geo_id` was built. It now
+says what session 13 measured, and names `geo_id`. It also ended with "Nothing was loaded." inside the
+wrapper that adds the same sentence; so did `GEO_ID_PENDING`. Both now say it once, and
+`test_the_tools_hold_a_place_id_before_opening_anything` holds the count and the words.
+
 ### 4.3 What the hold waits on, and why it is a hold and not a build
 
 The note asks that the preview show the resolved place and that the press happen only on the
