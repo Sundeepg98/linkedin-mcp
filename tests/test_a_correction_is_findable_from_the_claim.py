@@ -3982,6 +3982,20 @@ NOT_A_CORRECTION: dict[tuple[str, str], str] = {
         "write-up does not hold while leaving it unmarked."
     ),
 
+    # 2026-11-30, lane deletes33's Round T. READ, not inferred from the
+    # filenames: the matched words are the row's own older text.
+    ("messaging-and-content.md", "2026-11-30-deletes33-round-t.md"): (
+        "A ROW'S MOVE RECORDED, NOT A CORRECTION OF THE CITED RECORD. Row "
+        "`C37` gained one dated note citing the Round T record -- its move to "
+        "COVERED-UNFIRED on `linkedin_unsave_post`, the pressed word DERIVED, "
+        "and the read its first fire waits on -- and it withdraws nothing in "
+        "that record. The matched words are the row's own 2026-09-19 'COST "
+        "CORRECTED with C36', which corrects the ledger's price for the "
+        "saved-items address, not this record. **WHAT WOULD MAKE THIS ENTRY "
+        "WRONG:** a messaging-and-content row asserting that something the "
+        "Round T record says is mistaken while leaving the record unmarked."
+    ),
+
 }
 
 
