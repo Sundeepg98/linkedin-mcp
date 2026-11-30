@@ -14244,19 +14244,19 @@ async def linkedin_my_followers_list() -> dict[str, Any]:
 from linkedin_server import search_alert_switch  # noqa: E402 -- lane build-jmn26's one block
 
 
-async def _alerts_for_match() -> list[dict[str, Any]]:
+async def _alerts_for_match() -> Optional[list[dict[str, Any]]]:
     """His alerts off the manager, for an unset's match (lane deletes33's Round
     T, T4): ONE load of the jobs home, read exactly as ``linkedin_job_alerts``
-    reads it. Raises as that read raises -- a manager that does not read is
-    never an empty list here either."""
+    reads it, and answered as that tool answers. ``None`` when the jobs home
+    did not keep its own address -- the caller says so and does nothing more;
+    the landing is never published. It raises as the manager read raises: a
+    manager that does not read is never an empty list here either. It feeds
+    no error address of its own (``tests/test_the_error_url_is_ruled_per_site.py``)."""
     async with BROWSER.session() as page:
         landed = await BROWSER.goto(page, job_alerts_manager.HOME_URL)
         assert_not_authwall(landed, surface="jobs home")
         if not job_alerts_manager.landed_on_the_home(landed):
-            raise ExtractionFailedError(
-                "the jobs home did not keep its own address, so the alert manager "
-                "was not read and no alert can be matched. The landing is withheld."
-            )
+            return None
         reading = await job_alerts_manager.read_alert_manager(page)
     return list(reading.get("alerts") or [])
 
@@ -14378,8 +14378,20 @@ async def linkedin_unset_search_job_alert(
             # A token is minted only past it, and the act re-reads the switch
             # at the press.
             described = search_alert_switch.describe(query)
+            alerts = await _alerts_for_match()
+            if alerts is None:
+                return {
+                    "error": "landed_elsewhere",
+                    "message": (
+                        "The jobs home did not keep its own address, so its alert "
+                        "manager was not read, no alert was matched and nothing "
+                        "more was done. The landing is withheld."
+                    ),
+                    "performed": False,
+                    "pages_loaded": 1,
+                }
             match = job_alerts_manager.match_alert(
-                await _alerts_for_match(),
+                alerts,
                 keywords=described["keywords"],
                 geo_id=described["geo_id"] or None,
             )

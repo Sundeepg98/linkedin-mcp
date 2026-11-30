@@ -542,6 +542,8 @@ an alert of his own at runtime, and records booleans and counts only.
 | T1 | 46380955945 | 4 FAILED in three files, the tables of 1.7; fixed in the next commit |
 | T2 | 46383308883 | 1 FAILED, the blocker map (2.6); rebuilt in T3's commit |
 | T3 | 46384785772 | success |
+| T4 and its first follow-up | 46385683669, 46386099013 | each cancelled by the next push; no verdict on either sha |
+| T4's second follow-up | 46387110476 | 1 FAILED, `tests/test_the_error_url_is_ruled_per_site.py`: `_alerts_for_match` was a new, undeclared feeder of the error's address. It now answers a lost landing as `linkedin_job_alerts` does (`landed_elsewhere`, nothing more done) and raises nothing of its own, so the ruled table is unchanged |
 
 The later heads are certified by the same command. Their run ids are in the lane's `READY-ROUND-T.md`
 (untracked), because a record cannot name the commit that contains it.
@@ -559,6 +561,9 @@ The later heads are certified by the same command. Their run ids are in the lane
    in a stage that left the wiring half done (no perform arms; the gate untaught; no code). So each red
    is FAILED rows that name what is missing. A module-level call into the code under test turns the
    red into one collection ERROR, as T4's first run did, so the test's fixtures are kept lazy.
+4. **A new raise of `ExtractionFailedError` is a new feeder of a published field.** The house rules
+   each one, per site and with a count. A helper that only has to say "the page did not land" can say
+   it in its return value, as the tool it borrows from already does, and feed nothing.
 
 ## 9. Denied commands
 

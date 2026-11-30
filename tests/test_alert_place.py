@@ -205,6 +205,22 @@ async def test_the_unset_refuses_before_any_preview_unless_exactly_one_matches(w
     assert calls == [("unset_search_job_alert", "keywords=example+role+three", "")]
 
 
+async def test_a_manager_that_did_not_land_matches_nothing_and_does_nothing(writes_on, monkeypatch):
+    """The jobs home not kept: answered as linkedin_job_alerts answers it, with
+    no preview, and the landing never published."""
+    async def alerts():
+        return None
+
+    async def write_tool(*_a, **_kw):  # pragma: no cover - must not be called
+        raise AssertionError("a preview ran after the manager did not land")
+
+    monkeypatch.setattr(server, "_alerts_for_match", alerts)
+    monkeypatch.setattr(server, "_write_tool", write_tool)
+    out = await server.linkedin_unset_search_job_alert("example role three")
+    assert out["error"] == "landed_elsewhere" and out["performed"] is False
+    assert "url" not in out
+
+
 async def test_writes_off_is_said_before_the_manager_is_read(monkeypatch):
     """The order ``_write_tool`` keeps: an act that could not happen spends no
     load on its match."""
