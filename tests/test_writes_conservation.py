@@ -291,6 +291,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         "set_repost_deleted",
         "set_message_deleted",
         "set_post_draft_deleted",
+        # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page
+        # job alert pair, the deletes' shape: refusing until its capture lands.
+        "set_company_job_alert",
+        "unset_company_job_alert",
     }
     # THREE UNTIL 2026-08-25, four until 2026-08-30, five since. This line read
     # ``{"save_job", "unsave_job", "unfollow_company"}``.
@@ -534,6 +538,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         "set_repost_deleted",
         "set_message_deleted",
         "set_post_draft_deleted",
+        # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page
+        # job alert pair, the deletes' shape: refusing until its capture lands.
+        "set_company_job_alert",
+        "unset_company_job_alert",
     }
     # AND EVERY ONE OF THEM MUST SAY WHY, individually. The dict is keyed by
     # action, so a fourteenth spec that is not performable and writes no
@@ -575,6 +583,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         "set_repost_deleted",
         "set_message_deleted",
         "set_post_draft_deleted",
+        # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page
+        # job alert pair, the deletes' shape: refusing until its capture lands.
+        "set_company_job_alert",
+        "unset_company_job_alert",
     }, sorted(writes._NINE_REFUSALS)
     for action in sanctioned_actions - writes.PERFORMABLE:
         if action == "set_open_to_work":
@@ -669,6 +681,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         "set_repost_deleted",
         "set_message_deleted",
         "set_post_draft_deleted",
+        # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page
+        # job alert pair, the deletes' shape: refusing until its capture lands.
+        "set_company_job_alert",
+        "unset_company_job_alert",
     }
     # AND THE ONE THAT LEFT, asserted rather than left as an absence -- the
     # same treatment apply got when its surface was measured.
@@ -997,6 +1013,10 @@ async def test_exactly_the_performable_writes_are_registered():
     assert grant_incapable == [
         "linkedin_endorse_skill",
         "linkedin_set_comment_deleted",
+        # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page
+        # job alert pair, registered and refusing until its capture lands; in
+        # sorted place, as this list is compared.
+        "linkedin_set_company_job_alert",
         "linkedin_set_message_deleted",
         "linkedin_set_post_deleted",
         "linkedin_set_post_draft_deleted",
@@ -1006,6 +1026,7 @@ async def test_exactly_the_performable_writes_are_registered():
         "linkedin_set_resume_uploaded",
         "linkedin_set_scheduled_post_deleted",
         "linkedin_set_tracker_stage",
+        "linkedin_unset_company_job_alert",
         "linkedin_withdraw_endorsement",
     ], (
         "these write tools are registered and cannot act: %s. That is "

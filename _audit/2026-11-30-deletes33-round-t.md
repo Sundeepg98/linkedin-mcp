@@ -28,6 +28,11 @@ DERIVED (follows from what is on disk), ESTIMATED, UNVERIFIED.
    found leaves the hide standing. That residual is accepted, and reported as `hide_stands` or
    `unverified` with the words RESIDUAL ACCEPTED, never as success. No census row moves. (VERIFIED,
    section 2.)
+3. **T3, `linkedin_set_company_job_alert` and `linkedin_unset_company_job_alert` (census `J 32`):
+   BUILT REFUSING, shipped as a pair.** Nothing on disk holds the surface: the company Page's jobs tab
+   is not admitted and in no capture, and the employer-scoped AI search is unmeasured. So each act is
+   sanctioned and not performable, loads nothing, and names the four reads that would lift it. One of
+   them is an admission only the orchestrator can rule. `J 32` stays GAP. (VERIFIED, section 3.)
 
 ---
 
@@ -259,6 +264,12 @@ envelope baseline gains one entry and the reader baseline one (`feed_hide_undo:u
 analogy and certified on CI. The prose counts moved with them: "forty-two write" and the tool's own
 paragraph in the instructions, the README and the package docstring.
 
+Lane CI on T2's head (run 46383308883) failed one test:
+`tests/test_blocker_map_is_derived.py`. Five lines of the derived map (`N 37`, `N 43`, `N 148`,
+`N 153`, `N 154`) now take this record as their reason document, because its section 2 names those
+rows' surface. The lane had checked the index and the rulings register before that commit, and not
+the map. The map is rebuilt by its own builder in T3's commit. Never by hand.
+
 ### 2.7 The census decision
 
 NO ROW MOVES. No census row is the undo; it is `N 154`'s inverse, built so the row's first fire can be
@@ -277,6 +288,105 @@ One read can come before that fire:
    and closed with nothing in it pressed (CAPTURE-PRESS-UNDER-PROBE-RULE). It reads the trigger's
    prefix, and whether the owned menu draws `Not interested`, by closed words. Session 11 captured a
    member's post's permalink, not a Page's. The note names a company post for the first fire.
+
+---
+
+## 3. T3: the company-Page job alert, `linkedin_set_company_job_alert` and `linkedin_unset_company_job_alert` (census `J 32`)
+
+### 3.1 What disk says, and so why the pair refuses
+
+The note: "The shipped alert tools take a keyword search or one posting's similar jobs, never a
+company." Nothing on disk holds the surface this pair needs (VERIFIED):
+
+- **The company Page's jobs tab is not admitted.** `readonly.py` names `/company/<x>/jobs/` among the
+  Page tabs it deliberately does not admit, and no capture holds it. Its alert control, the one
+  `J 32`'s Help article (`a554166`) documents, has never been drawn on any page this server holds.
+- **The route that could stand in for it is not measured.** An employer-scoped search (`f_C=<id>`) drew
+  the classic alert switch on live session 2 (`tests/fixtures/live2/j107_search_alert.html`). But the
+  classic search no longer serves (session 12's load 3, `C-SRCH-1`), and an employer scope on the AI
+  route is unmeasured (`job_search_route.AI_ROUTE_UNMEASURED["company_id"]`).
+
+So the pair is built as the six deletes were: SANCTIONED, NOT PERFORMABLE, and loading nothing until
+its capture lands. Both ship together, so neither can exist without its inverse (the note's
+round-trip rule).
+
+### 3.2 What was built
+
+- **Module `linkedin_server/company_job_alert.py`**: the pair's states, the surface by template, its
+  four reads, its lifted-by text, its receipt plan once built (by differential on his alert manager),
+  its own block, and a shape check for the company id.
+- **Two specs.** Each has `url_template` None, `state_from` capture-pending and target kind
+  `company_id`; each names the other in `reversible_by`. Both are in `CAPTURE_PENDING` on the same
+  lifted-by text, and both have a `_NINE_REFUSALS` entry naming NO SURFACE and NO CONTROL.
+- **The gate, taught the pair** (`writes.capture_pending_gate`). It returns the pair's own block: its
+  reads, its receipt plan, and nothing about a delete. The deletes' blocks are unchanged, and
+  `tests/test_delete_writes.py` passes on them.
+- **Two tools in the Round T block.** Each checks that `company_id` is 4 to 20 ASCII digits before any
+  gate. A wrong shape is refused without repeating the value: a company named after a person makes a
+  name of the commonest wrong value. The shared `company_id` normaliser repeats what it got, so the
+  check comes first.
+
+### 3.3 Red first
+
+| stage | what is wired | result |
+|---|---|---|
+| A | module, specs, the pending and refusal entries, tools; the gate NOT taught the pair | 6 FAILED, 18 passed: the gate reached into the deletes' receipt plans and raised |
+| B | the gate's branch | all passed |
+
+Mutants, each on `tests/test_company_job_alert.py`, each killed by FAILED rows:
+
+| mutant | what it breaks | rows FAILED |
+|---|---|---|
+| T3a | the gate not taught the pair (stage A, as a mutant) | 6 |
+| T3b | the id's length check dropped, so a short id reaches the normaliser that repeats it | 2 |
+| T3c | full-width digits admitted (`str.isdigit` alone) | 2 |
+| T3d | the pair's block hands out a token | 2 |
+| T3e | the pair's block borrows a delete's words | 2 |
+| T3f | the unset stops naming its pair as its inverse | 1 |
+| T3g | the set made performable on its own | 2 |
+
+The house pins moved with the pair, each re-measured:
+
+- 135 tools and 204 parameters; fourteen write-shaped and refusing, so the headline split reads
+  seventy-nine, forty-two and fourteen;
+- the capture-pending table, the six plus the pair, with each side's receipt plans its own;
+- `PREVIEW_LOADS_NOTHING` and the per-action target table in `tests/test_writes_nine.py`;
+- the gate's three tables, the conservation file's five sets, and the surface file's refusing sets;
+- the server's `_WHY_NOT_PERFORMED` and the instructions, which name the pair;
+- the envelope baseline (two entries, by analogy with the deletes').
+
+Each `_NINE_REFUSALS` entry is held to the house rule: over 200 characters, a MEASURED count, an
+address, and WHAT WOULD LIFT IT.
+
+### 3.4 Admissions it needs
+
+**`/company/<numeric id>/jobs/` for reads.** It is refused by name today, and the admission is the
+orchestrator's (R-T3-1). The D6 route needs no admission (`/jobs/search-results/` is admitted). It
+needs only its capture, queue line `C-SRCH-5`.
+
+### 3.5 The census decision
+
+NO ROW MOVES. The pair is sanctioned and not performable until its capture lands, so `J 32` stays GAP,
+as the deletes' rows stayed. Its next step stays TARGET under OPERATOR-NAMES-THE-TARGET: a company
+he names. On the pair's first round trip, read back on his alert manager, `J 32` moves to
+COVERED-PROVEN on its own cell's bar.
+
+### 3.6 The reads it needs, for session 20
+
+These are `company_job_alert.READS`, printed in every block the pair returns:
+
+1. **R-T3-1, a ruling and not a load:** admission of `/company/<numeric id>/jobs/` for reads.
+2. **R-T3-2:** that tab, once admitted, loaded once for a company he names, read-only. It reads:
+   - its landing (the numeric id is expected to canonicalise to a slug);
+   - its job-alert control by closed words: its word, its role, and the attribute its on or off state
+     is drawn in;
+   - counted, drawn closed, nothing pressed.
+3. **R-T3-3, the other route, by D6:** queue line `C-SRCH-5`, the AI route's keyword-less employer
+   search. It reads whether the route honours an employer scope, and whether it draws its alert switch
+   ("Get job alerts for this search") on such a search. Read-only.
+4. **R-T3-4:** his alert manager (`/jobs/jam/`, admitted), read as `linkedin_job_alerts` reads it,
+   before and after the pair's first round trip. It reads whether a company alert is listed there, and
+   how its row names the company: a facet key, a word, or nothing.
 
 ---
 

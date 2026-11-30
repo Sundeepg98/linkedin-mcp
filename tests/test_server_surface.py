@@ -1,4 +1,9 @@
-"""The tool surface: one hundred and thirty-three tools, seventy-nine of which do not write.
+"""The tool surface: one hundred and thirty-five tools, seventy-nine of which do not write.
+
+**IT READ "one hundred and thirty-three tools, seventy-nine of which do not write"
+LATER STILL IN LANE DELETES33'S ROUND T (2026-11-30)**: two WRITES that refuse
+and load nothing, the company-Page job alert pair (census ``J 32``), so the
+non-write count holds. Measured off this branch's registry, not summed.
 
 **IT READ "one hundred and thirty-two tools, seventy-nine of which do not write"
 LATER IN LANE DELETES33'S ROUND T (2026-11-30)**: one WRITE,
@@ -458,6 +463,11 @@ SANCTIONED_WRITE_TOOLS = frozenset(SANCTIONED_WRITES) & {
     # 2026-11-30 (lane deletes33, Round T, census N 154's round trip): Not
     # interested and its undo, one act. Its NAME announces the write ("mark").
     "linkedin_mark_not_interested_and_undo",
+    # 2026-11-30 (lane deletes33, Round T, census J 32): the company-Page job
+    # alert pair, sanctioned and REFUSING. Each NAME announces the write on
+    # "set", a verb the conservation law admits ("unset" its negation).
+    "linkedin_set_company_job_alert",
+    "linkedin_unset_company_job_alert",
 }
 
 #: THE DOCSTRING EXEMPTION IS THE SAME SET AS THE NAME EXEMPTION, and it took
@@ -962,6 +972,10 @@ EXPECTED_TOOLS = {
     "linkedin_unsave_post",
     # 2026-11-30 (lane deletes33, Round T): the hide and its undo, a WRITE.
     "linkedin_mark_not_interested_and_undo",
+    # 2026-11-30 (lane deletes33, Round T): two WRITES that refuse and load
+    # nothing (census J 32).
+    "linkedin_set_company_job_alert",
+    "linkedin_unset_company_job_alert",
     "linkedin_recent_searches",
     # THE FIFTY-EIGHTH AND FIFTY-NINTH, 2026-09-27 (lane L5's follow-up, at
     # its merge of master 52b55b6), two WRITES: see SANCTIONED_WRITE_TOOLS.
@@ -1821,7 +1835,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
     # ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: one WRITE,
     # linkedin_mark_not_interested_and_undo, so the split moves on its write
     # side. MEASURED off mcp.list_tools().
-    assert len(tools) == 133
+    # ONE HUNDRED AND THIRTY-FIVE LATER STILL IN ROUND T: two WRITES that
+    # refuse (census J 32), so the split moves on its write side. MEASURED off
+    # mcp.list_tools().
+    assert len(tools) == 135
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -1909,6 +1926,9 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
         "linkedin_unsave_post",
         # 2026-11-30 (lane deletes33, Round T): the hide and its undo.
         "linkedin_mark_not_interested_and_undo",
+        # 2026-11-30 (lane deletes33, Round T): the company alert pair, refusing.
+        "linkedin_set_company_job_alert",
+        "linkedin_unset_company_job_alert",
     }
     # THE NON-WRITE COUNT MOVES TO SIXTEEN, and the reason is NOT the reason
     # it moved last time. The comment here said: "THE READ COUNT MOVES OFF
@@ -2176,8 +2196,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
     # MEASURED.
     # SEVENTY-NINE AND ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: the hide
     # and its undo, a WRITE, holds the non-write count. MEASURED.
+    # SEVENTY-NINE AND ONE HUNDRED AND THIRTY-FIVE LATER STILL: the company
+    # alert pair, two refusing WRITES, holds the non-write count. MEASURED.
     assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 79
-    assert len(tools) == 133
+    assert len(tools) == 135
 
 
 def test_the_read_that_was_nearly_named_a_write():
@@ -2341,6 +2363,9 @@ async def test_the_exemption_covers_only_the_names_on_it(tools):
         "linkedin_unsave_post",
         # 2026-11-30 (lane deletes33, Round T): the hide and its undo.
         "linkedin_mark_not_interested_and_undo",
+        # 2026-11-30 (lane deletes33, Round T): the company alert pair, refusing.
+        "linkedin_set_company_job_alert",
+        "linkedin_unset_company_job_alert",
     }
     # The probe has to be genuinely sanctioned for this to test the thing it
     # claims to. A name nobody ever specced would only show that made-up names
@@ -3083,12 +3108,16 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
     # THE SIX DELETES JOINED 2026-11-29 (lane deletes33, census M C19, M C31,
     # M C17, M C22, M M12, M C12's inverse): each refusing until its capture
     # lands, and loading nothing when called.
+    # THE COMPANY-PAGE JOB ALERT PAIR JOINED 2026-11-30 (lane deletes33's Round
+    # T, census J 32): refusing together until its capture lands, loading
+    # nothing when called.
     assert set(not_performed) == {
         "set_open_to_work", "set_tracker_stage", "endorse_skill",
         "withdraw_endorsement", "set_recent_job_searches_cleared",
         "set_resume_deleted", "set_resume_uploaded",
         "set_post_deleted", "set_comment_deleted", "set_scheduled_post_deleted",
         "set_repost_deleted", "set_message_deleted", "set_post_draft_deleted",
+        "set_company_job_alert", "unset_company_job_alert",
     }
     assert "update_setting" not in set(not_performed)
     # update_profile_field LEFT THIS FIELD ON 2026-09-02 by shipping, which is
@@ -3528,12 +3557,15 @@ async def test_the_server_instructions_name_every_write_that_ships():
     # named in the instructions beside the four.
     # AND SIX MORE 2026-11-29 (lane deletes33), looked at and named in the
     # instructions as the deletes of his own items, each loading nothing.
+    # AND TWO MORE 2026-11-30 (lane deletes33's Round T, census J 32), named in
+    # the instructions as the company-Page job alert pair, each loading nothing.
     assert examined == {
         "set_tracker_stage", "endorse_skill", "withdraw_endorsement",
         "set_recent_job_searches_cleared",
         "set_resume_deleted", "set_resume_uploaded",
         "set_post_deleted", "set_comment_deleted", "set_scheduled_post_deleted",
         "set_repost_deleted", "set_message_deleted", "set_post_draft_deleted",
+        "set_company_job_alert", "unset_company_job_alert",
     }, examined
     # AND THE CLAIM THAT NAMED THEM AS REFUSING HAD TO BE CORRECTED. It said
     # "none of them can act" of a set that is now empty, and a sentence

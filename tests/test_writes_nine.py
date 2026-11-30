@@ -621,6 +621,10 @@ TARGETS: dict[str, object] = {
     "set_repost_deleted": "urn:li:activity:12347",
     "set_message_deleted": {"thread": "2-SYNTHETICCLEANTHREAD==", "text": "Please ignore (2)"},
     "set_post_draft_deleted": "Draft, please ignore",
+    # LANE DELETES33'S ROUND T, 2026-11-30: the company-Page job alert pair,
+    # one synthetic five-digit company id (census J 32).
+    "set_company_job_alert": "40001",
+    "unset_company_job_alert": "40001",
 }
 
 #: A clean value for every component name the five composite kinds use, so a
@@ -1060,6 +1064,10 @@ PREVIEW_LOADS_NOTHING: frozenset = frozenset({
     "set_repost_deleted",
     "set_message_deleted",
     "set_post_draft_deleted",
+    # LANE DELETES33'S ROUND T, 2026-11-30: the company-Page job alert pair
+    # (census J 32), pending on its own reads, loads nothing either.
+    "set_company_job_alert",
+    "unset_company_job_alert",
 })
 
 

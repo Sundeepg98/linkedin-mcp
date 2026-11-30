@@ -305,6 +305,9 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     "linkedin_unsave_post": ("confirm_token", "item"),
     # The same round: the hide and its undo, one act.
     "linkedin_mark_not_interested_and_undo": ("confirm_token", "item"),
+    # The same round: the company-Page job alert pair, refusing.
+    "linkedin_set_company_job_alert": ("company_id", "confirm_token"),
+    "linkedin_unset_company_job_alert": ("company_id", "confirm_token"),
     "linkedin_recent_searches": (),
 }
 
@@ -1009,8 +1012,16 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: census row is the undo; `N 154` stays COVERED-UNFIRED until this act's
 #: first fire reads it restored. See `_audit/2026-11-30-deletes33-round-t.md`,
 #: section 2.
-PINNED_TOOL_COUNT = 133
-PINNED_PARAMETER_COUNT = 200
+#: **135 TOOLS AND 204 PARAMETERS LATER STILL IN THE SAME ROUND** -- two WRITES
+#: of two parameters each that REFUSE and load nothing,
+#: `linkedin_set_company_job_alert(company_id, confirm_token)` and
+#: `linkedin_unset_company_job_alert(company_id, confirm_token)`, counted off
+#: `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE SAME COMMIT:
+#: NO ROW MOVES -- the pair is sanctioned and not performable until its
+#: capture lands, so `J 32` stays GAP. See
+#: `_audit/2026-11-30-deletes33-round-t.md`, section 3.
+PINNED_TOOL_COUNT = 135
+PINNED_PARAMETER_COUNT = 204
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

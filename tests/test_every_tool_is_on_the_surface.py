@@ -563,4 +563,7 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: one WRITE,
     # linkedin_mark_not_interested_and_undo (census N 154's round trip),
     # measured off this branch's registry.
-    assert len(_tool_names()) == 133
+    # ONE HUNDRED AND THIRTY-FIVE LATER IN ROUND T: two WRITES that refuse
+    # and load nothing, the company-Page job alert pair (census J 32),
+    # measured off this branch's registry.
+    assert len(_tool_names()) == 135

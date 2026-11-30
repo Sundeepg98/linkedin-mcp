@@ -1,4 +1,15 @@
-"""The tool surface: one hundred and thirty-three tools, forty-two of which write to LinkedIn.
+"""The tool surface: one hundred and thirty-five tools, forty-two of which write to LinkedIn.
+
+THE HUNDRED-AND-THIRTY-FOURTH AND HUNDRED-AND-THIRTY-FIFTH ARE WRITE-SHAPED AND
+REFUSE, 2026-11-30, later in lane deletes33's Round T (census ``J 32``):
+``linkedin_set_company_job_alert`` and its inverse
+``linkedin_unset_company_job_alert``, a job alert for one company he names by
+numeric id, from that company Page's own jobs, shipped as a pair. Each is
+sanctioned and NOT performable until its capture lands; a call checks the id's
+shape and loads nothing, opens no browser and issues no token. Measured off
+this branch's registry, not summed: forty-two write and fourteen are
+write-shaped. The headline read "one hundred and thirty-three tools, forty-two
+of which write" until then.
 
 THE HUNDRED-AND-THIRTY-THIRD IS A WRITE, 2026-11-30, later in lane deletes33's
 Round T (census ``N 154``'s round trip): ``linkedin_mark_not_interested_and_undo``,
@@ -653,9 +664,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-NINE read, FORTY-TWO write, and TWELVE are write-shaped,
-registered, gated and unable to act. Seventy-nine plus forty-two plus twelve
-is one hundred and thirty-three. (Seventy-nine, forty-one and twelve, summing
+needs: SEVENTY-NINE read, FORTY-TWO write, and FOURTEEN are write-shaped,
+registered, gated and unable to act. Seventy-nine plus forty-two plus fourteen
+is one hundred and thirty-five. (Seventy-nine, forty-two and twelve, summing
+to one hundred and thirty-three, until the company alert pair, later the
+same day. Seventy-nine, forty-one and twelve, summing
 to one hundred and thirty-two, until the hide and its undo, later the same
 day. Seventy-nine, forty and twelve, summing to
 one hundred and thirty-one, until lane deletes33's unsave, 2026-11-30.
@@ -1573,6 +1586,12 @@ mcp = FastMCP(
         "exact words) and linkedin_set_post_draft_deleted (a post draft of "
         "his, by its words). Each refusal names the capture that would lift "
         "it; a delete's receipt, once built, reads by differential. "
+        "AND TWO MORE, the company-Page job alert pair, "
+        "linkedin_set_company_job_alert and its inverse "
+        "linkedin_unset_company_job_alert, a job alert for one company he "
+        "names by numeric id: each refuses until its capture lands and LOADS "
+        "NOTHING when called, and names the reads that would lift it. For an "
+        "alert on a keyword search, use linkedin_set_search_job_alert. "
         "THE NINETEENTH, linkedin_set_admitted_setting, changes ONE control "
         "on ONE settings page of his own account that is admitted by name, "
         "one page at a time; two are admitted: Share profile updates, whose "
@@ -10380,6 +10399,19 @@ _WHY_NOT_PERFORMED: dict[str, str] = {
         "been drawn (capture D-1). The call loads nothing and opens no "
         "browser; mint declines a grant at issue."
     ),
+    # LANE DELETES33'S ROUND T, 2026-11-30 (census J 32): the company-Page job
+    # alert pair, refusing together until its capture lands, LOADING NOTHING.
+    "set_company_job_alert": (
+        "the company Page's jobs tab is refused by the read boundary and is in "
+        "no capture, and the employer-scoped AI search that could stand in for "
+        "it is unmeasured (reads R-T3-1 to R-T3-4). The call loads nothing and "
+        "opens no browser; mint declines a grant at issue."
+    ),
+    "unset_company_job_alert": (
+        "its pair's reasons: no company Page's jobs tab or alert control has "
+        "been captured (reads R-T3-1 to R-T3-4). The call loads nothing and "
+        "opens no browser; mint declines a grant at issue."
+    ),
 }
 
 
@@ -15592,6 +15624,75 @@ async def linkedin_mark_not_interested_and_undo(
     """
     try:
         return await _write_tool("mark_not_interested_and_undo", item, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+from linkedin_server import company_job_alert  # noqa: E402 -- Round T's one block
+
+
+def _company_alert_refusal(why: str) -> dict[str, Any]:
+    """A company id of the wrong shape, refused before any gate and any load."""
+    return {
+        "error": "bad_argument",
+        "message": f"a company job alert is addressed by one company: {why} Nothing was loaded.",
+        "performed": False,
+        "pages_loaded": 0,
+    }
+
+
+@mcp.tool()
+async def linkedin_set_company_job_alert(
+    company_id: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Set a job alert for ONE company you name, from that company Page's own jobs -- a WRITE that REFUSES until its capture lands.
+
+    Census ``J 32``, "Create a job alert from a company Page", shipped with its
+    inverse ``linkedin_unset_company_job_alert``. TODAY IT REFUSES AND LOADS
+    NOTHING: the company Page's jobs tab is not admitted for reads and is in no
+    capture, and the employer-scoped AI job search that could stand in for it
+    is unmeasured. A call checks that ``company_id`` is one numeric LinkedIn
+    company id, opens no browser, issues no token, and returns the reads that
+    would lift the refusal. Your job alerts are listed by
+    ``linkedin_job_alerts``; an alert on a keyword search is
+    ``linkedin_set_search_job_alert``.
+
+    Args:
+        company_id: the company's numeric LinkedIn id, as
+            ``linkedin_followed_companies`` returns it -- never a name.
+        confirm_token: changes nothing while the act refuses; no token is
+            issued for it.
+    """
+    try:
+        digits, why = company_job_alert.checked_company_id(company_id)
+        if digits is None:
+            return _company_alert_refusal(why)
+        return await _write_tool("set_company_job_alert", digits, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_unset_company_job_alert(
+    company_id: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Unset the job alert for ONE company you name, from that company Page's own jobs -- a WRITE that REFUSES until its capture lands.
+
+    The inverse of ``linkedin_set_company_job_alert`` (census ``J 32``), shipped
+    with it, and refusing for the same reasons: nothing is loaded, no browser
+    opens and no token is issued; the block names the reads that would lift
+    it.
+
+    Args:
+        company_id: the company's numeric LinkedIn id -- never a name.
+        confirm_token: changes nothing while the act refuses; no token is
+            issued for it.
+    """
+    try:
+        digits, why = company_job_alert.checked_company_id(company_id)
+        if digits is None:
+            return _company_alert_refusal(why)
+        return await _write_tool("unset_company_job_alert", digits, confirm_token)
     except Exception as exc:
         return _error(exc)
 

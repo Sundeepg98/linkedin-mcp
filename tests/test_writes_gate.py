@@ -136,6 +136,10 @@ _UNMEASURED_REVERSIBILITY = {
     # 2026-11-30 (the same round, N 154's round trip). What the hide draws, the
     # undo it presses and what that undo draws have never been captured.
     "mark_not_interested_and_undo",
+    # 2026-11-30 (the same round, census J 32). The company Page's jobs tab and
+    # its alert control have never been captured; the pair refuses.
+    "set_company_job_alert",
+    "unset_company_job_alert",
     # 2026-09-27 (lane L5's follow-up). What a pressed Connect becomes on a
     # profile has never been captured, so neither has a withdraw control; and
     # whether a message sent from a profile can be recalled has never been
@@ -242,6 +246,8 @@ REVERSIBILITY_CLASS = {
     # 2026-11-30 (lane deletes33's Round T): see _UNMEASURED_REVERSIBILITY.
     "unsave_post": "STILL-UNKNOWN",
     "mark_not_interested_and_undo": "STILL-UNKNOWN",
+    "set_company_job_alert": "STILL-UNKNOWN",
+    "unset_company_job_alert": "STILL-UNKNOWN",
     # 2026-09-27 (lane L5's follow-up). STILL-UNKNOWN, both: see
     # _UNMEASURED_REVERSIBILITY.
     "connect_from_profile": "STILL-UNKNOWN",
@@ -314,6 +320,8 @@ REVERSIBILITY_MEASURED = {
     "save_post": False,
     "unsave_post": False,
     "mark_not_interested_and_undo": False,
+    "set_company_job_alert": False,
+    "unset_company_job_alert": False,
     "connect_from_profile": False,
     "message_from_profile": False,
     "set_admitted_setting": False,

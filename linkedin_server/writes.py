@@ -218,6 +218,7 @@ from linkedin_server import (
     attachments,
     coerce,
     company_interest,
+    company_job_alert,
     conversation_menu,
     delete_confirm,
     delete_receipts,
@@ -4943,6 +4944,115 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
             "and what the re-opened composer draws once the draft is gone."
         ),
     ),
+    # LANE DELETES33'S ROUND T, T3, 2026-11-30: THE COMPANY-PAGE JOB ALERT PAIR
+    # (census ``J 32``), set and unset, SHIPPED TOGETHER on the team lead's
+    # ROUND_T note ("The shipped alert tools take a keyword search or one
+    # posting's similar jobs, never a company"). Each is SANCTIONED and NOT
+    # PERFORMABLE until its capture lands, so each holds NO address and no grant
+    # can exist for it: the company Page's jobs tab is not admitted and in no
+    # capture, and the employer-scoped AI search that could stand in for it is
+    # unmeasured. A call LOADS NOTHING (:func:`capture_pending_gate`); its words,
+    # reads and receipt plan live in ``company_job_alert``. J 32 stays GAP.
+    "linkedin_set_company_job_alert": WriteSpec(
+        action="set_company_job_alert",
+        tool_name="linkedin_set_company_job_alert",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Set a job alert for one company you name by its numeric id, from "
+            "that company Page's own jobs (census J 32). Refuses until its "
+            "capture lands."
+        ),
+        from_state=company_job_alert.ALERT_OFF,
+        to_state=company_job_alert.ALERT_ON,
+        target_kind="company_id",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: this act's capture has not landed -- the company "
+            "Page's jobs tab is not admitted and in no capture -- so the gate "
+            "refuses before any page opens. Once built, the state is read on "
+            "that tab's own alert control, and the outcome on his alert manager, "
+            "by differential."
+        ),
+        wrong_state_note=(
+            "This act starts only from one company Page drawing its job-alert "
+            "control exactly once, reading off. Anything else is not read as "
+            "anything to set."
+        ),
+        reversibility=(
+            "REVERSIBLE BY ITS PAIR once built (linkedin_unset_company_job_alert); "
+            "STILL-UNKNOWN until the pair is proven together"
+        ),
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no capture holds a company Page's jobs tab or its "
+            "alert control, and no alert has been set from one."
+        ),
+        reversible_by=(
+            "linkedin_unset_company_job_alert, its pair, shipped with it; or his "
+            "alert manager on LinkedIn, by hand."
+        ),
+        residue=(
+            "WHAT THE CONTROL IS CALLED, HOW ITS STATE IS DRAWN, AND HOW HIS "
+            "ALERT MANAGER LISTS A COMPANY ALERT ARE UNMEASURED: the reads that "
+            "would measure them are company_job_alert.READS. Until they land "
+            "this server sets no company job alert."
+        ),
+        reversibility_procedure=(
+            "One supervised round trip on a company HE NAMES by numeric id, in "
+            "one sitting: set, his alert manager read, unset, read again -- "
+            "each press's after-press reading recording what LinkedIn drew."
+        ),
+    ),
+    "linkedin_unset_company_job_alert": WriteSpec(
+        action="unset_company_job_alert",
+        tool_name="linkedin_unset_company_job_alert",
+        url_template=None,
+        url_pattern=None,
+        exempt_substring=None,
+        summary=(
+            "Unset the job alert for one company you name by its numeric id, "
+            "from that company Page's own jobs (census J 32). Refuses until its "
+            "capture lands."
+        ),
+        from_state=company_job_alert.ALERT_ON,
+        to_state=company_job_alert.ALERT_OFF,
+        target_kind="company_id",
+        state_from=CAPTURE_PENDING_STATE_FROM,
+        direction_source=(
+            "NOTHING IS READ: this act's capture has not landed, so the gate "
+            "refuses before any page opens -- as for its pair."
+        ),
+        wrong_state_note=(
+            "This act starts only from one company Page drawing its job-alert "
+            "control exactly once, reading on. Anything else is not read as "
+            "anything to unset."
+        ),
+        reversibility=(
+            "REVERSIBLE BY ITS PAIR once built (linkedin_set_company_job_alert); "
+            "STILL-UNKNOWN until the pair is proven together"
+        ),
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED: no capture holds a company Page's jobs tab or its "
+            "alert control reading on."
+        ),
+        reversible_by=(
+            "linkedin_set_company_job_alert, its pair, shipped with it; or his "
+            "alert manager on LinkedIn, by hand."
+        ),
+        residue=(
+            "As for its pair: the control, its drawn state and the manager's "
+            "listing of a company alert are unmeasured (company_job_alert.READS)."
+        ),
+        reversibility_procedure=(
+            "The same supervised round trip as its pair's, unset second, in the "
+            "same sitting."
+        ),
+    ),
     # ------------------------------------------------------ end lane deletes33
 }
 
@@ -5978,11 +6088,16 @@ CAPTURE_PENDING: dict[str, str] = {
         "deleted at /preload/sharebox/ (sitting 2), so the prompt and the "
         "draft's own controls are captured"
     ),
+    # LANE DELETES33'S ROUND T, T3: the company-Page job alert pair, pending
+    # TOGETHER on the same reads (company_job_alert.LIFTED_BY).
+    "set_company_job_alert": company_job_alert.LIFTED_BY,
+    "unset_company_job_alert": company_job_alert.LIFTED_BY,
 }
 
 
 def capture_pending_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any]]:
-    """For a delete whose capture has not landed: its refusal, as a block that
+    """For a delete whose capture has not landed -- or, since lane deletes33's
+    Round T, the company-Page job alert pair -- its refusal, as a block that
     loads NOTHING; ``None`` for every other action.
 
     Asked by ``server._write_tool`` BEFORE a browser session opens, by
@@ -6008,6 +6123,11 @@ def capture_pending_gate(spec: WriteSpec, target: Any) -> Optional[dict[str, Any
                 "first, then letters, digits, '-', '_', '=' and '%' -- and the "
                 "value given is not one. It is not repeated here."
             )
+    if spec.action in company_job_alert.ACTIONS:
+        # THE COMPANY-PAGE JOB ALERT PAIR (lane deletes33's Round T, T3): its
+        # own block, with its own reads and receipt plan -- nothing in it
+        # about a delete, and nothing loaded.
+        return company_job_alert.pending_block(spec, CAPTURE_PENDING[spec.action])
     plan = delete_receipts.RECEIPT_PLANS[spec.action]
     block: dict[str, Any] = {
         "action": spec.action,
@@ -11819,6 +11939,28 @@ _NINE_REFUSALS: dict[str, str] = {
         "approved default typed, saved as a draft, re-read and deleted in one "
         "sitting, Post and Schedule never pressed -- then the build on what it "
         "read."
+    ),
+    # LANE DELETES33'S ROUND T, T3 (census J 32): the company-Page job alert pair.
+    "set_company_job_alert": (
+        "set_company_job_alert is sanctioned and cannot be performed: NO SURFACE "
+        "and NO CONTROL. MEASURED: the read boundary refuses the company Page's "
+        "jobs tab, /company/<numeric id>/jobs/, by name; 0 captures hold that tab "
+        "or its alert control; and the one employer-scoped search that drew an "
+        "alert switch was live session 2's classic page "
+        "(tests/fixtures/live2/j107_search_alert.html), which no longer serves "
+        "(live session 12, load 3). WHAT WOULD LIFT IT: company_job_alert.READS -- "
+        "the tab admitted (R-T3-1) and read once with nothing pressed (R-T3-2), "
+        "or queue line C-SRCH-5 (R-T3-3) -- then the pair built on it and proven "
+        "together, set then unset, in one sitting."
+    ),
+    "unset_company_job_alert": (
+        "unset_company_job_alert is sanctioned and cannot be performed, for its "
+        "pair's reasons: NO SURFACE and NO CONTROL. MEASURED: /company/<numeric "
+        "id>/jobs/ is refused by the read boundary by name and 0 captures hold "
+        "its alert control reading on; his alert manager at /jobs/jam/ lists 5 "
+        "alerts on live session 11's capture, none known to be a company's. WHAT "
+        "WOULD LIFT IT: company_job_alert.READS, then the pair proven together, "
+        "the unset second."
     ),
 }
 

@@ -109,14 +109,26 @@ def test_each_record_names_its_write_and_each_write_its_record():
 
 
 def test_the_capture_pending_table_is_the_six_and_none_performs():
-    assert set(writes.CAPTURE_PENDING) == set(_deletes())
+    # THE SIX AND, SINCE LANE DELETES33'S ROUND T (2026-11-30), THE COMPANY-PAGE
+    # JOB ALERT PAIR (census J 32), pending together on their own reads and
+    # held in tests/test_company_job_alert.py.
+    assert set(writes.CAPTURE_PENDING) == set(_deletes()) | {
+        "set_company_job_alert", "unset_company_job_alert"}
     assert not set(writes.CAPTURE_PENDING) & set(writes.PERFORMABLE)
     for action, capture in writes.CAPTURE_PENDING.items():
         assert "/" in capture and len(capture) > 60, action
 
 
 def test_every_capture_pending_action_has_a_receipt_plan():
-    assert set(delete_receipts.RECEIPT_PLANS) == set(writes.CAPTURE_PENDING)
+    # The deletes' plans are the deletes' alone; the alert pair carries its own
+    # (company_job_alert.RECEIPT_ONCE_BUILT, since Round T). Together they cover
+    # the table, and neither reaches into the other.
+    from linkedin_server import company_job_alert
+
+    assert set(delete_receipts.RECEIPT_PLANS) == set(_deletes())
+    assert set(delete_receipts.RECEIPT_PLANS) | set(company_job_alert.RECEIPT_ONCE_BUILT) == set(
+        writes.CAPTURE_PENDING)
+    assert not set(delete_receipts.RECEIPT_PLANS) & set(company_job_alert.RECEIPT_ONCE_BUILT)
 
 
 # ---------------------------------------------------------------------------
