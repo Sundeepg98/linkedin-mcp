@@ -23,6 +23,14 @@ real job title past a check reporting ``69/69 forbidden strings absent``,
 because the list held the spaced spelling and the file used the hyphenated
 one. A LIST OF LITERALS ONLY CATCHES THE SPELLING SOMEBODY TYPED.
 
+THE DIGEST HALF (lane identity-i8, 2026-11-30). Every tracked file, and every
+tracked path name, is also read for a hex run that begins a sha256, sha1 or
+md5 of a key value (``scripts/identity_digests.py``, armed from the same key
+through ``load_values``). M2 was such a run: an unkeyed ``sha256(name)[:12]``
+in a tracked record, invisible to every spelling. Its hits print as
+``HIT path:line [class]  digest-prefix  <shape>``, the span as ``#``, under
+``--show`` too.
+
 WHAT IT DOES NOT DO: print the values it is hunting. A sweep that echoes its
 own wordlist into a terminal, a log or a CI transcript has published the key
 in a new place. Findings are reported as ``file:line [class]`` with the
@@ -35,6 +43,7 @@ Usage:
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -81,8 +90,8 @@ def tracked() -> list[str]:
     return [line for line in proc.stdout.splitlines() if line.strip()]
 
 
-def load_wordlist() -> dict[str, set[str]]:
-    """Real values by class, each expanded into its url and slug spellings."""
+def _read_key() -> dict:
+    """The key as json. Exits, naming the path, when it is absent."""
     if not KEY_PATH.exists():
         raise SystemExit(
             f"the wordlist is missing: {KEY_PATH}\n"
@@ -92,7 +101,44 @@ def load_wordlist() -> dict[str, set[str]]:
             "shape half, tests/test_no_committed_identity.py, runs regardless\n"
             "and needs nothing."
         )
-    raw = json.loads(KEY_PATH.read_text(encoding="utf-8"))
+    return json.loads(KEY_PATH.read_text(encoding="utf-8"))
+
+
+def _value_classes(raw: dict):
+    """(class, its string values) for every VALUE class of the key.
+
+    THE ONE READING OF WHICH ENTRIES ARE VALUES, shared by both halves of
+    this guard since 2026-11-30 (lane identity-i8). A name starting with ``_``
+    is prose or configuration, and a value that is not a list is not a class;
+    each item is a string or a list of strings. The blob sweep's docstring
+    records three hand-written re-derivations of exactly this, all broken.
+    """
+    for name, values in raw.items():
+        if name.startswith("_") or not isinstance(values, list):
+            continue
+        yield name, [
+            item
+            for value in values
+            for item in (value if isinstance(value, list) else [value])
+            if isinstance(item, str)
+        ]
+
+
+def load_values() -> dict[str, list[str]]:
+    """The key's values by class AS STORED: no spellings, no length floor and
+    no ``_ignore_values``.
+
+    The DIGEST half reads these (``scripts/identity_digests.py``). The floor
+    and the ignore list exist because a short or common value matches ordinary
+    prose as a SUBSTRING; a digest prefix carries no such noise, and a digest
+    of a four-letter employer or of a common first name still names them.
+    """
+    return dict(_value_classes(_read_key()))
+
+
+def load_wordlist() -> dict[str, set[str]]:
+    """Real values by class, each expanded into its url and slug spellings."""
+    raw = _read_key()
 
     # Values too common in ordinary English, or in a Windows path, to sweep
     # for. The list lives in the KEY rather than here for the same reason the
@@ -106,22 +152,51 @@ def load_wordlist() -> dict[str, set[str]]:
     }
 
     out: dict[str, set[str]] = {}
-    for name, values in raw.items():
-        if name.startswith("_") or not isinstance(values, list):
-            continue
+    for name, items in _value_classes(raw):
         spellings: set[str] = set()
-        for value in values:
-            for item in value if isinstance(value, list) else [value]:
-                if not isinstance(item, str) or len(item) < MIN_LENGTH:
-                    continue
-                if item.casefold() in ignored:
-                    continue
-                spellings |= url_spellings(item)
+        for item in items:
+            if len(item) < MIN_LENGTH:
+                continue
+            if item.casefold() in ignored:
+                continue
+            spellings |= url_spellings(item)
         out[name] = {
             s for s in spellings
             if len(s) >= MIN_LENGTH and s.casefold() not in ignored
         }
     return out
+
+
+#: The digest half's builder, beside this file. Resolved from ``__file__``,
+#: never from ``REPO``: tests and the visibility tool retarget ``REPO`` at
+#: another repository, and the builder must stay this checkout's.
+DIGESTS_PATH = Path(__file__).resolve().parent / "identity_digests.py"
+_DIGESTS_MODULE = None
+
+
+def digests_module():
+    """``scripts/identity_digests.py``, loaded once by its path."""
+    global _DIGESTS_MODULE
+    if _DIGESTS_MODULE is None:
+        spec = importlib.util.spec_from_file_location("identity_digests", DIGESTS_PATH)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {DIGESTS_PATH}")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _DIGESTS_MODULE = module
+    return _DIGESTS_MODULE
+
+
+def load_digest_index():
+    """The DIGEST half's index over ``load_values()``: every reader builds it
+    here, from the same key the exact half reads. Exits as ``load_wordlist``
+    does when the key is absent."""
+    return digests_module().build_index(load_values())
+
+
+def digest_shape(line: str, spans) -> str:
+    """A digest hit's line as its ``redact`` shape, each span shown as ``#``."""
+    return digests_module().mask(line, spans, redact)
 
 
 def decode_text(data: bytes) -> str:
@@ -161,41 +236,102 @@ def redact(line: str) -> str:
     return shape.encode("ascii", "replace").decode("ascii")[:70]
 
 
+def _armed_digests():
+    """(index, None) or (None, why): the digest half, armed from the same key.
+
+    The key cannot be readable by ``load_wordlist`` and absent here except in
+    a test that supplies the wordlist itself, so ``None`` is SAID, never
+    silent. A builder that loads but makes no digests is refused like an empty
+    needle set: its zero would be a statement about the instrument.
+    """
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return None, "the key is absent"
+    if not index.digests:
+        raise SystemExit("REFUSING: the digest half built 0 digests from a key "
+                         "the exact half read; its zero would say nothing.")
+    return index, None
+
+
+def _digest_lines(index, rel: str, lines: list[str], text: str) -> list[str]:
+    """One report line per digest-bearing line of a file, and one for its
+    PATH NAME. Always masked, ``--show`` or not: the token IS the leak."""
+    out: list[str] = []
+    name_spans = [(s, e) for s, e, _k in index.spans(rel)]
+    shown = digest_shape(rel, name_spans) if name_spans else rel
+    if name_spans:
+        out.append(f"  HIT {shown}:0 [{index.spans(rel)[0][2]}]  digest-prefix in the path name")
+    reported: set[int] = set()
+    for hit in index.scan(text):
+        if hit.line in reported:
+            continue
+        reported.add(hit.line)
+        line = lines[hit.line - 1]
+        spans = [(s, e) for s, e, _k in index.spans(line)]
+        out.append(f"  HIT {shown}:{hit.line} [{hit.klass}]  digest-prefix  "
+                   f"{digest_shape(line, spans)}")
+    return out
+
+
 def main() -> int:
     show = "--show" in sys.argv
     wordlist = load_wordlist()
     total = sum(len(v) for v in wordlist.values())
+    digest_index, unarmed = _armed_digests()
     files = tracked()
     print(f"sweeping {len(files)} tracked files for {total} spellings "
           f"across {len(wordlist)} classes")
+    if digest_index is not None:
+        print(f"digests: {digest_index.digests} of {digest_index.values} values "
+              f"({', '.join(digest_index.algorithms)}), hex runs of "
+              f"{digest_index.min_run}+, in every tracked file and path")
+    else:
+        print(f"digests: NOT ARMED ({unarmed}); the digest half did not run")
 
     hits = 0
     for rel in files:
-        if rel in ALLOWED:
-            continue
         path = REPO / rel
         try:
-            lines = decode_text(path.read_bytes()).splitlines()
+            text = decode_text(path.read_bytes())
         except OSError:
             continue
-        lowered = [line.lower() for line in lines]
-        for name, spellings in wordlist.items():
-            for spelling in spellings:
-                needle = spelling.lower()
-                for number, line in enumerate(lowered, 1):
-                    if needle in line:
-                        hits += 1
-                        rendered = lines[number - 1].strip() if show else redact(
-                            lines[number - 1]
-                        )
-                        print(f"  HIT {rel}:{number} [{name}]  {rendered}")
-                        break
+        lines = text.splitlines()
+        # ALLOWED EXEMPTS THE EXACT HALF ONLY. A denylist has to name what it
+        # denies, in clear; nothing has to name a digest of it, so the digest
+        # half reads those files too.
+        if rel not in ALLOWED:
+            lowered = [line.lower() for line in lines]
+            # A path that carries a digest prefix prints as its shape here too.
+            name_spans = ([(s, e) for s, e, _k in digest_index.spans(rel)]
+                          if digest_index is not None else [])
+            shown = digest_shape(rel, name_spans) if name_spans else rel
+            for name, spellings in wordlist.items():
+                for spelling in spellings:
+                    needle = spelling.lower()
+                    for number, line in enumerate(lowered, 1):
+                        if needle in line:
+                            hits += 1
+                            raw = lines[number - 1]
+                            if show and digest_index is not None:
+                                # --show prints the line; never a digest span of it.
+                                for start, end, _k in digest_index.spans(raw):
+                                    raw = raw[:start] + "#" * (end - start) + raw[end:]
+                            rendered = raw.strip() if show else redact(raw)
+                            print(f"  HIT {shown}:{number} [{name}]  {rendered}")
+                            break
+        if digest_index is not None:
+            for report in _digest_lines(digest_index, rel, lines, text):
+                hits += 1
+                print(report)
 
     if hits:
-        print(f"\nFAIL: {hits} hit(s). Every one is a real string in a tracked file.")
+        print(f"\nFAIL: {hits} hit(s). Every one is a real string, or a digest of "
+              "one, in a tracked file.")
         return 1
     print(f"\nPASS: 0 hits across {len(files) - len(ALLOWED)} swept files.")
-    print(f"      {len(ALLOWED)} allowed by exact path (denylists, and this file).")
+    print(f"      {len(ALLOWED)} allowed by exact path (denylists, and this file); "
+          "the digest half read them too.")
     return 0
 
 

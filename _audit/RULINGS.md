@@ -9,7 +9,7 @@
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
     rulings registered       243
-    documents scanned        337
+    documents scanned        338
     RULED: declarations      228 claimed, 7 triaged, 0 unclaimed
 
 ---

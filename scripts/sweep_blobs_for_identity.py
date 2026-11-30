@@ -93,7 +93,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
-from sweep_tracked_for_identity import decode_text, load_wordlist, redact  # noqa: E402
+from sweep_tracked_for_identity import (  # noqa: E402
+    decode_text,
+    digest_shape,
+    load_digest_index,
+    load_wordlist,
+    redact,
+)
 
 #: Blob paths worth sweeping. The key itself and the denylists legitimately
 #: hold real values; the shipped sweep exempts them by exact path and so does
@@ -170,6 +176,11 @@ class _BlobReader:
         self._err = None
 
     def read(self, sha: str) -> str:
+        return _as_text(self.read_raw(sha, b"blob"))
+
+    def read_raw(self, sha: str, kind: bytes) -> bytes:
+        """The object's bytes, refused unless git types it ``kind``. The
+        pre-push digest clause reads commits, tags and trees this way too."""
         if self._proc is None:
             # stderr to a FILE, not a pipe: nobody reads stderr until git has
             # failed, and a full stderr pipe would block git mid-answer.
@@ -186,14 +197,14 @@ class _BlobReader:
         except OSError:  # the pipe broke: git is gone
             header = b""
         fields = header.split()
-        if (len(fields) != 3 or fields[1] != b"blob"
+        if (len(fields) != 3 or fields[1] != kind
                 or fields[0].decode("ascii", "replace") != sha):
             self._fail(sha, header)
         size = int(fields[2])
         data = proc.stdout.read(size)
         if len(data) != size or proc.stdout.read(1) != b"\n":
             self._fail(sha, b"short read")
-        return _as_text(data)
+        return data
 
     def _fail(self, sha: str, header: bytes) -> None:
         said = ""
@@ -222,6 +233,109 @@ class _BlobReader:
             self._err = None
 
 
+def _tree_names(data: bytes, id_len: int) -> list[bytes]:
+    """The entry NAMES of a raw tree object (``<mode> <name>\\0<id>`` each)."""
+    names: list[bytes] = []
+    i = 0
+    while i < len(data):
+        space = data.index(b" ", i)
+        nul = data.index(b"\0", space)
+        names.append(data[space + 1:nul])
+        i = nul + 1 + id_len
+    return names
+
+
+def digest_sweep_new_objects(rev_args: list[str]) -> tuple[int, list[str]]:
+    """THE PRE-PUSH DIGEST CLAUSE's engine (lane identity-i8, 2026-11-30).
+
+    Reads every object ``git rev-list --objects <rev_args>`` names. The
+    pre-push gate passes ``<pushed sha> --not --remotes=<remote>``, so this is
+    what the push would NEWLY publish, judged against what the remote already
+    has. A commit made with ``--no-verify``, or made in another clone, is
+    caught here before it leaves.
+
+    Each new object is read for a hex run that begins a digest of a key value:
+    a blob's CONTENT; a new tree's entry NAMES (renaming an identical blob
+    makes no new blob, only a new tree); and the raw text of a new commit or
+    tag (its message and identities: the pre-commit gate cannot see a message,
+    which does not exist yet when it runs).
+
+    Returns (code, lines): 0 clean, 1 hits, 2 could not speak, 3 the key is
+    absent (the caller decides what that means for its ref). No line carries a
+    value or a digest: hits are shapes, every span shown as ``#``.
+    """
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return 3, ["digest clause: the identity key is absent, so no digest was checked"]
+    if not index.digests:
+        return 2, ["digest clause: the builder made 0 digests from the key; "
+                   "its zero would say nothing"]
+    try:
+        listing = _git("rev-list", "--objects", *rev_args)
+    except GitError as exc:
+        return 2, [f"digest clause: git rev-list --objects FAILED (exit "
+                   f"{exc.returncode}): {exc.stderr.strip()}"]
+    entries = [(oid, path) for oid, _sep, path in
+               (row.partition(" ") for row in listing.splitlines()) if oid]
+    if not entries:
+        return 0, ["digest clause: 0 objects are new to the remote, so this "
+                   "push publishes nothing to scan"]
+    typed = subprocess.run(
+        ["git", "cat-file", "--batch-check=%(objectname) %(objecttype)"], cwd=REPO,
+        input="".join(f"{oid}\n" for oid, _p in entries).encode("ascii"),
+        capture_output=True)
+    if typed.returncode != 0:
+        return 2, ["digest clause: git cat-file --batch-check FAILED (exit "
+                   f"{typed.returncode}): {typed.stderr.decode('utf-8', 'replace').strip()}"]
+    kinds: dict[str, str] = {}
+    for row in typed.stdout.decode("ascii", "replace").splitlines():
+        parts = row.split()
+        if len(parts) == 2:
+            kinds[parts[0]] = parts[1]
+    if len(kinds) != len({oid for oid, _p in entries}):
+        return 2, ["digest clause: git typed fewer objects than rev-list named"]
+
+    found: list[str] = []
+    counts = {"blob": 0, "tree": 0, "commit": 0, "tag": 0}
+    reader = _BlobReader()
+    try:
+        for oid, path in entries:
+            kind = kinds[oid]
+            if kind not in counts:
+                return 2, [f"digest clause: {oid[:9]} is a {kind}, which this cannot read"]
+            counts[kind] += 1
+            data = reader.read_raw(oid, kind.encode("ascii"))
+            if kind == "tree":
+                for raw_name in _tree_names(data, len(oid) // 2):
+                    name = decode_text(raw_name)
+                    spans = index.spans(name)
+                    if spans:
+                        shape = digest_shape(name, [(s, e) for s, e, _k in spans])
+                        found.append(f"  {oid[:9]}  (a name in this tree):0  "
+                                     f"[{spans[0][2]}]  digest-prefix  {shape}")
+                continue
+            text = decode_text(data)
+            where = _shown_path(index, path) if path else f"({kind})"
+            for _sha, _where, number, klass, shape in _digest_hits(index, oid, where, text):
+                found.append(f"  {oid[:9]}  {where}:{number}  [{klass}]  {shape}")
+    except GitError as exc:
+        return 2, [f"digest clause: git {' '.join(exc.git_args)} FAILED (exit "
+                   f"{exc.returncode}): {exc.stderr.strip()}"]
+    except ValueError as exc:  # a tree object this parser could not read
+        return 2, [f"digest clause: a tree could not be parsed ({exc})"]
+    finally:
+        reader.close()
+
+    read = ", ".join(f"{n} {k}(s)" for k, n in counts.items())
+    if not found:
+        return 0, [f"digest clause: {len(entries)} new object(s) read ({read}) "
+                   f"against {index.digests} digests, hex runs of {index.min_run}+; 0 hits"]
+    return 1, ([f"digest clause: {len(found)} digest prefix(es) of a KNOWN-REAL "
+                f"identity value in what this push would newly publish ({read}):"]
+               + found)
+
+
 def _default_range() -> str:
     # check=False: a branch with no upstream is an ORDINARY outcome here,
     # not a failure to surface. git exits non-zero for it and this falls
@@ -232,7 +346,58 @@ def _default_range() -> str:
     return "HEAD"
 
 
-def main(argv: list[str]) -> int:
+def _shown_path(index, path: str) -> str:
+    """A path as it may be printed: its shape, digest spans as ``#``, when the
+    path NAME carries a digest prefix; otherwise the path itself. With no
+    digest index there is nothing to mask by."""
+    if index is None:
+        return path
+    name_spans = [(s, e) for s, e, _k in index.spans(path)]
+    return digest_shape(path, name_spans) if name_spans else path
+
+
+def _digest_hits(index, sha: str, path: str, text: str) -> list[tuple[str, str, int, str, str]]:
+    """The digest half's hits in one blob, as the exact half's hit tuples:
+    one per line, every span on it masked, and the path masked too when the
+    path name itself carries a digest prefix."""
+    shown = _shown_path(index, path)
+    lines = text.splitlines()
+    out: list[tuple[str, str, int, str, str]] = []
+    reported: set[int] = set()
+    for hit in index.scan(text):
+        if hit.line in reported:
+            continue
+        reported.add(hit.line)
+        line = lines[hit.line - 1]
+        spans = [(s, e) for s, e, _k in index.spans(line)]
+        out.append((sha[:9], shown, hit.line, hit.klass,
+                    "digest-prefix  " + digest_shape(line, spans)))
+    return out
+
+
+def _armed_digests(wanted: bool):
+    """(index, line to print) for the DIGEST half; index None when not run.
+
+    ``wanted=False`` is the pre-push gate's clause 2, which runs its own
+    digest clause over the objects NEW to the remote and asks this sweep for
+    the exact half alone. A key the exact half read and this half cannot is
+    only reachable in a test that supplies the wordlist itself: SAID. A
+    builder that loads and makes no digests refuses, as an empty needle set
+    does (exit 2 from the caller).
+    """
+    if not wanted:
+        return None, "digests: not run here (this caller scans digests itself)"
+    try:
+        index = load_digest_index()
+    except SystemExit:
+        return None, "digests: NOT ARMED (the key is absent); the digest half did not run"
+    if not index.digests:
+        return None, None
+    return index, (f"digests: {index.digests} of {index.values} values "
+                   f"({', '.join(index.algorithms)}), hex runs of {index.min_run}+")
+
+
+def main(argv: list[str], *, digests: bool = True) -> int:
     # HELP IS NOT A REV RANGE. Checked before anything else touches argv[1]
     # so "--help" (or a typo shaped like a flag) can never fall through to
     # git rev-list as if it were a range -- which is exactly how this file's
@@ -316,6 +481,22 @@ def main(argv: list[str]) -> int:
         )
         return 2
 
+    # THE DIGEST HALF (lane identity-i8, 2026-11-30): the same blobs, read
+    # once, also searched for a hex run that begins a digest of a key value.
+    # Its hits print in the exact half's line format and count in the same
+    # FAIL total, so every reader of this output (the pre-push gate, the
+    # orchestrator's sweep_new_only.py, the visibility tool) sees them
+    # without learning a new format. The PASS line is unchanged.
+    digest_index, digest_line = _armed_digests(digests)
+    if digests and digest_line is None:
+        print(
+            "REFUSING TO SWEEP: the digest half built 0 digests from the same\n"
+            "  key the exact half armed its needles from. Its clean result\n"
+            "  would be a statement about the builder, not about the blobs."
+        )
+        return 2
+    print(digest_line)
+
     seen: set[str] = set()
     hits: list[tuple[str, str, int, str, str]] = []
     blobs = 0
@@ -337,14 +518,18 @@ def main(argv: list[str]) -> int:
                     continue
                 folded = text.casefold()
                 found = {cls for cls, s in spellings if s.casefold() in folded}
-                if not found:
-                    continue
-                for number, line in enumerate(text.splitlines(), 1):
-                    low = line.casefold()
-                    for cls, s in spellings:
-                        if s.casefold() in low:
-                            hits.append((sha[:9], path, number, cls, redact(line)))
-                            break
+                if found:
+                    # A PATH that carries a digest prefix prints as its shape in
+                    # the exact half's hit lines too: the path is published text.
+                    shown = _shown_path(digest_index, path)
+                    for number, line in enumerate(text.splitlines(), 1):
+                        low = line.casefold()
+                        for cls, s in spellings:
+                            if s.casefold() in low:
+                                hits.append((sha[:9], shown, number, cls, redact(line)))
+                                break
+                if digest_index is not None:
+                    hits.extend(_digest_hits(digest_index, sha, path, text))
     except GitError as exc:
         print(
             f"REFUSING TO SWEEP: git {' '.join(exc.git_args)} FAILED "

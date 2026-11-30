@@ -23,9 +23,18 @@ about to be written.
 WHAT IT CHECKS, and what it deliberately does not.
 
 It checks the STAGED CONTENT of the files this commit would write, against the
-exact-value wordlist only. It is fast because it reads the index rather than the
+exact-value wordlist. It is fast because it reads the index rather than the
 tree, and precise because a value from that list is a LITERAL EQUALITY rather
 than an inference.
+
+THE DIGEST HALF (lane identity-i8, 2026-11-30). It also refuses a staged hex
+run, in the content or in a staged PATH NAME, that is a digest prefix of a key
+value: ``scripts/identity_digests.py``, built through the sweep's own
+``load_digest_index``. The receipt is M2: an unkeyed ``sha256(name)[:12]``
+shares no letter with the name, so the exact half passed it, and it reached a
+public ``ci/`` ref. Same report (file, line, class, span masked), same
+fail-open cases. It cannot see the commit MESSAGE, which does not exist yet
+when this runs; the pre-push gate scans the messages a push would publish.
 
 **It does NOT run the shape-based guard.** ``tests/test_no_committed_identity``
 covers that, it is slower, and it produces judgement calls -- a hook that asks a
@@ -127,6 +136,30 @@ def _mask(line: str) -> str:
     return _sweep().redact(line)
 
 
+def _load_digest_index():
+    """THE DIGEST HALF (lane identity-i8, 2026-11-30): the sweep's own
+    ``load_digest_index``, so this gate builds no index of its own. Raises
+    SystemExit exactly as ``load_wordlist`` does when the key is absent."""
+    module = _sweep()
+    builder = getattr(module, "load_digest_index", None) if module is not None else None
+    if builder is None:
+        raise ImportError("the sweep carries no load_digest_index")
+    return builder()
+
+
+def _digest_spans(index, text: str) -> list[tuple[int, int]]:
+    return [(start, end) for start, end, _klass in index.spans(text)]
+
+
+def _shown_path(index, path: str) -> str:
+    """A path as it may be printed: its shape, digest spans as ``#``, when
+    the path NAME carries a digest prefix; otherwise the path itself."""
+    if index is None:
+        return path
+    spans = _digest_spans(index, path)
+    return _sweep().digest_shape(path, spans) if spans else path
+
+
 def main() -> int:
     try:
         wordlist = _load_wordlist()
@@ -144,9 +177,34 @@ def main() -> int:
               "The shape-based guard still applies.", file=sys.stderr)
         return 0
 
+    # THE DIGEST HALF IS ARMED FROM THE SAME KEY, and the same two fail-open
+    # cases apply to it, SAID: a key the exact half could read and this half
+    # could not is only reachable when a test supplies the wordlist itself.
+    digest_index = None
+    try:
+        digest_index = _load_digest_index()
+        if not digest_index.digests:
+            raise ValueError("it built 0 digests")
+    except SystemExit:
+        digest_index = None
+        why = "the key is absent"
+    except Exception as exc:  # noqa: BLE001 - same rule as the exact half's import
+        digest_index = None
+        why = f"it could not load ({type(exc).__name__}: {exc})"
+    if digest_index is None:
+        print(f"pre-commit: the identity gate's DIGEST half did not run: {why}; "
+              "ALLOWING that half. The exact-value half below still runs.",
+              file=sys.stderr)
+
     hits: list[tuple[str, int, str, str]] = []
+    digest_hits: list[tuple[str, int, str, str]] = []
     examined = 0
     for path in _staged_paths():
+        shown = _shown_path(digest_index, path)
+        if shown != path:
+            # A NEW PATH NAME is published by the commit as surely as content.
+            klass = digest_index.spans(path)[0][2]
+            digest_hits.append((shown, 0, klass, "(the path name itself)"))
         content = _staged_content(path)
         if content is None:
             continue
@@ -157,13 +215,46 @@ def main() -> int:
             for klass, spellings in wordlist.items():
                 for value in spellings:
                     if len(value) >= MIN_LENGTH and value.casefold() in low:
-                        hits.append((path, number, klass, _mask(line)))
+                        hits.append((shown, number, klass, _mask(line)))
                         break
                 else:
                     continue
                 break
+        if digest_index is not None:
+            reported: set[int] = set()
+            for hit in digest_index.scan(content):
+                if hit.line in reported:
+                    continue
+                reported.add(hit.line)
+                line = folded_lines[hit.line - 1]
+                digest_hits.append((shown, hit.line, hit.klass, _sweep().digest_shape(
+                    line, _digest_spans(digest_index, line))))
 
-    if not hits:
+    if digest_hits:
+        print("", file=sys.stderr)
+        print("COMMIT REFUSED: staged content carries a DIGEST PREFIX of a KNOWN-REAL "
+              "identity value.", file=sys.stderr)
+        print("", file=sys.stderr)
+        for path, number, klass, shape in digest_hits:
+            print(f"  {path}:{number}  [{klass}]  {shape}", file=sys.stderr)
+        print("", file=sys.stderr)
+        print(f"Each '#' run above is {digest_index.min_run} or more hex digits that begin "
+              "the sha256, sha1 or md5 of", file=sys.stderr)
+        print("a value in the identity key (scripts/identity_digests.py). A digest of a "
+              "name names the", file=sys.stderr)
+        print("person: a list of candidate names reverses a 12-hex prefix in seconds "
+              "(review17c, M2).", file=sys.stderr)
+        print("Replace the run with words ('its digest is not recorded'), never with "
+              "another digest.", file=sys.stderr)
+        print("Neither the digest nor the value is printed; do not compute either to "
+              "find it.", file=sys.stderr)
+        print("", file=sys.stderr)
+        if not hits:
+            print("Deliberate bypass: git commit --no-verify (the pre-push gate still "
+                  "scans what a push would publish)", file=sys.stderr)
+            return 1
+
+    if not hits and not digest_hits:
         # SAY WHAT WAS EXAMINED. A silent ``return 0`` reads identically
         # whether this gate checked every staged file or checked nothing, and
         # the difference is the whole value of it. Measured 2026-09-21: it was
@@ -178,8 +269,10 @@ def main() -> int:
                   "change first; run after a commit and there is nothing "
                   "left in the index to read.", file=sys.stderr)
             return 0
+        digests = (f" and {digest_index.digests} digests (hex runs of "
+                   f"{digest_index.min_run}+)" if digest_index is not None else "")
         print(f"pre-commit: identity gate examined {examined} staged file(s) "
-              f"against {spellings} spellings; 0 hits.", file=sys.stderr)
+              f"against {spellings} spellings{digests}; 0 hits.", file=sys.stderr)
         return 0
 
     print("", file=sys.stderr)
