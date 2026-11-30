@@ -14577,9 +14577,9 @@ Lane deletes33's Round T built four items on the team lead's two notes:
 | path | shown failing by |
 |---|---|
 | `tests/test_unsave_post.py` (17) | ten source mutants, T1a to T1j, each killed by FAILED rows (1 to 8), none by an ERROR |
-| `tests/test_mark_not_interested_and_undo.py` (19) | stage A, the spec without perform's arms: 10 FAILED; ten mutants, T2a to T2j (1 to 9 FAILED each) |
+| `tests/test_mark_not_interested_and_undo.py` (21) | stage A, the spec without perform's arms: 10 FAILED; review33c's T2-1 rows, before the fix: 4 FAILED; eleven mutants, T2a to T2k (1 to 9 FAILED each) |
 | `tests/test_company_job_alert.py` (26) | stage A, the gate not taught the pair: 6 FAILED; seven mutants, T3a to T3g (1 to 6 FAILED each) |
-| `tests/test_alert_place.py` (14) | before any code: 12 FAILED, beside 4 in the existing pins; eleven mutants, T4a to T4k (1 to 2 FAILED each) |
+| `tests/test_alert_place.py` (15) | before any code: 12 FAILED, beside 4 in the existing pins; review33c's T4-1 rows, before the fix: 2 FAILED (1 here, 1 in `tests/test_search_job_alert.py`); twelve mutants, T4a to T4l (1 to 2 FAILED each) |
 
 ### 138.2 DECLARED DISPOSABLE
 

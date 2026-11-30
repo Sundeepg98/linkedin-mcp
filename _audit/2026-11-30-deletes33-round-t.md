@@ -261,8 +261,9 @@ The forward tool's own file, `tests/test_mark_not_interested.py`, passes unchang
 | T2h | the act taken off the strict-press table | 1 |
 | T2i | the verification handed no baseline for the hide | 9 |
 | T2j | the spec's success moved to the hide, so a standing hide would read done | 7 |
+| T2k | review33c's T2-1 fix reverted: the item back read as a state again (section 11) | 4 |
 
-All ten are killed, and none by an ERROR. Every restore was checked byte for byte.
+All eleven are killed, and none by an ERROR. Every restore was checked byte for byte.
 
 ### 2.6 The hand-kept tables it meets
 
@@ -476,8 +477,9 @@ Mutants, each on `tests/test_alert_place.py`, each killed by FAILED rows:
 | T4i | a landing that drops the place id accepted | 1 |
 | T4j | a place id of any shape composed | 1 |
 | T4k | writes off said after the manager read, not before (the follow-up commit) | 1 |
+| T4l | review33c's T4-1 fix reverted: a place gained accepted again (section 11); 1 more in `tests/test_search_job_alert.py` | 1 |
 
-All eleven are killed, and none by an ERROR. Every restore was checked byte for byte.
+All twelve are killed, and none by an ERROR. Every restore was checked byte for byte.
 
 THE FOLLOW-UP, found reading the built tool: the unset's match read his alert manager BEFORE
 `_write_tool` could say writes are off. So a call with writes off spent one load on an act
