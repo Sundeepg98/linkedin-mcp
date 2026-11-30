@@ -1413,7 +1413,8 @@ PINNED = {
     #: 289 ON LANE BANK15'S RESUME (2026-11-29), MEASURED by --check, never summed: `P L7` GAP -> MEASURED-ABSENT on the orchestrator's CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES (17:26 IST), its post ideas drawn on neither surface measured, the dashboard's landing (live session 12, load 37) and the creator hub's own navigation (live session 14c-ter, load 14); out of scope, off bucket 3 (its address REFUSED, no pattern), and queue rank 111 left with it (`_audit/2026-11-29-bank15.md` section 12) (was 288).
     #: 294 AT LANE BANK15'S MERGE OF MASTER 63bebf44 (lane build32's landing, 2026-11-29), MEASURED by --check on the merged tree, never summed: both lanes' moves above, in one tree (master read 293).
     #: 293 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 294).
-    "adjudicated": 293,
+    #: 294 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1) (was 293).
+    "adjudicated": 294,
     #: THE LIVE LANE'S FOUR ROWS, RE-DERIVED AT EACH OF ITS MERGES OF MASTER
     #: (2026-09-24; last over lane S): four rows fired live and banked
     #: (`_audit/2026-09-23-live-lane-session-1.md`). `P G6` COVERED-UNFIRED ->
@@ -1579,7 +1580,8 @@ PINNED = {
     #: 214 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 162` and `N 180` GAP -> COVERED-UNFIRED on `linkedin_suggested_groups` and `linkedin_recommended_events`, the groups and events LinkedIn recommends on his own Groups page and events home read as Group and Event records over the tracked copies of session 15's and the 2026-09-20 captures (`_audit/2026-11-29-build32.md` section 5); reads, bucket 1 under no ruling (was 212).
     #: 215 ON LANE BUILD32 (2026-11-29), MEASURED by --check, never summed: `N 57` GAP -> COVERED-UNFIRED on `linkedin_newsletter_titles`, which newsletters are on his list read as NewsletterResult records (each a title and the root of its drawn link) behind the count tool's invitation-badge gate, over the tracked copy of the 2026-09-20 raw its cell names (`_audit/2026-11-29-build32.md` section 10); a read, bucket 1 under no ruling (was 214).
     #: 214 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 215).
-    "delivered_broad": 214,
+    #: 215 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1) (was 214).
+    "delivered_broad": 215,
     #: 79 since the live lane's merge (see `adjudicated`): P G6, N 134, P O3
     #: and M C72 COVERED-PROVEN.
     #: 75 and 21 since the bucket-1 merge: `M C41` fired live and moved from
@@ -1780,7 +1782,8 @@ PINNED = {
     #: 496 ON LANE BANK15'S RESUME (2026-11-29), MEASURED by --check, never summed: `P L7` GAP -> MEASURED-ABSENT on the orchestrator's CREATOR-IDEAS-MEASURED-ON-TWO-SURFACES (17:26 IST), its post ideas drawn on neither surface measured, the dashboard's landing (live session 12, load 37) and the creator hub's own navigation (live session 14c-ter, load 14); out of scope, off bucket 3 (its address REFUSED, no pattern), and queue rank 111 left with it (`_audit/2026-11-29-bank15.md` section 12) (was 497).
     #: 491 AT LANE BANK15'S MERGE OF MASTER 63bebf44 (lane build32's landing, 2026-11-29), MEASURED by --check on the merged tree, never summed: both lanes' moves above, in one tree (master read 492).
     #: 492 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 491).
-    "gap": 492,
+    #: 491 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1) (was 492).
+    "gap": 491,
     #: 18 AT LANE L5'S MERGE OF MASTER 52b55b6 (2026-09-27), MEASURED: `M M1` built (`linkedin_message_from_profile`).
     #: 16 ON LANE L5'S ORDER OF 2026-09-27 23:36, MEASURED:
     #: `linkedin_send_message` RETIRED (aimed by a name): `M M2` to GAP and `N
@@ -1966,7 +1969,8 @@ PINNED = {
     #: 112 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 175` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 167 in the live lane's session 18 (the live18 session ledger's load 2): `linkedin_group_page` read member_view, the bar its queue line named, with member_view_links 1 (`_audit/2026-11-30-bank18.md` section 3) (was 113).
     #: 111 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 57` COVERED-UNFIRED -> COVERED-PROVEN on its first fire, capture queue rank 169 in the live lane's session 18 (the live18 session ledger's loads 4 and 5): `linkedin_newsletter_titles` returned 5 newsletters as title-and-link records, 5 of 5 distinct links, the heading seen and the badge unmoved, on this cell's own bar (`_audit/2026-11-30-bank18.md` section 3) (was 112).
     #: 110 ON LANE BANK18 (2026-11-30), MEASURED by --check, never summed: `N 180` COVERED-UNFIRED -> GAP by the reading its queue line named: its first fire, capture queue rank 168 in the live lane's session 18 (the live18 session ledger's load 3), read 0 sections drawn and 0 cards seen on the events home, no section carrying the 2026-09-20 card classes; its step is a capture of the events home, queue line C-EVENTS-HOME-1 (`_audit/2026-11-30-bank18.md` section 4) (was 111).
-    "unfired": 110,
+    #: 111 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1) (was 110).
+    "unfired": 111,
     #: 104 AT THE ORCHESTRATOR'S MERGE OF LANE Y2'S FOLLOW-UP (2026-09-27), MEASURED:
     #: the P-R settings block itemized into 22 rows (P2-P23; Delete Data EXCLUDED-RULED).
     #: 101 AT LANE S'S NAMES ADOPTION (2026-09-27), MEASURED: `N 79`, `N 172`
@@ -2112,7 +2116,8 @@ PINNED = {
     #: 345 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 3` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `N 1` made: his own profile's People You May Know rail (`linkedin_send_invitation`) and `N 4`'s named-profile route (`_audit/2026-11-28-census-calls.md` section 4.1); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 346).
     #: 348 ON LANE REJUDGE29 (2026-11-29), MEASURED by --check, never summed: lane cannot-deliver28's re-judge of the 17 COVERED-CANNOT-DELIVER rows, applied on the orchestrator's rulings of 2026-11-28 (BUILDABLE-ROUTE-IS-GAP-NOT-CANNOT-DELIVER, BLOCK-TITLE-AIMS-A-TYPED-FILL, NAMES-AT-RUNTIME-REACHES-NEWSLETTER-TITLES): `P A2`, `P A4`, `P A6`, `M C74`, `N 57`, `N 162`, `N 175` and `N 180` to GAP; `P D4`, `P D10`, `N 33`, `N 44` and `N 181` to COVERED-UNFIRED, reads no ruling holds; `N 101` to COVERED-PROVEN by D6 on a fired route; `P A9`, `N 54` and `N A6` stay (`_audit/2026-11-29-rejudge29.md` section 2) (was 345).
     #: 347 ON LANE BUILD31 (2026-11-29), MEASURED by --check, never summed: `J 78`, `J 116` to `J 120`, `J 126` and `P S2` GAP -> COVERED-UNFIRED, LinkedIn's AI generations built as writes under AI-GENERATION-BUILT-AS-A-WRITE and AI-GENERATION-FIRST-FIRE-IS-MEASURED and never fired (`linkedin_set_cover_letter_generated`, `linkedin_set_match_details_generated`, `linkedin_set_stand_out_generated`, `linkedin_set_profile_enhancement_generated`; `_audit/2026-11-29-build31.md`) (was 348).
-    "gap_write": 347,
+    #: 346 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1) (was 347).
+    "gap_write": 346,
     #: All 54 are `jobs.md`, which has no per-row R/W column (56 until the
     #: lane-L3 merge built J 18 and J 39). Not a coincidence
     #: and not a defect in the finder: it is the whole of that slice's still-GAP
@@ -2555,7 +2560,8 @@ PINNED = {
     #: 28 ON LANE MSG7 (2026-11-27), MEASURED by --check, never summed: `M C36` GAP -> COVERED-UNFIRED on `linkedin_save_post` (SAVE-POST-UNDER-OWN-CURATION, the orchestrator's, registration owed at integration 7): one feed item he names, saved from its own permalink menu, built over live sessions 11 and 12's captures and never fired (`_audit/2026-11-27-msg7.md` section 3.4) (was 27).
     #: 29 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `J 86` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `P I14` made: `linkedin_mark_company_interest` presses the very 'I'm interested' control that J 86's own Help article documents (`_audit/2026-11-28-census-calls.md` section 2); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 28).
     #: 30 ON LANE CENSUS-CALLS28 (2026-11-28), MEASURED by --check, never summed: `N 3` GAP -> COVERED-UNFIRED by D6-CAPABILITY-OVER-AFFORDANCE, the lane-K ledger's call on `N 1` made: his own profile's People You May Know rail (`linkedin_send_invitation`) and `N 4`'s named-profile route (`_audit/2026-11-28-census-calls.md` section 4.1); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 29).
-    "b1_standing": 30,
+    #: 31 ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED by --check, never summed: `M C37` GAP -> COVERED-UNFIRED on `linkedin_unsave_post` (SAVE-POST-UNDER-OWN-CURATION, on the team lead's Round T note): one feed item he names, unsaved from its own permalink menu, the inverse of `M C36`, its pressed word DERIVED and pressed only when the owned menu draws it once, never fired (`_audit/2026-11-30-deletes33-round-t.md` section 1); a W row entering bucket 1 held by OPERATOR-NAMES-THE-TARGET (was 30).
+    "b1_standing": 31,
     "b1_relayed": 0,
     "b1_pending": 0,
     #: 22 AT THE ORCHESTRATOR'S MERGE OF LANE D (2026-09-27), MEASURED: lane D
@@ -2998,9 +3004,13 @@ PINNED_B1_ROWS: dict[str, tuple[str, ...]] = {
     #: invitation from People You May Know, by D6 on `N 1`'s rail tool and
     #: `N 4`'s named-profile route, never fired. Held until he names the
     #: person -- never one a page supplies.
+    #: `M C37` entered ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED: the
+    #: unsave of one feed item he names (`linkedin_unsave_post`), `M C36`'s
+    #: inverse, never fired. Held as `M C36` is: it fires only at a post he
+    #: names, in one sitting with the save.
     "OPERATOR-NAMES-THE-TARGET": (
         "J 86", "J 128", "J 163",
-        "M C1", "M C25", "M C32", "M C35", "M C36", "M C63", "M C64", "M M10", "M M14", "M M15", "M M18",
+        "M C1", "M C25", "M C32", "M C35", "M C36", "M C37", "M C63", "M C64", "M M10", "M M14", "M M15", "M M18",
         "M M26",
         "M M27", "M M29", "M M31",
         "N 1", "N 2", "N 3", "N 4", "N 6", "N 10", "N 15", "N 16", "N 47", "N 64", "N 154",

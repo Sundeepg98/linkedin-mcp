@@ -225,6 +225,7 @@ from linkedin_server import (
     endorse_skill,
     feed_curation,
     feed_save,
+    feed_unsave,
     field_restore,
     group_composer,
     group_leave,
@@ -1602,9 +1603,11 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
             "the item's own menu, has never been seen."
         ),
         reversible_by=(
-            "LinkedIn's own 'Unsave', expected in the same item's menu once "
-            "saved, and on his Saved items list -- by him, by hand; this server "
-            "does not press it, because no capture holds it (census M C37)."
+            "linkedin_unsave_post (census M C37, lane deletes33's Round T), which "
+            "presses LinkedIn's own 'Unsave' in the same item's menu -- a word "
+            "DERIVED, never captured, so it presses only when that menu draws it "
+            "whole, once; or LinkedIn's Unsave on his Saved items list, by him, "
+            "by hand."
         ),
         residue=(
             "WHAT PRESSING 'Save' DRAWS IS UNMEASURED: the confirmation's word is "
@@ -1625,6 +1628,85 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
             "by counts; the item's menu re-opened shows whether 'Unsave' is "
             "drawn; the unsave is then built on that capture and the two proven "
             "together in one session, read back on his Saved items list."
+        ),
+    ),
+    # LANE DELETES33'S ROUND T, T1, 2026-11-30: ONE FEED ITEM HE NAMES UNSAVED
+    # (census ``M C37``), from the item's own control menu on its PERMALINK --
+    # save_post's inverse, its route and gates, on SAVE-POST-UNDER-OWN-CURATION
+    # ("M C37 rides M C36's first live fire: save, read the drawn Unsave,
+    # unsave") under HIS-OWN-CURATION-NOT-OUTWARD. The selectors and verdicts
+    # live in ``feed_unsave``; this entry and the arms below delegate. The
+    # PRESSED WORD, 'Unsave', is DERIVED: no capture holds a saved item's menu,
+    # so the second press is appended only by a gate that finds exactly one
+    # visible 'Unsave', whole, in the menu the pressed trigger owns; any other
+    # menu -- an unsaved item's, which draws the MEASURED 'Save' -- is pressed
+    # no further than its trigger. The closed permalink draws no save state,
+    # so the preview reads the same closed item save_post's does, by the same
+    # state_from; the verification is IN PLACE, read as a CHANGE.
+    "linkedin_unsave_post": WriteSpec(
+        action="unsave_post",
+        tool_name="linkedin_unsave_post",
+        url_template=feed_unsave.URL_TEMPLATE,
+        url_pattern=re.compile(
+            r"^https://www\.linkedin\.com/feed/update/urn:li:[A-Za-z]+:[0-9]+/$"
+        ),
+        exempt_substring=None,
+        summary=(
+            "Unsave one feed item you name by its urn from your Saved items, from "
+            "that item's own control menu on its permalink."
+        ),
+        from_state=feed_unsave.SHOWN,
+        to_state=feed_unsave.UNSAVED,
+        target_kind="item_urn",
+        state_from="feed_item_save_menu",
+        direction_source=(
+            "the item's own permalink, /feed/update/<the urn you name>/ -- the "
+            "page this action presses on, at one page load, read as "
+            "linkedin_save_post reads it: one control-menu trigger in the page's "
+            "main, found by LinkedIn's fixed 'Open control menu' prefix (the rest "
+            "of its label names the author and is never read), required exactly "
+            "once, closed. Whether the item is SAVED is not drawn closed: the "
+            "menu the pressed trigger owns decides it."
+        ),
+        wrong_state_note=(
+            "Not readable closed: an item that is not saved is refused AFTER the "
+            "trigger press -- its menu draws the MEASURED 'Save', never 'Unsave' "
+            "-- and nothing more is pressed."
+        ),
+        reversibility="STILL-UNKNOWN whether the item's menu draws Save again once unsaved",
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED. No capture holds a saved item's menu, the 'Unsave' this "
+            "act presses, or the page after it; the inverse, linkedin_save_post, "
+            "is built on the measured 'Save' and has never fired either."
+        ),
+        reversible_by=(
+            "linkedin_save_post on the same item (census M C36), which presses the "
+            "item's MEASURED 'Save' once the menu draws it again; or LinkedIn's "
+            "Save on the item, by him, by hand."
+        ),
+        residue=(
+            "WHAT A SAVED ITEM'S MENU DRAWS, AND WHAT PRESSING 'Unsave' DRAWS, ARE "
+            "UNMEASURED: the pressed word is DERIVED ('Unsave'), and so is the "
+            "confirmation's ('unsaved'). The verification reads the page IN "
+            "PLACE, AND AS A CHANGE (SAVE-RECEIPT-NEEDS-A-CHANGE's shape): unsaved "
+            "only when more visible live regions carry the word than the gate "
+            "counted just before the press, or when the item's own menu draws "
+            "'Save' where it drew 'Unsave'; a region already there counts for "
+            "nothing. The menu still open with 'Unsave' and nothing changed is "
+            "not landed; anything else is unverified -- never 'not unsaved'. A "
+            "dialog is counted and never answered. HIS-OWN-CURATION-NOT-OUTWARD "
+            "proves it with its inverse in the same session, read back."
+        ),
+        reversibility_procedure=(
+            "One supervised round trip on an item HE NAMES by urn, attended, in "
+            "one session (SAVE-POST-UNDER-OWN-CURATION): an item already saved -- "
+            "his Saved items list read first -- unsaved by this act and re-saved "
+            "by linkedin_save_post, inverse first; or, with none saved, saved by "
+            "linkedin_save_post and unsaved here. Each press's after-press "
+            "reading records what LinkedIn drew, by counts, and the saved list "
+            "is read back."
         ),
     ),
     "linkedin_set_open_to_work": WriteSpec(
@@ -7026,6 +7108,9 @@ STRICT_PRESS_ACTIONS: frozenset[str] = NAMED_PROFILE_ACTIONS | frozenset(
         # 2026-11-27 (lane msg7, M C36): the same trigger, then the one "Save"
         # in the menu it owns, each counted as exactly one.
         "save_post",
+        # 2026-11-30 (lane deletes33's Round T, M C37): the same trigger, then
+        # the one "Unsave" in the menu it owns, each counted as exactly one.
+        "unsave_post",
         "send_invitation",
         # Lane S, 2026-10-10: the generic settings writer's press is aimed by
         # the control's exact name, which the gate required to be drawn once;
@@ -10162,6 +10247,12 @@ async def _name_the_invitation_recipient(
 #: guards cannot drift apart.
 _SAVE_FAMILY: frozenset[str] = frozenset({"save_job", "unsave_job"})
 
+#: A FEED ITEM'S SAVE AND UNSAVE (lane msg7's M C36; lane deletes33's Round T,
+#: M C37): one trigger, then one item in the menu it owns, and the receipt's
+#: baseline -- the reading the gate took just before the item press -- serves
+#: both, as ``save_before``.
+_ITEM_SAVE_ACTIONS: frozenset[str] = frozenset({"save_post", "unsave_post"})
+
 PERFORMABLE: frozenset[str] = frozenset(
     {
         # LANE S, 2026-10-10, under HIS-OWN-SETTINGS-NOT-OUTWARD: ONE control
@@ -10338,6 +10429,33 @@ PERFORMABLE: frozenset[str] = frozenset(
         # saved before the press; its first supervised fire records both.
         # ENABLING IS NOT FIRING.
         "save_post",
+        # ONE FEED ITEM HE NAMES UNSAVED, 2026-11-30 (lane deletes33's Round
+        # T, T1, census row M C37), save_post's inverse, on
+        # SAVE-POST-UNDER-OWN-CURATION, under HIS-OWN-CURATION-NOT-OUTWARD:
+        #
+        #   a measured surface   the same permalink, loaded live in sessions
+        #                        11 and 12
+        #   an anchor            the same measured trigger; then the menu's
+        #                        "Unsave" -- DERIVED, never captured, the ONE
+        #                        clause that is not measured -- pressed only
+        #                        when the owned menu draws it whole, once, so
+        #                        a menu drawing anything else presses nothing
+        #                        past the trigger
+        #   an aimable target    the one trigger, then the one "Unsave" inside
+        #                        the portal that trigger owns -- each strict
+        #   a real verification  IN PLACE, as a CHANGE: a NEW live region
+        #                        carrying "unsaved", or the menu flipping to
+        #                        the MEASURED "Save"; else unverified
+        #   no new permission    TWO presses through perform()'s one click
+        #                        site, the second appended only by a gate
+        #
+        # WHY PERFORMABLE ON A DERIVED WORD: the round trip needs it in the
+        # same sitting as the save (SAVE-POST-UNDER-OWN-CURATION: "save, read
+        # the drawn Unsave, unsave"), the act is his own reversible curation,
+        # and the gate's whole-word match in the item's own menu leaves no
+        # other control it could press. Removing this one line makes it a
+        # sanctioned write that cannot perform. ENABLING IS NOT FIRING.
+        "unsave_post",
         # THE THIRTEENTH, 2026-09-23, census row ``N 47``, and the first write
         # added under the operator's reversible-first-round class since the
         # round's own three. Every clause the others needed is true of it:
@@ -11218,6 +11336,12 @@ def anchor_label_for(
         # M C36). The FIRST press is the menu's trigger, aimed by LinkedIn's
         # fixed prefix; the rest of its label names the author, never read.
         return feed_save.SAVE
+    if spec.action == "unsave_post":
+        # THE ITEM THAT UNSAVES IT, exact, LinkedIn's whole word in a saved
+        # item's own menu -- DERIVED, never captured (lane deletes33's Round
+        # T, M C37). The FIRST press is the menu's trigger, aimed by LinkedIn's
+        # fixed prefix; the item is pressed only if the owned menu draws it.
+        return feed_unsave.UNSAVE
     if spec.action in conversation_menu.ACTIONS:
         # THE ITEM'S OWN WORD, exact (lane build-msg2): 'Mute', 'Mark as
         # unread', 'Archive' and 'Delete conversation' are MEASURED on live
@@ -11735,6 +11859,8 @@ _WRITE_SURFACE_FOR_ACTION: dict[str, str] = {
     "mark_not_interested": "the feed item's own permalink",
     # 2026-11-27 (lane msg7, M C36): the same permalink.
     "save_post": "the feed item's own permalink",
+    # 2026-11-30 (lane deletes33's Round T, M C37): the same permalink.
+    "unsave_post": "the feed item's own permalink",
     # 2026-09-27: addressed by a person's link, acting on HIS OWN profile's
     # suggestion rail -- the page the press lands on, not the linked one.
     "send_invitation": "your own profile's suggestion rail",
@@ -11829,6 +11955,8 @@ _WHERE_TO_LOOK: dict[str, str] = {
     "mark_not_interested": "your LinkedIn feed, where that item stops being shown",
     # 2026-11-27 (lane msg7, M C36): where a saved post is listed.
     "save_post": "your Saved items, where a saved post is listed",
+    # 2026-11-30 (lane deletes33's Round T, M C37): where an unsaved post leaves.
+    "unsave_post": "your Saved items, where an unsaved post is no longer listed",
     # Lane S, 2026-10-10: the one page that renders the value is the page that
     # sets it, under Settings and Privacy, named in the preview.
     "set_admitted_setting": "that page under Settings and Privacy, named in the preview",
@@ -12097,6 +12225,17 @@ _VERIFIED_FROM["save_post"] = (
     "region already on the page counts for nothing; the menu still open "
     "with its 'Save' and nothing changed answers not landed; anything else "
     "answers unverified -- never 'not saved'."
+)
+# 2026-11-30 (lane deletes33's Round T, M C37).
+_VERIFIED_FROM["unsave_post"] = (
+    "IN PLACE, on the permalink the press was made on, before any "
+    "navigation, and read as a CHANGE against the count the gate took just "
+    "before the press: more visible live regions carrying the DERIVED word "
+    "'unsaved', or the item's own menu drawing the MEASURED 'Save' where it "
+    "drew 'Unsave', is the unsave's reading; neither has been captured, so a "
+    "reading is its first. A region already on the page counts for nothing; "
+    "the menu still open with its 'Unsave' and nothing changed answers not "
+    "landed; anything else answers unverified -- never 'not unsaved'."
 )
 _VERIFIED_FROM["follow_company_page"] = (
     "a DIFFERENT surface from the one clicked: Manage Pages, where a followed "
@@ -12881,6 +13020,17 @@ async def _live_control(
         if state != feed_save.SHOWN:
             return (state, why, "")
         return (state, why, feed_save.TRIGGER)
+
+    if spec.action == "unsave_post":
+        # THE SAME READING AND VERDICT THE PREVIEW TOOK, on the permalink the
+        # press is about to land on (lane deletes33's Round T, M C37). The
+        # selector is the FIRST press only -- the one trigger, pressed
+        # strictly; "Unsave" is appended later by
+        # ``feed_unsave.menu_item_gate``, or not at all.
+        _facts, state, why = await feed_unsave.read_state(page)
+        if state != feed_unsave.SHOWN:
+            return (state, why, "")
+        return (state, why, feed_unsave.TRIGGER)
 
     if spec.action == "update_profile_field":
         # THE ONE SWITCH IN THIS FAMILY, P B9 (2026-09-24): the Premium
@@ -14315,6 +14465,23 @@ async def _verify_after(
             return (state, why, "")
         _facts, state, why = feed_save.verification_verdict(
             await feed_save.read_item(page), before=save_before, pressed=True
+        )
+        return (state, why, url)
+
+    if spec.action == "unsave_post":
+        # IN PLACE (lane deletes33's Round T, M C37), save_post's reading for
+        # the inverse: the page the press was made on, read again where it is,
+        # as a CHANGE against ``save_before``, the reading the gate took just
+        # before the Unsave press. An Unsave the gate never let through was
+        # never pressed, and that answer needs no reading at all.
+        url = str(spec.url_template).format(target=url_target_of(spec, grant.target))
+        if not save_attempted:
+            _facts, state, why = feed_unsave.verification_verdict(
+                {}, before=save_before, pressed=False
+            )
+            return (state, why, "")
+        _facts, state, why = feed_unsave.verification_verdict(
+            await feed_unsave.read_item(page), before=save_before, pressed=True
         )
         return (state, why, url)
 
@@ -16491,6 +16658,22 @@ async def perform(
                         await feed_save.read_item(page),
                         before=(curation_gate or {}).get("observed"),
                     )
+                elif spec.action == "unsave_post" and clicks_made == 1:
+                    # THE TRIGGER OPENED A MENU (lane deletes33's Round T,
+                    # M C37): "Unsave" is appended to this same queue only if a
+                    # fresh read finds exactly one visible "Unsave" inside the
+                    # menu this trigger owns, by id -- an unsaved item draws
+                    # "Save" instead, and is pressed no further.
+                    curation_gate = await feed_unsave.menu_item_gate(page)
+                    if curation_gate["proceed"]:
+                        click_plan.append(curation_gate["selector"])
+                elif spec.action == "unsave_post" and clicks_made == 2:
+                    # THE ITEM WAS PRESSED. What it left, read before anything
+                    # else -- counts only; nothing more is pressed.
+                    curation_after_press = feed_unsave.after_press_note(
+                        await feed_unsave.read_item(page),
+                        before=(curation_gate or {}).get("observed"),
+                    )
                 elif spec.action in invitation_acts.ACTIONS and clicks_made == 1:
                     # THE ONE PRESS WAS MADE (lane build-net2, 2026-11-26).
                     # Read what it drew BEFORE anything navigates -- counts and
@@ -16744,11 +16927,11 @@ async def perform(
             # a saved reading must be a change this press made.
             save_before=(
                 curation_gate.get("observed")
-                if spec.action == "save_post" and curation_gate is not None
+                if spec.action in _ITEM_SAVE_ACTIONS and curation_gate is not None
                 else None
             ),
             save_attempted=(
-                spec.action == "save_post"
+                spec.action in _ITEM_SAVE_ACTIONS
                 and curation_gate is not None
                 and curation_gate.get("proceed") is True
             ),
@@ -17413,8 +17596,9 @@ async def perform(
         # use makes this block the capture of LinkedIn's confirmation.
         "invitation_after_press": invitation_after_press,
         # WHAT THE CURATION GATE SAW (lane build-net2, N 154), for
-        # ``mark_not_interested`` and ``save_post`` (lane msg7, M C36) only:
-        # counts and sentences, no author.
+        # ``mark_not_interested``, ``save_post`` (lane msg7, M C36) and
+        # ``unsave_post`` (lane deletes33's Round T, M C37) only: counts and
+        # sentences, no author.
         "curation_gate": (
             None
             if curation_gate is None

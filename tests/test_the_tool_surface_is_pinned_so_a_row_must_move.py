@@ -301,6 +301,8 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     "linkedin_withdraw_invitation": ("confirm_token", "profile"),
     "linkedin_mark_not_interested": ("confirm_token", "item"),
     "linkedin_save_post": ("confirm_token", "item"),
+    # Lane deletes33, Round T, 2026-11-30: its inverse.
+    "linkedin_unsave_post": ("confirm_token", "item"),
     "linkedin_recent_searches": (),
 }
 
@@ -989,8 +991,17 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: SAME COMMIT: NO ROW MOVES -- each tool is sanctioned and not performable until
 #: its capture lands, so `M C19`, `M C31`, `M C17`, `M C22`, `M M12` and `M C12`
 #: stay GAP. See `_audit/2026-11-29-deletes33.md`.
-PINNED_TOOL_COUNT = 131
-PINNED_PARAMETER_COUNT = 196
+#: **132 TOOLS AND 198 PARAMETERS ON THE SAME LANE'S ROUND T (2026-11-30)** --
+#: one WRITE of two parameters, `linkedin_unsave_post(confirm_token, item)`,
+#: `linkedin_save_post`'s inverse, beside the 131 and 196, counted off
+#: `mcp.list_tools()`, never summed. THE CENSUS DECISION, IN THE SAME COMMIT:
+#: `M C37` GAP -> COVERED-UNFIRED, built and never fired; its pressed word,
+#: `Unsave`, is DERIVED (drawn in no capture), so the act presses only when
+#: the item's owned menu draws it exactly once, and the read that measures it
+#: is on the round's list for the live lane. See
+#: `_audit/2026-11-30-deletes33-round-t.md`.
+PINNED_TOOL_COUNT = 132
+PINNED_PARAMETER_COUNT = 198
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

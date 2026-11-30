@@ -384,6 +384,15 @@ REACHED: dict[str, tuple[str, str, str]] = {
         SAVE_POST_CLOSED,
         SAVE_POST_URN,
     ),
+    # 2026-11-30 (census row ``M C37``; lane deletes33, Round T). save_post's
+    # inverse, over the same TRACKED capture and the same trigger: the
+    # preview and the click read it through ONE verdict,
+    # ``feed_unsave.read_state``.
+    "unsave_post": (
+        "tests/test_save_post.py",
+        SAVE_POST_CLOSED,
+        SAVE_POST_URN,
+    ),
     # THE EIGHTEENTH, 2026-10-10 (census ``P O17``, lane S, settings). THE
     # REAL PAGE: the live lane's capture of "Share profile updates" as a
     # tracked skeleton. The preview and the click read its one switch
@@ -611,6 +620,8 @@ _WORLDS_THAT_REACH_OUT = frozenset({"set_similar_jobs_alert", "unset_similar_job
                                     "withdraw_invitation",
                                     "mark_not_interested",
                                     "save_post",
+                                    # 2026-11-30, lane deletes33: its inverse.
+                                    "unsave_post",
                                     # 2026-11-26, lane build-msg2: session 11's thread
                                     # page is a tracked copy too.
                                     "set_conversation_muted", "unset_conversation_muted",
@@ -821,8 +832,10 @@ def test_every_performable_action_is_either_reached_or_declared_unreachable():
     # 36 -> 40 PERFORMABLE ON LANE BUILD31 (2026-11-29): the four AI
     # generations, each declared in CANNOT_REACH -- they press nothing, so no
     # click-time reading exists. REACHED unchanged.
-    assert len(PERFORMABLE) == 40, sorted(PERFORMABLE)
-    assert len(REACHED) == 36, sorted(REACHED)
+    # 40 -> 41 AND 36 -> 37 ON LANE DELETES33'S ROUND T (2026-11-30):
+    # ``unsave_post``, reached over session 11's tracked permalink. MEASURED.
+    assert len(PERFORMABLE) == 41, sorted(PERFORMABLE)
+    assert len(REACHED) == 37, sorted(REACHED)
     assert len(CANNOT_REACH) == 4, sorted(CANNOT_REACH)
 
 

@@ -97,6 +97,10 @@ PINNED_STRICT_PRESS_ACTIONS = frozenset(
         # trigger, then the one Save in the menu it owns, shown in
         # tests/test_save_post.py.
         "save_post",
+        # AND unsave_post since lane deletes33's Round T (2026-11-30, census
+        # M C37): the same trigger, then the one Unsave in the menu it owns,
+        # shown in tests/test_unsave_post.py.
+        "unsave_post",
         "follow_company",
         # 2026-10-10, lane S: the generic settings writer's press is aimed by
         # the control's exact name, which its gate required drawn once.

@@ -122,6 +122,7 @@
     "linkedin_tracker_stage": "clean",
     "linkedin_unfollow_company": "not_driven:never read the page",
     "linkedin_unsave_job": "not_driven:never read the page",
+    "linkedin_unsave_post": "not_driven:never read the page",
     "linkedin_unset_conversation_muted": "not_driven:never read the page",
     "linkedin_unset_search_job_alert": "not_driven:never read the page",
     "linkedin_unset_similar_jobs_alert": "not_driven:never read the page",

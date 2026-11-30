@@ -688,6 +688,9 @@ def test_the_urn_probe_is_load_bearing():
         # feed item he names, on the same urn permalink.
         "comment_on_item", "react_to_item", "withdraw_reaction", "mark_not_interested",
         "save_post",
+        # AND ONE MORE, 2026-11-30 (lane deletes33, Round T, census M C37):
+        # unsave_post, save_post's inverse, on the same urn permalink.
+        "unsave_post",
     }, (
         "the set of specs reachable ONLY through the urn probe changed: %s. "
         "If it is now empty the literal is no longer needed and should become "

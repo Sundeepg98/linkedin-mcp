@@ -3,8 +3,12 @@
 An MCP server that shows you your own LinkedIn account data as structured tool
 results instead of pages you have to click through.
 
-**One hundred and thirty-one tools ship. Seventy-nine read. Fifty-two write. Twelve
+**One hundred and thirty-two tools ship. Seventy-nine read. Fifty-three write. Twelve
 of those are write-shaped and unable to act.**
+(It read "One hundred and thirty-one tools ship. Seventy-nine read. Fifty-two
+write" until lane deletes33's Round T, 2026-11-30: one write, unsaving one feed
+item he names from its own permalink menu, the inverse of the save (census
+`M C37`).)
 (It read "One hundred and twenty-five tools ship. Seventy-nine read. Forty-six
 write" until lane deletes33, 2026-11-29: six deletes of his own items, each
 sanctioned and refusing until its capture lands, each loading nothing when called
@@ -1266,7 +1270,7 @@ linkedin_server/
   cdp_bridge.py              the recovery path: attach to a running Chrome
   dom.py                     the read-only harvesters and the control readers
   shape.py                   pure parsers and the result envelope
-  server.py                  the one hundred and thirty-one tools
+  server.py                  the one hundred and thirty-two tools
   errors.py
 tests/                       1393 tests, no network, no account
   fixtures/                  frozen LinkedIn markup, scrubbed

@@ -793,8 +793,13 @@ def test_the_action_set_is_the_one_this_file_was_measured_against():
     # ``_VERIFIED_FROM`` row: each outcome is declared unverifiable. The
     # phrase-owner checks in this file re-derive that none holds a phrase
     # another action owns.
-    assert len(writes.PERFORMABLE) == 40, (
-        "writes.PERFORMABLE holds %d actions, not the 40 this file was "
+    # FORTY-ONE ON LANE DELETES33'S ROUND T (2026-11-30): ``unsave_post``. Its
+    # two rows were read: its ``_WHERE_TO_LOOK`` value is his Saved items,
+    # where an unsaved post is no longer listed, and its ``_VERIFIED_FROM``
+    # row reads the permalink IN PLACE; the phrase-owner checks in this file
+    # re-derive that neither holds a phrase another action owns.
+    assert len(writes.PERFORMABLE) == 41, (
+        "writes.PERFORMABLE holds %d actions, not the 41 this file was "
         "measured against: %s. Re-derive the phrase owners in this file for "
         "the new action, then update this count."
         % (len(writes.PERFORMABLE), sorted(writes.PERFORMABLE))

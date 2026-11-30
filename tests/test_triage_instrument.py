@@ -505,7 +505,15 @@ AFTER_LANE_MSG7_C36 = (110, {"R": 7, "W": 101, "R+W": 2})
 #: section 2). 110 + 1 = 111, reads 7 + 1.
 AFTER_LANE_REJUDGE29_C74 = (111, {"R": 8, "W": 101, "R+W": 2})
 
-EXPECTED_NOW = AFTER_LANE_REJUDGE29_C74
+#: ON LANE DELETES33'S ROUND T (2026-11-30), MEASURED with this tree's guard:
+#: `C37` -- a WRITE -- left GAP, COVERED-UNFIRED on `linkedin_unsave_post`
+#: (SAVE-POST-UNDER-OWN-CURATION, the team lead's Round T note): one feed item
+#: he names, unsaved from its own permalink menu, `C36`'s inverse
+#: (`_audit/2026-11-30-deletes33-round-t.md` section 1). 111 - 1 = 110,
+#: writes 101 - 1.
+AFTER_LANE_DELETES33_C37 = (110, {"R": 8, "W": 100, "R+W": 2})
+
+EXPECTED_NOW = AFTER_LANE_DELETES33_C37
 
 
 def test_the_headline_split_is_the_one_the_report_quotes():

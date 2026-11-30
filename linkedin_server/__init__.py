@@ -57,8 +57,10 @@ chosen by hand and did not include it. The instrument worked; the selection
 of instruments did not. The count is twelve now: the same lane added three
 for the copy link of the operator's own post.
 
-WHAT IS TRUE, measured rather than remembered: fifty-two write tools ship,
-twenty-four sanctioned mutating calls exist (forty-six write tools until lane
+WHAT IS TRUE, measured rather than remembered: fifty-three write tools ship,
+twenty-four sanctioned mutating calls exist (fifty-two write tools until lane
+deletes33's ``linkedin_unsave_post``, 2026-11-30 -- its two presses are
+perform()'s own click, so the mutating-call count did not move; forty-six write tools until lane
 deletes33's six refusing deletes, 2026-11-29 -- each loads nothing and presses
 nothing, so the mutating-call count did not move; forty-two write tools until lane
 build31's four AI generations, 2026-11-29 -- each is one load and presses

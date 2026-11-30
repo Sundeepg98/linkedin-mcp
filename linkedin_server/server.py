@@ -1,4 +1,13 @@
-"""The tool surface: one hundred and thirty-one tools, forty of which write to LinkedIn.
+"""The tool surface: one hundred and thirty-two tools, forty-one of which write to LinkedIn.
+
+THE HUNDRED-AND-THIRTY-SECOND IS A WRITE, 2026-11-30, on lane deletes33's
+Round T (census ``M C37``): ``linkedin_unsave_post``, the inverse of
+``linkedin_save_post``, unsaving ONE feed item he names from that item's own
+permalink menu. It presses "Unsave" only inside the menu the item's own
+trigger owns, and an item that is not saved is pressed no further. Measured
+off this branch's registry, not summed: forty-one write and twelve are
+write-shaped. The headline read "one hundred and thirty-one tools, forty of
+which write" until then.
 
 THE HUNDRED-AND-TWENTY-SIXTH TO HUNDRED-AND-THIRTY-FIRST ARE WRITE-SHAPED AND
 REFUSE, 2026-11-29, on lane deletes33 (census ``M C19``, ``M C31``, ``M C17``,
@@ -634,9 +643,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-NINE read, FORTY write, and TWELVE are write-shaped,
-registered, gated and unable to act. Seventy-nine plus forty plus twelve is
-one hundred and thirty-one. (Seventy-nine, forty and six, summing to one
+needs: SEVENTY-NINE read, FORTY-ONE write, and TWELVE are write-shaped,
+registered, gated and unable to act. Seventy-nine plus forty-one plus twelve
+is one hundred and thirty-two. (Seventy-nine, forty and twelve, summing to
+one hundred and thirty-one, until lane deletes33's unsave, 2026-11-30.
+Seventy-nine, forty and six, summing to one
 hundred and twenty-five, until lane deletes33's six refusing deletes,
 2026-11-29. Seventy-eight, forty and six, summing to one
 hundred and twenty-four, until lane build32's newsletter titles, 2026-11-29.
@@ -1495,7 +1506,7 @@ mcp = FastMCP(
         "keywords he typed, never the people the same list names -- and "
         "closes it with Escape; to run one again, pass its keywords to the "
         "search tool for its vertical. "
-        "FORTY WRITE: linkedin_save_job, "
+        "FORTY-ONE WRITE: linkedin_save_job, "
         "linkedin_unsave_job, linkedin_unfollow_company, "
         "linkedin_follow_company, linkedin_apply_job, "
         "linkedin_update_setting, linkedin_react_to_item, "
@@ -1513,6 +1524,7 @@ mcp = FastMCP(
         "linkedin_ignore_invitation_to_connect, "
         "linkedin_withdraw_invitation, "
         "linkedin_mark_not_interested, linkedin_save_post, "
+        "linkedin_unsave_post, "
         "linkedin_set_conversation_muted, linkedin_unset_conversation_muted, "
         "linkedin_mark_conversation_unread, linkedin_set_conversation_archived, "
         "linkedin_set_conversation_deleted, linkedin_publish_group_post, "
@@ -1641,6 +1653,11 @@ mcp = FastMCP(
         "it presses 'Save' only inside the menu the item's own trigger owns, "
         "and an item already saved is pressed no further; what a save draws "
         "has never been captured, so tell him to look at his Saved items. "
+        "THE FORTY-FIRST, linkedin_unsave_post, is its inverse: it unsaves "
+        "ONE feed item he names by its urn, from the same permalink menu, "
+        "pressing 'Unsave' only inside the menu the item's own trigger owns; "
+        "an item that is not saved is pressed no further. Offer it to undo a "
+        "save he made, in the same sitting. "
         "THE SIXTEENTH, linkedin_withdraw_from_group, leaves one group he "
         "names by its NUMERIC id, never by a group's name; no join is built "
         "here, so offer it only for a group he names -- and not his last "
@@ -15451,9 +15468,8 @@ async def linkedin_save_post(
     means it is saved. A confirmation already on the page counts for nothing.
     The menu still open with its "Save" and nothing changed means the press
     did not land; anything else is ``unknown`` (unverified) -- look at your
-    Saved items, do not retry. Unsaving is not built
-    here (census ``M C37``): unsave by hand, from the item's menu or your Saved
-    items.
+    Saved items, do not retry. Its inverse is ``linkedin_unsave_post`` (census
+    ``M C37``), on the same permalink and trigger.
 
     Args:
         item: the item's urn, e.g. ``urn:li:activity:<digits>``.
@@ -15467,6 +15483,60 @@ async def linkedin_save_post(
 
 
 # ---- end lane msg7 ----
+
+
+# ---- lane deletes33, Round T ----
+# The inverses that make two shipped forward tools live-provable, and the
+# company-Page job alert pair (lane deletes33's Round T, 2026-11-30, the team
+# lead's ROUND_T note). Every tool this round registers is in this one
+# contiguous block.
+
+
+@mcp.tool()
+async def linkedin_unsave_post(
+    item: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Unsave ONE feed item you name from your Saved items -- a WRITE to your own items, from the item's own menu.
+
+    The inverse of ``linkedin_save_post`` (census ``M C37``). Opens the
+    permalink of the item whose urn you give (``/feed/update/<urn>/``), presses
+    that item's own control menu -- the one trigger LinkedIn draws with its
+    fixed "Open control menu" prefix -- and presses "Unsave" ONLY if it is the
+    one such item on the page and it sits in the menu that trigger owns.
+    Curation of your own items (HIS-OWN-CURATION-NOT-OUTWARD): nobody is told.
+    No ``confirm_token``, no action.
+
+    YOU NAME THE ITEM BY ITS URN (``urn:li:activity:<digits>`` and its kin) --
+    never by its author or words; the page may only refuse it. The item's
+    author is never read.
+
+    "UNSAVE" HAS NEVER BEEN CAPTURED. A saved item's menu is expected to draw
+    it in "Save"'s place, so the press is made only when the menu draws that
+    word, whole, once. An item that is not saved -- its menu draws "Save" --
+    is pressed no further than its trigger, and so is a menu drawing any
+    other word; the receipt says which, in counts.
+
+    WHAT AN UNSAVE DRAWS HAS NEVER BEEN CAPTURED either, so the result is read
+    IN PLACE, and as a CHANGE against the count taken just before the press: a
+    NEW confirmation carrying the word "unsaved", or the item's own menu
+    drawing "Save" where it drew "Unsave", means it is unsaved. A confirmation
+    already on the page counts for nothing. The menu still open with its
+    "Unsave" and nothing changed means the press did not land; anything else
+    is ``unknown`` (unverified) -- look at your Saved items, do not retry.
+    Re-save it with ``linkedin_save_post``.
+
+    Args:
+        item: the item's urn, e.g. ``urn:li:activity:<digits>``.
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to actually press.
+    """
+    try:
+        return await _write_tool("unsave_post", item, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+# ---- end lane deletes33, Round T ----
 
 
 # ---- lane settings7 ----

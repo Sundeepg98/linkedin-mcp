@@ -557,4 +557,7 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # refuse and load nothing, the deletes his census ask needs (census M C19,
     # M C31, M C17, M C22, M M12, M C12's inverse), measured off this branch's
     # registry.
-    assert len(_tool_names()) == 131
+    # ONE HUNDRED AND THIRTY-TWO ON THE SAME LANE'S ROUND T (2026-11-30): one
+    # WRITE, linkedin_unsave_post (census M C37, the inverse of M C36),
+    # measured off this branch's registry.
+    assert len(_tool_names()) == 132

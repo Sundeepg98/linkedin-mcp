@@ -62,9 +62,13 @@ lane msg7's record, section 4) -- a ``div`` whose whole text is LinkedIn's word
   ``unverified`` -- never "not saved". The first supervised press records
   what was drawn, by counts.
 * **The inverse** (``M C37``, unsaving): ``Unsave`` is drawn only after a save,
-  in no capture, so it is not built. SAVE-POST-UNDER-OWN-CURATION names the
-  capture: "save, read the drawn Unsave, unsave", riding this act's first live
-  fire in session 14, on a post he names, attended.
+  in no capture. IT WAS NOT BUILT UNTIL 2026-11-30, when lane deletes33's Round
+  T built it as ``feed_unsave`` (``linkedin_unsave_post``), on the team lead's
+  Round T note: a forward write's first live fire needs its inverse built
+  first. Its pressed word stays DERIVED, so it presses only when the owned
+  menu draws ``Unsave`` exactly once. SAVE-POST-UNDER-OWN-CURATION names the
+  round trip: "save, read the drawn Unsave, unsave", on a post he names,
+  attended, in one sitting.
 """
 from __future__ import annotations
 
