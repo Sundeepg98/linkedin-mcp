@@ -1,4 +1,9 @@
-"""The tool surface: one hundred and thirty-two tools, seventy-nine of which do not write.
+"""The tool surface: one hundred and thirty-three tools, seventy-nine of which do not write.
+
+**IT READ "one hundred and thirty-two tools, seventy-nine of which do not write"
+LATER IN LANE DELETES33'S ROUND T (2026-11-30)**: one WRITE,
+``linkedin_mark_not_interested_and_undo`` (census ``N 154``'s round trip), so
+the non-write count holds. Measured off this branch's registry, not summed.
 
 **IT READ "one hundred and thirty-one tools, seventy-nine of which do not write"
 UNTIL LANE DELETES33'S ROUND T (2026-11-30)**: one WRITE,
@@ -450,6 +455,9 @@ SANCTIONED_WRITE_TOOLS = frozenset(SANCTIONED_WRITES) & {
     # item he names, the inverse of linkedin_save_post. Its NAME announces
     # the write ("save" inside "unsave").
     "linkedin_unsave_post",
+    # 2026-11-30 (lane deletes33, Round T, census N 154's round trip): Not
+    # interested and its undo, one act. Its NAME announces the write ("mark").
+    "linkedin_mark_not_interested_and_undo",
 }
 
 #: THE DOCSTRING EXEMPTION IS THE SAME SET AS THE NAME EXEMPTION, and it took
@@ -952,6 +960,8 @@ EXPECTED_TOOLS = {
     # 2026-11-30 (lane deletes33, Round T, census M C37): Unsave, its
     # inverse, a WRITE: see SANCTIONED_WRITE_TOOLS.
     "linkedin_unsave_post",
+    # 2026-11-30 (lane deletes33, Round T): the hide and its undo, a WRITE.
+    "linkedin_mark_not_interested_and_undo",
     "linkedin_recent_searches",
     # THE FIFTY-EIGHTH AND FIFTY-NINTH, 2026-09-27 (lane L5's follow-up, at
     # its merge of master 52b55b6), two WRITES: see SANCTIONED_WRITE_TOOLS.
@@ -1808,7 +1818,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
     # ONE HUNDRED AND THIRTY-TWO ON THE SAME LANE'S ROUND T (2026-11-30): one
     # WRITE, linkedin_unsave_post (census M C37), so the split moves on its
     # write side. MEASURED off mcp.list_tools().
-    assert len(tools) == 132
+    # ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: one WRITE,
+    # linkedin_mark_not_interested_and_undo, so the split moves on its write
+    # side. MEASURED off mcp.list_tools().
+    assert len(tools) == 133
     # And the split is asserted, not just the total. A future tool arriving as
     # a write would otherwise only have to bump a number.
     #
@@ -1894,6 +1907,8 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
         "linkedin_save_post",
         # 2026-11-30 (lane deletes33, Round T, census M C37): its inverse.
         "linkedin_unsave_post",
+        # 2026-11-30 (lane deletes33, Round T): the hide and its undo.
+        "linkedin_mark_not_interested_and_undo",
     }
     # THE NON-WRITE COUNT MOVES TO SIXTEEN, and the reason is NOT the reason
     # it moved last time. The comment here said: "THE READ COUNT MOVES OFF
@@ -2159,8 +2174,10 @@ async def test_the_surface_is_exactly_the_one_hundred_and_thirty_one_tools(tools
     # SEVENTY-NINE AND ONE HUNDRED AND THIRTY-TWO ON THE SAME LANE'S ROUND T
     # (2026-11-30): linkedin_unsave_post, a WRITE, holds the non-write count.
     # MEASURED.
+    # SEVENTY-NINE AND ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: the hide
+    # and its undo, a WRITE, holds the non-write count. MEASURED.
     assert len(set(tools) - SANCTIONED_WRITE_TOOLS) == 79
-    assert len(tools) == 132
+    assert len(tools) == 133
 
 
 def test_the_read_that_was_nearly_named_a_write():
@@ -2322,6 +2339,8 @@ async def test_the_exemption_covers_only_the_names_on_it(tools):
         "linkedin_save_post",
         # 2026-11-30 (lane deletes33, Round T, census M C37): its inverse.
         "linkedin_unsave_post",
+        # 2026-11-30 (lane deletes33, Round T): the hide and its undo.
+        "linkedin_mark_not_interested_and_undo",
     }
     # The probe has to be genuinely sanctioned for this to test the thing it
     # claims to. A name nobody ever specced would only show that made-up names
@@ -2768,6 +2787,9 @@ async def test_server_info_stops_claiming_read_only_once_writes_are_on(monkeypat
         "mark_conversation_unread",
         # 2026-11-26 (lane build-net2, census N 154), typed here by hand.
         "mark_not_interested",
+        # 2026-11-30 (lane deletes33, Round T, N 154's round trip), typed
+        # here by hand: the hide and its undo, one act.
+        "mark_not_interested_and_undo",
         # SEVENTEENTH, 2026-09-27 (census M M1; lane L5's follow-up), typed
         # here by hand like its sixteen siblings: Message on the profile of a
         # person he names, typing only for a first-degree connection.
@@ -2909,6 +2931,9 @@ async def test_the_capability_is_reported_even_with_the_flag_off(monkeypatch):
         "mark_conversation_unread",
         # 2026-11-26 (lane build-net2, census N 154), typed here by hand.
         "mark_not_interested",
+        # 2026-11-30 (lane deletes33, Round T, N 154's round trip), typed
+        # here by hand: the hide and its undo, one act.
+        "mark_not_interested_and_undo",
         # THE SEVENTEENTH, 2026-09-27 (census M M1). Typed by hand, as this
         # list requires, by the lane that built it.
         "message_from_profile",
@@ -3419,6 +3444,8 @@ async def test_the_server_instructions_name_every_write_that_ships():
         # FORTY-ONE ON LANE DELETES33'S ROUND T (2026-11-30): unsave_post, the
         # KeyError named it.
         41: "forty-one",
+        # FORTY-TWO LATER IN THE SAME ROUND: mark_not_interested_and_undo.
+        42: "forty-two",
     }
     assert f"{words[len(writes.PERFORMABLE)]} write" in text
     for action in writes.PERFORMABLE:

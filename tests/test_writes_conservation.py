@@ -246,6 +246,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE DELETES33'S ROUND T, 2026-11-30: its inverse, one feed item he
         # names unsaved (census M C37), sanctioned and performable in one move.
         "unsave_post",
+        # THE SAME ROUND: one feed item he names marked Not interested and
+        # undone in one act (N 154's round trip), sanctioned and performable
+        # in one move.
+        "mark_not_interested_and_undo",
         # EIGHTEEN AND NINETEEN FROM LANE L5'S MERGE OF MASTER 52b55b6, the
         # same day (seventeen and eighteen on its follow-up branch): Connect
         # and Message on the profile of a person he names (census N 4 by D6,
@@ -466,6 +470,10 @@ def test_what_ships_is_narrower_than_what_is_sanctioned():
         # LANE DELETES33'S ROUND T, 2026-11-30: its inverse, one feed item he
         # names unsaved (census M C37), sanctioned and performable in one move.
         "unsave_post",
+        # THE SAME ROUND: one feed item he names marked Not interested and
+        # undone in one act (N 154's round trip), sanctioned and performable
+        # in one move.
+        "mark_not_interested_and_undo",
         # THE SEVENTEENTH AND EIGHTEENTH, 2026-09-27 (lane L5's follow-up; the
         # sixteenth and seventeenth on its branch until its merge of master
         # 52b55b6 brought withdraw_from_group in first): Connect and Message on

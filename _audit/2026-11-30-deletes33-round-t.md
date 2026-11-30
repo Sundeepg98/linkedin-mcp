@@ -22,6 +22,12 @@ DERIVED (follows from what is on disk), ESTIMATED, UNVERIFIED.
    no capture holds a saved item's menu. So it presses only when the menu the item's own trigger
    owns draws `Unsave` exactly once, by whole text; any other menu is pressed no further than its
    trigger. `M C37` moves GAP to COVERED-UNFIRED. (VERIFIED, section 1.)
+2. **T2, `linkedin_mark_not_interested_and_undo` (`N 154`'s round trip): BUILT, never fired.** The
+   undo LinkedIn draws only right after the hide is that page's NEXT STEP, inside one act: the
+   trigger, `Not interested`, then the one NEW `Undo` the hide drew in the page's main. An undo not
+   found leaves the hide standing. That residual is accepted, and reported as `hide_stands` or
+   `unverified` with the words RESIDUAL ACCEPTED, never as success. No census row moves. (VERIFIED,
+   section 2.)
 
 ---
 
@@ -154,6 +160,123 @@ opened and closed (CAPTURE-PRESS-UNDER-PROBE-RULE).
 
 Then the round trip is the fire, never a read: `linkedin_save_post`, then `linkedin_unsave_post`, on a
 post he names, attended (SAVE-POST-UNDER-OWN-CURATION).
+
+### 1.7 Lane CI on T1's head: three more tables
+
+Lane CI run 46380955945 failed four tests in three files. These are tables the tool meets that the
+lane's scoped local run did not include; none is in the tool's own code:
+
+- `tests/test_writes_gate.py`: two tests, `_UNMEASURED_REVERSIBILITY`, `REVERSIBILITY_CLASS` and
+  `REVERSIBILITY_MEASURED`;
+- `tests/test_writes_conservation.py`: the two hand-typed action sets;
+- `tests/test_a_correction_is_findable_from_the_claim.py`: the `C37` row now cites this record, two
+  lines from the row's own 2026-09-19 "COST CORRECTED". The pair is triaged on `NOT_A_CORRECTION`,
+  after reading the line: it corrects the ledger's price, not this record.
+
+Each was reproduced locally on its own file, and each is fixed in the commit after T1's.
+
+---
+
+## 2. T2: undo "Not interested", `linkedin_mark_not_interested_and_undo` (`N 154`'s round trip)
+
+### 2.1 The design: one composite act
+
+LinkedIn draws the undo only on the hidden card, right after the hide (the ROUND_T note). A separate
+undo tool would load the permalink again, and a fresh load draws no undo. So the undo is built as the
+hide page's NEXT STEP, inside ONE act under ONE single-use grant. Three presses go through the one
+click site, each appended only by its own gate:
+
+1. the item's control-menu trigger, strictly (`feed_curation.TRIGGER`);
+2. `Not interested`, only in the menu that trigger owns (`feed_curation.menu_item_gate`, unchanged);
+3. `Undo`, only when the hide drew exactly ONE NEW visible undo in the page's main, where the gate
+   before the hide counted none (`feed_hide_undo.undo_gate`).
+
+The shipped `linkedin_mark_not_interested` keeps its behaviour. Only its `reversible_by` now names the
+composite.
+
+### 2.2 The residual, and how it is reported
+
+The note ACCEPTS one residual for the first live fire: an undo not found leaves the hide standing. That
+is one company post hidden from his own feed, private and minor. The tool reports it as such and never
+as success:
+
+- `performed` is true ONLY on `item_restored`.
+- A hide read landed whose undo was refused or did not land reads `hide_stands`, state `item_hidden`.
+  Performed is then `unknown`, never true.
+- A hide whose landing cannot be read reads `unverified`, and names the residual.
+- Every such sentence carries the words `RESIDUAL ACCEPTED`.
+- The receipt's new `undo_gate` block carries a `residual` line. It is null when nothing can stand:
+  nothing pressed past the trigger, a hide that did not land, or a restore.
+
+### 2.3 What was built
+
+- **Module `linkedin_server/feed_hide_undo.py`**, the reading half. It holds the undo gate (pure verdict
+  plus a briefly polled reader), the after-undo note, the verification and the residual line.
+- **Spec `mark_not_interested_and_undo`** in `SANCTIONED_WRITES`, `PERFORMABLE` and
+  `STRICT_PRESS_ACTIONS`. It reads the closed item as `mark_not_interested` does, by the same
+  `state_from`. From `item_shown` to `item_restored`.
+- **The verification is IN PLACE and reads two CHANGES.** Restored requires all of:
+  - the undo gate read the one new undo this hide drew, so the hide is read landed by
+    FEED-CURATION-RECEIPT-NEEDS-A-CHANGE's own rule;
+  - after the undo, that undo is gone from the page's main;
+  - the item's one control-menu trigger is drawn again, visible and closed.
+- **Tool `linkedin_mark_not_interested_and_undo(item, confirm_token)`** in the Round T block.
+
+### 2.4 Red first
+
+Built in two stages on purpose, so that the red is FAILED rows and not a collection error:
+
+| stage | what is wired | result |
+|---|---|---|
+| A | spec, tool, tables, the preview's and the click-time readings; no perform arm, no verification arm | 10 FAILED, 9 passed: every end-to-end row, because only the trigger was pressed |
+| B | the three arms, the verification and the receipt's block | 19 passed |
+
+The forward tool's own file, `tests/test_mark_not_interested.py`, passes unchanged.
+
+### 2.5 Mutants
+
+| mutant | what it breaks | rows FAILED |
+|---|---|---|
+| T2a | the "no undo before the hide" check dropped | 3 |
+| T2b | the undo counted and pressed anywhere on the page, not in its main | 3 |
+| T2c | the residual line never carried | 6 |
+| T2d | restored read off the undo gone alone, the item never checked | 2 |
+| T2e | an unlanded undo reported as restored | 2 |
+| T2f | the "menu still open" check dropped | 2 |
+| T2g | perform's undo arm dropped: the undo never queued | 9 |
+| T2h | the act taken off the strict-press table | 1 |
+| T2i | the verification handed no baseline for the hide | 9 |
+| T2j | the spec's success moved to the hide, so a standing hide would read done | 7 |
+
+All ten are killed, and none by an ERROR. Every restore was checked byte for byte.
+
+### 2.6 The hand-kept tables it meets
+
+These are the same pins T1 moved, each moved again by one and re-measured: 133 tools and 200 parameters,
+42 performable writes, the strict-press and urn-probe sets, the reach table (REACHED 38, over
+`mark_not_interested`'s tracked permalink), the gate's three tables and the conservation sets. The
+envelope baseline gains one entry and the reader baseline one (`feed_hide_undo:undo_gate`), each by
+analogy and certified on CI. The prose counts moved with them: "forty-two write" and the tool's own
+paragraph in the instructions, the README and the package docstring.
+
+### 2.7 The census decision
+
+NO ROW MOVES. No census row is the undo; it is `N 154`'s inverse, built so the row's first fire can be
+proven. `N 154` stays COVERED-UNFIRED. On this act's first fire, a restored reading proves the hide
+through its undo, the proof HIS-OWN-CURATION-NOT-OUTWARD asks of it. `N 154` then moves to
+COVERED-PROVEN on its own cell's bar. A `hide_stands` reading also proves the hide landed, and leaves
+the residual.
+
+### 2.8 The reads it needs, for session 20
+
+The undo itself cannot be read first: LinkedIn draws it only right after the hide, and a press is never
+a read. The act's own first fire is its capture, by counts, in the receipt's two after-press blocks.
+One read can come before that fire:
+
+1. **One company Page's post's permalink, `/feed/update/<urn>/` (admitted).** Its control menu is opened
+   and closed with nothing in it pressed (CAPTURE-PRESS-UNDER-PROBE-RULE). It reads the trigger's
+   prefix, and whether the owned menu draws `Not interested`, by closed words. Session 11 captured a
+   member's post's permalink, not a Page's. The note names a company post for the first fire.
 
 ---
 

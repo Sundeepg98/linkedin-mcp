@@ -133,6 +133,9 @@ _UNMEASURED_REVERSIBILITY = {
     # Unsave it is expected to draw and what pressing it draws have never been
     # captured.
     "unsave_post",
+    # 2026-11-30 (the same round, N 154's round trip). What the hide draws, the
+    # undo it presses and what that undo draws have never been captured.
+    "mark_not_interested_and_undo",
     # 2026-09-27 (lane L5's follow-up). What a pressed Connect becomes on a
     # profile has never been captured, so neither has a withdraw control; and
     # whether a message sent from a profile can be recalled has never been
@@ -238,6 +241,7 @@ REVERSIBILITY_CLASS = {
     "save_post": "STILL-UNKNOWN",
     # 2026-11-30 (lane deletes33's Round T): see _UNMEASURED_REVERSIBILITY.
     "unsave_post": "STILL-UNKNOWN",
+    "mark_not_interested_and_undo": "STILL-UNKNOWN",
     # 2026-09-27 (lane L5's follow-up). STILL-UNKNOWN, both: see
     # _UNMEASURED_REVERSIBILITY.
     "connect_from_profile": "STILL-UNKNOWN",
@@ -309,6 +313,7 @@ REVERSIBILITY_MEASURED = {
     "mark_not_interested": False,
     "save_post": False,
     "unsave_post": False,
+    "mark_not_interested_and_undo": False,
     "connect_from_profile": False,
     "message_from_profile": False,
     "set_admitted_setting": False,

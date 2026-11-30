@@ -122,6 +122,7 @@
     "feed_curation:menu_item_gate": "clean",
     "feed_curation:read_item": "clean",
     "feed_curation:read_state": "clean",
+    "feed_hide_undo:undo_gate": "clean",
     "feed_save:_count": "clean",
     "feed_save:menu_item_gate": "clean",
     "feed_save:read_item": "clean",

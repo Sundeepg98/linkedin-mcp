@@ -560,4 +560,7 @@ def test_both_rules_reject_the_registry_that_was_actually_measured():
     # ONE HUNDRED AND THIRTY-TWO ON THE SAME LANE'S ROUND T (2026-11-30): one
     # WRITE, linkedin_unsave_post (census M C37, the inverse of M C36),
     # measured off this branch's registry.
-    assert len(_tool_names()) == 132
+    # ONE HUNDRED AND THIRTY-THREE LATER IN ROUND T: one WRITE,
+    # linkedin_mark_not_interested_and_undo (census N 154's round trip),
+    # measured off this branch's registry.
+    assert len(_tool_names()) == 133

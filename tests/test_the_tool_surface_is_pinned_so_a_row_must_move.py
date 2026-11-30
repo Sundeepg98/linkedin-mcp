@@ -303,6 +303,8 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
     "linkedin_save_post": ("confirm_token", "item"),
     # Lane deletes33, Round T, 2026-11-30: its inverse.
     "linkedin_unsave_post": ("confirm_token", "item"),
+    # The same round: the hide and its undo, one act.
+    "linkedin_mark_not_interested_and_undo": ("confirm_token", "item"),
     "linkedin_recent_searches": (),
 }
 
@@ -1000,8 +1002,15 @@ PINNED_TOOL_SURFACE: dict[str, tuple[str, ...]] = {
 #: the item's owned menu draws it exactly once, and the read that measures it
 #: is on the round's list for the live lane. See
 #: `_audit/2026-11-30-deletes33-round-t.md`.
-PINNED_TOOL_COUNT = 132
-PINNED_PARAMETER_COUNT = 198
+#: **133 TOOLS AND 200 PARAMETERS LATER IN THE SAME ROUND** -- one WRITE of
+#: two parameters, `linkedin_mark_not_interested_and_undo(confirm_token,
+#: item)`, `N 154`'s round trip as one act, counted off `mcp.list_tools()`,
+#: never summed. THE CENSUS DECISION, IN THE SAME COMMIT: NO ROW MOVES -- no
+#: census row is the undo; `N 154` stays COVERED-UNFIRED until this act's
+#: first fire reads it restored. See `_audit/2026-11-30-deletes33-round-t.md`,
+#: section 2.
+PINNED_TOOL_COUNT = 133
+PINNED_PARAMETER_COUNT = 200
 
 
 def live_surface() -> dict[str, tuple[str, ...]]:

@@ -224,6 +224,7 @@ from linkedin_server import (
     dom,
     endorse_skill,
     feed_curation,
+    feed_hide_undo,
     feed_save,
     feed_unsave,
     field_restore,
@@ -1525,9 +1526,10 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
         ),
         reversible_by=(
             "LinkedIn's own Undo, drawn once in the item's place right after the "
-            "press -- by him, by hand, while it is drawn; this server does not "
-            "press it, because no capture holds it. After that, NOT through "
-            "this server."
+            "press -- by him, by hand, while it is drawn; this act does not "
+            "press it. linkedin_mark_not_interested_and_undo presses it, inside "
+            "its own act, right after its own hide (lane deletes33's Round T). "
+            "After that, NOT through this server."
         ),
         residue=(
             "WHAT PRESSING 'Not interested' DRAWS IS UNMEASURED: the undo's word "
@@ -1707,6 +1709,90 @@ SANCTIONED_WRITES: dict[str, WriteSpec] = {
             "linkedin_save_post and unsaved here. Each press's after-press "
             "reading records what LinkedIn drew, by counts, and the saved list "
             "is read back."
+        ),
+    ),
+    # LANE DELETES33'S ROUND T, T2, 2026-11-30: ONE FEED ITEM HE NAMES MARKED
+    # 'Not interested' AND UNDONE IN THE SAME ACT (census ``N 154``'s round
+    # trip), on the item's own PERMALINK -- mark_not_interested's route and
+    # first two gates, unchanged, then a THIRD press, 'Undo', the hide page's
+    # NEXT STEP: LinkedIn draws the undo only on the hidden card, right after
+    # the hide, so a separate tool's fresh load could never reach it. Under
+    # HIS-OWN-CURATION-NOT-OUTWARD. The selectors and verdicts live in
+    # ``feed_hide_undo`` (and ``feed_curation``, unchanged); this entry and the
+    # arms below delegate. The undo's word is DERIVED ('Undo'): it is pressed
+    # only when the hide drew exactly one NEW visible one in the page's main.
+    # THE RESIDUAL IS ACCEPTED by the team lead's Round T note: an undo not
+    # found leaves the hide standing -- one post hidden from his own feed,
+    # private and minor -- and the receipt says so, never success.
+    "linkedin_mark_not_interested_and_undo": WriteSpec(
+        action="mark_not_interested_and_undo",
+        tool_name="linkedin_mark_not_interested_and_undo",
+        url_template=feed_hide_undo.URL_TEMPLATE,
+        url_pattern=re.compile(
+            r"^https://www\.linkedin\.com/feed/update/urn:li:[A-Za-z]+:[0-9]+/$"
+        ),
+        exempt_substring=None,
+        summary=(
+            "Mark one feed item you name by its urn 'Not interested' and undo it "
+            "at once, on that item's own permalink: the hide, then the undo "
+            "LinkedIn draws in its place."
+        ),
+        from_state=feed_hide_undo.SHOWN,
+        to_state=feed_hide_undo.RESTORED,
+        target_kind="item_urn",
+        state_from="feed_item_menu",
+        direction_source=(
+            "the item's own permalink, /feed/update/<the urn you name>/ -- the "
+            "page this action presses on, at one page load, read as "
+            "linkedin_mark_not_interested reads it: one control-menu trigger in "
+            "the page's main, found by LinkedIn's fixed 'Open control menu' "
+            "prefix (the rest of its label names the author and is never read), "
+            "required exactly once, closed."
+        ),
+        wrong_state_note=(
+            "Not a toggle. A permalink drawing no control menu, or more than one, "
+            "or one already open, is not the item you named in the state this act "
+            "starts from -- so nothing is pressed."
+        ),
+        reversibility=(
+            "SELF-REVERSING BY DESIGN: the act is the hide and its undo; whether "
+            "the undo restores the item is STILL-UNKNOWN"
+        ),
+        reversibility_measured=False,
+        reversibility_class="STILL-UNKNOWN",
+        reversibility_evidence=(
+            "NOT MEASURED. No capture holds the page after 'Not interested', the "
+            "undo LinkedIn is expected to draw in the item's place, or the page "
+            "after that undo is pressed."
+        ),
+        reversible_by=(
+            "itself: its third press is LinkedIn's own Undo, pressed right after "
+            "the hide, on the same page. If that undo is not found or does not "
+            "land, the hide stands (the ACCEPTED residual): then LinkedIn's Undo "
+            "by him, by hand, while it is drawn; after that, NOT through this "
+            "server."
+        ),
+        residue=(
+            "WHAT PRESSING 'Not interested' DRAWS, AND WHAT PRESSING ITS UNDO "
+            "DRAWS, ARE UNMEASURED: the undo's word is DERIVED ('Undo'), pressed "
+            "only when the gate before the hide counted no undo in the page's "
+            "main and the hide drew exactly one there; restored only when that "
+            "undo is gone and the item's one control-menu trigger is drawn again, "
+            "closed. THE RESIDUAL, ACCEPTED by the team lead's Round T note: an "
+            "undo not found, refused or unlanded leaves the hide standing -- one "
+            "post hidden from his own feed, private and minor -- and the receipt "
+            "reports it as such (hide_stands, or unverified with the residual "
+            "named), never as success. A dialog is counted and never answered. "
+            "What the mark and its undo change in his feed's ranking is "
+            "LinkedIn's."
+        ),
+        reversibility_procedure=(
+            "One supervised fire on a company Page's post HE NAMES by urn, "
+            "attended: the after-hide reading records the undo LinkedIn draws, "
+            "by counts, the undo is pressed on it, and the after-undo reading "
+            "records the restore. A restored reading proves the hide through its "
+            "undo, the proof HIS-OWN-CURATION-NOT-OUTWARD asks of "
+            "linkedin_mark_not_interested."
         ),
     ),
     "linkedin_set_open_to_work": WriteSpec(
@@ -7111,6 +7197,10 @@ STRICT_PRESS_ACTIONS: frozenset[str] = NAMED_PROFILE_ACTIONS | frozenset(
         # 2026-11-30 (lane deletes33's Round T, M C37): the same trigger, then
         # the one "Unsave" in the menu it owns, each counted as exactly one.
         "unsave_post",
+        # 2026-11-30 (lane deletes33's Round T, N 154's round trip): the same
+        # trigger and "Not interested", then the one "Undo" in the page's
+        # main the hide drew, each counted as exactly one.
+        "mark_not_interested_and_undo",
         "send_invitation",
         # Lane S, 2026-10-10: the generic settings writer's press is aimed by
         # the control's exact name, which the gate required to be drawn once;
@@ -10252,6 +10342,10 @@ _SAVE_FAMILY: frozenset[str] = frozenset({"save_job", "unsave_job"})
 #: baseline -- the reading the gate took just before the item press -- serves
 #: both, as ``save_before``.
 _ITEM_SAVE_ACTIONS: frozenset[str] = frozenset({"save_post", "unsave_post"})
+#: THE ACTIONS WHOSE SECOND PRESS IS "Not interested" (lane deletes33's Round
+#: T): the hide alone, and the hide with its undo. Both hand the verification
+#: the reading the first gate took just before the hide.
+_HIDE_ACTIONS: frozenset[str] = frozenset({"mark_not_interested", "mark_not_interested_and_undo"})
 
 PERFORMABLE: frozenset[str] = frozenset(
     {
@@ -10456,6 +10550,29 @@ PERFORMABLE: frozenset[str] = frozenset(
         # other control it could press. Removing this one line makes it a
         # sanctioned write that cannot perform. ENABLING IS NOT FIRING.
         "unsave_post",
+        # LANE DELETES33'S ROUND T, T2, 2026-11-30 (N 154's round trip):
+        # mark_not_interested_and_undo. Every clause, as mark_not_interested
+        # meets them, plus a third press:
+        #
+        #   a measured surface   the item's own permalink, the urn he names
+        #   a measured anchor    the trigger by LinkedIn's fixed prefix and
+        #                        "Not interested", MEASURED; the "Undo" is
+        #                        DERIVED -- pressed only when the hide drew
+        #                        exactly one NEW visible one in the page's
+        #                        main, where none was before
+        #   an aimable target    each press strict, the menu item inside the
+        #                        portal the pressed trigger owns
+        #   a real verification  IN PLACE, as two CHANGES: the new undo gone
+        #                        and the item's trigger drawn again
+        #   no new permission    THREE presses through perform()'s one click
+        #                        site, the second and third appended by gates
+        #
+        # WHY PERFORMABLE ON A DERIVED UNDO: LinkedIn draws it only right
+        # after the hide, so no read can capture it first, and the team
+        # lead's Round T note ACCEPTS the residual -- an undo not found
+        # leaves one post hidden from his own feed -- provided the receipt
+        # says so. It does: performed is true only on item_restored.
+        "mark_not_interested_and_undo",
         # THE THIRTEENTH, 2026-09-23, census row ``N 47``, and the first write
         # added under the operator's reversible-first-round class since the
         # round's own three. Every clause the others needed is true of it:
@@ -11342,6 +11459,11 @@ def anchor_label_for(
         # T, M C37). The FIRST press is the menu's trigger, aimed by LinkedIn's
         # fixed prefix; the item is pressed only if the owned menu draws it.
         return feed_unsave.UNSAVE
+    if spec.action == "mark_not_interested_and_undo":
+        # THE ITEM THAT HIDES IT, exact, as mark_not_interested's (lane
+        # deletes33's Round T). Its undo, the third press, is DERIVED and
+        # appended only by ``feed_hide_undo.undo_gate``.
+        return feed_hide_undo.NOT_INTERESTED
     if spec.action in conversation_menu.ACTIONS:
         # THE ITEM'S OWN WORD, exact (lane build-msg2): 'Mute', 'Mark as
         # unread', 'Archive' and 'Delete conversation' are MEASURED on live
@@ -11861,6 +11983,8 @@ _WRITE_SURFACE_FOR_ACTION: dict[str, str] = {
     "save_post": "the feed item's own permalink",
     # 2026-11-30 (lane deletes33's Round T, M C37): the same permalink.
     "unsave_post": "the feed item's own permalink",
+    # 2026-11-30 (lane deletes33's Round T, N 154's round trip): the same.
+    "mark_not_interested_and_undo": "the feed item's own permalink",
     # 2026-09-27: addressed by a person's link, acting on HIS OWN profile's
     # suggestion rail -- the page the press lands on, not the linked one.
     "send_invitation": "your own profile's suggestion rail",
@@ -11957,6 +12081,10 @@ _WHERE_TO_LOOK: dict[str, str] = {
     "save_post": "your Saved items, where a saved post is listed",
     # 2026-11-30 (lane deletes33's Round T, M C37): where an unsaved post leaves.
     "unsave_post": "your Saved items, where an unsaved post is no longer listed",
+    # 2026-11-30 (lane deletes33's Round T): where a restored item shows again.
+    "mark_not_interested_and_undo": (
+        "your LinkedIn feed, where a restored item shows again and a hidden one does not"
+    ),
     # Lane S, 2026-10-10: the one page that renders the value is the page that
     # sets it, under Settings and Privacy, named in the preview.
     "set_admitted_setting": "that page under Settings and Privacy, named in the preview",
@@ -12236,6 +12364,16 @@ _VERIFIED_FROM["unsave_post"] = (
     "reading is its first. A region already on the page counts for nothing; "
     "the menu still open with its 'Unsave' and nothing changed answers not "
     "landed; anything else answers unverified -- never 'not unsaved'."
+)
+# 2026-11-30 (lane deletes33's Round T, N 154's round trip).
+_VERIFIED_FROM["mark_not_interested_and_undo"] = (
+    "IN PLACE, on the permalink the presses were made on, before any "
+    "navigation, read as CHANGES: the hide by a NEW undo in the page's main "
+    "against the count taken just before it, then the restore by that undo "
+    "gone and the item's own control-menu trigger drawn again, closed. Both "
+    "words are DERIVED, never captured, so a reading is their first. An undo "
+    "not found, refused or unlanded answers hide_stands or unverified, with "
+    "the ACCEPTED residual named -- never success."
 )
 _VERIFIED_FROM["follow_company_page"] = (
     "a DIFFERENT surface from the one clicked: Manage Pages, where a followed "
@@ -13031,6 +13169,16 @@ async def _live_control(
         if state != feed_unsave.SHOWN:
             return (state, why, "")
         return (state, why, feed_unsave.TRIGGER)
+
+    if spec.action == "mark_not_interested_and_undo":
+        # THE SAME READING AND VERDICT THE PREVIEW TOOK, mark_not_interested's
+        # (lane deletes33's Round T). The selector is the FIRST press only;
+        # "Not interested" and "Undo" are appended later by their gates, or
+        # not at all.
+        _facts, state, why = await feed_curation.read_state(page)
+        if state != feed_curation.SHOWN:
+            return (state, why, "")
+        return (state, why, feed_hide_undo.TRIGGER)
 
     if spec.action == "update_profile_field":
         # THE ONE SWITCH IN THIS FAMILY, P B9 (2026-09-24): the Premium
@@ -13883,6 +14031,8 @@ async def _verify_after(
     menu_item_attempted: Optional[bool] = None,
     save_before: Optional[dict[str, Any]] = None,
     save_attempted: Optional[bool] = None,
+    undo_before: Optional[dict[str, Any]] = None,
+    undo_attempted: Optional[bool] = None,
 ) -> tuple[str, str, str]:
     """Read whether it landed, and read it somewhere the click did not reach.
 
@@ -14482,6 +14632,27 @@ async def _verify_after(
             return (state, why, "")
         _facts, state, why = feed_unsave.verification_verdict(
             await feed_unsave.read_item(page), before=save_before, pressed=True
+        )
+        return (state, why, url)
+
+    if spec.action == "mark_not_interested_and_undo":
+        # IN PLACE (lane deletes33's Round T): the page the presses were made
+        # on, read again where it is, as CHANGES -- ``curation_before`` the
+        # reading just before "Not interested", ``undo_before`` the reading
+        # just before "Undo". A hide the first gate never let through was
+        # never pressed, and that answer needs no reading at all.
+        url = str(spec.url_template).format(target=url_target_of(spec, grant.target))
+        if not curation_attempted:
+            _facts, state, why = feed_hide_undo.verification_verdict(
+                {}, hide_before=curation_before, hide_pressed=False
+            )
+            return (state, why, "")
+        _facts, state, why = feed_hide_undo.verification_verdict(
+            await feed_curation.read_item(page),
+            hide_before=curation_before,
+            undo_before=undo_before,
+            hide_pressed=True,
+            undo_pressed=bool(undo_attempted),
         )
         return (state, why, url)
 
@@ -16035,6 +16206,11 @@ async def perform(
     # drew after the trigger press, and what "Not interested" left.
     curation_gate: Optional[dict[str, Any]] = None
     curation_after_press: Optional[dict[str, Any]] = None
+    # THE UNDO GATE (lane deletes33's Round T, N 154's round trip), for
+    # ``mark_not_interested_and_undo`` only: what the hide drew, whether its
+    # undo may be pressed, and what the undo left.
+    undo_gate: Optional[dict[str, Any]] = None
+    undo_after_press: Optional[dict[str, Any]] = None
     # THE UNFOLLOW'S CONFIRMATION GATE (2026-10-10), read after its press: what
     # the press drew, and whether the confirm control may be pressed.
     unfollow_confirm_gate: Optional[dict[str, Any]] = None
@@ -16674,6 +16850,31 @@ async def perform(
                         await feed_unsave.read_item(page),
                         before=(curation_gate or {}).get("observed"),
                     )
+                elif spec.action == "mark_not_interested_and_undo" and clicks_made == 1:
+                    # THE TRIGGER OPENED A MENU (lane deletes33's Round T):
+                    # mark_not_interested's gate, unchanged.
+                    curation_gate = await feed_curation.menu_item_gate(page)
+                    if curation_gate["proceed"]:
+                        click_plan.append(curation_gate["selector"])
+                elif spec.action == "mark_not_interested_and_undo" and clicks_made == 2:
+                    # THE HIDE WAS PRESSED. What it left, then the undo gate:
+                    # "Undo" is appended to this same queue only if the hide
+                    # drew exactly one NEW visible undo in the page's main,
+                    # where the gate before the hide counted none.
+                    hide_before = (curation_gate or {}).get("observed")
+                    curation_after_press = feed_curation.after_press_note(
+                        await feed_curation.read_item(page), before=hide_before
+                    )
+                    undo_gate = await feed_hide_undo.undo_gate(page, before=hide_before)
+                    if undo_gate["proceed"]:
+                        click_plan.append(undo_gate["selector"])
+                elif spec.action == "mark_not_interested_and_undo" and clicks_made == 3:
+                    # THE UNDO WAS PRESSED. What it left, counts only; nothing
+                    # more is pressed.
+                    undo_after_press = feed_hide_undo.after_undo_note(
+                        await feed_curation.read_item(page),
+                        before=(undo_gate or {}).get("observed"),
+                    )
                 elif spec.action in invitation_acts.ACTIONS and clicks_made == 1:
                     # THE ONE PRESS WAS MADE (lane build-net2, 2026-11-26).
                     # Read what it drew BEFORE anything navigates -- counts and
@@ -16904,14 +17105,18 @@ async def perform(
             # change this press made.
             curation_before=(
                 curation_gate.get("observed")
-                if spec.action == "mark_not_interested" and curation_gate is not None
+                if spec.action in _HIDE_ACTIONS and curation_gate is not None
                 else None
             ),
             curation_attempted=(
-                spec.action == "mark_not_interested"
+                spec.action in _HIDE_ACTIONS
                 and curation_gate is not None
                 and curation_gate.get("proceed") is True
             ),
+            # WHAT THE HIDE LEFT JUST BEFORE THE UNDO PRESS, and whether that
+            # press was ever let through (lane deletes33's Round T).
+            undo_before=(undo_gate or {}).get("observed"),
+            undo_attempted=undo_gate is not None and undo_gate.get("proceed") is True,
             witness=switch_fresh,
             first_contact_after=first_contact_after,
             # WHETHER SEND WAS EVER LET THROUGH (the call of 2026-09-28 19:48):
@@ -17609,6 +17814,27 @@ async def perform(
                 "observed": curation_gate.get("observed"),
                 "polls": curation_gate.get("polls"),
                 "after_the_item_press": curation_after_press,
+            }
+        ),
+        # WHAT THE UNDO GATE SAW (lane deletes33's Round T), for
+        # ``mark_not_interested_and_undo`` only, and null when the hide was
+        # never pressed: counts and sentences, no author. ``residual`` names
+        # the ACCEPTED residual whenever the hide may stand -- never success.
+        "undo_gate": (
+            None
+            if undo_gate is None
+            else {
+                "proceeded": bool(undo_gate.get("proceed")),
+                "refused_condition": undo_gate.get("refused_condition"),
+                "why": undo_gate.get("why"),
+                "observed": undo_gate.get("observed"),
+                "polls": undo_gate.get("polls"),
+                "after_the_undo_press": undo_after_press,
+                "residual": feed_hide_undo.residual_for(
+                    verified_state,
+                    hide_pressed=curation_gate is not None
+                    and curation_gate.get("proceed") is True,
+                ),
             }
         ),
         # WHAT THE GROUP COMPOSER'S OPENED GATE SAW, and what Post left, for

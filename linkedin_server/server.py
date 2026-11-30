@@ -1,4 +1,14 @@
-"""The tool surface: one hundred and thirty-two tools, forty-one of which write to LinkedIn.
+"""The tool surface: one hundred and thirty-three tools, forty-two of which write to LinkedIn.
+
+THE HUNDRED-AND-THIRTY-THIRD IS A WRITE, 2026-11-30, later in lane deletes33's
+Round T (census ``N 154``'s round trip): ``linkedin_mark_not_interested_and_undo``,
+marking ONE feed item he names "Not interested" and pressing the undo LinkedIn
+draws in its place, in the same act -- the hide page's next step, because
+LinkedIn offers that undo only right after the hide. An undo not found leaves
+the hide standing, the residual the team lead's Round T note accepts, and the
+receipt says so, never success. Measured off this branch's registry, not
+summed: forty-two write and twelve are write-shaped. The headline read "one
+hundred and thirty-two tools, forty-one of which write" until then.
 
 THE HUNDRED-AND-THIRTY-SECOND IS A WRITE, 2026-11-30, on lane deletes33's
 Round T (census ``M C37``): ``linkedin_unsave_post``, the inverse of
@@ -643,9 +653,11 @@ POINTER to it was dangling, so a reader who followed it found nothing and
 would reasonably conclude these numbers are unchecked. A citation is a claim
 like any other.
 The surface splits three ways and the split is the part a reader actually
-needs: SEVENTY-NINE read, FORTY-ONE write, and TWELVE are write-shaped,
-registered, gated and unable to act. Seventy-nine plus forty-one plus twelve
-is one hundred and thirty-two. (Seventy-nine, forty and twelve, summing to
+needs: SEVENTY-NINE read, FORTY-TWO write, and TWELVE are write-shaped,
+registered, gated and unable to act. Seventy-nine plus forty-two plus twelve
+is one hundred and thirty-three. (Seventy-nine, forty-one and twelve, summing
+to one hundred and thirty-two, until the hide and its undo, later the same
+day. Seventy-nine, forty and twelve, summing to
 one hundred and thirty-one, until lane deletes33's unsave, 2026-11-30.
 Seventy-nine, forty and six, summing to one
 hundred and twenty-five, until lane deletes33's six refusing deletes,
@@ -1506,7 +1518,7 @@ mcp = FastMCP(
         "keywords he typed, never the people the same list names -- and "
         "closes it with Escape; to run one again, pass its keywords to the "
         "search tool for its vertical. "
-        "FORTY-ONE WRITE: linkedin_save_job, "
+        "FORTY-TWO WRITE: linkedin_save_job, "
         "linkedin_unsave_job, linkedin_unfollow_company, "
         "linkedin_follow_company, linkedin_apply_job, "
         "linkedin_update_setting, linkedin_react_to_item, "
@@ -1524,7 +1536,7 @@ mcp = FastMCP(
         "linkedin_ignore_invitation_to_connect, "
         "linkedin_withdraw_invitation, "
         "linkedin_mark_not_interested, linkedin_save_post, "
-        "linkedin_unsave_post, "
+        "linkedin_unsave_post, linkedin_mark_not_interested_and_undo, "
         "linkedin_set_conversation_muted, linkedin_unset_conversation_muted, "
         "linkedin_mark_conversation_unread, linkedin_set_conversation_archived, "
         "linkedin_set_conversation_deleted, linkedin_publish_group_post, "
@@ -1658,6 +1670,13 @@ mcp = FastMCP(
         "pressing 'Unsave' only inside the menu the item's own trigger owns; "
         "an item that is not saved is pressed no further. Offer it to undo a "
         "save he made, in the same sitting. "
+        "THE FORTY-SECOND, linkedin_mark_not_interested_and_undo, marks ONE "
+        "feed item he names 'Not interested' and presses the 'Undo' LinkedIn "
+        "draws in its place, in the same act; the undo is pressed only when the "
+        "hide drew exactly one new one beside the item. If it is not found the "
+        "hide stands -- one post hidden from his own feed, an ACCEPTED residual "
+        "-- and the receipt says so; it is never reported as done unless the "
+        "item is read restored. "
         "THE SIXTEENTH, linkedin_withdraw_from_group, leaves one group he "
         "names by its NUMERIC id, never by a group's name; no join is built "
         "here, so offer it only for a group he names -- and not his last "
@@ -15532,6 +15551,47 @@ async def linkedin_unsave_post(
     """
     try:
         return await _write_tool("unsave_post", item, confirm_token)
+    except Exception as exc:
+        return _error(exc)
+
+
+@mcp.tool()
+async def linkedin_mark_not_interested_and_undo(
+    item: str, confirm_token: str = ""
+) -> dict[str, Any]:
+    """Mark ONE feed item you name "Not interested" AND UNDO IT in the same act -- a WRITE to your own feed, that sets it back.
+
+    The round trip of ``linkedin_mark_not_interested`` (census ``N 154``), as
+    ONE act on the permalink of the item whose urn you give
+    (``/feed/update/<urn>/``): the item's own control menu is opened, its "Not
+    interested" pressed ONLY in the menu that trigger owns, and then the
+    "Undo" LinkedIn draws in the hidden item's place is pressed -- the hide
+    page's NEXT STEP, because LinkedIn offers that undo only right after the
+    hide, on the same page. Curation of your own feed
+    (HIS-OWN-CURATION-NOT-OUTWARD): nobody is told. No ``confirm_token``, no
+    action.
+
+    YOU NAME THE ITEM BY ITS URN, never by its author or words; the page may
+    only refuse it. The item's author is never read.
+
+    THE UNDO HAS NEVER BEEN CAPTURED. It is pressed only when the hide drew
+    exactly ONE new visible "Undo" in the page's main, where none was drawn
+    before; any other page presses nothing more. ONE RESIDUAL IS ACCEPTED: if
+    the undo is not found, refused or does not land, THE HIDE STANDS -- one
+    post hidden from your own feed, private and minor. The receipt says so
+    (``hide_stands``, or ``unverified`` with the residual named) and never
+    calls it success: ``performed`` is true only when the item is read
+    restored -- the new undo gone and the item's own menu drawn again. Then
+    restore it by hand with LinkedIn's Undo if it is still drawn; this server
+    cannot reach it after this act.
+
+    Args:
+        item: the item's urn, e.g. ``urn:li:activity:<digits>``.
+        confirm_token: leave empty to preview. Pass the token from that
+            preview to actually press.
+    """
+    try:
+        return await _write_tool("mark_not_interested_and_undo", item, confirm_token)
     except Exception as exc:
         return _error(exc)
 

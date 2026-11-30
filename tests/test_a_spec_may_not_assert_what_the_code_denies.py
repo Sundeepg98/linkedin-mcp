@@ -691,6 +691,9 @@ def test_the_urn_probe_is_load_bearing():
         # AND ONE MORE, 2026-11-30 (lane deletes33, Round T, census M C37):
         # unsave_post, save_post's inverse, on the same urn permalink.
         "unsave_post",
+        # AND ONE MORE IN THE SAME ROUND: mark_not_interested_and_undo, the
+        # hide and its undo, on the same urn permalink.
+        "mark_not_interested_and_undo",
     }, (
         "the set of specs reachable ONLY through the urn probe changed: %s. "
         "If it is now empty the literal is no longer needed and should become "

@@ -101,6 +101,11 @@ PINNED_STRICT_PRESS_ACTIONS = frozenset(
         # M C37): the same trigger, then the one Unsave in the menu it owns,
         # shown in tests/test_unsave_post.py.
         "unsave_post",
+        # AND mark_not_interested_and_undo in the same round (N 154's round
+        # trip): the trigger, "Not interested" in the menu it owns, then the
+        # one "Undo" the hide drew in the page's main, shown in
+        # tests/test_mark_not_interested_and_undo.py.
+        "mark_not_interested_and_undo",
         "follow_company",
         # 2026-10-10, lane S: the generic settings writer's press is aimed by
         # the control's exact name, which its gate required drawn once.
