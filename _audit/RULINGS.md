@@ -8,9 +8,9 @@
 
 **THIS REGISTER IS NOT THE CORPUS AND DOES NOT CLAIM TO BE COMPLETE.** Read section 4 before concluding a question is unruled: the scan that keeps it honest reads ONE marker, and the ruling that caused this file to be written does not carry it.
 
-    rulings registered       245
+    rulings registered       246
     documents scanned        337
-    RULED: declarations      230 claimed, 7 triaged, 0 unclaimed
+    RULED: declarations      231 claimed, 7 triaged, 0 unclaimed
 
 ---
 
@@ -676,6 +676,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | `AI-GENERATION-BUILT-AS-A-WRITE` | Each AI generation is built as a write in the standing shape (WriteSpec, gate, preview, a single-use target-bound grant, default-deny), its address composed from tool arguments and LinkedIn's own query strings, never a page-minted id; its first fire is its capture, and generated text returns at runtime only, never saved or published without a further, separately gated act. | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*1. On lane rulings-prep28's brief, 20:5x IST: accepted as proposed* |
 | `BLOCK-TITLE-AIMS-A-TYPED-FILL` | BLOCK-TITLE-AIMS-THE-BADGE-PRESS extends to a typed fill in exactly three blocks of his own intro editor (Headline, First name, Last name) under its five conditions; the first live proof is a dry fill (the names typed back unchanged, the headline plus one trailing space, never Save or Enter, then Cancel or Escape and a re-read), which is not outward; a saved first or last name is his identity and his to order. | update_profile_field for P A2, P A4, P A6 | 2026-11-28 | [2026-11-28-rulings-rejudge29.md](2026-11-28-rulings-rejudge29.md)<br>*3. The addendum, 21:0x IST* |
 | `AI-GENERATION-FIRST-FIRE-IS-MEASURED` | Under R2, each AI generation is performable behind the grant from its first build (flag off by default, a single-use grant bound to the feature and its target, a fire only under a GO naming both); its first fire returns what it measured -- the overlay's change: generated, the new text bounded and runtime-only, and a text-free skeleton of the changed subtree, which is the capture -- or NO_CHANGE_WITHIN_BOUND; quota is read, never assumed, a limit already shown refusing the act (QUOTA_STATE_SHOWN). | AI generation (J 78, J 116 to J 120, J 126, P S2) | 2026-11-29 | [2026-11-29-build30.md](2026-11-29-build30.md)<br>*2.5 The three questions, ruled (the orchestrator, 2026-11-29 07:4x IST), registered as one* |
+| `R-INPROC` | Deliberate in-process construction against a write grant -- lying dunders, class reassignment, private-registry writes, frame tricks -- is a named residual. A later finding is fixed only if ordinary code could reach it by accident, or its fix is a line or two in the door; anything else is recorded as R-INPROC, with its measurement. | the grant's doors and the in-process findings against them | 2026-11-29 | [2026-11-29-rulings-deletes33.md](2026-11-29-rulings-deletes33.md)<br>*The declarations* |
 
 ### writes.PERMANENTLY_FORBIDDEN['any_loop_sweep_or_scheduled_write'], as read for M C13 and M C17
 
@@ -836,6 +837,7 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 | the standing shape | `STANDING-SHAPE-OF-A-WRITE-RULING` |
 | the twenty sites | `ERROR-URL-ASKED-FOR-OR-NOTHING` |
 | the upload sanction | `FILE-UPLOAD-OPENED` |
+| the W1c addendum's stop line | `R-INPROC` |
 | the write class (b) | `WRITE-CLASS-B` |
 | the write-partition's section 4.4.2 question | `COMPOUND-ROW-SPLITS-ONLY-ON-STATE` |
 | third-party exception text | `ERROR-MESSAGE-RULED-AT-THE-RAISE` |
@@ -1187,6 +1189,8 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 **`PURCHASES-STAY-MANUAL`** -- Orchestrator's call applying the operator's COST-AWARE STAKES-GATING rule; overridable.
 
+**`R-INPROC`** -- The team lead's stop line in the W1c addendum, on review33c's warm re-read 3, binding on that round and the next review. It binds in no code; the residuals recorded under it are in the lane record, section 21.5.
+
 **`RATIFIED-POLICY-NAMES-APPLICATION-TARGETS`** -- Orchestrator's lead ruling L1 (12:22) on the operator's 'yes, automate max' (11:39, 2026-11-26). Amends OPERATOR-NAMES-THE-TARGET for job applications only. Moves no row today: no policy for LinkedIn applications has been ratified. Reopener: none stated.
 
 **`READ-CARDS-DELETION`** -- Orchestrator's call on lane search-fix26's Q3. Executed by lane infra26 on an AST caller census that found no caller (717 tracked files and the 12 live-runner files), merged in integration 5. Moves no row. Reopener: none stated.
@@ -1297,12 +1301,12 @@ Scan the CLAIM column against your question. Every claim is a paraphrase written
 
 | signal NOT scanned | files | lines |
 |---|---|---|
-| a heading naming a ruling | 168 | 360 |
+| a heading naming a ruling | 168 | 361 |
 | a bold line opening on RULING/RULED | 69 | 164 |
 | the phrase THE RULING | 45 | 76 |
 | a named -RULING id | 48 | 129 |
 | the phrase standing ruling | 18 | 41 |
-| a lead or operator ruling in prose | 48 | 122 |
+| a lead or operator ruling in prose | 48 | 123 |
 
 **The ruling that caused this register to be written is in the first row and not in the scan.** `BOUNDARY-IS-NOT-A-REASON` is phrased as a quoted ledger rule under a heading that carries no marker at all. It is registered because a person read it, and nothing here would have found it.
 

@@ -25,6 +25,11 @@ deletion on 2026-11-30 at 01:20 and 01:2x): W4, an amendment to `DIALOG-COUNTS-W
 They are the eleventh and twelfth declarations below. Neither note named them;
 `ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` and `DELETE-BUTTON-SCREEN-READER-TWIN` are the lane's names.
 
+Two more rounds followed, W-BIS and W1c. Their notes ordered work and named no new rule, until the W1c
+note's addendum (`_TEAM_LEAD_W1C_ADDENDUM.md`, read and acked by deletion on 2026-11-30). It set a STOP
+LINE for the in-process class of findings and named it `R-INPROC`. That is the thirteenth declaration
+below; its premise and measurements are in `_audit/2026-11-29-deletes33.md`, section 21.5.
+
 ## The declarations
 
 RULED: (orchestrator, 2026-11-29) DRAFT-CAPTURE-RUNS-UNATTENDED -- capture D-1, the post draft saved and
@@ -100,6 +105,15 @@ screen-reader twin, EXACTLY and nothing wider. Its visible face is a closed-voca
 hidden twin is the SAME word, or the same word plus the item's own kind. Every other twin text still
 refuses. Red first on review33c's case, with the 20 must-refuse dialogs still refusing.
 
+RULED: (orchestrator, 2026-11-30) R-INPROC -- the stop line for the in-process class of write-grant
+findings, binding on the W1c round and the next review. Each pass found another channel that needs
+code running inside the server process, which a tool call from outside, passing JSON, cannot build.
+So deliberate in-process construction is a NAMED residual, at the level already accepted for forging
+through `_hand_out`: lying dunders, class reassignment, private-registry writes and frame tricks. A
+future finding is FIXED only if ordinary code could reach it by accident (reuse, aliasing, a direct
+call that skips the door, or a library type), or if its fix is a line or two in the door itself.
+Anything else goes into the record as R-INPROC, with its measurement.
+
 ## Where each one binds in code
 
 - `ONE-LINKEDIN-SIDE-SCHEDULE-IS-ONE-WRITE` and `ONE-SCHEDULED-TEST-POST-BEFORE-ITS-DELETE`:
@@ -121,4 +135,6 @@ refuses. Red first on review33c's case, with the 20 must-refuse dialogs still re
 - `ARIA-HIDDEN-DIALOG-WITH-A-HEADING-COUNTS` and `DELETE-BUTTON-SCREEN-READER-TWIN`:
   `linkedin_server/delete_confirm.py` (a self-hidden shell counted at its end when it held a heading;
   the twin read only in its exact shape, pressed by its accessible name), held by
-  `tests/test_delete_confirm.py`, section 8.
+  `tests/test_delete_confirm.py`, section 8, and section 9 for W-BIS's W6a and W6b.
+- `R-INPROC`: binds in no code. It is a triage rule for future findings, and the residuals recorded
+  under it are in `_audit/2026-11-29-deletes33.md`, section 21.5.

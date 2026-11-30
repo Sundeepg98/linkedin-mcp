@@ -3071,6 +3071,22 @@ REGISTER: tuple = (
              "it leans on the class name visually-hidden, a heuristic. Held in "
              "code by linkedin_server/delete_confirm.py.",
     ),
+    Ruling(
+        id="R-INPROC",
+        claim="Deliberate in-process construction against a write grant -- lying "
+              "dunders, class reassignment, private-registry writes, frame tricks -- "
+              "is a named residual. A later finding is fixed only if ordinary code "
+              "could reach it by accident, or its fix is a line or two in the door; "
+              "anything else is recorded as R-INPROC, with its measurement.",
+        binds="writes -- the grant's doors and the in-process findings against them",
+        document="_audit/2026-11-29-rulings-deletes33.md",
+        anchor="RULED: (orchestrator, 2026-11-30) R-INPROC",
+        aliases=("the W1c addendum's stop line",),
+        note="The team lead's stop line in the W1c addendum, on review33c's warm "
+             "re-read 3, binding on that round and the next review. It binds in no "
+             "code; the residuals recorded under it are in the lane record, "
+             "section 21.5.",
+    ),
 )
 
 
