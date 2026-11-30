@@ -7708,6 +7708,122 @@ before the GO.
     presses or refuses, both safe.
 - **THE HEAD is this commit.** live19 is re-pinned after it, and lane CI certifies it by sha.
 
+## 30. Live session 19, on r9: eleven loads, two refusals, and the guard's first false positive (2026-11-30)
+
+**The orders.** Each was read whole, copied to the runner's gitignored notes folder with its hash equal, and deleted as
+the ack:
+- the GO for session 19 on r9 (`e07a9978`, 15:3x), on the READY (`e0d98a58`), the delta (`7beea403`) and THE HEAD
+  `ade0c919`, after review19c (cold, GO-ABLE), review18c (lines 7 and 8 GO-ABLE; 5 and 6 HELD) and review17c (HOLDS);
+- `_TEAM_LEAD_GUARD_PLACEHOLDER.md` (`ee923f43`, 15:5x): the guard's one-allowance fix, ruled (30.3).
+
+### 30.1 Before load 1
+
+- **The box** (15:42): CPU 11%, no listener on 9224, no flag, no lock; other lanes' CI waits only.
+- **The pins (C1):** the verifier `0eaaa661`, its own hash read first, read ALL-MATCH True on live19's pins (written
+  15:15:21, naming THE HEAD). The checker is `a40a8f52` and the preflight `4d826910`.
+- **The budget (C6):** the account read 10 of 40, the plan of 14 loads fit now, and the room was 30.
+- **The dedicated Chrome** started with session restore refused, as one listener, judged the profile browser.
+- **C3:** live19 held no self file. **C4:** the key's `own_school_segment` class held 0 entries. No `DEBUG` variable.
+- **After flag_on:** the first status line read "account ledger 10 of 40", equal to my own count. tabs_check: the
+  dedicated browser, one listener, no LinkedIn page. attach_check: PASS. N9: one listener.
+- **The items for lines 7 and 8** came from the gitignored items the plan names (deletes33 15.3: his own post with
+  comments), checked to be among the rail's own ids, and went to live19's gitignored items files. No id went on a
+  command line, and none was printed.
+
+### 30.2 The calls, in the GO's order (C4 after each)
+
+| call | phase | exit | loads | what it read |
+|---|---|---|---|---|
+| 1 | fire_queue 164, 147, 148 | 0 | 3 | 164 served exact; 147 and 148 at the same depth on another address |
+| 2 | fire_queue 143 | 0 | 1 | redirected one level deeper (planned 2) |
+| 3 | home_feed | 0 | 1 | served exact |
+| 4 | line 4, self_prove | 0 | 1 | his root; E5 proven for the session (planned 2) |
+| 5 | line 7, del_own_post | 0 | 2 | the re-proof established (9 items); the permalink exact; P-1 REFUSED; the post unchanged |
+| 6 | own_school | 0 | 1 | his first education entry; its segment to the key only (the class 0 to 1) |
+| 7 | fire_queue 13 | 0 | 1 | his school's people page, at the same depth on another address |
+| 8 | line 8, del_own_comment | 0 | 1 | the permalink exact; 15 comments, 6 his; K-1 REFUSED; the post unchanged |
+
+- **Totals:** 11 loads, 0 searches and 0 presses. The account went from 10 to 21 of 40. Every load read status 200
+  with clean health, at least 20 s apart, and no friction signal appeared.
+- **C4 held on every call** (rows in the call equal to the runner's own count). After call 4, my first checker run
+  was given 7 rows before the call, where 6 stood: the runner's own line read "session ledger 6 of 40" before the
+  call. It read 0 rows. Re-run with 6, it read 1, with no findings. Both outputs are kept.
+- **P-1 refused, safely.** Line 7's structural pick found the card and the trigger's place, but the trigger's label
+  did not carry the closed prefix measured live. So nothing was pressed, the owner veto read False, and R-1 and K-1
+  did not run. This measures P-1's label on his own post for r10.
+- **K-1 refused, safely.** Line 8 found 6 comments of his among 15, but no options trigger by its structural aim, so
+  nothing was pressed.
+- Lines 5 and 6 were not called (HELD), nor (a), (b) to (d), rank 162 or the profile ranks.
+
+### 30.3 The After block, and the guard's first false positive
+
+- **Steps 1 to 3:** the close went by the browser's own close and the browser exited; flag_off; os_check found no
+  listener, no profile process, no lock and no flag.
+- **Step 4, the guard (`f2df2a2e`): DEFECT,** one non-positional member link in one record, every other count 0.
+  The block STOPPED there, and the key stood.
+- **Located read-only, by file, field and shape only:** live19's self_prove record, its `landed_template`, which read
+  `/in/<segment>/`. That is the runner's own `path_template` placeholder, written for every non-route segment: his
+  slug had never reached it. The guard's member-link rule, the converter's `recovery()`, admits only `self`, `me`,
+  `m<N>` and `x`. Line 4 had never run under the guard: session 18 held it.
+- **RULED (GUARD PLACEHOLDER): the smallest fix, in the guard only, red first.** The guard is now `aa2f42ea`, and the
+  old one is kept beside it.
+  - A member-link segment that is EXACTLY the literal `<segment>` is counted as an allowance and printed, never as a
+    member link.
+  - A real-shaped slug in the same field still fails, and so does each of eight near misses: `<segment>x`,
+    `<Segment>`, `<segment`, `segment>`, `%3Csegment%3E`, `<segment>.`, `<<segment>>` and `<segment>>`.
+  - Without the allowance, only the placeholder row fails. The guard's self-test reads 26 of 26.
+  - The destroyer (`7dd6fcf9`) pins the new guard, and its self-test reads 10 of 10.
+  - All 30 tool mutants are caught, each on its own FAIL line, and every case of both self-tests is shown failing.
+    The six new mutants drop the allowance, loosen it (to a prefix, to any case, to a percent-decoded match, to its
+    brackets stripped) and widen it. My first widening mutant was not faithful: it also took the allowed segments
+    and drove a count negative. It was replaced, and both runs are kept.
+  - The converter, the runner and live19's pins did not change.
+- **Resumed on review17c's HOLDS** (the lead's note AFTER RESUME, `35c20a4d`). review17c read 19 near-miss forms
+  still DEFECT, the change confined to the allowance, and live19 passing for the right reason: 1 placeholder, 194
+  positional and 0 other `/in/` segments.
+  - **Step 4, the guard `aa2f42ea`** (its hash read first): PASS, every count 0. It used one placeholder allowance
+    and his proven slug's one; 0 of 31 records and 0 of 10 skeletons fired.
+  - **Step 5, the destroyer `7dd6fcf9`** (its hash read first): it ran the guard itself (PASS), then destroyed
+    live19's shape key.
+  - **Step 6, the preserve:** `live19-s19-r9-2026-11-30`, 41 files, identical, none excluded.
+
+### 30.4 The loads and the tallies
+
+| load | at | call | surface | status | health |
+|---|---|---|---|---|---|
+| 2 | 15:44:50 | fire_queue 164 | explore-career-insights | 200 | clean |
+| 3 | 15:45:13 | fire_queue 147 | learning | 200 | clean |
+| 4 | 15:45:42 | fire_queue 148 | company | 200 | clean |
+| 5 | 15:46:20 | fire_queue 143 | learning | 200 | clean |
+| 6 | 15:46:52 | home_feed | feed | 200 | clean |
+| 7 | 15:47:24 | line 4, self_prove | in (own) | 200 | clean |
+| 8 | 15:48:23 | line 7, its re-proof | in (own) | 200 | clean |
+| 9 | 15:48:46 | line 7, the permalink | feed | 200 | clean |
+| 10 | 15:49:30 | own_school | in (own) | 200 | clean |
+| 11 | 15:50:15 | fire_queue 13 | school | 200 | clean |
+| 12 | 15:50:43 | line 8, the permalink | feed | 200 | clean |
+
+- Load 1 is session 19a's search (10:23). The session's tallies: 8 pages, 3 of his own, 0 of other members, 0
+  searches, 0 presses, and 0 presses that loaded a document.
+- The account read 21 of 40 at the close.
+
+### 30.5 r10's list gains
+
+- **review17c's guard residual:** a value AFTER an exact placeholder (a later segment, a query or a fragment) now
+  passes, though path_template cannot write one. Grant the allowance only when the WHOLE string is a pure template.
+- **review19c's `people_gate_own.json` cache:** 2 unkeyed digest prefixes of his own identity, by design. Key it or
+  drop it.
+- **P-1 on his own post:** the trigger's label did not carry the closed prefix, so P-1 refused (30.2). Measure the
+  label, then aim the press.
+- **K-1 on his comments:** 6 comments of his, and no options trigger by the structural aim (30.2). Measure the
+  comment's options control, then aim the press.
+
+### 30.6 THE HEAD
+
+- **THE HEAD is this commit,** on master `7e5cf8fa`. There was no merge, because master had not moved. Lane CI and the
+  full matrix certify it by sha.
+- **r10 is next.** Its list is in the READY, the delta and 30.5.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -8069,3 +8185,14 @@ before the GO.
     The re-certification's 14 tool mutants were each caught. Yet 12 of the two self-tests' 26 cases never printed FAIL
     under any of them (29.11), and a case that no mutant turns red is untested. Count coverage by case: run the
     self-test unmutated, take its cases, and require each one red under some mutant.
+71. **A checker's input is a claim too.**
+    C4's check takes the ledger's rows before the call as its input. After call 4, I gave it 7 from my own tally,
+    where 6 stood, and it read 0 rows in the call (30.2). Take the rows before from the runner's own "session ledger
+    N" line, written before the call, not from memory.
+72. **A guard first meets a field when the phase that writes it first runs.**
+    The retention guard was proven on every folder kept so far, but line 4 had never run under it. Its record's
+    template field held the runner's own placeholder, and the guard read it as a member link (30.3). Before a phase's
+    first live run, run the guard on that phase's record from a gate row.
+73. **A ruling sent only by message can reach a lane hours late.**
+    The 13:3x REPROOF ruling had no disk note. It queued until 15:3x, after the READY. R9 TWO MORE, on disk, carried
+    it at 14:53, and 29.11 records the fix. Every ruling goes to disk; a message only points to it.
