@@ -6891,6 +6891,277 @@ check on the merged tree.
   the full matrix too.
 - The ids are in `s18/notes/ready-r8b-s18-2026-11-30.md`. **HOLD.**
 
+## 27. Live session 18, the run (2026-11-30, unattended, on a quiet box)
+
+**Run by `live14b`** on r8b, with the live18 pins of 06:22:59 (head
+`73d94181`), in live18, its first sitting. Nobody was at the window. No pinned
+file was edited during the sitting: live18's pins read `deb7bc28` after it,
+as before. Every command ran in this worktree.
+
+**THE GO** (`_TEAM_LEAD_GO.md`, 07:2x IST, 149 lines, sha256 first 8
+`43c1462f`). It was read whole and copied to the runner's gitignored notes
+folder, and the copy's hash was equal. It was untracked, so it was deleted
+there and then (07:23:33), and no commit carries its delete.
+- **The reviews:** r8's three (review18c COLD, review16 and review17c WARM)
+  read GO-ABLE ONLY WITH named conditions, fixed in r8b (section 26) or ruled
+  into the plan. r8b's three narrow re-checks read GO-ABLE for lines 1 to 3.
+- **What bound the run:**
+  - C3: the pin check is `verify_pins_s14c_r8b.py`, its own hash checked
+    first;
+  - C4: C1(b)'s checker runs after every call. Its R must equal the call's
+    last "this call L of 3", and a call refused before its first `###` line
+    must read R 0;
+  - C6: the account is re-read by `s18/preflight_s18.py`, its N 9;
+  - C7: literal paths throughout. The close is
+    `close_chrome_s14c_r8b.py --port 9224 --pid <pid>`, then
+    `preserve_session_s14c.py live18 <name>`;
+  - N9: exactly one listener on 9224 at `tabs_check` and `attach_check`, or
+    a stop before load 1;
+  - the cap is the default 40, and `flag_on` takes no argument. The first
+    status line must quote "account ledger N of 40", N this lane's own count;
+  - the plan is lines 1, 2 and 3 only: at most 9 loads, 1 search, 0 /in/
+    and 0 presses. Lines 4 to 8 are not called.
+
+**Under the P2 hook** (its second sitting):
+- Every command named the interpreter and the script by their literal paths.
+- The session's environment was set by an `export` before the command.
+- The hook allowed every call: the verifier, the preflight, `os_check.ps1`,
+  the main checkout's `start_chrome.ps1`, the runner, the harness's
+  `attach_check`, the checker, the r8b close, and the preservation.
+- There was no deny in the sitting.
+
+**BEFORE CHROME** (07:26 to 07:29:01, VERIFIED):
+- **The box:**
+  - at 07:26: CPU 4%, 0 listeners on 9223 or 9224, no `LIVE_SESSION_ON`, no
+    lock, and no test or lane process;
+  - at 07:29: CPU 10%. The python and node processes were the MCP servers and
+    the editor's language server;
+  - live18 held its pins and no ledger.
+- **The hashes:** the verifier read `1cf0e65b`, the checker `a40a8f52`, and
+  live18's pins `deb7bc28`, each as named.
+- **07:26:18:** `verify_pins_s14c_r8b.py` read ALL-MATCH True: every key, the
+  installed runner byte for byte r7b plus the r8 and r8b patches, 128 closure
+  modules.
+- **07:28:26, the account:**
+  - read through the pinned runner, it held **13 of 40** in the trailing 12
+    h;
+  - this lane's own parse of the store also read 13 (118 lines, the newest
+    00:10:25);
+  - live18 held 0 rows;
+  - so the room was min(40 - 13, 40 - 0) = 27, and the plan's 9 fit at once;
+  - the plan's data was on disk: 5 kept memberships, the kept Page, and 8
+    kept rail ids.
+- **07:29:01:** `os_check` read 9224 down, 0 clients, no Chrome on the
+  profile, no lock and no flag.
+
+**THE START** (0 loads, VERIFIED):
+- **07:29:21:** the CPU sampler started, bounded at 1,500 s.
+- **07:29:31:** the main checkout's `scripts/start_chrome.ps1
+  -RefuseSessionRestore`:
+  - outcome `started`;
+  - `exit_type` Normal before and after;
+  - the startup setting absent, and 0 startup pages.
+- **07:29:40:** `os_check` read one listener, the dedicated profile's browser,
+  0 clients and no flag.
+- **07:30:01:** `flag_on`, with no argument: "the live-session flag is
+  raised", for this lane and session 18.
+- **07:30:04, the runner's own reading:** "account ledger 13 of 40". This
+  lane's own count was 13, and the room was 27.
+- **07:30:18:** `tabs_check`, exit 0: 1 page, 0 on LinkedIn, 1 blank, the
+  dedicated browser, and **1 listener** (N9).
+- **07:30:32:** `attach_check --only attach_check`, PASS, `[0, 1, 0]`, 0
+  loads.
+- **07:30:49:** `os_check` once more, added and read only: one listener, the
+  dedicated profile's browser, 0 clients, the flag standing. The harness's
+  PASS prints no listener count, so N9's one listener was read again before
+  load 1.
+- **07:32:47:** the two item files, in gitignored live18. Line 1's group is
+  the first of his kept memberships, never printed. Line 3's keyword is the
+  generic one sessions 13 to 16 used.
+
+### 27.1 The run log, every call
+
+The runner's folder keeps `s18/out-s18/run_log_s18.txt`, written as each call
+ended.
+
+| start | end | call | exit | C1 |
+|---|---|---|---|---|
+| 07:26:15 | 07:26:18 | `verify_pins_s14c_r8b.py` | 0 | |
+| 07:28:24 | 07:28:26 | `preflight_s18.py 9` | 0 | |
+| 07:28:59 | 07:29:01 | `os_check` | 0 | |
+| 07:29:27 | 07:29:31 | `start_chrome.ps1 -RefuseSessionRestore` | 0 | |
+| 07:29:38 | 07:29:40 | `os_check` | 0 | |
+| 07:29:59 | 07:30:01 | `flag_on` | 0 | |
+| 07:30:02 | 07:30:04 | the account after `flag_on` | 0 | |
+| 07:30:14 | 07:30:18 | `tabs_check` | 0 | |
+| 07:30:27 | 07:30:32 | `attach_check --only attach_check` | 0 | |
+| 07:30:47 | 07:30:49 | `os_check` (added, read only) | 0 | |
+| 07:33:14 | 07:34:26 | 1 `fire_queue` ranks 165, 167, 168 | 0 | R 3 = L 3, clean |
+| 07:34:41 | 07:35:59 | 2 `fire_queue` ranks 169, 170 | 0 | R 3 = L 3, clean |
+| 07:36:16 | 07:37:18 | 3 `fire_queue` ranks 171, 159, 43 | 0 | R 3 = L 3, clean |
+| 07:37:38 | 07:37:40 | `os_check` | 0 | |
+| 07:37:40 | 07:37:43 | `close_chrome_s14c_r8b.py --port 9224 --pid <pid>` | 0 | |
+| 07:37:51 | 07:37:53 | `flag_off` | 0 | |
+| 07:37:53 | 07:37:55 | `os_check` | 0 | |
+| 07:38:03 | 07:38:04 | `preserve_session_s14c.py live18 live18-s18-2026-11-30` | 0 | |
+
+- The checker's own hash was read at 07:28:12, before the preflight.
+- The calls ran in the ruled order. Each call's first status line read
+  "this call 0 of 3", and its last read "this call 3 of 3".
+- No `browser_unavailable` envelope, no `navigation_raised` and no friction
+  signal was met.
+
+### 27.2 The loads, each with its status and health
+
+| load | IST | line | rank | surface | class | status | health |
+|---|---|---|---|---|---|---|---|
+| 1 | 07:33:29 | 1 | 165 | groups | pages | 200 | clean |
+| 2 | 07:33:58 | 1 | 167 | groups | pages | 200 | clean |
+| 3 | 07:34:26 | 1 | 168 | events | pages | 200 | clean |
+| 4 | 07:34:57 | 2 | 169 | feed | pages | 200 | clean |
+| 5 | 07:35:25 | 2 | 169 | mynetwork | pages | 200 | clean |
+| 6 | 07:35:54 | 2 | 170 | company | pages | 200 | clean |
+| 7 | 07:36:30 | 3 | 171 | company | pages | 200 | clean |
+| 8 | 07:36:53 | 3 | 159 | mypreferences | pages | 200 | clean |
+| 9 | 07:37:16 | 3 | 43 | jobs | pages | 200 | clean |
+
+- **The total: 9 loads, 1 search, 0 /in/.** The account went from 13 to 22 of
+  40, and live18 from 0 to 9 of 40.
+- Each load was at least 20 s after the one before: the gaps were 22.9 s to
+  36.0 s.
+- Every load's health read walled False and 0 challenge terms.
+- **CPU across the loads** (07:33:14 to 07:37:18, 233 one-second samples):
+  mean 17.1%, max 62%, 8 samples at 50% or more, 0 over 80.
+
+### 27.3 What each rank showed (closed words, counts and templates only)
+
+- **Line 1, rank 165** (N 162): `linkedin_suggested_groups`, one load of the
+  groups root: ok, **5 suggestions**. Its save rule names a skeleton, and a
+  tool route writes none, so the record keeps the run's facts only (27.7).
+- **Line 1, rank 167** (N 175): `linkedin_group_page` on one group he belongs
+  to: ok, the reach state **`member_view`**, and **member_view_links 1**.
+  - The anchors: 64 seen, 10 to member profiles, 43 other internal, 12
+    non-numeric entities, 0 numeric, 0 feed updates.
+  - 0 values were refused.
+- **Line 1, rank 168** (N 180): `linkedin_recommended_events`, one load of the
+  events home: ok, but **0 sections drawn and 0 cards seen**, 0 returned, 0
+  promoted and 0 recommended.
+- **Line 2, rank 169** (N 57): `linkedin_newsletter_titles`, 2 loads (his
+  feed, then the admitted list): ok, **5 newsletters**.
+  - The heading was seen.
+  - The anchors: 10 seen, 5 distinct links, 5 returned, 0 outside the
+    admitted shape.
+  - 0 pending invitations, so the badge gate passed.
+- **Line 2, rank 170** (J 165, N 181): the kept Page's events tab:
+  - asked `/company/<segment>/events/`, and landed at the same template
+    (SERVED, same depth, different url);
+  - visible, error state 0, 0 other members;
+  - the people gate read withhold-raw (R1 3, R3 1, R4 1, R5 2);
+  - **the reduced skeleton written**, and no raw kept.
+- **Line 3, rank 171** (J 108, N 102): the kept Page's people tab:
+  - asked `/company/<segment>/people/`, and landed at the same template
+    (SERVED, same depth, different url);
+  - visible, error state 0, 13 other members;
+  - the people gate read withhold-raw (L1 15, N1 50, R1 15, R2 17, R3 1, R4
+    8);
+  - **the reduced skeleton written**, and no raw kept.
+- **Line 3, rank 159** (J 87), `data_activity`:
+  - asked `/mypreferences/m/manage-data-and-activity/`, landed
+    `/mypreferences/d/manage-data-and-activity` (SERVED, same depth,
+    different url): the `/m/` to `/d/` rewrite;
+  - the main region drawn, ONE control (a select of 7 options), 0 save
+    buttons and 0 dialogs;
+  - of its closed words, only "Back" (3). Its paths: `/mypreferences/` 7,
+    `/psettings/` 0 and `/jobs/` 0;
+  - the people gate read withhold-raw (R1 1, R2 1);
+  - **the reduced skeleton written**, and no raw kept. As in session 16, the
+    expressed-interest record and its delete control are not drawn.
+- **Line 3, rank 43** (J 16): `linkedin_search_jobs` with keywords only, 1
+  load and 1 search: **24 results**. suggested_filters' lists read
+  **suggested 5 and fixed 10**. Its save rule names a skeleton, so the
+  record keeps the facts only (27.7).
+
+### 27.4 The close
+
+- **07:37:40, `os_check`:** one listener, the dedicated profile's browser, 0
+  clients, the flag standing.
+- **07:37:43, `close_chrome_s14c_r8b.py --port 9224 --pid <the listener>`:**
+  - judged "the dedicated browser", and the port's ONE listener is the PID;
+  - `Browser.close` was sent and answered in 0.03 s, and the browser exited
+    1.09 s later. Path `cdp_browser_close`, with no kill.
+- **07:37:53, `flag_off`:** "the live-session flag is deleted".
+- **07:37:55, `os_check`:** 9224 down, 0 clients, no Chrome on the profile, no
+  lock and no flag. His own Chrome was never touched.
+- **07:38:04, `preserve_session_s14c.py live18 live18-s18-2026-11-30`:**
+  - 25 files, each identical by sha256, 0 links;
+  - 0 excluded, as live18 held no match file.
+- After the preservation, the lead was told the sitting had closed clean, so
+  the fleet could be released.
+
+### 27.5 The ledgers, the tallies and the kept skeletons
+
+- live18's ledger is 9 rows (27.2). Its tallies read 9 pages, 0 presses, 0
+  presses loading a document, and 0 /in/ loads (0 his own, 0 another's).
+  - The tallies' `search` word counts search-results pages, and reads 0.
+  - The session ledger's searches read 1 of 5: the jobs search.
+- **The skeletons kept this sitting, 3 of them, each the REDUCED form (C-1):**
+  `fq_170`, `fq_171` and `data_activity`.
+  - Every capture record says `skeleton_form` "reduced", and every tool
+    route's record says it writes none. No keyed skeleton was written.
+  - Read by this lane, as counts only: no text but furniture words and `x`,
+    and every member link reads `/in/x` (28, all in the people tab).
+  - They carry two kinds of token besides. One is the id references' hashes
+    (review17c's N16, r9's). The other is LinkedIn's per-render
+    `datalet-bpr-guid-<digits>` class tokens, which finding A's class rule
+    keeps: 31 of them, all distinct, and none is shared between the pages.
+- They are preserved with the session folder, not exported to tracked
+  fixtures: no order named an export.
+- **The records keep what each rank's save rule names:** counts for 167, 168
+  and 169, and the facts only for 165 and 43.
+  - No match file and no file of anyone's rows was written.
+  - No raw page was kept: `raw_kept` is false on all three captures.
+
+### 27.6 Rows moved: none, by this lane
+
+The census rows each rank serves are the orchestrator's and the bank lanes'
+to move, on 27.3's readings.
+
+### 27.7 What needs the orchestrator
+
+- **N 175** (rank 167): the live fire read `member_view`, with 1 member-view
+  link. The queue names `member_view` as the bar.
+- **N 180** (rank 168): 0 sections and 0 cards. In the queue's own words, the
+  row goes back to GAP with that reading.
+- **N 57** (rank 169): 5 of 5 distinct links returned, the heading seen, and
+  the badge at 0.
+- **N 162 and J 16** (ranks 165 and 43): each queue plan names counts that the
+  record does not hold.
+  - N 162's plan names the suggestion section drawn, and the cards seen,
+    returned and skipped by reason.
+  - J 16's plan names drawn, bars, applied, other dropdowns and unparsed.
+  - Each row's save rule names a skeleton, and r8b keeps what the save rule
+    names. A tool route writes no skeleton, so the records hold the facts
+    only: 5 suggestions; 24 results, and 5 suggested plus 10 fixed filters.
+  - If those counts are wanted, the queue's save rule for these rows should
+    say "counts only" before a re-fire.
+- **J 165, N 181 and J 108, N 102** (ranks 170 and 171): the kept skeletons
+  are the controls the bank lane's red-first rebuilds named.
+  - Rank 170's save rule asks for the Past card's anchors "by keyed shape".
+    C-1 ruled every capture REDUCED, so both controls are in the reduced
+    form.
+  - Whether that form serves the rebuilds is the bank lane's to say. The
+    preserved copy is `live18-s18-2026-11-30`.
+- **J 87** (rank 159): re-captured at 1 load. The `/m/` address lands at
+  `/d/` at the same depth, and the expressed-interest record is not drawn.
+
+### 27.8 The close-out, and THE HEAD
+
+The close-out commits this record. Then master, the latest, is merged ONCE.
+If the merge brings closure modules, they are re-certified before any later
+re-pin (lesson 29). Then the derived views are regenerated, and lane CI and
+`--full` run by sha. The FINAL names THE HEAD and the CI ids. **HOLD** for the
+orchestrator. r9 (26.10) follows.
+
 ## Lessons (for the orchestrator to harvest)
 
 1. **`Path.write_text` on Windows writes CRLF.** Three patch scripts turned
@@ -7179,4 +7450,11 @@ check on the merged tree.
     it printed 2 trigger clicks against a ruling of ONE press (review18c's
     F1, 26.2). Wherever a ruling bounds a number, assert that number, not
     only the outcome it leads to.
+54. **A queue row's plan, its save rule and a ruling over it can each say a
+    different thing.** Ranks 165 and 43 name counts in their plans, but
+    their save rules name a skeleton. r8b keeps what the save rule names,
+    and a tool route writes no skeleton, so both records kept list lengths
+    only (27.7). Rank 170's save rule names a keyed shape, which C-1
+    overrules. Before a GO, read each rank's plan against its save rule and
+    the rulings over it, and settle any difference in the queue first.
 
